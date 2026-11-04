@@ -13,19 +13,15 @@ set('git_clean_ignore_paths', [
 set('default_timeout', 600);
 set('bin/php', 'php');
 set('bin/composer', 'composer');
-set('local_path', dirname(__DIR__, 2));
-set('deploy_source_path', dirname(__DIR__, 2) . '/src');
+set('local_path', dirname(__DIR__));
+set('deploy_source_path', dirname(__DIR__));
 set('deployment_log_path', dirname(__DIR__, 2) . '/.support/deployments');
 set('quality_log_path', dirname(__DIR__, 2) . '/.support/quality');
-set('deployment_version_file', 'src/VERSION.json');
+set('deployment_version_file', 'VERSION.json');
 set('deployment_version_timezone', 'Europe/Madrid');
 set('backup_path', '/datos/apps/html/backups');
 set('composer_install_options', '--no-dev --prefer-dist --no-interaction --optimize-autoloader');
 set('deploy_upload_excludes', [
-    '.env',
-    '.env.*',
-    'app/*/.env',
-    'app/*/.env.*',
     'deploy.php',
     'vendor',
     'var/cache',

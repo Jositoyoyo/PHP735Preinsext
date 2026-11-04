@@ -27,9 +27,20 @@ task('git:assert_clean', function () {
 })->hidden();
 
 desc('Ver la rama activa');
-task('git:show_current', function () 
-{
-    $currentBranch = trim(runLocally('git branch --show-current'));
+task('git:show_current', function () {
+    $localPath = rtrim(parse('{{local_path}}'), '/\\');
+    $gitRoot = trim(runLocally(
+        'git -C ' . escapeshellarg($localPath) . ' rev-parse --show-toplevel 2>/dev/null || true'
+    ));
+
+    if ($gitRoot === '') {
+        writeln("No hay un checkout Git en {$localPath}; se continua con el trabajo manual.");
+        return;
+    }
+
+    $currentBranch = trim(runLocally(
+        'git -C ' . escapeshellarg($gitRoot) . ' branch --show-current'
+    ));
     writeln("La rama actual de Git es: {$currentBranch}.");
 });
 

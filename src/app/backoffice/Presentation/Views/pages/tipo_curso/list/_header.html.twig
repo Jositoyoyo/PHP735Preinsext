@@ -1,0 +1,15 @@
+<div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+    <div>
+        <p class="backoffice-kicker">{{ 'app.nav.admin_tipos_curso'|trans }}</p>
+        <h1 class="mb-1">{{ 'page.admin_tipos_curso'|trans }}</h1>
+        <p class="text-muted mb-0">{{ 'backoffice.tipos_curso.subtitle'|trans }}</p>
+    </div>
+    {% if isSuperUser() %}
+        <div class="d-flex align-items-start gap-2">
+            <a href="{{ path('backoffice/tipos_curso/crear') }}" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+                {{ 'backoffice.tipos_curso.actions.create'|trans }}
+            </a>
+        </div>
+    {% endif %}
+</div>

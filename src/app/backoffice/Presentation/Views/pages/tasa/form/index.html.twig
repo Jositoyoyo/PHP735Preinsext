@@ -1,0 +1,6 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/tasa/form/_form.html.twig' with { errors: errors } %}
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+<section class="backoffice-card">
+
+    <div class="d-flex flex-wrap align-items-center gap-2" role="group">
+
+        <button class="btn btn-primary d-inline-flex align-items-center" type="submit" form="presupuesto-draft-form">
+            <i class="bi bi-save me-1" aria-hidden="true"></i>
+            {{ 'backoffice.presupuestos.actions.save'|trans }}
+        </button>
+
+        {% if presupuesto.lineas is not empty %}
+        <form class="m-0" method="post" action="{{ path('backoffice/presupuestos/emitir', {'id': presupuesto.id}) }}"
+            onsubmit="return confirm('{{ 'backoffice.presupuestos.confirm.issue'|trans|e('js') }}')">
+            {{ csrf_token('authenticate') }}
+            <input type="hidden" name="rowVersion" value="{{ presupuesto.rowVersion }}">
+            
+            <div class="btn-group">
+
+                <button class="btn btn-danger d-inline-flex align-items-center" {% if presupuesto.lineas is empty%}disabled{% endif %}>
+                    <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>
+                    Cerrar Presupuesto
+                </button>
+
+            </div>
+
+        </form>
+        {% endif %}
+
+    </div>
+
+</section>

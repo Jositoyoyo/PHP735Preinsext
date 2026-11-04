@@ -1,0 +1,25 @@
+<div class="identity">
+    <img class="wordmark" src="{{ wordmarkDataUri }}" alt="UIMP">
+    <img class="symbol" src="{{ symbolDataUri }}" alt="">
+</div>
+
+<div class="recipient">
+    <strong>{{ presupuesto.destinatarioNombre }}</strong><br>
+    {% for line in presupuesto.destinatarioDireccion %}{{ line }}<br>{% endfor %}
+</div>
+
+<div class="document-heading">
+    <h1>{{ 'backoffice.presupuestos.pdf.title'|trans({}, 'messages', presupuesto.idioma) }}</h1>
+    <p>{{ presupuesto.tipoCursoNombre }} {{ presupuesto.anyoAcademico }}</p>
+</div>
+
+{% set month = ('backoffice.presupuestos.pdf.months.' ~ (presupuesto.fechaEmision|date('m')))|trans({}, 'messages', presupuesto.idioma) %}
+<p class="document-date">
+    {% if presupuesto.idioma == 'en' %}
+        {{ month }} {{ presupuesto.fechaEmision|date('j') }}, {{ presupuesto.fechaEmision|date('Y') }}
+    {% else %}
+        {{ presupuesto.fechaEmision|date('d') }} de {{ month }} de {{ presupuesto.fechaEmision|date('Y') }}
+    {% endif %}
+</p>
+<p>{{ 'backoffice.presupuestos.pdf.greeting'|trans({'%name%': presupuesto.destinatarioNombre}, 'messages', presupuesto.idioma) }}</p>
+<p class="introduction">{{ 'backoffice.presupuestos.pdf.introduction'|trans({}, 'messages', presupuesto.idioma) }}</p>

@@ -1,0 +1,9 @@
+{% set editRoute = detalle.tipoCursoCodnum == '1'
+    ? 'preinsext.solicitud.curso-cuce'
+    : (detalle.tipoCursoCodnum == '2' ? 'preinsext.solicitud.curso-cefe' : null)
+%}
+
+{% include '@preinsext/pages/solicitud/detalles/_curso.html.twig' with {
+    solicitud: detalle,
+    editRoute: editRoute
+} only %}

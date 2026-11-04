@@ -1,0 +1,32 @@
+<section class="backoffice-card p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>{{ 'backoffice.tipos_curso.table.codnum'|trans }}</th>
+                    <th>{{ 'backoffice.tipos_curso.table.codalf'|trans }}</th>
+                    <th>{{ 'backoffice.tipos_curso.table.nomes'|trans }}</th>
+                    <th>{{ 'backoffice.tipos_curso.table.nomen'|trans }}</th>
+                    <th>{{ 'backoffice.tipos_curso.table.desces'|trans }}</th>
+                    <th>{{ 'backoffice.tipos_curso.table.descen'|trans }}</th>
+                    <th>{{ 'backoffice.tipos_curso.table.tipo_codalf'|trans }}</th>
+                    <th>{{ 'backoffice.tipos_curso.table.activo'|trans }}</th>
+                    {% if isSuperUser() %}
+                        <th class="text-end">{{ 'app.solicitudes.table.acciones'|trans }}</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for tipoCurso in tiposCurso %}
+                    {% include '@backoffice/pages/tipo_curso/list/_row.html.twig' %}
+                {% else %}
+                    <tr>
+                        <td colspan="{{ isSuperUser() ? 9 : 8 }}" class="text-center text-muted py-5">
+                            {{ 'backoffice.tipos_curso.empty'|trans }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,23 @@
+{% if tasasSeleccionables is empty %}
+<div class="alert alert-warning" role="alert">
+    {{ 'backoffice.presupuestos.messages.rates_empty'|trans }}
+    
+</div>
+{% endif %}
+
+<section class="backoffice-card mb-2">
+
+    <form id="presupuesto-draft-form" method="post"
+        action="{{ path('backoffice/presupuestos/actualizar', {'id': presupuesto.id}) }}">
+        {{ csrf_token('authenticate') }}
+        <input type="hidden" name="rowVersion" value="{{ presupuesto.rowVersion }}">
+
+        {% include '@backoffice/pages/presupuesto/detail/draft/_draft_lines.html.twig' with {
+        'presupuesto': presupuesto,
+        'tasasSeleccionables': tasasSeleccionables,
+        'tasaPorId': tasaPorId
+        } only %}
+
+    </form>
+
+</section>

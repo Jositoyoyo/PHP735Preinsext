@@ -1,0 +1,20 @@
+<!-- ALOJAMIENTO -->
+<div class="section-title">{{ 'app.resguardo.pdf.alojamiento'|trans }}</div>
+<div class="box">
+    {% if SolicitudReadModel.tieneAlojamiento() %}
+        <div class="row-item">
+            <span class="label">{{ 'app.resguardo.pdf.alojamiento_tipo'|trans }}</span>
+            {{ SolicitudReadModel.alojTipo|default('-') }}
+        </div>
+        <div class="row-item">
+            <span class="label">{{ 'app.resguardo.pdf.alojamiento_fechas'|trans }}</span>
+            {{ SolicitudReadModel.alojFechaInicio ? SolicitudReadModel.alojFechaInicio|date('d/m/Y') : '-' }}
+            -
+            {{ SolicitudReadModel.alojFechaFin ? SolicitudReadModel.alojFechaFin|date('d/m/Y') : '-' }}
+        </div>
+    {% else %}
+        <div class="row-item">
+            {{ 'app.resguardo.pdf.no_alojamiento'|trans }}
+        </div>
+    {% endif %}
+</div>

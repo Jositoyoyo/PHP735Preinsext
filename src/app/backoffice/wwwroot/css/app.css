@@ -1,0 +1,450 @@
+:root {
+    --bo-bg: #f4f6f8;
+    --bo-surface: #ffffff;
+    --bo-border: #d9e1e8;
+    --bo-text: #24313d;
+    --bo-muted: #687684;
+    --bo-primary: #0f6c81;
+    --bo-primary-dark: #0a4f60;
+    --bo-accent: #b23a48;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+.backoffice-body {
+    background: var(--bo-bg);
+    color: var(--bo-text);
+}
+
+.backoffice-header {
+    box-shadow: 0 1px 2px rgba(36, 49, 61, 0.06);
+}
+
+.backoffice-logo {
+    height: auto;
+    max-width: 190px;
+    object-fit: contain;
+}
+
+.backoffice-main {
+    width: 100%;
+}
+
+.backoffice-page {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.backoffice-card,
+.login-box,
+.backoffice-panel {
+    background: var(--bo-surface);
+    border: 1px solid var(--bo-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(36, 49, 61, 0.06);
+}
+
+.backoffice-card,
+.backoffice-panel {
+    padding: 1.5rem;
+}
+
+.backoffice-kicker {
+    color: var(--bo-primary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+.presupuesto-header-reference {
+    width: 400px;
+}
+
+.presupuesto-header-title {
+    float: left;
+}
+
+.presupuesto-header-status {
+    float: right;
+    margin-top: 10px;
+}
+
+.navbar .nav-link.active {
+    color: var(--bo-primary);
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: var(--bo-primary);
+    border-color: var(--bo-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--bo-primary-dark);
+    border-color: var(--bo-primary-dark);
+}
+
+.login-container {
+    min-height: calc(100vh - 180px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem;
+}
+
+.login-box h1 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.login-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.login-form label {
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.backoffice-footer {
+    color: var(--bo-muted);
+}
+
+.version-popover-trigger {
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+}
+
+.version-popover-trigger:hover,
+.version-popover-trigger:focus {
+    color: inherit;
+}
+
+.popover.version-popover {
+    max-width: min(520px, calc(100vw - 2rem));
+}
+
+.version-popover .popover-body {
+    max-height: 20rem;
+    overflow-y: auto;
+}
+
+.version-file-list code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.dashboard-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dashboard-welcome h1 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+}
+
+.dashboard-lead {
+    max-width: 720px;
+    color: var(--bo-muted);
+    font-size: 1.05rem;
+}
+
+.dashboard-period-summary {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-top: 2rem;
+    padding: 1rem;
+    border: 1px solid rgba(15, 108, 129, 0.22);
+    border-radius: 8px;
+    background: rgba(15, 108, 129, 0.07);
+}
+
+.dashboard-period-summary i {
+    color: var(--bo-primary);
+    font-size: 1.5rem;
+}
+
+.dashboard-period-summary span,
+.dashboard-period-summary strong {
+    display: block;
+}
+
+.dashboard-summary-label,
+.dashboard-period-help,
+.dashboard-card-heading p,
+.dashboard-next p {
+    color: var(--bo-muted);
+}
+
+.dashboard-card-heading {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.dashboard-card-heading i {
+    color: var(--bo-accent);
+    font-size: 1.45rem;
+}
+
+.dashboard-card-heading h2,
+.dashboard-next h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.2rem;
+}
+
+.dashboard-card-heading p,
+.dashboard-period-help,
+.dashboard-next p {
+    margin-bottom: 0;
+}
+
+.dashboard-period-help {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.dashboard-next {
+    padding: 1.25rem 1.5rem;
+}
+
+.solicitudes-page h1 {
+    font-size: 2rem;
+}
+
+.solicitudes-total {
+    display: flex;
+    min-width: 150px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem 1.25rem;
+}
+
+.solicitudes-total span {
+    color: var(--bo-muted);
+    font-size: 0.85rem;
+}
+
+.solicitudes-total strong {
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+.solicitudes-filters,
+.solicitudes-table-card {
+    padding: 1.25rem;
+}
+
+.solicitudes-table-card .table thead th {
+    border-bottom-color: var(--bo-border);
+    color: var(--bo-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.solicitudes-table-card .table td {
+    vertical-align: middle;
+}
+
+.solicitud-gestion-page h1 {
+    font-size: 2rem;
+}
+
+.gestion-summary {
+    padding: 1.25rem;
+}
+
+.gestion-editable {
+    position: sticky;
+    top: 1rem;
+}
+
+.gestion-section-heading {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.gestion-section-heading i {
+    color: var(--bo-primary);
+    font-size: 1.35rem;
+}
+
+.gestion-section-heading h2 {
+    margin-bottom: 0.2rem;
+    font-size: 1.15rem;
+}
+
+.gestion-section-heading p {
+    margin-bottom: 0;
+    color: var(--bo-muted);
+    font-size: 0.92rem;
+}
+
+.gestion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.gestion-field {
+    min-width: 0;
+}
+
+.gestion-field span {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--bo-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.gestion-readonly label[for="cursoCodalf"] {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--bo-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.gestion-field strong {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+.recibos-loading {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    color: var(--bo-muted);
+}
+
+.recibos-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.recibo-card {
+    padding: 1.25rem;
+    border: 1px solid var(--bo-border);
+    border-radius: 0.75rem;
+    background: var(--bs-body-bg);
+}
+
+.recibo-heading {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    color: var(--bo-primary);
+}
+
+.recibo-heading h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.recibo-field {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+}
+
+.recibo-field > i {
+    margin-top: 0.1rem;
+    color: var(--bo-primary);
+    font-size: 1.05rem;
+}
+
+.recibo-download {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    margin-top: 1.25rem;
+}
+
+.gestion-readonly .table thead th {
+    border-bottom-color: var(--bo-border);
+    color: var(--bo-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.presupuesto-line-order-column {
+    width: 2.25rem;
+    padding-right: 0.25rem !important;
+    padding-left: 0.25rem !important;
+    text-align: center;
+}
+
+.presupuesto-line-drag-handle {
+    padding: 0.25rem;
+    color: var(--bo-muted);
+    cursor: grab;
+    touch-action: none;
+}
+
+.presupuesto-line-drag-handle:active,
+.presupuesto-line-dragging .presupuesto-line-drag-handle {
+    cursor: grabbing;
+}
+
+.presupuesto-line-dragging {
+    opacity: 0.55;
+}
+
+.presupuesto-line-drop-target {
+    box-shadow: inset 0 2px 0 var(--bo-primary);
+}
+
+.paging_simple_numbers,
+.dataTables_filter,
+.dataTables_length {
+    font-size: 0.6em;
+}
+
+@media (max-width: 575.98px) {
+    .backoffice-card,
+    .backoffice-panel,
+    .login-box {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .gestion-editable {
+        position: static;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .gestion-grid {
+        grid-template-columns: 1fr;
+    }
+}

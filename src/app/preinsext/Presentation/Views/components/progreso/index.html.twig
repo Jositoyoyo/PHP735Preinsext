@@ -1,0 +1,19 @@
+
+{% if step is defined and solicitud is defined %}
+
+    {% set wizard = wizard_state(step, solicitud) %}
+
+    <div class="container wizard-progress-container">
+        <nav class="wizard-progress" aria-label="{{ 'app.wizard.aria_label'|trans }}">
+            <ul class="progressbar d-flex justify-content-between list-unstyled p-0">
+                {% include '@preinsext/components/progreso/_tipo_curso.html.twig' %}
+                {% include '@preinsext/components/progreso/_curso.html.twig' %}
+                {% include '@preinsext/components/progreso/_alojamiento.html.twig' %}
+                {% include '@preinsext/components/progreso/_datos_personales.html.twig' %}
+                {% include '@preinsext/components/progreso/_documentacion.html.twig' %}
+                {% include '@preinsext/components/progreso/_registrar.html.twig' %}
+            </ul>
+        </nav>
+    </div>
+
+{% endif %}

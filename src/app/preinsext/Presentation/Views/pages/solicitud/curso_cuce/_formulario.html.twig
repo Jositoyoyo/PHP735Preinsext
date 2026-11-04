@@ -1,0 +1,141 @@
+﻿<div class="col-md-12">
+
+    {% if canCreateNewSolicitudes() and total > 0 %}
+
+        <form action="{{ path('preinsext.solicitud.curso-cuce') }}" method="post" id="form" name="form">
+
+            <div class="row justify-content-center g-3 mb-3" id="cursos-cards">
+
+                {% for grupo in cursosPorMes %}
+
+                    {% if grupo.cursos|length > 0 %}
+
+                    <h4>{{ grupo.translationKey|trans }}</h4>
+                    <div class="row g-3">
+
+                        {% for curso in grupo.cursos %}
+
+                        {% set isSelected = curso.codnum == solicitud.CursoCodnum %}
+
+                        <div class="col-md-12">
+
+                            <div class="card h-100 shadow-sm rounded-4 curso-card {{ isSelected ? 'border-success selected' : 'border' }}">
+
+                                <div class="card-body d-flex align-items-center gap-3">
+
+                                    <div class="fw-semibold flex-shrink-0">
+                                        {{ curso.codalf }} {{ '%02d'|format(curso.numSemanas) }}
+                                    </div>
+
+                                    <div class="text-muted text-start fs-6 me-auto">
+                                        {{ curso.nombre }}
+                                    </div>
+
+                                    {% if isSelected %}
+                                    <button class="btn btn-success" type="button" disabled>
+                                        <i class="bi bi-check-circle-fill me-1"></i>
+                                        {{ 'app.action.seleccionado'|trans }}
+                                    </button>
+                                    {% else %}
+                                    <button class="btn btn-outline-primary btn-curso" type="submit"
+                                        data-value="{{ curso.codnum }}">
+                                        <i class="bi bi-arrow-right me-1"></i>
+                                        {{ 'app.action.seleccionar'|trans }}
+                                    </button>
+                                    {% endif %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            <div class="col-md-12">
+
+                <h4 class="fw-bold d-flex align-items-center gap-2 mb-3">
+                    {{ 'app.solicitud.curso.otras_fechas'|trans }}
+                </h4>
+
+                <div class="card curso-card shadow-sm rounded-4 border h-100">
+
+                    <div class="card-body p-5">
+
+                        <!-- INFO -->
+                        <div class="alert alert-info small mb-4">
+                            <i class="bi bi-info-circle me-1"></i>
+                            {{ 'app.solicitud.curso.otras_fechas_info'|trans }}
+                        </div>
+
+                        <!-- CHECK -->
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" name="otra_fecha" id="otra_fecha" value="S"
+                                {{solicitud.OtraFecha is same as('S') ? 'checked' : '' }}>
+
+                            <label class="form-check-label" for="otra_fecha">
+                                {{ 'app.solicitud.curso.otras_fechas_check'|trans }}
+                            </label>
+                        </div>
+
+                        <!-- FECHAS -->
+                        <div class="row g-3 mb-3">
+
+                            <div class="col-md-3">
+                                <label for="otra_fini" class="form-label small">{{ 'app.solicitud.curso.fecha_inicio'|trans }}</label>
+                                <input type="date" class="form-control" id="otra_fini" name="otra_fini"
+                                    value="{{ solicitud.OtraFini ? solicitud.OtraFini.format('Y-m-d') : '' }}" {{
+                                    solicitud.OtraFecha is same as('S') ? '' : 'disabled' }}>
+                                {% if errores.otra_fini is defined %}
+                                <div class="text-danger small">
+                                    {{ errores.otra_fini }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="otra_ffin" class="form-label small">{{ 'app.solicitud.curso.fecha_fin'|trans }}</label>
+                                <input type="date" class="form-control" id="otra_ffin" name="otra_ffin"
+                                    value="{{ solicitud.OtraFfin ? solicitud.OtraFfin.format('Y-m-d') : '' }}"
+                                    {{solicitud.OtraFecha is same as('S') ? '' : 'disabled' }}>
+                                {% if errores.otra_fini is defined %}
+                                <div class="text-danger small">
+                                    {{ errores.otra_ffin }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+                        <button class="btn btn-primary" type="submit" id="btn_otra_fecha" {% if not solicitud.OtraFecha is
+                            same as('S') %}style="display: none;" {% endif %}>
+                            <i class="bi bi-arrow-right me-1"></i>
+                            {{ 'app.action.guardar_continuar'|trans }}
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    {% else %}
+
+        <div class="alert alert-danger">
+            {{ 'app.solicitud.curso_cuce.sin_cursos_disponibles'|trans }}
+        </div>
+
+    {% endif %}
+
+</div>
+

@@ -1,0 +1,54 @@
+<div class="container py-4">
+
+     <div class="p-4 p-md-5 mb-4 bg-light rounded-4 shadow-sm">
+
+          <h1 class="fw-bold mb-3">
+               {{ 'app.home.process.title'|trans }}
+          </h1>
+
+          <ol class="mb-4">
+               <li>{{ 'app.home.process.step_1'|trans }}</li>
+               <li>{{ 'app.home.process.step_2'|trans }}</li>
+               <li>{{ 'app.home.process.step_3'|trans }}</li>
+          </ol>
+
+          {% if canCreateNewSolicitudes() %}
+
+               {% if solBorrador is not null %}
+
+                    <strong class="d-block mb-2">
+                         {{ 'app.home.pending_draft'|trans }}
+                    </strong>
+
+                    <div class="d-flex flex-wrap gap-2">
+
+                         <a class="btn btn-primary" href="{{ path('preinsext.solicitud.continuar') }}">
+                              <i class="bi bi-arrow-right-circle me-1"></i>
+                              {{ 'app.home.continuar_solicitud'|trans }}
+                         </a>
+
+                         <a class="btn btn-secondary" href="{{ path('preinsext.solicitud.nueva') }}">
+                              <i class="bi bi-plus-circle me-1"></i>
+                              {{ 'app.home.nueva_preinscripcion'|trans }}
+                         </a>
+
+                    </div>
+
+               {% else %}
+
+                    <a class="btn btn-secondary" href="{{ path('preinsext.solicitud.nueva') }}">
+                         <i class="bi bi-plus-circle me-1"></i>
+                         {{ 'app.home.nueva_preinscripcion'|trans }}
+                    </a>
+
+               {% endif %}
+
+          {% else %}
+
+               <p class="text-muted mb-0">
+                    {{ 'app.home.wizard_closed_help'|trans }}
+               </p>
+
+          {% endif %}
+
+     </div>

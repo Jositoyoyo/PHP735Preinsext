@@ -1,0 +1,33 @@
+<div class="p-4 p-md-5 mb-4 mt-4 bg-light rounded-4 shadow-sm border">
+
+    <!-- TITULO -->
+    <h2 class="fw-bold mb-3 d-flex align-items-center gap-2">
+        <i class="bi bi-check-circle-fill text-success"></i>
+        {{ 'app.solicitud.detalles.titulo'|trans }}
+    </h2>
+
+    <!-- DESCRIPCIÓN -->
+    <p class="text-muted mb-4">
+        {{ 'app.solicitud.detalles.descripcion'|trans }}
+    </p>
+
+    <!-- META INFO -->
+    <div class="d-flex flex-wrap gap-4 text-muted small">
+
+        <div class="d-flex align-items-center">
+            <i class="bi bi-calendar3 me-2"></i>
+            {{ 'app.solicitud.detalles.registrado_el'|trans }}
+            <strong class="ms-1">{{ solicitud.fechaAlta ? solicitud.fechaAlta|date('d/m/Y') : '-' }}</strong>
+        </div>
+
+        <div class="d-flex align-items-center">
+            <i class="bi bi-info-circle me-2"></i>
+            {{ 'app.solicitud.detalles.estado'|trans }}
+            <span class="badge bg-secondary ms-2">
+                {{ solicitud.estado ?: '-' }}
+            </span>
+        </div>
+
+    </div>
+
+</div>

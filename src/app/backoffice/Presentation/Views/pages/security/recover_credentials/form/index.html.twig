@@ -1,0 +1,27 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-box">
+        <h1>{{ 'backoffice.login.recover.title' | trans }}</h1>
+        <p class="text-muted">{{ 'backoffice.login.recover.description' | trans }}</p>
+
+        {{ form_start(form, {'attr': {'class': 'login-form', 'method': 'POST'}}) }}
+
+            <div class="form-group">
+                {{ form_label(form.email) }}
+                {{ form_widget(form.email) }}
+                {% if form.email.vars.errors | length > 0 %}
+                    <div class="alert alert-danger">
+                        {{ form_errors(form.email) }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">{{ 'backoffice.login.recover.form.submit' | trans }}</button>
+            <a class="btn btn-link p-0 ms-2" href="{{ path('index') }}">{{ 'backoffice.login.recover.form.back' | trans }}</a>
+
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

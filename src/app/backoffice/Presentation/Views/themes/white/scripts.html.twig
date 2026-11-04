@@ -1,0 +1,23 @@
+{% block btn_locale %}
+
+<script src="{{ asset('js/components/btnLanguage.js') }}"></script>
+<script src="{{ asset('js/components/btnExit.js') }}"></script>
+<script src="{{ asset('js/app.js') }}"></script>
+
+{% endblock %}
+<script>
+    window.translations = {
+        confirmReferencia: "{{ 'app.js.confirmar_referencia'|trans|e('js') }}",
+        nuevaSolicitud: "{{ 'app.js.nueva_solicitud'|trans|e('js') }}",
+        cambiarTipoCurso: "{{ 'app.js.cambiar_tipo_curso'|trans|e('js') }}",
+        aceptarCondiciones: "{{ 'app.js.aceptar_condiciones'|trans|e('js') }}",
+        enviarSolicitud: "{{ 'app.js.enviar_solicitud'|trans|e('js') }}",
+        borrarSesionAnterior: "{{ 'app.js.borrar_sesion_anterior'|trans|e('js') }}",
+        confirmarSalida: "{{ 'app.js.confirmar_salida'|trans|e('js') }}"
+    };
+
+    window.routes = {
+        recordarReferenciaUrl: "{{ path('referencia/recodar/action') }}",
+        nuevaSolicitudUrl: "{{ path('solicitud/nuevo-borrador/action') }}"
+    };
+</script>

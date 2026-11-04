@@ -1,0 +1,89 @@
+<div class="p-5 mt-1 mb-2 border rounded-3">
+    <div class="error">
+        {{ form_errors(form.aloj_check) }}
+    </div>
+    <div class="row">
+
+        <div class="col-12 mb-2 mt-2">
+            {{ form_widget(form.aloj_check, {'attr': {'class': 'form-check-input'}}) }}
+            {{ form_label(form.aloj_check, null, {'label_attr': {'class': 'form-check-label'}}) }}
+        </div>
+
+    </div>
+
+    <div id="div_alojamiento">
+
+        <div class="row mb-3">
+            <div class="col-md-3">
+                {{ form_label(form.aloj_tipo) }}
+                {{ form_widget(form.aloj_tipo, {'attr': {'class': 'form-select'}}) }}
+                <div class="error">
+                    {{ form_errors(form.aloj_tipo) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+
+            <div class="col-md-3">
+                {{ form_label(form.aloj_fini) }}
+                {{ form_widget(form.aloj_fini, {'attr': {'class': 'form-control'}}) }}
+                <div class="error">
+                    {{ form_errors(form.aloj_fini) }}
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                {{ form_label(form.aloj_ffin) }}
+                {{ form_widget(form.aloj_ffin, {'attr': {'class': 'form-control'}}) }}
+                <div class="error">
+                    {{ form_errors(form.aloj_ffin) }}
+                </div>
+            </div>
+
+
+        </div>
+
+        {% set urlPdf = 'documents/condiciones-precios-alojamiento-' ~ currentLang() ~ '.pdf' %}
+
+        <div class="row mb-3">
+            <div class="col-md-12">
+                <a href="{{ asset(urlPdf) }}" 
+                    target="_blank"
+                    class="btn btn-link p-0">
+                    <i class="bi bi-file-earmark-pdf me-1"></i>
+                    {{ 'app.solicitud.alojamiento.condiciones_precios'|trans }}
+                </a>
+            </div>
+        </div>
+
+        <!-- Sección de alojamiento para familias 
+        <div class="row mb-3">
+
+            <h5>{{ 'app.solicitud.secciones.alojamiento_familias'|trans }}</h5>
+
+                <div class="col-12 mt-2">
+                    <div class="form-check">
+                 
+                    </div>
+                </div>
+        </div>
+        -->
+
+
+    </div>
+
+    <div class="col-12 mb-2">
+        {{ form_widget(form.aloj_no_check, {'attr': {'class': 'form-check-input'}}) }}
+        {{ form_label(form.aloj_no_check, null, {'label_attr': {'class': 'form-check-label'}}) }}
+        {{ form_errors(form.aloj_no_check) }}
+    </div>
+
+    <div class="col-12 mt-4">
+        <button class="btn btn-primary" type="submit" id="btn_submit">
+            <i class="bi bi-arrow-right me-1"></i>
+            {{ 'app.action.guardar_continuar'|trans }}
+        </button>
+    </div>
+
+</div>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="{{ carta.locale }}">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { margin: 8mm 17mm 13mm; }
+        * { box-sizing: border-box; }
+        body { color: #111; font-family: DejaVu Sans, sans-serif; font-size: 9.5pt; line-height: 1.28; margin: 0; }
+        p { margin: 0 0 8px; }
+        .identity { border-collapse: collapse; height: 64px; margin: 0 0 5px; width: 100%; }
+        .identity td { padding: 0; vertical-align: top; }
+        .identity .wordmark-cell { width: 66%; }
+        .identity .symbol-cell { text-align: right; width: 34%; }
+        .wordmark { height: 46px; width: 218px; }
+        .symbol { height: 62px; width: 103px; }
+        .heading { margin: 0 0 13px; text-align: center; }
+        .heading h1 { font-size: 16.5pt; margin: 0; text-decoration: underline; }
+        .heading h2 { color: #555; font-size: 12.5pt; margin: 1px 0 0; }
+        .recipient { line-height: 1.35; margin: 0 0 13px; min-height: 62px; }
+        .recipient strong { font-size: 11pt; }
+        .recipient .country { text-transform: uppercase; }
+        .document-date { margin: 0 0 13px; text-align: right; }
+        .section-title { color: #0069b4; font-size: 11pt; font-weight: bold; margin: 10px 0 7px; }
+        .venue-table, .accommodation-table { border-collapse: collapse; table-layout: fixed; width: 100%; }
+        .venue-table td, .accommodation-table td { padding: 0; vertical-align: top; }
+        .venue-photo { width: 35%; }
+        .venue-data { padding: 13px 0 0 13px !important; width: 65%; }
+        .accommodation-data { width: 62%; }
+        .accommodation-photo { padding-left: 17px !important; text-align: center; width: 38%; }
+        .campus-image { height: 132px; width: 197px; }
+        .residence-image { height: 151px; width: 201px; }
+        .caption { font-size: 6.5pt; margin-top: 3px; text-align: center; }
+        .blue { color: #0074c8; }
+        .address { line-height: 1.35; }
+        .arrival-note { font-size: 8.5pt; margin: 2px 0 8px; }
+        .closing { margin-top: 10px; }
+        .signature { margin-top: 20px; }
+        .footer { bottom: -7mm; font-size: 6.2pt; line-height: 1.25; position: fixed; text-align: right; width: 100%; }
+        .footer .details { border-top: 1px solid #999; display: inline-block; margin-top: 2px; padding-top: 2px; }
+    </style>
+</head>
+<body>
+{% set domain = 'messages' %}
+{% set prefix = 'app.solicitudes.recibos.letter.' %}
+{% set issuedMonth = (prefix ~ 'months.' ~ carta.issuedOn|date('m'))|trans({}, domain, carta.locale) %}
+{% set startMonth = (prefix ~ 'months.' ~ carta.courseStart|date('m'))|trans({}, domain, carta.locale) %}
+{% set endMonth = (prefix ~ 'months.' ~ carta.courseEnd|date('m'))|trans({}, domain, carta.locale) %}
+{% if carta.locale == 'en' %}
+    {% set issuedDate = (prefix ~ 'date.full')|trans({'%day%': carta.issuedOn|date('j'), '%month%': issuedMonth, '%year%': carta.issuedOn|date('Y')}, domain, carta.locale) %}
+    {% set courseStartDate = (prefix ~ 'date.short')|trans({'%day%': carta.courseStart|date('j'), '%month%': startMonth}, domain, carta.locale) %}
+    {% set courseEndDate = (prefix ~ 'date.full')|trans({'%day%': carta.courseEnd|date('j'), '%month%': endMonth, '%year%': carta.courseEnd|date('Y')}, domain, carta.locale) %}
+{% else %}
+    {% set issuedDate = (prefix ~ 'date.full')|trans({'%day%': carta.issuedOn|date('d'), '%month%': issuedMonth, '%year%': carta.issuedOn|date('Y')}, domain, carta.locale) %}
+    {% set courseStartDate = (prefix ~ 'date.short')|trans({'%day%': carta.courseStart|date('d'), '%month%': startMonth}, domain, carta.locale) %}
+    {% set courseEndDate = (prefix ~ 'date.full')|trans({'%day%': carta.courseEnd|date('d'), '%month%': endMonth, '%year%': carta.courseEnd|date('Y')}, domain, carta.locale) %}
+{% endif %}
+
+<table class="identity">
+    <tr>
+        <td class="wordmark-cell"><img class="wordmark" src="{{ wordmarkDataUri }}" alt="UIMP"></td>
+        <td class="symbol-cell"><img class="symbol" src="{{ symbolDataUri }}" alt=""></td>
+    </tr>
+</table>
+
+<div class="heading">
+    <h1>{{ (prefix ~ 'title')|trans({}, domain, carta.locale) }}</h1>
+    <h2>{{ carta.courseName }}</h2>
+</div>
+
+<div class="recipient">
+    <strong>{{ carta.studentName }}</strong><br>
+    {% for line in carta.addressLines %}
+        <span{% if loop.last %} class="country"{% endif %}>{{ line }}</span><br>
+    {% endfor %}
+</div>
+
+<p class="document-date">Santander, {{ issuedDate }}</p>
+<p>{{ (prefix ~ 'greetings.' ~ (carta.locale == 'en' ? 'neutral' : carta.salutation))|trans({'%name%': carta.studentName|split(' ')|first}, domain, carta.locale) }}</p>
+<p>
+    {{ (prefix ~ 'introduction.prefix')|trans({}, domain, carta.locale) }}
+    <strong>{{ carta.courseName }}</strong>,
+    {{ (prefix ~ 'introduction.middle')|trans({}, domain, carta.locale) }}
+    <strong>{{ courseStartDate }} {{ (prefix ~ 'introduction.to')|trans({}, domain, carta.locale) }} {{ courseEndDate }}</strong>.
+</p>
+
+<div class="section-title">{{ (prefix ~ 'course_venue')|trans({}, domain, carta.locale) }}</div>
+<table class="venue-table">
+    <tr>
+        <td class="venue-photo">
+            <img class="campus-image" src="{{ campusDataUri }}" alt="">
+            <div class="caption">{{ (prefix ~ 'campus.caption')|trans({}, domain, carta.locale) }}</div>
+        </td>
+        <td class="venue-data address">
+            <strong>{{ (prefix ~ 'campus.name')|trans({}, domain, carta.locale) }}</strong><br>
+            {{ (prefix ~ 'campus.building')|trans({}, domain, carta.locale) }}<br>
+            {{ (prefix ~ 'campus.address')|trans({}, domain, carta.locale) }}<br>
+            {{ (prefix ~ 'campus.postal')|trans({}, domain, carta.locale) }}<br><br>
+            {{ (prefix ~ 'campus.phone')|trans({}, domain, carta.locale) }}
+        </td>
+    </tr>
+</table>
+
+{% if carta.hasAccommodation %}
+    {% set accommodationStartMonth = (prefix ~ 'months.' ~ carta.accommodationStart|date('m'))|trans({}, domain, carta.locale) %}
+    {% set accommodationEndMonth = (prefix ~ 'months.' ~ carta.accommodationEnd|date('m'))|trans({}, domain, carta.locale) %}
+    {% if carta.locale == 'en' %}
+        {% set accommodationStartDate = (prefix ~ 'date.short')|trans({'%day%': carta.accommodationStart|date('j'), '%month%': accommodationStartMonth}, domain, carta.locale) %}
+        {% set accommodationEndDate = (prefix ~ 'date.short')|trans({'%day%': carta.accommodationEnd|date('j'), '%month%': accommodationEndMonth}, domain, carta.locale) %}
+    {% else %}
+        {% set accommodationStartDate = (prefix ~ 'date.short')|trans({'%day%': carta.accommodationStart|date('d'), '%month%': accommodationStartMonth}, domain, carta.locale) %}
+        {% set accommodationEndDate = (prefix ~ 'date.short')|trans({'%day%': carta.accommodationEnd|date('d'), '%month%': accommodationEndMonth}, domain, carta.locale) %}
+    {% endif %}
+    <div class="section-title">{{ (prefix ~ 'accommodation.title')|trans({}, domain, carta.locale) }}</div>
+    <table class="accommodation-table">
+        <tr>
+            <td class="accommodation-data address">
+                <div class="blue">{{ carta.accommodationType }}</div>
+                <strong>{{ (prefix ~ 'accommodation.residence')|trans({}, domain, carta.locale) }}</strong><br>
+                {{ (prefix ~ 'accommodation.address')|trans({}, domain, carta.locale) }}<br>
+                {{ (prefix ~ 'accommodation.phone')|trans({}, domain, carta.locale) }}<br><br>
+                <span class="blue">{{ (prefix ~ 'accommodation.arrival')|trans({}, domain, carta.locale) }}:</span>
+                <strong>{{ accommodationStartDate }}</strong>, {{ (prefix ~ 'accommodation.arrival_time')|trans({}, domain, carta.locale) }}
+                <div class="arrival-note">{{ (prefix ~ 'accommodation.arrival_note')|trans({}, domain, carta.locale) }}</div>
+                <span class="blue">{{ (prefix ~ 'accommodation.departure')|trans({}, domain, carta.locale) }}:</span>
+                <strong>{{ accommodationEndDate }}</strong>, {{ (prefix ~ 'accommodation.departure_time')|trans({}, domain, carta.locale) }}
+            </td>
+            <td class="accommodation-photo">
+                <img class="residence-image" src="{{ residenceDataUri }}" alt="">
+                <div class="caption">{{ (prefix ~ 'accommodation.caption')|trans({}, domain, carta.locale) }}</div>
+            </td>
+        </tr>
+    </table>
+{% endif %}
+
+{% set weekday = (prefix ~ 'weekdays.' ~ carta.courseStart|date('N'))|trans({}, domain, carta.locale) %}
+<div class="section-title">{{ (prefix ~ 'accreditation.title')|trans({}, domain, carta.locale) }}</div>
+<p>
+    {{ (prefix ~ 'accreditation.prefix')|trans({}, domain, carta.locale) }}
+    <strong>{{ weekday }} {{ courseStartDate }}</strong>,
+    {{ (prefix ~ 'accreditation.text')|trans({}, domain, carta.locale) }}
+</p>
+<p class="closing">{{ (prefix ~ 'closing')|trans({}, domain, carta.locale) }}</p>
+<p>{{ (prefix ~ 'sincerely')|trans({}, domain, carta.locale) }}</p>
+<div class="signature">
+    {{ (prefix ~ 'student_office')|trans({}, domain, carta.locale) }}<br>
+    <strong>UIMP</strong> - Universidad Internacional Menéndez Pelayo
+</div>
+
+<div class="footer">
+    <strong>UIMP</strong> - Universidad Internacional Menéndez Pelayo<br>
+    <span class="details">Campus de Las Llamas&nbsp;&nbsp;|&nbsp;&nbsp;Avda. de los Castros, nº 42&nbsp;&nbsp;|&nbsp;&nbsp;39005 - Santander&nbsp;&nbsp;|&nbsp;&nbsp;{{ (prefix ~ 'footer.country')|trans({}, domain, carta.locale) }}. {{ (prefix ~ 'footer.phone')|trans({}, domain, carta.locale) }} +34 942 29 87 00</span>
+</div>
+</body>
+</html>

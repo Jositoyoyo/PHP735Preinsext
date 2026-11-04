@@ -1,0 +1,30 @@
+﻿{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{ 'login.password'|trans }}{% endblock %}
+
+{% block content %}
+{% include '@preinsext/components/progreso/index.html.twig' with { solicitud: solicitud, step: 'alojamiento' } %}
+
+<div class="container">
+      {{ form_start(form, {'action': path('preinsext.solicitud.alojamiento'), 'attr': {'id': 'form'} }) }}
+      {% include '@preinsext/components/form_errors.html.twig' with { errors: errores } %}
+      {% include '@preinsext/pages/solicitud/alojamiento/_instrucciones.html.twig' %}
+      {% include '@preinsext/pages/solicitud/alojamiento/_formulario.html.twig' %}
+      {% include '@preinsext/pages/solicitud/alojamiento/_botones.html.twig' %}
+      {{ form_end(form) }}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ parent() }}
+<script src="{{ asset('js/pages/solicitud/alojamientoJs.js') }}"></script>
+<script src="{{ asset('js/components/btnCancelar.js') }}"></script>
+<script>
+      $(window).on('load', () => {
+            new alojamientoJs();
+            new btnCancelar();
+      });
+</script>
+{% endblock %}
+

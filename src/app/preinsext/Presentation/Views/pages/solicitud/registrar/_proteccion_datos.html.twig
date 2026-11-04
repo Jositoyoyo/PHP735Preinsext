@@ -1,0 +1,74 @@
+{% set normativaUrl = currentLang() == 'es' ? 'documents/Normativa_ES.pdf' : 'documents/Normativa_EN.pdf' %}
+<div class="row mt-4">
+    <div class="col-md-12">
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th colspan="2" class="text-center align-middle">
+                            {{ 'app.solicitud.secciones.proteccion_datos'|trans }}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2" class="align-middle"><strong>{{ 'app.solicitud.proteccion_datos.responsable'|trans }}</strong></td>
+                        <td class="align-middle">{{ 'app.solicitud.proteccion_datos.responsable_texto'|trans }}
+                        </td>
+                    </tr>
+                    <tr></tr>
+                    <tr>
+                        <td><strong>{{ 'app.solicitud.proteccion_datos.finalidad'|trans }}</strong></td>
+                        <td>{{ 'app.solicitud.proteccion_datos.finalidad_texto'|trans }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>{{ 'app.solicitud.proteccion_datos.legitimacion'|trans }}</strong></td>
+                        <td>{{ 'app.solicitud.proteccion_datos.legitimacion_texto'|trans }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>{{ 'app.solicitud.proteccion_datos.destinatarios'|trans }}</strong></td>
+                        <td>{{ 'app.solicitud.proteccion_datos.destinatarios_texto'|trans }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>{{ 'app.solicitud.proteccion_datos.derechos'|trans }}</strong></td>
+                        <td>{{ 'app.solicitud.proteccion_datos.derechos_texto_html'|trans|raw }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>{{ 'app.solicitud.proteccion_datos.informacion_adicional'|trans }}</strong></td>
+                        <td><a href="http://www.uimp.es/transparencia/registro-actividades-tratamiento-uimp.html"
+                                target="_blank">www.uimp.es/transparencia/registro-actividades-tratamiento-uimp.html</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="p-5 mt-1 mb-2 border rounded-3">
+
+            <div class="form-check">
+                {{ form_widget(form.acepto_condiciones, {'attr': {'class': 'form-check-input'}}) }}
+                <label class="form-check-label" for="form_acepto_condiciones">
+                    {{ 'app.solicitud.proteccion_datos.condiciones'|trans }}
+                    <a href="{{ asset(normativaUrl) }}" target="_blank">{{ 'app.solicitud.proteccion_datos.leer_condiciones'|trans }}</a>
+                </label>
+                {{ form_errors(form.acepto_condiciones) }}
+            </div>
+
+            <div class="form-check">
+                {{ form_widget(form.consiento_imagen, {'attr': {'class': 'form-check-input'}}) }}
+                <label class="form-check-label" for="form_consiento_imagen">
+                    {{ 'app.solicitud.proteccion_datos.consentimiento_imagen'|trans }}
+                </label>
+                {{ form_errors(form.consiento_imagen) }}
+            </div>
+
+            <button class="btn btn-primary mt-4" type="button" id="btn-registrar">
+                <i class="bi bi-arrow-right me-1"></i>
+                {{ 'app.action.registrar_solicitud'|trans }}
+            </button>
+        </div>
+
+    </div>
+</div>

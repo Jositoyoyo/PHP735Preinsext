@@ -1,0 +1,18 @@
+app:
+  email:
+    saludo: "Estimado/a participante:"
+    ayuda: "Si necesita ayuda para acceder a su cuenta, no dude en contactarnos."
+    despedida_html: "Atentamente,<br>Universidad Internacional Menéndez Pelayo"
+    registro:
+      title: "Se ha registrado su solicitud con éxito"
+      intro: "Una vez que la UIMP haya recibido los datos de esta solicitud, procederá a procesarlo a la menor brevedad posible."
+      referencia_html: "Le recordamos que su referencia de registro es: <strong>%referencia%</strong>"
+    referencia:
+      title: "Recordatorio de referencia de acceso"
+      recordatorio_html: "Le recordamos que su referencia de acceso es: <strong>%referencia%</strong>"
+
+referencia:
+  asunto: "Recordatorio de referencia de acceso"
+
+registro_solicitud:
+  asunto: "Se ha registrado su solicitud con éxito"

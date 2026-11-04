@@ -1,0 +1,9 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/recibo/list/_solicitud_header.html.twig' with {'solicitud': solicitud} only %}
+    {% include '@backoffice/pages/recibo/list/_recibos_list.html.twig' with {'solicitud': solicitud, 'recibos': recibos} only %}
+    {% include '@backoffice/pages/recibo/list/_carta_submit_form.html.twig' with {'solicitud': solicitud} only %}
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% import '@backoffice/pages/solicitud/form/_macros.html.twig' as ficha %}
+
+<section class="backoffice-card gestion-readonly mb-4">
+    <div class="gestion-section-heading">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.form.readonly.adicional.title'|trans }}</h2>
+            
+        </div>
+    </div>
+
+    <div class="gestion-grid">
+        {{ ficha.info('app.solicitudes.form.readonly.adicional.nivel_espanol'|trans, solicitud.nivelEspanol) }}
+        {{ ficha.info('app.solicitudes.form.readonly.adicional.justi_estudio'|trans, solicitud.justiEstudio) }}
+        {{ ficha.info('app.solicitudes.form.readonly.adicional.tiempo_estudio'|trans, solicitud.tiempoEstudio) }}
+        {{ ficha.info('app.solicitudes.form.readonly.adicional.como_conoce'|trans, solicitud.comoConoce) }}
+    </div>
+</section>

@@ -1,0 +1,50 @@
+<section class="backoffice-card">
+    <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mb-3">
+        <h2 class="h5 mb-0">
+            {% if isEdit %}
+                {{ 'backoffice.periodos.actions.edit'|trans }}
+            {% else %}
+                {{ 'backoffice.periodos.actions.create'|trans }}
+            {% endif %}
+        </h2>
+        <a href="{{ path('backoffice/periodos') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+            {{ 'app.solicitudes.form.back_to_list'|trans }}
+        </a>
+    </div>
+
+    {{ form_start(form, {'method': 'POST'}) }}
+        <div class="row g-3">
+            <div class="col-12">
+                {{ form_label(form.descripcion, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.descripcion) }}
+                {{ form_errors(form.descripcion) }}
+            </div>
+
+            <div class="col-12 col-md-4">
+                {{ form_label(form.anyo_academico, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.anyo_academico) }}
+                {{ form_errors(form.anyo_academico) }}
+            </div>
+
+            <div class="col-12 col-md-4">
+                {{ form_label(form.fecha_desde, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.fecha_desde) }}
+                {{ form_errors(form.fecha_desde) }}
+            </div>
+
+            <div class="col-12 col-md-4">
+                {{ form_label(form.fecha_hasta, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.fecha_hasta) }}
+                {{ form_errors(form.fecha_hasta) }}
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save me-1" aria-hidden="true"></i>
+                {{ 'backoffice.profile.form.submit'|trans }}
+            </button>
+        </div>
+    {{ form_end(form, {'render_rest': false}) }}
+</section>

@@ -1,0 +1,6 @@
+{% macro info(label, value) %}
+    <div class="gestion-field">
+        <span>{{ label }}</span>
+        <strong>{{ value is not empty ? value : '-' }}</strong>
+    </div>
+{% endmacro %}

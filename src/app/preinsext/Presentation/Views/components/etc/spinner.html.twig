@@ -1,0 +1,56 @@
+{% set id = id|default('spinner') %}
+{% set spinnerType = spinnerType|default('spinner-grow')%}
+{% set color = color|default('text-dark') %}
+{% set displaySpinnerText = display|default('none') %}
+{% set spinnerText = spinnerText|default('app.spinner.default_text'|trans) %}
+
+<div class="text-center spinner" id="{{ id }}">
+    <div class="{{ spinnerType }} {{ color }}" role="status">
+        <span class="visually-hidden">{{ 'app.spinner.loading'|trans }}</span>
+    </div>
+    <p id="spinnerText" style="display: {{ displaySpinnerText }};">{{ spinnerText }}</p>
+</div>
+
+<script>
+
+    (function () {
+  
+
+        // Intento de mostrar spinner antes de la navegación.
+        // Nota: muchos navegadores ignoran operaciones asíncronas en beforeunload.
+        $(window).on('beforeunload', function () {
+            safeShow();
+            // Timeout de seguridad; no confíes en que siempre se ejecute.
+            setTimeout(safeHide, 10000);
+        });
+
+        // Asegurar que el spinner no quede visible si la página vuelve a mostrarse
+        window.addEventListener('pageshow', function () {
+            safeHide();
+        });
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') {
+                safeHide();
+            }
+        });
+
+        // Mostrar spinner en clics de enlaces normales y en envíos de formularios
+        $(document).on('click', 'a', function () {
+            var href = $(this).attr('href') || '';
+            var target = $(this).attr('target');
+            if (!href) return;
+            if (href.indexOf('#') === 0) return;
+            if (href.indexOf('javascript:') === 0) return;
+            if (href.indexOf('mailto:') === 0) return;
+            if (target && target !== '_self') return;
+            safeShow();
+        });
+
+        $(document).on('submit', 'form', function () {
+            safeShow();
+        });
+
+    })();
+
+</script>

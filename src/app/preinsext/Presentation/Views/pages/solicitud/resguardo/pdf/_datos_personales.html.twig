@@ -1,0 +1,78 @@
+<!-- DATOS PERSONALES -->
+<div class="section-title">{{ 'app.resguardo.pdf.datos_personales'|trans }}</div>
+
+<div class="box">
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.nombre'|trans }}</span>
+        {{ SolicitudReadModel.nombreCompleto|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.documento'|trans }}</span>
+        {{ SolicitudReadModel.documento|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.sexo'|trans }}</span>
+        {{ SolicitudReadModel.sexo|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.fecha_nacimiento'|trans }}</span>
+        {{ SolicitudReadModel.fechaNacimiento ? SolicitudReadModel.fechaNacimiento|date('d/m/Y') : '-' }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.nacionalidad'|trans }}</span>
+        {{ SolicitudReadModel.paisNacionalidad|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.ocupacion'|trans }}</span>
+        {{ SolicitudReadModel.ocupacion|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.email'|trans }}</span>
+        {{ SolicitudReadModel.email|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.telefono'|trans }}</span>
+        {{ SolicitudReadModel.telefonoCompleto|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.movil'|trans }}</span>
+        {{ SolicitudReadModel.movilCompleto|default('-') }}
+    </div>
+
+</div>
+
+<!-- DOMICILIO -->
+<div class="section-title">{{ 'app.resguardo.pdf.domicilio'|trans }}</div>
+
+<div class="box">
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.cp'|trans }}</span>
+        {{ SolicitudReadModel.codigoPostal|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.direccion'|trans }}</span>
+        {{ SolicitudReadModel.domicilio|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.provincia'|trans }}</span>
+        {{ SolicitudReadModel.provinciaTexto|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.pais'|trans }}</span>
+        {{ SolicitudReadModel.paisDomicilio|default('-') }}
+    </div>
+
+</div>

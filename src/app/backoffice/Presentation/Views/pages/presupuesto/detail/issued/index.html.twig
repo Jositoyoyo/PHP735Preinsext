@@ -1,0 +1,56 @@
+<div class="mb-0">
+    {% include '@backoffice/pages/presupuesto/detail/issued/_issued_header.html.twig' with {
+        'presupuesto': presupuesto,
+        'idempotencyKey': idempotencyKey
+    } only %}
+     {% include '@backoffice/pages/presupuesto/detail/_summary.html.twig' with {
+        'presupuesto': presupuesto,
+        'solicitud': solicitud
+    } only %}
+</div>
+
+<div class="row g-4 align-items-start">
+
+    {% if presupuesto.estado == 'ANULADO' or presupuesto.estado == 'ENVIADO' %}
+        
+      <div class="col-12 col-xl-12">
+        
+        {% include '@backoffice/pages/presupuesto/detail/issued/_issued_lines.html.twig' with {
+            'presupuesto': presupuesto
+        } only %}
+     </div>
+
+    {% else %}
+
+    <div class="col-12 col-xl-8">
+         {% include '@backoffice/pages/presupuesto/detail/issued/_issued_lines.html.twig' with {
+            'presupuesto': presupuesto
+        } only %}
+        {% include '@backoffice/pages/presupuesto/detail/issued/_issued_send.html.twig' with {
+            'presupuesto': presupuesto,
+            'idempotencyKey' : idempotencyKey
+        } only %}
+    </div>
+
+    <div class="col-12 col-xl-4">
+        {% include '@backoffice/pages/presupuesto/detail/_persona.html.twig' with {
+        'solicitud': solicitud
+        } only %}
+        {% include '@backoffice/pages/presupuesto/detail/_curso.html.twig' with {
+            'solicitud': solicitud
+        } only %}
+        {% include '@backoffice/pages/presupuesto/detail/_alojamiento.html.twig' with {
+            'solicitud': solicitud
+        } only %}
+        {% include '@backoffice/pages/presupuesto/detail/_pago.html.twig' with {
+            'solicitud': solicitud
+        } only %}
+     </div>
+
+     {% endif %}
+
+
+</div>
+
+
+

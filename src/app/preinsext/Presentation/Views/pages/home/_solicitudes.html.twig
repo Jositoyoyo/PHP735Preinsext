@@ -1,0 +1,85 @@
+{% if isIndentificacion() and solicitudes|length > 0 %}
+
+<div class="mb-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h5 class="fw-bold mb-0 d-flex align-items-center gap-2">
+            <i class="bi bi-folder-check"></i>
+            {{ 'app.home.solicitudes_realizadas'|trans }}
+        </h5>
+
+        <span class="badge bg-light text-dark border">
+            {{ 'app.home.registros'|trans({'%count%': solicitudes|length}) }}
+        </span>
+
+    </div>
+
+    <div class="row g-3">
+
+        {% for solicitud in solicitudes %}
+
+        <div class="col-md-12">
+
+            <div class="card h-100 shadow-sm rounded-4 curso-card border">
+
+                <div class="card-body d-flex justify-content-between align-items-center p-5">
+
+                    <div>
+                        
+                        <div class="fw-semibold mb-1" title="{{ solicitud.tipoCursoNombre|default('-') }}">
+                            <span class="text-muted">{{ solicitud.tipoCursoNombre|default('-') }} - </span>
+                             {% if solicitud.otraFechaInicio or solicitud.otraFechaFin %}
+                                {{ 'app.solicitud.curso.otras_fechas_seleccionadas'|trans }}
+                            {% else %}
+                                {{ solicitud.cursoCodalf|default('-') }}
+                            {% endif %}
+                        </div>
+
+                        <div class="text-muted small mb-1">
+                            {% if solicitud.otraFechaInicio or solicitud.otraFechaFin %}
+                               {{ 'app.solicitud.curso.fecha_inicio'|trans }} {{ solicitud.otraFechaInicio|date('d/m/Y') }} - {{ 'app.solicitud.curso.fecha_fin'|trans }} {{ solicitud.otraFechaFin|date('d/m/Y') }}
+                             {% else %}
+                                {{ solicitud.cursoNombre|default('-') }}
+                            {% endif %}
+                        </div>
+
+                        <div class="small text-muted">
+                            <i class="bi bi-calendar3 me-1"></i>
+                            {{ 'app.home.registrado_el'|trans }}
+                            <strong>
+                                {% if solicitud.fechaModificacion %}
+                                    {{ solicitud.fechaModificacion|date('d/m/Y') }}
+                                {% elseif solicitud.fechaAlta %}
+                                    {{ solicitud.fechaAlta|date('d/m/Y') }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <!-- ACCIÓN -->
+                    <div>
+                        <a class="btn btn-success"
+                           href="{{ path('preinsext.solicitud.detalles', {'codnum': solicitud.codnum}) }}">
+                            <i class="bi bi-arrow-right me-1"></i>
+                            {{ 'app.action.consultar'|trans }}
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endif %}

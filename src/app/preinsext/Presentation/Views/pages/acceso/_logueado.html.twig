@@ -1,0 +1,33 @@
+<div class="card shadow-sm rounded-4 border text-center">
+
+    <div class="card-body p-5">
+
+        <!-- ICONO PRINCIPAL -->
+        <div class="mb-3 text-success">
+            <i class="bi bi-check-circle-fill" style="font-size: 2.5rem;"></i>
+        </div>
+
+        <!-- TÍTULO -->
+        <h3 class="fw-bold mb-2">
+            {{ 'acceso.logueado.titulo'|trans }}
+        </h3>
+
+        <!-- TEXTO -->
+        <p class="text-muted mb-4">
+            {{ 'acceso.logueado.descripcion_1'|trans }}<br>
+            {{ 'acceso.logueado.descripcion_2'|trans }}
+        </p>
+
+        <!-- BOTONES -->
+        <div class="d-flex justify-content-center gap-2">
+
+            <a href="{{ path('preinsext.home') }}" class="btn btn-primary px-4">
+                <i class="bi bi-house-door me-1"></i>
+                {{ 'acceso.logueado.ir_inicio'|trans }}
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

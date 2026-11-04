@@ -1,0 +1,84 @@
+{% import '@backoffice/pages/solicitud/form/_macros.html.twig' as ficha %}
+
+<section class="backoffice-card gestion-readonly mb-4">
+
+    <div class="gestion-section-heading">
+        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.form.readonly.curso.title'|trans }}</h2>
+        </div>
+    </div>
+
+    {% set hasCurso = solicitud.cursoCodalf is not null %}
+    {% set hasOtraFechaInicio = solicitud.otraFechaInicio is not null %}
+
+    <div class="gestion-grid">
+
+        {{ ficha.info('app.solicitudes.form.readonly.curso.anyo'|trans, solicitud.anyoAcademico) }}
+        {{ ficha.info('app.solicitudes.form.readonly.curso.tipo'|trans, solicitud.tipoCursoNombre) }}
+
+        {% if hasOtraFechaInicio %}
+
+        {{ ficha.info('app.solicitudes.form.readonly.curso.otra_fini'|trans, solicitud.otraFechaInicio ? solicitud.otraFechaInicio|date('d/m/Y') : '-') }}
+        {{ ficha.info('app.solicitudes.form.readonly.curso.otra_ffin'|trans, solicitud.otraFechaFin ? solicitud.otraFechaFin|date('d/m/Y') : '-') }}
+
+        {% else %}
+
+        {{ ficha.info('app.solicitudes.form.readonly.curso.codigo'|trans, solicitud.cursoCodalf) }}
+        {{ ficha.info('app.solicitudes.form.readonly.curso.curso'|trans, solicitud.cursoNombreEs) }}
+
+        {% endif %}
+
+    </div>
+
+    {% if not hasCurso or (hasCurso and hasOtraFechaInicio) %}
+
+    <div class="col-12 col-xl-12 mb-2 mt-2">
+
+        <label for="cursoCodalf">{{ 'app.solicitudes.form.readonly.curso.codigo'|trans }}</label>
+
+        {% if hasOtraFechaInicio %}
+
+            {% if hasCurso %}
+            <button class="btn btn-secondary btn-sm" type="button" data-curso-codalf-toggle
+                aria-controls="cursoCodalfGroup" aria-expanded="false">
+                <i class="bi bi-pencil-square me-1"></i>
+                    {{ solicitud.cursoCodalf }}
+            </button>
+            {% else %}
+            <span class="d-block text-muted small">
+                {{ 'app.solicitudes.form.readonly.curso.documento_info'|trans }}
+            </span>
+            <button class="btn btn-secondary btn-sm" type="button" data-curso-codalf-toggle
+                aria-controls="cursoCodalfGroup" aria-expanded="false">
+                <i class="bi bi-plus-lg me-1"></i>
+                    {{ 'app.solicitudes.form.readonly.curso.asignar'|trans }}               
+            </button>
+            {% endif %}
+
+        {% endif %}
+
+        <div id="cursoCodalfGroup" style="width: 516px;" class="input-group mt-1"{% if hasOtraFechaInicio %} hidden{% endif %} data-curso-codalf-group>
+
+            <input id="cursoCodalf" class="form-control" type="text" required maxlength="4"
+                value="{{ hasCurso ? solicitud.cursoCodalf : '' }}" data-curso-codalf-input
+                aria-describedby="cursoCodalfError">
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-curso-codalf-submit
+                data-curso-codalf-url="{{ path('backoffice/solicitudes/curso/asignar', {'codnum': solicitud.codnum}) }}"
+                data-required-message="{{ 'app.solicitudes.form.messages.curso_code_required'|trans }}"
+                data-error-message="{{ 'app.solicitudes.form.messages.curso_assign_failed'|trans }}">
+                {{ 'app.solicitudes.form.readonly.curso.asignar'|trans }}
+            </button>
+
+            <button class="btn btn-outline-danger btn-sm" type="button" data-curso-codalf-close>
+                Cerrar
+            </button>
+
+        </div>
+        <div id="cursoCodalfError" class="invalid-feedback d-block" data-curso-codalf-error hidden role="alert"></div>
+
+    </div>
+    
+    {% endif %}
+
+</section>

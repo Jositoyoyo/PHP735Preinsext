@@ -1,0 +1,92 @@
+{% if searched and not error %}
+{% if searchResult.items is empty %}
+<div class="alert alert-info">{{ 'backoffice.tasas.import.empty'|trans }}</div>
+{% else %}
+<form method="post" action="{{ path('backoffice/tasas/importar_uxxi') }}">
+    {{ csrf_token('authenticate') }}
+    <input type="hidden" name="anyo_academico" value="{{ anyoAcademico }}">
+    <input type="hidden" name="curso_codigo" value="{{ cursoCodigo }}">
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>
+                        <input id="select-all-tasas" type="checkbox" {% if searchResult.selectableCount==0 %}disabled{%
+                            endif %} aria-label="{{ 'backoffice.tasas.import.select_all'|trans }}">
+                    </th>
+                    <th>UXXI ID</th>
+                    <th>{{ 'backoffice.tasas.table.course'|trans }}</th>
+                    <th>{{ 'backoffice.tasas.table.year'|trans }}</th>
+                    <th>{{ 'backoffice.tasas.table.description'|trans }}</th>
+                    <th>{{ 'backoffice.tasas.table.description_english'|trans }}</th>
+                    <th class="text-end">{{ 'backoffice.tasas.table.amount'|trans }}</th>
+                    <th>{{ 'backoffice.tasas.import.status'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in searchResult.items %}
+                <tr>
+                    <td>
+                        <input class="tasa-selection" type="checkbox" name="selected[]" value="{{ item.selectionId }}"
+                            {% if not item.selectable %}disabled{% endif %}
+                            aria-label="{{ 'backoffice.tasas.import.select_row'|trans({'%id%': item.uxxiId}) }}">
+                    </td>
+                    <td>{{ item.uxxiId }}</td>
+                    <td>{{ item.cursoCodigo }}</td>
+                    <td>{{ item.anyoAcademico }}</td>
+                    <td>{{ item.descripcion }}</td>
+                    <td>{{ item.descripcionIngles|default('-') }}</td>
+                    <td class="text-end">{{ item.importe }} €</td>
+                    <td>
+                        <span
+                            class="badge {% if item.status == 'NEW' %}bg-success{% elseif item.status == 'CHANGED' %}bg-warning text-dark{% elseif item.status == 'UNCHANGED' %}bg-secondary{% else %}bg-danger{% endif %}">
+                            {{ ('backoffice.tasas.import.statuses.' ~ item.status|lower)|trans }}
+                        </span>
+                        {% if item.message %}<div class="small text-danger mt-1">{{ item.message|trans }}</div>{% endif
+                        %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if searchResult.selectableCount > 0 %}
+    <section class="backoffice-panel mb-2">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label" for="concepto-presupuesto">
+                    {{ 'backoffice.tasas.import.concepto_presupuesto'|trans }}
+                </label>
+                <select id="concepto-presupuesto" class="form-select" name="concepto_presupuesto" required>
+                    <option value="">{{ 'backoffice.tasas.import.classification_placeholder'|trans }}</option>
+                    <option value="MATRICULA">{{ 'backoffice.tasas.conceptos.matricula'|trans }}</option>
+                    <option value="ALOJAMIENTO">{{ 'backoffice.tasas.conceptos.alojamiento'|trans }}</option>
+                    <option value="DIA_EXTRA">{{ 'backoffice.tasas.conceptos.dia_extra'|trans }}</option>
+                    <option value="OTRO">{{ 'backoffice.tasas.conceptos.otro'|trans }}</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="ambito-presupuesto">
+                    {{ 'backoffice.tasas.import.ambito_presupuesto'|trans }}
+                </label>
+                <select id="ambito-presupuesto" class="form-select" name="ambito_presupuesto" required>
+                    <option value="">{{ 'backoffice.tasas.import.classification_placeholder'|trans }}</option>
+                    <option value="CEFE">{{ 'backoffice.tasas.ambitos.cefe'|trans }}</option>
+                    <option value="CUCE">{{ 'backoffice.tasas.ambitos.cuce'|trans }}</option>
+                    <option value="GENERAL">{{ 'backoffice.tasas.ambitos.general'|trans }}</option>
+                </select>
+            </div>
+            <div class="col-md-4 text-end">
+                <button id="import-selected-tasas" class="btn btn-primary" type="submit" disabled
+                    onclick="return confirm('{{ 'backoffice.tasas.actions.import_confirm'|trans|e('js') }}')">
+                    <i class="bi bi-cloud-download me-1"></i>
+                    {{ 'backoffice.tasas.import.import_selected'|trans }}
+                </button>
+            </div>
+        </div>
+    </section>
+
+    {% endif %}
+</form>
+{% endif %}
+{% endif %}

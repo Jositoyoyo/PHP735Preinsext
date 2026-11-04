@@ -1,0 +1,38 @@
+<tr>
+    <td>#{{ periodo.codnum }}</td>
+    <td><strong>{{ periodo.descripcion }}</strong></td>
+    <td>{{ periodo.anyoAcademico }}</td>
+    <td>{{ periodo.fechaDesde|date('d/m/Y') }}</td>
+    <td>{{ periodo.fechaHasta|date('d/m/Y') }}</td>
+    <td>
+        {% if periodo.abierto %}
+            <span class="badge bg-success">{{ 'backoffice.periodos.status.open'|trans }}</span>
+        {% else %}
+            <span class="badge bg-secondary">{{ 'backoffice.periodos.status.closed'|trans }}</span>
+        {% endif %}
+    </td>
+    <td class="text-end">
+        <div class="d-inline-flex gap-2 flex-wrap justify-content-end">
+            <a href="{{ path('backoffice/periodos/editar', {'codnum': periodo.codnum}) }}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+                {{ 'backoffice.periodos.actions.edit'|trans }}
+            </a>
+
+            {% if periodo.abierto %}
+                <form method="post" action="{{ path('backoffice/periodos/cerrar', {'codnum': periodo.codnum}) }}" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-lock me-1" aria-hidden="true"></i>
+                        {{ 'backoffice.periodos.actions.close'|trans }}
+                    </button>
+                </form>
+            {% else %}
+                <form method="post" action="{{ path('backoffice/periodos/abrir', {'codnum': periodo.codnum}) }}" class="d-inline">
+                    <button type="submit" class="btn btn-outline-success btn-sm">
+                        <i class="bi bi-unlock me-1" aria-hidden="true"></i>
+                        {{ 'backoffice.periodos.actions.open'|trans }}
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+    </td>
+</tr>

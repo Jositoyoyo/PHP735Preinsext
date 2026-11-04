@@ -1,0 +1,18 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/solicitud/list/_header.html.twig' %}
+    {% include '@backoffice/pages/solicitud/list/_filters.html.twig' with {'form': filterForm} %}
+    {% include '@backoffice/pages/solicitud/list/_table.html.twig' %}
+   {# {% include '@backoffice/pages/solicitud/list/_pagination.html.twig' %} #}
+</div>
+{% endblock %}
+
+{% block scripts %}
+    {{ parent() }}
+    {% if viewData.total > 0 %}
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="{{ asset('js/pages/solicitudes/list/table.js') }}"></script>
+    {% endif %}
+{% endblock %}

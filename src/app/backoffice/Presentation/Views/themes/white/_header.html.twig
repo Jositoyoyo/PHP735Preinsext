@@ -1,0 +1,115 @@
+<header class="backoffice-header border-bottom bg-white">
+
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light container-fluid">
+
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ publicAppURL() }}" target="_blank">
+                <img src="{{ asset('img/logo.jpg') }}" alt="{{ 'app.brand_alt'|trans }}" class="backoffice-logo">
+            </a>
+
+            {% if isAuthenticated() %}
+
+            <div class="collapse navbar-collapse" id="backofficeNavbar">
+
+                <div class="d-flex align-items-center gap-2 ms-auto m-2">
+
+                    <a class="btn btn-outline-secondary btn-sm {{ is_current_route('backoffice/panel') }}"
+                        href="{{ path('backoffice/panel') }}">
+                        <i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>
+                        {{ 'app.nav.panel'|trans }}
+                    </a>
+
+                    {% if selectedPeriodoCodnum() is not null %}
+
+                        <a class="btn btn-outline-secondary btn-sm {{ is_current_route('backoffice/solicitudes') }}"
+                            href="{{ path('backoffice/solicitudes') }}">
+                            <i class="bi bi-folder2-open me-1" aria-hidden="true"></i>
+                            {{ 'app.nav.solicitudes'|trans }}
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+                {% if sessionData().isSuperUser() %}
+                
+                <div class="d-flex align-items-center gap-2 m-2">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="adminMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>
+                            {{ 'page.admin'|trans }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminMenu" data-bs-popper="none">
+                            <li>
+                                <a class="dropdown-item" href="{{ path('backoffice/usuarios') }}">
+                                    <i class="bi bi-people me-1" aria-hidden="true"></i>
+                                    {{ 'app.nav.admin_users'|trans }}
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ path('backoffice/periodos') }}">
+                                    <i class="bi bi-calendar-range me-1" aria-hidden="true"></i>
+                                    {{ 'app.nav.admin_periodos'|trans }}
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ path('backoffice/cursos') }}">
+                                    <i class="bi bi-journal-bookmark me-1" aria-hidden="true"></i>
+                                    {{ 'app.nav.admin_cursos'|trans }}
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ path('backoffice/tipos_curso') }}">
+                                    <i class="bi bi-tags me-1" aria-hidden="true"></i>
+                                    {{ 'app.nav.admin_tipos_curso'|trans }}
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ path('backoffice/tasas') }}">
+                                    <i class="bi bi-cash-coin me-1" aria-hidden="true"></i>
+                                    {{ 'app.nav.admin_tasas'|trans }}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                {% endif %}
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <div class="dropdown">
+                        <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="profileMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle me-1" aria-hidden="true"></i>
+                            {{ nombre() }}
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileMenu">
+                            <li>
+                                <a class="dropdown-item" href="{{ path('backoffice/perfil') }}">
+                                    <i class="bi bi-gear me-2" aria-hidden="true"></i>
+                                    {{ 'app.nav.profile'|trans }}
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="{{ path('backoffice/salir') }}">
+                                    <i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>
+                                    {{ 'action.logout'|trans }}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </nav>
+    </div>
+
+</header>

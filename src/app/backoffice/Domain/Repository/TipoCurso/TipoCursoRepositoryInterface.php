@@ -1,0 +1,20 @@
+<?php
+
+namespace Backoffice\Domain\Repository\TipoCurso;
+
+use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
+
+interface TipoCursoRepositoryInterface
+{
+    public function findActive(): array;
+
+    public function findOneByCodNum(string $codnum): ?TipoCurso;
+
+    public function insert(TipoCurso $tipoCurso): void;
+
+    public function update(TipoCurso $tipoCurso): void;
+
+    public function open(TipoCurso $tipoCurso): void;
+
+    public function close(TipoCurso $tipoCurso): void;
+}

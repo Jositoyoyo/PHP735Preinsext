@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php"
+         colors="true"
+         stopOnFailure="false">
+    <testsuites>
+        <testsuite name="Backoffice Unit">
+            <directory>app/tests/Backoffice/Unit</directory>
+        </testsuite>
+        <testsuite name="Backoffice Integration">
+            <directory>app/tests/Backoffice/Integration</directory>
+        </testsuite>
+        <testsuite name="Backoffice Functional">
+            <directory>app/tests/Backoffice/Functional</directory>
+        </testsuite>
+        <testsuite name="Preinsext Unit">
+            <directory>app/tests/Preinsext/Unit</directory>
+        </testsuite>
+        <testsuite name="Console Unit">
+            <directory>app/tests/Console/Unit</directory>
+        </testsuite>
+        <testsuite name="Shared Unit">
+            <directory>app/tests/Shared/Unit</directory>
+        </testsuite>
+        <testsuite name="All Unit">
+            <directory>app/tests/Backoffice/Unit</directory>
+            <directory>app/tests/Preinsext/Unit</directory>
+            <directory>app/tests/Console/Unit</directory>
+            <directory>app/tests/Shared/Unit</directory>
+        </testsuite>
+        <testsuite name="Preinsext Integration">
+            <directory>app/tests/Preinsext/Integration</directory>
+        </testsuite>
+        <testsuite name="Preinsext Functional">
+            <directory>app/tests/Preinsext/Functional</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

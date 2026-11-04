@@ -1,0 +1,17 @@
+<aside class="backoffice-card h-100">
+    <h2 class="h5 mb-3">{{ 'backoffice.cursos.summary.title'|trans }}</h2>
+    {% if isEdit and curso %}
+        <dl class="row mb-0">
+            <dt class="col-sm-5 text-muted">{{ 'backoffice.cursos.table.codnum'|trans }}</dt>
+            <dd class="col-sm-7 mb-3">#{{ curso.codnum }}</dd>
+
+            <dt class="col-sm-5 text-muted">{{ 'backoffice.cursos.table.codalf'|trans }}</dt>
+            <dd class="col-sm-7 mb-3">{{ curso.codalf }}</dd>
+
+            <dt class="col-sm-5 text-muted">{{ 'backoffice.cursos.table.anyo'|trans }}</dt>
+            <dd class="col-sm-7 mb-0">{{ curso.anyAnyaca }}</dd>
+        </dl>
+    {% else %}
+        <p class="text-muted mb-0">{{ 'backoffice.cursos.summary.create_help'|trans }}</p>
+    {% endif %}
+</aside>

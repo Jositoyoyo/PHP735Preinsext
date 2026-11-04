@@ -1,0 +1,31 @@
+{% set hasAlojamiento = solicitud.tieneAlojamiento() %}
+
+<section class="backoffice-card gestion-readonly mb-4">
+    <div class="gestion-section-heading">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.form.readonly.alojamiento.title'|trans }}</h2>
+        </div>
+    </div>
+
+    <div class="gestion">
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.alojamiento.solicita'|trans }}</span>
+            <strong>{{ hasAlojamiento ? 'app.common.yes'|trans : 'app.common.no'|trans }}</strong>
+        </div>
+        {% if hasAlojamiento %}
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.alojamiento.tipo'|trans }}</span>
+            <strong>{{ solicitud.alojTipo|default('-') }}</strong>
+        </div>
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.alojamiento.fecha_inicio'|trans }}</span>
+            <strong>{{ solicitud.alojFechaInicio ? solicitud.alojFechaInicio|date('d/m/Y') : '-' }}</strong>
+        </div>
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.alojamiento.fecha_fin'|trans }}</span>
+            <strong>{{ solicitud.alojFechaFin ? solicitud.alojFechaFin|date('d/m/Y') : '-' }}</strong>
+        </div>
+        {% endif %}
+    </div>
+</section>

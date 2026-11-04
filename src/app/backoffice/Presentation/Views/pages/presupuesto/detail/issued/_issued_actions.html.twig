@@ -1,0 +1,25 @@
+<section class="backoffice-card p-4 mb-1">
+
+
+        {% if presupuesto.estado != 'ANULADO' %}
+        <a class="btn btn-outline-primary d-inline-flex align-items-center"
+            href="{{ path('backoffice/presupuestos/pdf', {'id': presupuesto.id}) }}">
+            <i class="bi bi-download me-1" aria-hidden="true"></i>
+            {{ 'backoffice.presupuestos.actions.download'|trans }}
+        </a>
+        {% endif %}
+
+        {% if presupuesto.estado != 'ANULADO' %}
+        <form class="m-0" method="post" action="{{ path('backoffice/presupuestos/anular', {'id': presupuesto.id}) }}"
+            onsubmit="return confirm('{{ 'backoffice.presupuestos.confirm.cancel'|trans|e('js') }}')">
+            {{ csrf_token('authenticate') }}
+            <input type="hidden" name="rowVersion" value="{{ presupuesto.rowVersion }}">
+            <button class="btn btn-outline-danger d-inline-flex align-items-center">
+                <i class="bi bi-x-circle me-1" aria-hidden="true"></i>
+                {{ 'backoffice.presupuestos.actions.cancel'|trans }}
+            </button>
+        </form>
+        {% endif %}
+
+
+</section>

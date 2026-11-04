@@ -1,0 +1,21 @@
+<div class="p-4 p-md-5 mt-1 mb-2 border rounded-4 shadow-sm">
+
+    <h5>{{ 'app.solicitud.secciones.cesion_imagen'|trans }}</h5>
+
+    <div class="col-12">
+        <div class="mt-2">
+            {% if solicitud.consientoImagen == 'S' %}
+                <p class="text-success mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill"></i>
+                    {{ 'app.solicitud.proteccion_datos.consentimiento_imagen_si'|trans }}
+                </p>
+            {% else %}
+                <p class="text-danger mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-x-circle"></i>
+                    {{ 'app.solicitud.proteccion_datos.consentimiento_imagen_no'|trans }}
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>

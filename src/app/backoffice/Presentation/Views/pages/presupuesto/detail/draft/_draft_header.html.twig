@@ -1,0 +1,27 @@
+<section class="mb-2">
+
+    <div class="d-flex justify-content-between align-items-start">
+
+        <div class="mt-2">
+            <span class="backoffice-kicker mb-0">{{ 'backoffice.presupuestos.kicker'|trans }}</span>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+
+            <a class="btn btn-outline-primary btn-sm d-inline-flex align-items-center"
+                href="{{ path('backoffice/presupuestos/historial', {'solicitudId': presupuesto.solicitudId}) }}">
+                <i class="bi bi-clock-history me-1" aria-hidden="true"></i>
+                {{ 'backoffice.presupuestos.actions.history'|trans }}
+            </a>
+
+            <a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center"
+                href="{{ path('backoffice/solicitudes/gestionar', {'codnum': presupuesto.solicitudId}) }}">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                {{ 'backoffice.presupuestos.actions.request'|trans }}
+            </a>
+
+        </div>
+
+    </div>
+    
+</section>

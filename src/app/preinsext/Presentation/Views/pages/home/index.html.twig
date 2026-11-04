@@ -1,0 +1,17 @@
+{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{'home.title'|trans }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% include '@preinsext/pages/home/_formulario.html.twig' %}
+    {% include '@preinsext/pages/home/_solicitudes.html.twig' %}
+    {% include '@preinsext/pages/home/_contacto.html.twig' %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ parent() }}
+<script src="{{ asset('js/pages/home/homeJs.js') }}"></script>
+<script>$(window).on('load', () => new homeJs());</script>
+{% endblock %}

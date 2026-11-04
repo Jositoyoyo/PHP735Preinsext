@@ -1,0 +1,148 @@
+<?php
+
+namespace Backoffice\Presentation\Controller\TipoCurso;
+
+use Backoffice\Application\UseCase\TipoCurso\Create\CreateTipoCursoCommand;
+use Backoffice\Application\UseCase\TipoCurso\Create\CreateTipoCursoUseCase;
+use Backoffice\Application\UseCase\TipoCurso\Get\GetTipoCursoUseCase;
+use Backoffice\Application\UseCase\TipoCurso\Update\UpdateTipoCursoCommand;
+use Backoffice\Application\UseCase\TipoCurso\Update\UpdateTipoCursoUseCase;
+use Backoffice\Presentation\Controller\BaseController;
+use Backoffice\Presentation\Form\TipoCurso\TipoCursoFormType;
+use Base\Shared\Application\Result\ResultCode;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class TipoCursoFormController extends BaseController
+{
+    /** @var CreateTipoCursoUseCase */
+    private $createTipoCursoUseCase;
+
+    /** @var GetTipoCursoUseCase */
+    private $getTipoCursoUseCase;
+
+    /** @var UpdateTipoCursoUseCase */
+    private $updateTipoCursoUseCase;
+
+    /** @var TipoCursoFormType */
+    private $tipoCursoFormType;
+
+    public function __construct(
+        CreateTipoCursoUseCase $createTipoCursoUseCase,
+        GetTipoCursoUseCase $getTipoCursoUseCase,
+        UpdateTipoCursoUseCase $updateTipoCursoUseCase,
+        TipoCursoFormType $tipoCursoFormType
+    ) {
+        $this->createTipoCursoUseCase = $createTipoCursoUseCase;
+        $this->getTipoCursoUseCase = $getTipoCursoUseCase;
+        $this->updateTipoCursoUseCase = $updateTipoCursoUseCase;
+        $this->tipoCursoFormType = $tipoCursoFormType;
+    }
+
+    public function __invoke(Request $request): Response
+    {
+        if (!$this->getSessionService()->getSessionData()->isSuperUser()) {
+            $this->flashBag('danger', 'backoffice.tipos_curso.messages.forbidden');
+            return $this->redirect('backoffice/tipos_curso');
+        }
+
+        if ($request->isMethod('POST')) {
+            return $this->handlePostRequest($request);
+        }
+
+        return $this->handleGetRequest($request);
+    }
+
+    private function handleGetRequest(Request $request): Response
+    {
+        $context = $this->resolveContext($request);
+        if ($context['redirect'] instanceof Response) {
+            return $context['redirect'];
+        }
+
+        $this->tipoCursoFormType->createForm($context['initialData']);
+        $form = $this->tipoCursoFormType->getForm();
+
+        return $this->render('@backoffice/pages/tipo_curso/form/index.html.twig', [
+            'form' => $form->createView(),
+            'isEdit' => $context['isEdit'],
+            'tipoCurso' => $context['tipoCurso'],
+        ]);
+    }
+
+    private function handlePostRequest(Request $request): Response
+    {
+        $context = $this->resolveContext($request);
+        if ($context['redirect'] instanceof Response) {
+            return $context['redirect'];
+        }
+
+        $data = $request->request->all('tipo_curso_form');
+        $this->tipoCursoFormType->createForm($data);
+        $form = $this->tipoCursoFormType->getForm();
+
+        $result = $context['isEdit']
+            ? $this->updateTipoCursoUseCase->execute((string) $context['codnum'], UpdateTipoCursoCommand::fromArray($data))
+            : $this->createTipoCursoUseCase->execute(CreateTipoCursoCommand::fromArray($data));
+
+        if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
+            $this->tipoCursoFormType->setErrorsList([
+                'codalf' => $result->getMessage(),
+                'nomes' => $result->getMessage(),
+            ]);
+        } else {
+            $this->flashBag('success', $context['isEdit'] ? 'backoffice.tipos_curso.messages.saved' : 'backoffice.tipos_curso.messages.created');
+            return $this->redirect('backoffice/tipos_curso');
+        }
+
+        return $this->render('@backoffice/pages/tipo_curso/form/index.html.twig', [
+            'form' => $form->createView(),
+            'isEdit' => $context['isEdit'],
+            'tipoCurso' => $context['tipoCurso'],
+        ]);
+    }
+
+    private function resolveContext(Request $request): array
+    {
+        $codnumParam = $request->attributes->get('codnum');
+        $codnum = $codnumParam !== null ? (string) $codnumParam : null;
+        $isEdit = $codnum !== null;
+        $tipoCurso = null;
+        $initialData = [
+            'activo' => true,
+        ];
+
+        if ($isEdit) {
+            $result = $this->getTipoCursoUseCase->execute((string) $codnum);
+            if ($result->getStatusCode() !== ResultCode::OK) {
+                $this->flashBag('danger', $result->getMessage());
+                return [
+                    'redirect' => $this->redirect('backoffice/tipos_curso'),
+                    'codnum' => $codnum,
+                    'isEdit' => $isEdit,
+                    'tipoCurso' => null,
+                    'initialData' => [],
+                ];
+            }
+
+            $tipoCurso = $result->getData();
+            $initialData = [
+                'codalf' => $tipoCurso->getCodalf(),
+                'nomes' => $tipoCurso->getNomes(),
+                'nomen' => $tipoCurso->getNomen(),
+                'desces' => $tipoCurso->getDesces(),
+                'descen' => $tipoCurso->getDescen(),
+                'activo' => $tipoCurso->isActivo(),
+                'tipo_codalf' => $tipoCurso->getTipoCodalf(),
+            ];
+        }
+
+        return [
+            'redirect' => null,
+            'codnum' => $codnum,
+            'isEdit' => $isEdit,
+            'tipoCurso' => $tipoCurso,
+            'initialData' => $initialData,
+        ];
+    }
+}

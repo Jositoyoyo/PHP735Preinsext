@@ -1,0 +1,16 @@
+<section class="backoffice-panel panel-welcome h-100">
+    <p class="backoffice-kicker">{{ 'app.name'|trans }}</p>
+    <h1>{{ 'app.panel.title'|trans }}</h1>
+    <p class="panel-lead">{{ 'app.panel.welcome_text'|trans }}</p>
+
+    {% if periodo is defined %}
+        <div class="dashboard-period-summary">
+            <i class="bi bi-calendar-check" aria-hidden="true"></i>
+            <div>
+                <span class="panel-summary-label">{{ 'app.panel.current_period'|trans }}</span>
+                <strong>{{ periodo.descripcion }}</strong>
+                <span>{{ periodo.fechaDesde|date('d/m/Y') }} - {{ periodo.fechaHasta|date('d/m/Y') }}</span>
+            </div>
+        </div>
+    {% endif %}
+</section>

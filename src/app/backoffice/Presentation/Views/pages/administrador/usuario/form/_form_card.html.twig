@@ -1,0 +1,49 @@
+<section class="backoffice-card">
+    <div class="d-flex flex-column flex-sm-row justify-content-between gap-2 mb-3">
+        <h2 class="h5 mb-0">
+            {% if isEdit %}
+                {{ 'backoffice.users.actions.edit'|trans }}
+            {% else %}
+                {{ 'backoffice.users.actions.create'|trans }}
+            {% endif %}
+        </h2>
+        <a href="{{ path('backoffice/usuarios') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+            {{ 'app.solicitudes.form.back_to_list'|trans }}
+        </a>
+    </div>
+
+    {{ form_start(form, {'method': 'POST'}) }}
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                {{ form_label(form.nombre, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.nombre) }}
+                {{ form_errors(form.nombre) }}
+            </div>
+
+            <div class="col-12 col-md-6">
+                {{ form_label(form.email, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.email) }}
+                {{ form_errors(form.email) }}
+            </div>
+
+            <div class="col-12">
+                <div class="form-check mb-2">
+                    {{ form_widget(form.is_superuser, {'attr': {'class': 'form-check-input'}}) }}
+                    {{ form_label(form.is_superuser, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                </div>
+                <div class="form-check">
+                    {{ form_widget(form.is_active, {'attr': {'class': 'form-check-input'}}) }}
+                    {{ form_label(form.is_active, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save me-1" aria-hidden="true"></i>
+                {{ 'backoffice.profile.form.submit'|trans }}
+            </button>
+        </div>
+    {{ form_end(form, {'render_rest': false}) }}
+</section>

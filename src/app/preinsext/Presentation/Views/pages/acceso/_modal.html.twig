@@ -1,0 +1,65 @@
+<div class="modal fade" id="modalAyudaNif" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content rounded-4">
+
+            <!-- HEADER -->
+            <div class="modal-header">
+                <h5 class="modal-title d-flex align-items-center gap-2">
+                    <i class="bi bi-info-circle"></i>
+                    {{ 'app.acceso.modal.title'|trans }}
+                </h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- BODY -->
+            <div class="modal-body">
+
+                <p class="text-muted">
+                    {{ 'app.acceso.modal.intro'|trans }}
+                </p>
+
+                <ul class="list-unstyled">
+
+                    <li class="mb-3">
+                        <i class="bi bi-person-badge me-2 text-primary"></i>
+                        <strong>{{ 'app.acceso.modal.nif'|trans }}</strong><br>
+                        {{ 'app.acceso.modal.nif_help'|trans }}<br>
+                        <span class="text-muted small">{{ 'app.acceso.modal.nif_example'|trans }}</span>
+                    </li>
+
+                    <li class="mb-3">
+                        <i class="bi bi-card-text me-2 text-primary"></i>
+                        <strong>{{ 'app.acceso.modal.nie'|trans }}</strong><br>
+                        {{ 'app.acceso.modal.nie_help'|trans }}<br>
+                        <span class="text-muted small">{{ 'app.acceso.modal.nie_example'|trans }}</span>
+                    </li>
+
+                    <li class="mb-3">
+                        <i class="bi bi-passport me-2 text-primary"></i>
+                        <strong>{{ 'app.acceso.modal.pasaporte'|trans }}</strong><br>
+                        {{ 'app.acceso.modal.pasaporte_help'|trans }}<br>
+                        <span class="text-muted small">{{ 'app.acceso.modal.pasaporte_example'|trans }}</span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i>
+                    {{ 'app.action.cerrar'|trans }}
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

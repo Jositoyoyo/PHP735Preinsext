@@ -1,0 +1,153 @@
+{% macro readonly_field(label, value) %}
+    <label class="form-label text-muted small">{{ label }}</label>
+    <div class="form-control bg-light">{{ value is empty ? '-' : value }}</div>
+{% endmacro %}
+
+{% import _self as detalle %}
+
+<div class="col-md-12 mb-4">
+
+    <div class="p-4 p-md-5 rounded-4 shadow-sm border">
+
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-person-vcard text-primary"></i>
+                    {{ 'app.solicitud.secciones.datos_personales'|trans }}
+                </h2>
+
+                <p class="text-muted mb-0">
+                    {{ 'app.solicitud.datos_personales.descripcion'|trans }}
+                </p>
+            </div>
+
+            {% if editRoute is defined and editRoute %}
+                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}">
+                    <i class="bi bi-pencil me-1"></i>
+                    {{ 'app.action.cambiar'|trans }}
+                </a>
+            {% endif %}
+            
+        </div>
+
+        <div class="mb-4">
+            <h6 class="fw-semibold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-person"></i>
+                {{ 'app.solicitud.secciones.datos_personales'|trans }}
+            </h6>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.tipo_documento'|trans, solicitud.tipoDocumentoNombreEs) }}
+                </div>
+
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.numero_documento'|trans, solicitud.numeroDocumento) }}
+                </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.nombre'|trans, solicitud.nombre) }}
+                </div>
+
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.apellidos'|trans, solicitud.apellidos) }}
+                </div>
+
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.sexo'|trans, solicitud.sexo) }}
+                </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.fecha_nacimiento'|trans, solicitud.fechaNacimiento ? solicitud.fechaNacimiento|date('Y-m-d') : null) }}
+                </div>
+
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.nacionalidad'|trans, solicitud.paisNacionalidad) }}
+                </div>
+
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.ocupacion'|trans, solicitud.ocupacion) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4 pt-3 border-top">
+            <h6 class="fw-semibold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-geo-alt"></i>
+                {{ 'app.solicitud.secciones.direccion'|trans }}
+            </h6>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    {{ detalle.readonly_field('app.form.solicitud.domicilio'|trans, solicitud.domicilio) }}
+                </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.codigo_postal'|trans, solicitud.codigoPostal) }}
+                </div>
+
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.provincia'|trans, solicitud.provinciaTexto) }}
+                </div>
+
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.pais_domicilio'|trans, solicitud.paisDomicilio) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4 pt-3 border-top">
+            <h6 class="fw-semibold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-telephone"></i>
+                {{ 'app.solicitud.secciones.datos_contacto'|trans }}
+            </h6>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.telefono'|trans, solicitud.telefonoCompleto) }}
+                </div>
+
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.telefono_movil'|trans, solicitud.movilCompleto) }}
+                </div>
+
+                <div class="col-md-4">
+                    {{ detalle.readonly_field('app.form.solicitud.email'|trans, solicitud.email) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="pt-3 border-top">
+            <h6 class="fw-semibold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-mortarboard"></i>
+                {{ 'app.solicitud.secciones.nivel_espanol_info'|trans }}
+            </h6>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    {{ detalle.readonly_field('app.form.solicitud.nivel_espanol'|trans, solicitud.nivelEspanol) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ detalle.readonly_field('app.form.solicitud.justi_estudio'|trans, solicitud.justiEstudio) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ detalle.readonly_field('app.form.solicitud.tiempo_estudio'|trans, solicitud.tiempoEstudio) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ detalle.readonly_field('app.form.solicitud.como_conoce'|trans, solicitud.comoConoce) }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

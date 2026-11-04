@@ -1,0 +1,47 @@
+<div class="card shadow-sm rounded-4">
+
+    <div class="card-body p-4 p-lg-5">
+
+        <h2 class="fw-bold mb-2">
+            {{ 'acceso.title'|trans }}
+        </h2>
+
+        <p class="text-muted small mb-4">
+            {{ 'acceso.description'|trans }}
+        </p>
+
+        {{ form_start(form, {'action': path('preinsext.index'),
+        'attr': {'id': 'login-form'}}) }}
+
+        <div class="form-floating mb-3">
+            {{ form_widget(form.tipoDocumento) }}
+            {{ form_label(form.tipoDocumento) }}
+            {{ form_errors(form.tipoDocumento) }}
+        </div>
+
+        <div class="form-floating mb-3">
+            {{ form_widget(form.numDocumento) }}
+            {{ form_label(form.numDocumento) }}
+            {{ form_errors(form.numDocumento) }}
+        </div>
+
+        <div class="form-check">
+            {{ form_widget(form.aceptoPolitica, {'attr': {'class': 'form-check-input'}}) }}
+            <label class="form-check-label small" for="aceptoPolitica">
+                {{ 'acceso.acepto_politica'|trans }}
+                <a href="https://www.uimp.es/politica-de-privacidad.html" target="_blank">
+                    {{ 'acceso.politica_privacidad'|trans }}
+                </a>
+            </label>
+            {{ form_errors(form.aceptoPolitica) }}
+        </div>
+
+        <button id="login_button" class="btn btn-primary btn-lg w-100 rounded-3" type="button" disabled>
+            {{ 'acceso.btn'|trans }}
+        </button>
+
+        {{ form_end(form) }}
+
+    </div>
+
+</div>

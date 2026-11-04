@@ -1,0 +1,18 @@
+app:
+  email:
+    saludo: "Dear participant:"
+    ayuda: "If you need help accessing your account, please do not hesitate to contact us."
+    despedida_html: "Yours sincerely,<br>Menéndez Pelayo International University"
+    registro:
+      title: "Your application has been successfully registered"
+      intro: "Once UIMP has received the data from this application, it will process it as soon as possible."
+      referencia_html: "We remind you that your registration reference is: <strong>%referencia%</strong>"
+    referencia:
+      title: "Access reference reminder"
+      recordatorio_html: "We remind you that your access reference is: <strong>%referencia%</strong>"
+
+referencia:
+  asunto: "Access reference reminder"
+
+registro_solicitud:
+  asunto: "Your application has been successfully registered"

@@ -1,0 +1,23 @@
+{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{ 'app.referencia.page_title'|trans }}{% endblock %}
+
+{% block flashes %}
+<div class="container mt-3">
+    {% include '@preinsext/components/flashes.html.twig' %}
+</div>
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-3">
+    {% include '@preinsext/pages/referencia/_formulario.html.twig' %}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ parent() }}
+<script src="{{ asset('js/pages/referencia/referenciaJs.js') }}"></script>
+<script>$(window).on('load', () => new referenciaJs());</script>
+{% endblock %}

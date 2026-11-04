@@ -1,0 +1,12 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+    <div class="container py-4">
+        {% include '@backoffice/pages/presupuesto/history/_header.html.twig' with {
+            'solicitudId': solicitudId
+        } only %}
+        {% include '@backoffice/pages/presupuesto/history/_table.html.twig' with {
+            'presupuestos': presupuestos
+        } only %}
+    </div>
+{% endblock %}

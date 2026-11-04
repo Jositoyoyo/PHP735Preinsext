@@ -1,0 +1,49 @@
+<div class="border-bottom mb-4">
+  <div class="container">
+
+    <header class="d-flex flex-wrap py-3">
+
+      <a id="logo" href="{{ path('preinsext.index') }}">
+        <img src="{{ asset('img/logo.jpg') }}" style="width: 180px;" alt="Logo UIMP">
+      </a>
+
+      <div class="ms-auto d-flex align-items-center gap-2">
+
+        <div class="dropdown">
+
+          <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-globe"></i>
+            {{ 'idioma.label'|trans }}
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+            {% if currentLang() == 'en' %}
+            <li><a class="dropdown-item" href="#" data-locale="es">{{ 'idioma.opciones.es'|trans }}</a></li>
+            {% else %}
+            <li><a class="dropdown-item" href="#" data-locale="en">{{ 'idioma.opciones.en'|trans }}</a></li>
+            {% endif %}
+          </ul>
+
+        </div>
+
+        {% if isAcceso() %}
+          <button class="btn btn-outline-danger btn-sm btn-exit"  data-href="{{ path('preinsext.logout') }}">
+            <i class="bi bi-box-arrow-right"></i>
+            {{ 'common.btn_cerrar_session'|trans }}
+          </button>
+        {% endif %}
+
+      </div>
+
+    </header>
+
+  </div>
+</div>
+
+{% if not canCreateNewSolicitudes() %}
+  <div class="container">
+    <div class="alert alert-warning small" role="alert">
+      {{ 'common.warning.no_open_periods'|trans }}
+    </div>
+  </div>
+{% endif %}

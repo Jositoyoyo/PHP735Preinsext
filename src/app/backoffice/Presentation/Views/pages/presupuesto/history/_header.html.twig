@@ -1,0 +1,22 @@
+<div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-2">
+
+    <div class="mb-0">
+        <h1>{{ 'backoffice.presupuestos.history.title'|trans }}</h1>
+    </div>
+
+    <div class="d-flex align-items-start gap-1">
+        <form class="m-0" method="post" action="{{ path('backoffice/presupuestos/revision', {'id': solicitudId }) }}">
+            {{ csrf_token('authenticate') }}
+            <button class="btn btn-primary d-inline-flex align-items-center btn-sm">
+                <i class="bi bi-files me-1" aria-hidden="true"></i>
+                {{ 'backoffice.presupuestos.actions.revision'|trans }}
+            </button>
+        </form>
+        <a class="btn btn-outline-secondary d-inline-flex align-items-center btn-sm"
+            href="{{ path('backoffice/solicitudes/gestionar', {'codnum': solicitudId}) }}">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+            {{ 'backoffice.presupuestos.actions.request'|trans }}
+        </a>
+    </div>
+
+</div>

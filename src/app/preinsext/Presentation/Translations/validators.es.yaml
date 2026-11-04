@@ -1,0 +1,3 @@
+# validators.es.yaml
+form:
+  campo_obligatorio: "Este campo es obligatorio"

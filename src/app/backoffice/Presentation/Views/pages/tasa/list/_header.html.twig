@@ -1,0 +1,19 @@
+<section class="backoffice-panel mb-2">
+    <div>
+        <p class="backoffice-kicker mb-1">{{ 'app.nav.admin_tasas'|trans }}</p>
+        <h1 class="mb-1">{{ 'page.admin_tasas'|trans }}</h1>
+        <p class="text-muted mb-0">{{ 'backoffice.tasas.subtitle'|trans }}</p>
+    </div>
+</section>
+{% if isSuperUser() %}
+<div class="d-flex align-items-start gap-2 flex-wrap justify-content-lg-end mb-2">
+    <a class="btn btn-primary btn-sm" href="{{ path('backoffice/tasas/importar') }}">
+        <i class="bi bi-plus-lg me-1"></i>
+        {{ 'backoffice.tasas.actions.import'|trans }}
+    </a>
+    <a class="btn btn-primary btn-sm" href="{{ path('backoffice/tasas/crear') }}">
+        <i class="bi bi-plus-lg me-1"></i>
+        {{ 'backoffice.tasas.actions.create'|trans }}
+    </a>
+</div>
+{% endif %}

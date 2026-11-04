@@ -1,0 +1,159 @@
+<div class="p-5 mt-1 mb-2 border rounded-3">
+
+    <div class="mt-4">
+        <h5>{{ 'app.solicitud.secciones.datos_personales'|trans }}</h5>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-sm-4 mb-2">
+            {{ form_row(form.tipodoc) }}
+        </div>
+
+        <div class="col-sm-4 mb-2">
+            {{ form_row(form.numdoc) }}
+        </div>
+
+    </div>
+
+    <div class="row g-3">
+        <div class="col-sm-4 mb-2">
+            {{ form_label(form.nombre) }}
+            {{ form_widget(form.nombre) }}
+            <div class="error">
+                {{ form_errors(form.nombre) }}
+            </div>
+        </div>
+
+        <div class="col-sm-4 mb-2 required">
+            {{ form_label(form.apellidos) }}
+            {{ form_widget(form.apellidos) }}
+            {{ form_errors(form.apellidos) }}
+        </div>
+        <div class="col-sm-4 mb-2">
+            {{ form_label(form.sexo) }}
+            {{ form_widget(form.sexo, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.sexo) }}
+        </div>
+    </div>
+
+    {% set sMostar = solicitud.datnacto is not null and solicitud.esMenorEdad %}
+    <div class="row g-3">
+        <div class="col-sm-4 mb-2">
+            {{ form_row(form.datnacto) }}
+            {% include 'components/etc/alert_message.html.twig' with {
+                id: 'esMenor',
+                visible: sMostar,
+                message: 'app.solicitud.datos_personales.menor_edad'|trans,
+                type: 'warning',
+                show_button: false
+            } %}
+        </div>
+        <div class="col-sm-4 mb-2">
+            {{ form_row(form.pai_nacional) }}
+        </div>
+        <div class="col-sm-4 mb-2">
+            {{ form_row(form.ocupacion) }}
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-sm-12 mb-2">
+            {{ form_row(form.domdom) }}
+        </div>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-sm-4 mb-2">
+            {{ form_row(form.cpodom) }}
+        </div>
+
+        <div id="prvdom" class="col-sm-4 mb-2">
+            {{ form_row(form.prvdom) }}
+        </div>
+
+        <div class="col-sm-4 mb-2">
+            {{ form_row(form.pai_dom) }}
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+        <h5>{{ 'app.solicitud.secciones.datos_contacto'|trans }}</h5>
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-sm-2 mb-2">
+            <label class="form-label mb-0">{{ 'app.solicitud.datos_personales.prefijo'|trans }}</label>
+
+            <div class="input-group">
+                <span class="input-group-text">+</span>
+                {{ form_widget(form.pre_telefono, {
+                attr: { class: 'form-control text-center' }
+                }) }}
+            </div>
+        </div>
+
+        <div class="col-sm-4 mb-2">
+            {{ form_row(form.telefono) }}
+        </div>
+
+        <div class="col-sm-2 mb-2">
+            <label class="form-label mb-0">{{ 'app.solicitud.datos_personales.prefijo_movil'|trans }}</label>
+
+            <div class="input-group">
+                <span class="input-group-text">+</span>
+                {{ form_widget(form.pre_movil, {attr: { class: 'form-control text-center' }}) }}
+            </div>
+        </div>
+
+        <div class="col-sm-4 mb-2">
+            {{ form_row(form.movil) }}
+        </div>
+
+    </div>
+
+    <div class="row g-3">
+        <div class="col-sm-6 mb-2">
+            {{ form_row(form.email) }}
+        </div>
+        <div class="col-sm-6 mb-2">
+            {{ form_row(form.email_confirmacion) }}
+        </div>
+    </div>
+    <div class="mt-4">
+        <h5>{{ 'app.solicitud.secciones.nivel_espanol_info'|trans }}</h5>
+    </div>
+    <div class="row g-3">
+        <div class="col-sm-6 mb-2">
+            {{ form_row(form.nivel_espanol) }}
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-sm-6 mb-2">
+            {{ form_row(form.justi_estudio) }}
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-sm-6 mb-2">
+            {{ form_row(form.tiempo_estudio) }}
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-sm-6 mb-2">
+            {{ form_row(form.como_conoce) }}
+        </div>
+    </div>
+
+
+    <button class="btn btn-primary mt-3 btn-curso" type="submit" id="btnSubmit">
+        <i class="bi bi-arrow-right me-1"></i>
+        {{ 'app.action.guardar_continuar'|trans }}
+    </button>
+
+</div>

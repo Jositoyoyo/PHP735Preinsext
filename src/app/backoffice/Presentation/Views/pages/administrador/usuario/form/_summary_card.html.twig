@@ -1,0 +1,27 @@
+<aside class="backoffice-card h-100">
+    <h2 class="h5 mb-3">{{ 'backoffice.profile.account.title'|trans }}</h2>
+    <dl class="row mb-0">
+        <dt class="col-sm-5 text-muted">{{ 'backoffice.users.table.role'|trans }}</dt>
+        <dd class="col-sm-7 mb-3">
+            {% if isEdit and admin and admin.superUser %}
+                {{ 'backoffice.users.role.admin'|trans }}
+            {% else %}
+                {{ 'backoffice.users.role.user'|trans }}
+            {% endif %}
+        </dd>
+
+        <dt class="col-sm-5 text-muted">{{ 'backoffice.users.table.active'|trans }}</dt>
+        <dd class="col-sm-7 mb-3">
+            {% if isEdit and admin and admin.active %}
+                {{ 'backoffice.users.status.active'|trans }}
+            {% else %}
+                {{ 'backoffice.users.status.inactive'|trans }}
+            {% endif %}
+        </dd>
+
+        {% if isEdit and admin %}
+            <dt class="col-sm-5 text-muted">{{ 'backoffice.users.table.created_at'|trans }}</dt>
+            <dd class="col-sm-7 mb-0">{{ admin.createdAt ? admin.createdAt|date('d/m/Y H:i') : '-' }}</dd>
+        {% endif %}
+    </dl>
+</aside>

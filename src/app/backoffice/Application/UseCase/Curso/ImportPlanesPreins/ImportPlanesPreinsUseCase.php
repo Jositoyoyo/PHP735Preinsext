@@ -1,0 +1,176 @@
+<?php
+
+namespace Backoffice\Application\UseCase\Curso\ImportPlanesPreins;
+
+use Base\Shared\Application\Result\Result;
+use Backoffice\Application\Service\Plan\PlanPeriodoFormatter;
+use Backoffice\Domain\Entity\Curso\Curso;
+use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
+use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
+use Backoffice\Domain\Repository\Uxxi\UxxiRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
+
+class ImportPlanesPreinsUseCase
+{
+    /** @var PeriodoRepositoryInterface */
+    private $periodos;
+
+    /** @var UxxiRepositoryInterface */
+    private $planes;
+
+    /** @var CursoRepositoryInterface */
+    private $cursos;
+
+    /** @var TipoCursoRepositoryInterface */
+    private $tiposCurso;
+
+    /** @var UimpRepositoryInterface */
+    private $uimp;
+
+    /** @var PlanPeriodoFormatter */
+    private $planPeriodoFormatter;
+
+    public function __construct(
+        PeriodoRepositoryInterface $periodos,
+        UxxiRepositoryInterface $planes,
+        CursoRepositoryInterface $cursos,
+        TipoCursoRepositoryInterface $tiposCurso,
+        UimpRepositoryInterface $uimp,
+        PlanPeriodoFormatter $planPeriodoFormatter
+    ) {
+        $this->periodos = $periodos;
+        $this->planes = $planes;
+        $this->cursos = $cursos;
+        $this->tiposCurso = $tiposCurso;
+        $this->uimp = $uimp;
+        $this->planPeriodoFormatter = $planPeriodoFormatter;
+    }
+
+    public function execute(ImportPlanesPreinsCommand $command): Result
+    {
+        $periodoCodnum = $command->getPeriodoCodnum();
+        $periodo = $this->periodos->findById($periodoCodnum);
+
+        if (!$periodo) {
+            return Result::badRequest('backoffice.periodos.messages.not_found');
+        }
+
+        $tipoCursos = $this->tiposCurso->findActive();
+
+        if (!$tipoCursos) {
+            return Result::badRequest('backoffice.periodos.messages.import_no_active_course_types');
+        }
+
+        $tiposCursoActivos = $this->buildTiposCursoActivosMap($tipoCursos);
+
+        $planes = $this->planes->findByAnyAnyacaAndFechaInicioBetween(
+            $periodo->getAnyoAcademico(),
+            $periodo->getFechaDesde(),
+            $periodo->getFechaHasta()
+        );
+
+        $meses   = $this->uimp->findAllMeses();
+        $semanas = $this->uimp->findAllSemanas();
+
+        $created = 0;
+        $skipped = 0;
+
+        foreach ($planes as $plan) 
+        {
+            $tipoCodalf = $plan->getTipoCodalf();
+
+            if (!$tipoCodalf || !isset($tiposCursoActivos[$tipoCodalf])) {
+                $skipped++;
+                continue;
+            }
+
+            if (!$this->planHasValidDates($plan)) {
+                $skipped++;
+                continue;
+            }
+
+            $rangos = $this->buildRangos($plan, $tipoCodalf, $semanas, $meses);
+
+            foreach ($rangos as $rango) {
+                $numSemanas = (string) $rango->num_semanas;
+                $mes = (string) $rango->mes;
+                $anio = (string) $rango->anio;
+
+                if ($this->cursos->existsByImportKey(
+                    $plan->getCodalf(),
+                    $numSemanas,
+                    $mes,
+                    $anio,
+                    $plan->getAnyAnyaca(),
+                    $tipoCodalf
+                )) {
+                    $skipped++;
+                    continue;
+                }
+
+                $curso = Curso::create(
+                    null,
+                    $plan->getCodalf(),
+                    $rango->nomes,
+                    $rango->nomen,
+                    '',
+                    '',
+                    $plan->getCentro(),
+                    $plan->getAnyAnyaca(),
+                    $plan->getTipoCodalf(),
+                    $rango->fecha_inicio,
+                    $rango->fecha_fin,
+                    $plan->getNumhor(),
+                    $numSemanas,
+                    $mes,
+                    $anio
+                );
+
+                $this->cursos->insert($curso);
+
+                $created++;
+            }
+        }
+
+        return Result::ok([
+            'created' => $created,
+            'skipped' => $skipped,
+            'periodo' => $periodoCodnum,
+            'any_anyaca' => $periodo->getAnyoAcademico(),
+        ]);
+    }
+
+    private function buildTiposCursoActivosMap(array $tipoCursos): array
+    {
+        $tiposCursoActivos = [];
+
+        foreach ($tipoCursos as $tipoCurso) {
+            $tipoCodalf = $tipoCurso->getTipoCodalf();
+
+            if ($tipoCodalf) {
+                $tiposCursoActivos[$tipoCodalf] = true;
+            }
+        }
+
+        return $tiposCursoActivos;
+    }
+
+    private function planHasValidDates($plan): bool
+    {
+        if ($plan->getFechaInicio() === null || $plan->getFechaFin() === null) {
+            return false;
+        }
+
+        return $plan->getFechaInicio() <= $plan->getFechaFin();
+    }
+
+    private function buildRangos($plan, string $tipoCodalf, array $semanas, array $meses): array
+    {
+        if ($tipoCodalf === '51') {
+            return $this->planPeriodoFormatter->formatear($plan, $semanas, $meses);
+        }
+
+        return $this->planPeriodoFormatter->formatearSimple($plan, $meses);
+    }
+}

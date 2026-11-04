@@ -1,0 +1,27 @@
+{% if pages > 1 %}
+    <nav class="d-flex justify-content-between align-items-center">
+        <span class="text-muted">
+            {{ 'backoffice.tasas.pagination'|trans({
+                '%page%': criteria.page,
+                '%pages%': pages,
+                '%total%': total
+            }) }}
+        </span>
+        <div class="btn-group">
+            {% set previous = app.request.query.all|merge({'page': criteria.page - 1}) %}
+            {% set next = app.request.query.all|merge({'page': criteria.page + 1}) %}
+            <a
+                class="btn btn-outline-secondary{% if criteria.page <= 1 %} disabled{% endif %}"
+                href="{{ path('backoffice/tasas', previous) }}"
+            >
+                {{ 'backoffice.tasas.actions.previous'|trans }}
+            </a>
+            <a
+                class="btn btn-outline-secondary{% if criteria.page >= pages %} disabled{% endif %}"
+                href="{{ path('backoffice/tasas', next) }}"
+            >
+                {{ 'backoffice.tasas.actions.next'|trans }}
+            </a>
+        </div>
+    </nav>
+{% endif %}

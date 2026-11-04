@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #263238;
+            margin: 24px;
+        }
+
+        .title {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: #607d8b;
+            margin-bottom: 18px;
+        }
+
+        .section {
+            border: 1px solid #d7dee2;
+            border-radius: 4px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #102a43;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            vertical-align: top;
+            padding: 5px 6px;
+            border-bottom: 1px solid #edf1f3;
+        }
+
+        th {
+            width: 34%;
+            color: #546e7a;
+            font-weight: bold;
+        }
+
+        .muted {
+            color: #607d8b;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">{{ 'app.solicitudes.form.pdf.title'|trans({'%referencia%': solicitud.referencia|default('-')}) }}</div>
+    <div class="subtitle">
+        {{ 'app.solicitudes.form.summary.codnum'|trans }}: #{{ solicitud.codnum }}
+        &middot;
+        {{ 'app.solicitudes.form.summary.fecha_alta'|trans }}:
+        {{ solicitud.fechaAlta ? solicitud.fechaAlta|date('d/m/Y') : '-' }}
+    </div>
+
+    <div class="section">
+        <div class="section-title">{{ 'app.solicitudes.form.summary.estado_actual'|trans }}</div>
+        <table>
+            <tr>
+                <th>{{ 'app.solicitudes.form.editable.estado'|trans }}</th>
+                <td>
+                    {{ solicitud.estado|default('-') }}
+                </td>
+            </tr>
+            <tr>
+                <th>{{ 'app.solicitudes.form.editable.observaciones'|trans }}</th>
+                <td>{{ solicitud.observaciones|default('-') }}</td>
+            </tr>
+            <tr>
+                <th>{{ 'app.solicitudes.form.editable.motivos_denegacion'|trans }}</th>
+                <td>{{ solicitud.motivosDenegacion|default('-') }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <div class="section-title">{{ 'app.solicitudes.form.readonly.persona.title'|trans }}</div>
+        <table>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.nombre'|trans }}</th><td>{{ solicitud.nombreCompleto|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.documento'|trans }}</th><td>{{ solicitud.documento|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.email'|trans }}</th><td>{{ solicitud.email|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.sexo'|trans }}</th><td>{{ solicitud.sexo|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.fecha_nacimiento'|trans }}</th><td>{{ solicitud.fechaNacimiento ? solicitud.fechaNacimiento|date('d/m/Y') : '-' }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.nacionalidad'|trans }}</th><td>{{ solicitud.paisNacionalidad|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.ocupacion'|trans }}</th><td>{{ solicitud.ocupacion|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.telefono'|trans }}</th><td>{{ (solicitud.preTelefono ? solicitud.preTelefono ~ ' ' : '') ~ solicitud.telefono }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.movil'|trans }}</th><td>{{ (solicitud.preMovil ? solicitud.preMovil ~ ' ' : '') ~ solicitud.movil }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.domicilio'|trans }}</th><td>{{ solicitud.domicilio|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.pais_domicilio'|trans }}</th><td>{{ solicitud.paisDomicilio|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.provincia'|trans }}</th><td>{{ solicitud.provinciaTexto ?: '-' }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.persona.codigo_postal'|trans }}</th><td>{{ solicitud.codigoPostal|default('-') }}</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <div class="section-title">{{ 'app.solicitudes.form.readonly.curso.title'|trans }}</div>
+        <table>
+            <tr><th>{{ 'app.solicitudes.form.readonly.curso.anyo'|trans }}</th><td>{{ solicitud.anyoAcademico|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.curso.tipo'|trans }}</th><td>{{ solicitud.tipoCursoNombre|default('-') }}</td></tr>
+            {% if solicitud.cursoCodnum %}
+                <tr><th>{{ 'app.solicitudes.form.readonly.curso.mes'|trans }}</th><td>{{ solicitud.cursoMes|default('-') }}</td></tr>
+                <tr><th>{{ 'app.solicitudes.form.readonly.curso.curso'|trans }}</th><td>{{ solicitud.cursoDescripcion|default('-') }}</td></tr>
+            {% else %}
+                <tr><th>{{ 'app.solicitudes.form.readonly.curso.otra_fini'|trans }}</th><td>{{ solicitud.otraFechaInicio ? solicitud.otraFechaInicio|date('d/m/Y') : '-' }}</td></tr>
+                <tr><th>{{ 'app.solicitudes.form.readonly.curso.otra_ffin'|trans }}</th><td>{{ solicitud.otraFechaFin ? solicitud.otraFechaFin|date('d/m/Y') : '-' }}</td></tr>
+            {% endif %}
+        </table>
+    </div>
+
+    <div class="section">
+        <div class="section-title">{{ 'app.solicitudes.form.readonly.alojamiento.title'|trans }}</div>
+        <table>
+            <tr><th>{{ 'app.solicitudes.form.readonly.alojamiento.solicita'|trans }}</th><td>{{ solicitud.tieneAlojamiento() ? 'app.common.yes'|trans : 'app.common.no'|trans }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.alojamiento.tipo'|trans }}</th><td>{{ solicitud.alojTipo|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.alojamiento.fecha_inicio'|trans }}</th><td>{{ solicitud.alojFechaInicio ? solicitud.alojFechaInicio|date('d/m/Y') : '-' }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.alojamiento.fecha_fin'|trans }}</th><td>{{ solicitud.alojFechaFin ? solicitud.alojFechaFin|date('d/m/Y') : '-' }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.alojamiento.no_check'|trans }}</th><td>{{ solicitud.alojNoCheck|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.alojamiento.metodo_pago'|trans }}</th><td>{{ solicitud.metodoPago|default('-') }}</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <div class="section-title">{{ 'app.solicitudes.form.readonly.adicional.title'|trans }}</div>
+        <table>
+            <tr><th>{{ 'app.solicitudes.form.readonly.adicional.nivel_espanol'|trans }}</th><td>{{ solicitud.nivelEspanol|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.adicional.justi_estudio'|trans }}</th><td>{{ solicitud.justiEstudio|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.adicional.tiempo_estudio'|trans }}</th><td>{{ solicitud.tiempoEstudio|default('-') }}</td></tr>
+            <tr><th>{{ 'app.solicitudes.form.readonly.adicional.como_conoce'|trans }}</th><td>{{ solicitud.comoConoce|default('-') }}</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <div class="section-title">{{ 'app.solicitudes.form.readonly.documentacion.title'|trans }}</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>{{ 'app.solicitudes.form.readonly.documentacion.tipo'|trans }}</th>
+                    <th>{{ 'app.solicitudes.form.readonly.documentacion.estado'|trans }}</th>
+                    <th>{{ 'app.solicitudes.form.readonly.documentacion.obligatorio'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for documento in viewData.documentos %}
+                    <tr>
+                        <td>
+                            {{ documento.tipo|default(documento.codalf)|default('-') }}
+                            {% if documento.descripcion %}
+                                <span class="muted"> - {{ documento.descripcion }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ documento.uploaded ? 'app.solicitudes.form.readonly.documentacion.aportado'|trans : 'app.solicitudes.form.readonly.documentacion.no_aportado'|trans }}</td>
+                        <td>{{ documento.required ? 'app.common.yes'|trans : 'app.common.no'|trans }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3">{{ 'app.solicitudes.form.readonly.documentacion.empty'|trans }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

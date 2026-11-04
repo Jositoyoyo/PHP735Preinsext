@@ -1,0 +1,118 @@
+{% macro readonly_field(label, value) %}
+    <label class="form-label text-muted small">{{ label }}</label>
+    <div class="form-control bg-light">{{ value is empty ? '-' : value }}</div>
+{% endmacro %}
+
+{% import _self as detalle %}
+
+<div class="col-md-12 mb-4">
+    <div class="p-4 p-md-5 rounded-4 shadow-sm border">
+
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-file-earmark-text text-primary"></i>
+                    {{ 'app.solicitud.secciones.documentacion'|trans }}
+                </h2>
+            </div>
+
+            {% if editRoute is defined and editRoute %}
+                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}">
+                    <i class="bi bi-pencil me-1"></i>
+                    {{ 'app.action.cambiar'|trans }}
+                </a>
+            {% endif %}
+
+        </div>
+
+        {% if tipoDocDNI is not null %}
+
+            <div class="border rounded-3 p-3 mb-3 bg-light-subtle">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div>
+                        <div class="fw-semibold">{{ tipoDocDNI.Tipo }}</div>
+                        <p class="text-muted mb-0 small">{{ tipoDocDNI.Descripcion }}</p>
+                    </div>
+                    <a class="btn btn-sm btn-outline-success"
+                       href="{{ path('preinsext.solicitud.documentacion.descargar', {
+                           sol_codnum: tipoDocDNI.SolCodnum,
+                           doc_codnum: tipoDocDNI.DocCodnum
+                       }) }}"
+                       target="_blank">
+                        <i class="bi bi-eye me-1"></i>
+                        {{ 'app.action.ver_documento'|trans }}
+                    </a>
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="border rounded-3 p-3 mb-3">
+                <p class="mb-2 fw-semibold text-muted d-flex align-items-center gap-2">
+                    <i class="bi bi-exclamation-circle"></i>
+                    {{ 'app.solicitud.documentacion.dni_no_aportado'|trans }}
+                </p>
+            </div>
+
+        {% endif %}
+
+        {% if tipoDocAutorizacion is not null %}
+
+            <div class="border rounded-3 p-3 mb-3 bg-light-subtle">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div>
+                        <div class="fw-semibold">{{ tipoDocAut.Tipo }}</div>
+                        <p class="text-muted mb-0 small">{{ tipoDocAut.Descripcion }}</p>
+                    </div>
+                    <a class="btn btn-sm btn-outline-success"
+                       href="{{ path('preinsext.solicitud.documentacion.descargar', {
+                           sol_codnum: tipoDocAut.SolCodnum,
+                           doc_codnum: tipoDocAut.DocCodnum
+                       }) }}"
+                       target="_blank">
+                        <i class="bi bi-eye me-1"></i>
+                        {{ 'app.action.ver_documento'|trans }}
+                    </a>
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="border rounded-3 p-3 mb-3">
+                <p class="mb-2 fw-semibold text-muted d-flex align-items-center gap-2">
+                    <i class="bi bi-exclamation-circle"></i>
+                    {{ 'app.solicitud.documentacion.autorizacion_no_aportada'|trans }}
+                </p>
+            </div>
+            
+        {% endif %}
+
+    </div>
+</div>
+
+<div class="col-md-12 mb-4">
+    <div class="p-4 p-md-5 rounded-4 shadow-sm border">
+
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-credit-card text-primary"></i>
+                    {{ 'app.solicitud.secciones.detalles_pago'|trans }}
+                </h2>
+            </div>
+             {% if editRoute is defined and editRoute %}
+                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}">
+                    <i class="bi bi-pencil me-1"></i>
+                    {{ 'app.action.cambiar'|trans }}
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                {{ detalle.readonly_field('app.form.solicitud.modalidad_pago'|trans, solicitud.metodoPago) }}
+            </div>
+        </div>
+
+    </div>
+</div>

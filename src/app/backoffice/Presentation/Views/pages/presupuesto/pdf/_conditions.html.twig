@@ -1,0 +1,12 @@
+<div class="conditions">
+    <p><strong>{{ 'backoffice.presupuestos.pdf.payment_title'|trans({}, 'messages', presupuesto.idioma) }}</strong> {{ 'backoffice.presupuestos.pdf.payment_text'|trans({}, 'messages', presupuesto.idioma) }}</p>
+    <table class="bank-data"><tbody>
+        {% for key in ['name', 'address', 'holder', 'account', 'iban', 'bic'] %}
+            <tr><th>{{ ('backoffice.presupuestos.pdf.bank.' ~ key ~ '_label')|trans({}, 'messages', presupuesto.idioma) }}</th><td>{{ ('backoffice.presupuestos.pdf.bank.' ~ key)|trans({}, 'messages', presupuesto.idioma) }}</td></tr>
+        {% endfor %}
+    </tbody></table>
+    <p>{{ 'backoffice.presupuestos.pdf.payment_instructions'|trans({}, 'messages', presupuesto.idioma) }}</p>
+    <p>{{ 'backoffice.presupuestos.pdf.assistance'|trans({}, 'messages', presupuesto.idioma) }}</p>
+    <p>{{ 'backoffice.presupuestos.pdf.closing'|trans({}, 'messages', presupuesto.idioma) }}</p>
+    <p class="signature">{{ 'backoffice.presupuestos.pdf.signature'|trans({}, 'messages', presupuesto.idioma)|nl2br }}</p>
+</div>

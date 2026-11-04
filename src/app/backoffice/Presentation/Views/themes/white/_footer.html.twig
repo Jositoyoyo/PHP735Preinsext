@@ -1,0 +1,70 @@
+{% set version = app_version() %}
+{% set versionDetails = app_version_details() %}
+{% set diskSpace = showDiskSpace(disk_path) %}
+
+<footer class="backoffice-footer border-top bg-white py-3 mt-4">
+    <div class="container-fluid d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 small text-muted">
+        <span class="small">{{ 'app.footer.owner'|trans }}</span>
+        <span class="small">
+            {{ hostname() }} - {{ enviroment() }} -
+            <button
+                type="button"
+                class="version-popover-trigger btn btn-sm p-0 align-baseline"
+                data-version-popover
+                data-version-content="version-popover-content"
+                data-version-title="{{ 'app.footer.version_details.title'|trans({'%version%': version}) }}"
+                aria-label="{{ 'app.footer.version_details.open'|trans({'%version%': version}) }}"
+            >{{ version }}</button>
+        </span>
+    </div>
+</footer>
+
+<div id="version-popover-content" class="d-none">
+    <div class="version-popover-content">
+        {% if versionDetails.available %}
+            <p class="mb-2">
+                <strong>{{ 'app.footer.version_details.commit'|trans }}:</strong>
+                <code>{{ versionDetails.commit.hash|slice(0, 7) }}</code>
+            </p>
+            <p class="mb-2">
+                <strong>{{ 'app.footer.version_details.message'|trans }}:</strong>
+                {{ versionDetails.commit.message }}
+            </p>
+            {% set fileGroups = [
+                {'label': 'app.footer.version_details.created'|trans, 'items': versionDetails.commit.files.created},
+                {'label': 'app.footer.version_details.modified'|trans, 'items': versionDetails.commit.files.modified},
+                {'label': 'app.footer.version_details.deleted'|trans, 'items': versionDetails.commit.files.deleted}
+            ] %}
+            {% for group in fileGroups %}
+                <div class="mb-2">
+                    <strong>{{ group.label }} ({{ group.items|length }}):</strong>
+                    {% if group.items is empty %}
+                        <span>{{ 'app.footer.version_details.none'|trans }}</span>
+                    {% else %}
+                        <ul class="version-file-list mb-0 ps-3">
+                            {% for path in group.items %}
+                                <li><code>{{ path }}</code></li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="mb-0">{{ 'app.footer.version_details.unavailable'|trans }}</p>
+        {% endif %}
+        <hr class="my-2">
+        <div class="version-disk-space">
+            <strong>{{ 'app.footer.version_details.disk_title'|trans }}:</strong>
+            {% if diskSpace.error is defined %}
+                <p class="mb-0">{{ 'app.footer.version_details.disk_unavailable'|trans }}</p>
+            {% else %}
+                <ul class="mb-0 ps-3">
+                    <li>{{ 'app.footer.version_details.disk_total'|trans }}: {{ diskSpace.total|number_format(2, '.', '') }} GB</li>
+                    <li>{{ 'app.footer.version_details.disk_used'|trans }}: {{ diskSpace.used|number_format(2, '.', '') }} GB</li>
+                    <li>{{ 'app.footer.version_details.disk_free'|trans }}: {{ diskSpace.free|number_format(2, '.', '') }} GB</li>
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<script src="{{ asset('js/components/versionPopover.js') }}"></script>

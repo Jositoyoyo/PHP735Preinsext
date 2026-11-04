@@ -1,0 +1,9 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+    <div class="container py-4">
+        {% include '@backoffice/pages/presupuesto/overview/_form.html.twig' with {
+            'solicitudId': solicitudId
+        } only %}
+    </div>
+{% endblock %}

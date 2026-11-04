@@ -1,0 +1,28 @@
+{% set route = wizard.stepRoute('tipo_curso') %}
+{% set state = wizard.stepState('tipo_curso') %}
+{% set isCurrent = state == 'current' %}
+{% set isCompleted = state == 'completed' %}
+{% set isAccessible = state in ['completed', 'pending'] %}
+
+<li class="step text-center flex-fill position-relative {{ state }}" {% if isCurrent %} aria-current="step" {% endif %}>
+
+    {% if route and isAccessible and not isCurrent %}
+    <a href="{{ path(route) }}" class="text-decoration-none item">
+        {% endif %}
+
+        <div class="circle mb-2">
+            <div class="circle-number">1</div>
+        </div>
+        <br>
+        <div class="label small">
+            {% if (isCompleted) %}
+            <i class="bi bi-check-circle-fill"></i>
+            {% endif %}
+            {{ 'app.wizard.tipo_curso'|trans }}
+        </div>
+
+        {% if route and isAccessible and not isCurrent %}
+    </a>
+    {% endif %}
+
+</li>

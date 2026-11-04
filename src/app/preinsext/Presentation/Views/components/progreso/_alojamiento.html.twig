@@ -1,0 +1,29 @@
+﻿{% set route = 'preinsext.solicitud.alojamiento' %}
+{% set state = wizard.stepState('alojamiento') %}
+{% set isCurrent = state == 'current' %}
+{% set isCompleted = state == 'completed' %}
+{% set isAccessible = state in ['completed', 'pending'] %}
+
+<li class="step text-center flex-fill position-relative {{ state }}"{% if isCurrent %} aria-current="step"{% endif %}>
+
+    {% if (isCompleted or isAccessible) and not isCurrent %}
+        <a href="{{ path(route) }}" class="text-decoration-none">
+    {% endif %}
+
+        <div class="circle mb-2">
+            <div class="circle-number">3</div>
+        </div>
+        <br>
+        <div class="label small">
+            {% if (isCompleted) %}
+            <i class="bi bi-check-circle-fill"></i>
+            {% endif %}
+            {{ 'app.wizard.alojamiento'|trans }}
+        </div>
+
+    {% if (isCompleted or isAccessible) and not isCurrent %}
+        </a>
+    {% endif %}
+
+</li>
+

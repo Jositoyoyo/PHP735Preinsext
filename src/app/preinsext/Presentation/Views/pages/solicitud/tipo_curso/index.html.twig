@@ -1,0 +1,29 @@
+{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{ 'login.submit'|trans }}{% endblock %}
+
+{% block content %}
+
+{% include '@preinsext/components/progreso/index.html.twig' with { solicitud: solicitud, step: 'tipo_curso' } %}
+
+<div class="container">
+      {% include '@preinsext/pages/solicitud/tipo_curso/_instrucciones.html.twig' %}
+      {% include '@preinsext/pages/solicitud/tipo_curso/_formulario.html.twig' %}
+      {% include '@preinsext/pages/solicitud/tipo_curso/_botones.html.twig' %}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ parent() }}
+<script src="{{ asset('js/pages/solicitud/seleccionarTipoCursoJs.js') }}"></script>
+<script src="{{ asset('js/components/btnCancelar.js') }}"></script>
+<script>
+      $(window).on('load', () => {
+            new seleccionarTipoCursoJs({
+                  TipoCodnum: "{{ solicitud.TipoCodnum }}"
+            });
+            new btnCancelar();
+      });
+</script>
+{% endblock %}

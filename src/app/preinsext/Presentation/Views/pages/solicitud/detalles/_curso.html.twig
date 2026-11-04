@@ -1,0 +1,85 @@
+{% macro readonly_field(label, value) %}
+    <label class="form-label text-muted small">{{ label }}</label>
+    <div class="form-control bg-light">{{ value is empty ? '-' : value }}</div>
+{% endmacro %}
+
+{% import _self as detalle %}
+
+<div class="col-md-12 mb-4">
+
+    <div class="p-4 p-md-5 rounded-4 shadow-sm border">
+
+        <div class="d-flex justify-content-between align-items-start mb-3">
+
+            <h2 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                <i class="bi bi-journal-check text-primary"></i>
+                {{ solicitud.tipoCursoNombre ?: '-' }}
+            </h2>
+
+            {% if editRoute is defined and editRoute %}
+
+                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}">
+                    <i class="bi bi-pencil me-1"></i>
+                    {{ 'app.action.cambiar_curso'|trans }}
+                </a>
+
+            {% endif %}
+            
+        </div>
+
+        {% if solicitud.otraFecha == 'S' %}
+
+            <div class="mb-3">
+                <h6 class="fw-semibold mb-3 d-flex align-items-center gap-2">
+                    <i class="bi bi-calendar-event"></i>
+                    {{ 'app.solicitud.curso.otras_fechas_seleccionadas'|trans }}
+                </h6>
+
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        {{ detalle.readonly_field('app.solicitud.curso.fecha_inicio'|trans, solicitud.otraFechaInicio ? solicitud.otraFechaInicio|date('Y-m-d') : null) }}
+                    </div>
+
+                    <div class="col-md-3">
+                        {{ detalle.readonly_field('app.solicitud.curso.fecha_fin'|trans, solicitud.otraFechaFin ? solicitud.otraFechaFin|date('Y-m-d') : null) }}
+                    </div>
+                </div>
+            </div>
+
+        {% else %}
+
+            <div class="row g-3">
+                <div class="col-md-3">
+                    {{ detalle.readonly_field('app.resguardo.pdf.codigo'|trans, solicitud.cursoCodalf) }}
+                </div>
+
+                <div class="col-md-6">
+                    {{ detalle.readonly_field('app.resguardo.pdf.descripcion'|trans, solicitud.cursoNombre) }}
+                </div>
+
+                <div class="col-md-3">
+                    {{ detalle.readonly_field('app.resguardo.pdf.anyo_academico'|trans, solicitud.anyoAcademico) }}
+                </div>
+
+                <div class="col-md-3">
+                    {{ detalle.readonly_field('app.solicitud.curso.fecha_inicio'|trans, solicitud.cursoFechaInicio ? solicitud.cursoFechaInicio|date('Y-m-d') : null) }}
+                </div>
+
+                <div class="col-md-3">
+                    {{ detalle.readonly_field('app.solicitud.curso.fecha_fin'|trans, solicitud.cursoFechaFin ? solicitud.cursoFechaFin|date('Y-m-d') : null) }}
+                </div>
+
+                <div class="col-md-3">
+                    {{ detalle.readonly_field('app.resguardo.pdf.duracion'|trans, solicitud.cursoNumHoras) }}
+                </div>
+
+                <div class="col-md-3">
+                    {{ detalle.readonly_field('app.resguardo.pdf.semana'|trans, solicitud.cursoNumSemanas) }}
+                </div>
+            </div>
+            
+        {% endif %}
+
+    </div>
+
+</div>

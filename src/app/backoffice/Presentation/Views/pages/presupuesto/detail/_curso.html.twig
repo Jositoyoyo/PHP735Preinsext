@@ -1,0 +1,34 @@
+<section class="backoffice-card gestion-readonly mb-4">
+    <div class="gestion-section-heading">
+        <i class="bi bi-journal-bookmark" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.form.readonly.curso.title'|trans }}</h2>
+        </div>
+    </div>
+
+    <div class="gestion">
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.curso.anyo'|trans }}</span>
+            <strong>{{ solicitud.anyoAcademico|default('-') }}</strong>
+        </div>
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.curso.tipo'|trans }}</span>
+            <strong>{{ solicitud.tipoCursoNombre|default('-') }}</strong>
+        </div>
+        {% if solicitud.cursoCodnum %}
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.curso.curso'|trans }}</span>
+            <strong>{{ solicitud.cursoDescripcion|default('-') }}</strong>
+        </div>
+        {% else %}
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.curso.otra_fini'|trans }}</span>
+            <strong>{{ solicitud.otraFechaInicio ? solicitud.otraFechaInicio|date('d/m/Y') : '-' }}</strong>
+        </div>
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.curso.otra_ffin'|trans }}</span>
+            <strong>{{ solicitud.otraFechaFin ? solicitud.otraFechaFin|date('d/m/Y') : '-' }}</strong>
+        </div>
+        {% endif %}
+    </div>
+</section>

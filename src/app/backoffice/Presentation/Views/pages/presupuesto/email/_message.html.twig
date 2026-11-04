@@ -1,0 +1,10 @@
+<p>
+    {{ 'backoffice.presupuestos.email.greeting'|trans({
+        '%name%': presupuesto.destinatarioNombre
+    }, 'messages', locale) }}
+</p>
+<p>
+    {{ 'backoffice.presupuestos.email.body'|trans({
+        '%numero%': presupuesto.numero
+    }, 'messages', locale) }}
+</p>

@@ -1,0 +1,49 @@
+<tr>
+    <td>#{{ tipoCurso.codnum }}</td>
+    <td><strong>{{ tipoCurso.codalf }}</strong></td>
+    <td>{{ tipoCurso.nomes }}</td>
+    <td>{{ tipoCurso.nomen }}</td>
+    <td>{{ tipoCurso.desces }}</td>
+    <td>{{ tipoCurso.descen }}</td>
+    <td>{{ tipoCurso.tipoCodalf }}</td>
+    <td>
+        {% if tipoCurso.isActivo() %}
+            <span class="badge bg-success">{{ 'backoffice.tipos_curso.status.active'|trans }}</span>
+        {% else %}
+            <span class="badge bg-secondary">{{ 'backoffice.tipos_curso.status.inactive'|trans }}</span>
+        {% endif %}
+    </td>
+    {% if isSuperUser() %}
+        <td class="text-end">
+            <div class="d-inline-flex gap-2 flex-wrap justify-content-end">
+                <a href="{{ path('backoffice/tipos_curso/editar', {'codnum': tipoCurso.codnum}) }}" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+                    {{ 'backoffice.tipos_curso.actions.edit'|trans }}
+                </a>
+
+                {% if tipoCurso.isActivo() %}
+                    <form method="post" action="{{ path('backoffice/tipos_curso/desactivar', {'codnum': tipoCurso.codnum}) }}" class="d-inline">
+                        <button type="submit" class="btn btn-outline-warning btn-sm">
+                            <i class="bi bi-pause-circle me-1" aria-hidden="true"></i>
+                            {{ 'backoffice.tipos_curso.actions.deactivate'|trans }}
+                        </button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{{ path('backoffice/tipos_curso/activar', {'codnum': tipoCurso.codnum}) }}" class="d-inline">
+                        <button type="submit" class="btn btn-outline-success btn-sm">
+                            <i class="bi bi-play-circle me-1" aria-hidden="true"></i>
+                            {{ 'backoffice.tipos_curso.actions.activate'|trans }}
+                        </button>
+                    </form>
+                {% endif %}
+
+                <form method="post" action="{{ path('backoffice/tipos_curso/eliminar', {'codnum': tipoCurso.codnum}) }}" class="d-inline">
+                    <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('{{ 'backoffice.tipos_curso.actions.delete_confirm'|trans|e('js') }}');">
+                        <i class="bi bi-trash me-1" aria-hidden="true"></i>
+                        {{ 'backoffice.tipos_curso.actions.delete'|trans }}
+                    </button>
+                </form>
+            </div>
+        </td>
+    {% endif %}
+</tr>

@@ -1,0 +1,458 @@
+# messages.es.yaml
+
+common:
+  hello: "Hola"
+  welcome: "Bienvenido, %name%!"
+  btn_cerrar_session: "Cerrar sesión"
+  datos_no_validos: "Datos no válidos"
+  borrador_no_encontrado: "No se ha encontrado el borrador de la solicitud."
+  tipos_cursos_no_encontrados: "No se han encontrado tipos de curso."
+  tipo_curso_no_encontrado: "No se ha encontrado el tipo de curso."
+  tipo_curso_no_seleccionado: "Debe seleccionar un tipo de curso."
+  usuario_no_encontrado: "No se ha encontrado el usuario."
+  datos_registrados: "Los datos ya han sido registrados."
+  solicitud_no_encontrada: "No se ha encontrado la solicitud."
+  solicitud_no_encontrado: "No se ha encontrado la solicitud."
+  solicitud_not_found: "No se ha encontrado la solicitud."
+  curso_no_seleccionado: "Debe seleccionar un curso."
+  curso_no_encontrado: "No se ha encontrado el curso."
+  curso_not_found: "No se ha encontrado el curso."
+  warning:
+    no_open_periods: "Actualmente no hay periodos abiertos. Puede consultar sus solicitudes pero no puede crear solicitudes nuevas."
+    wizard_closed_no_open_periods: "Actualmente no hay periodos abiertos. Puede consultar sus solicitudes pero no puede crear solicitudes nuevas."
+  session:
+    debe_iniciar_sesion: "Debe iniciar sesión para acceder a esta página."
+  confirm:
+    envio_email: "¿Desea enviar el recordatorio de la referencia?"
+    nueva_preinscripcion: "¿Desea iniciar una nueva preinscripción?"
+
+btn:
+  btn_cerrar_session: "Cerrar sesión"
+
+idioma:
+  label: "Idioma"
+  opciones:
+    es: "Español"
+    en: "Inglés"
+
+app:
+  action:
+    seleccionar: "Seleccionar"
+    seleccionado: "Seleccionado"
+    guardar_continuar: "Guardar y continuar"
+    eliminar: "Eliminar"
+    cambiar: "Cambiar"
+    cambiar_curso: "Cambiar curso"
+    consultar: "Consultar"
+    cerrar: "Cerrar"
+    cancelar: "Cancelar"
+    siguiente: "Siguiente"
+    ver_documento: "Ver documento"
+    aportar_documentacion: "Aportar documentación"
+    registrar_solicitud: "Registrar solicitud"
+    descargar_resguardo: "Descargar resguardo"
+    volver_inicio: "Volver al inicio"
+  error:
+    not_found_title: "Página no encontrada"
+    not_found_page_title: "Página no encontrada (404)"
+    not_found_message: "Lo sentimos, la página que buscas no existe."
+    not_found_moved_message: "La página que buscas no existe o ha sido movida."
+    server_title: "Error interno del servidor"
+    server_page_title: "Error interno del servidor (500)"
+    server_message: "Ha ocurrido un error inesperado."
+    server_retry: "Por favor, inténtelo de nuevo más tarde."
+    generic_title: "Ha ocurrido un error"
+    generic_message: "Se ha producido un error inesperado. Por favor, inténtalo de nuevo más tarde."
+    access_denied_title: "Acceso no autorizado"
+    access_denied_message: "No tienes los permisos necesarios para acceder a esta página."
+  footer:
+    copyright: "© 2025 Universidad Internacional Menéndez Pelayo"
+    version: "Versión %version%"
+  spinner:
+    loading: "Espere por favor..."
+    default_text: "Cargando, espere por favor..."
+  js:
+    confirmar_referencia: "¿Desea enviar el recordatorio de la referencia?"
+    nueva_solicitud: "¿Desea iniciar una nueva preinscripción?"
+    cambiar_tipo_curso: "Deberá indicar de nuevo el curso y datos de alojamiento. ¿Desea continuar?"
+    aceptar_condiciones: "Debe aceptar las condiciones de uso"
+    enviar_solicitud: "¿Desea enviar la solicitud?"
+    borrar_sesion_anterior: "Se borrarán los datos de la anterior sesión. ¿Desea continuar?"
+    confirmar_salida: "¿Estás seguro de que quieres salir?"
+    archivo_formato_no_permitido: "El formato del archivo no es válido. Formatos permitidos: %formatos%"
+    archivo_tamano_no_permitido: "El archivo supera el tamaño máximo permitido (%tamano%)."
+  wizard:
+    aria_label: "Progreso de la solicitud"
+    tipo_curso: "Tipo de curso"
+    curso: "Curso"
+    alojamiento: "Alojamiento"
+    datos_personales: "Datos personales"
+    documentacion: "Documentación"
+    registrar: "Registrar"
+    seleccionar_tipo_curso: "Seleccione el tipo de curso"
+    seleccionar_curso: "Seleccione curso"
+    validar_informacion: "Validar información"
+    descripcion_breve: "Descripción breve"
+  acceso:
+    description: "Acceda introduciendo su documento de identificación"
+    politica_privacidad: "Leer política de privacidad"
+    ayuda_nif: " Cómo introducir el NIF, NIE o Pasaporte"
+    modal:
+      title: "Cómo introducir el NIF, NIE o Pasaporte"
+      intro: "En el formulario de validación, introduzca el documento siguiendo estas pautas:"
+      nif: "NIF:"
+      nie: "NIE:"
+      pasaporte: "Pasaporte:"
+      nif_help: "Debe escribirse completo, con todos los números y la letra final."
+      nie_help: "Con X, Y o Z inicial, números y letra final."
+      pasaporte_help: "Solo números y letras, completo."
+      nif_example: "Ej: 50875296D, 00875286B"
+      nie_example: "Ej: Z1602553X, Y000256Y"
+      pasaporte_example: "Ej: 0009999X, 5098F000"
+    sistema:
+      title: "Información del sistema"
+      optimizado: "Optimizado para Windows con Chrome o Firefox."
+      descargar_guia: "Descargar guía de configuración Chrome"
+      incidencias: "Incidencias técnicas"
+      soporte_html: "En caso de tener alguna <u>incidencia técnica</u> puede enviar un correo electrónico a: <a title=\"cau@uimp.es\" href=\"mailto:cau@uimp.es\">cau@uimp.es</a><br><u>detallando lo más posible el error producido</u> y si puede, adjuntar pantallazos de los mismos."
+  home:
+    solicitudes_realizadas: "Solicitudes realizadas"
+    registros: "%count% registros"
+    registrado_el: "Registrado el"
+    welcome_title: "Cursos de Español para Extranjeros"
+    welcome_description: "Bienvenido a la Universidad Internacional Menéndez Pelayo. Descubra nuestros cursos de español para estudiantes y profesionales en Santander, adaptados a todos los niveles."
+    process:
+      title: "Proceso de inscripción:"
+      step_1: "Por favor, cumplimenta el formulario de inscripción y envíalo."
+      step_2: "Cuando tu solicitud haya sido validada por la Secretaría de Estudiantes, recibirás posteriormente una carta de confirmación de reserva y presupuesto, junto con las indicaciones para realizar el pago."
+      step_3: "Una vez que hayas realizado el pago, te enviaremos la confirmación de matrícula."
+    contact:
+      title: "Contacto"
+      description: "¿Tienes alguna duda que no ha sido resuelta aquí? Por favor, comunícate con nosotros:"
+    pending_draft: "Tiene solicitudes pendientes de completar. Puede continuarla o iniciar una nueva."
+    continuar_solicitud: "Continuar solicitud"
+    nueva_preinscripcion: "Nueva preinscripción"
+    wizard_closed_help: "Ahora mismo no es posible iniciar o continuar solicitudes nuevas."
+  referencia:
+    page_title: "Introduzca su referencia"
+    title: "Validación de identidad"
+    description: "Ya dispone de un registro en la UIMP. Introduzca su referencia para acceder."
+    warning: "Necesita la referencia que se le asignó previamente."
+    submit: "Identificarse"
+    recordar: "Recordar referencia"
+    nueva_pregunta: "¿Desea iniciar una nueva preinscripción?"
+    nueva_preinscripcion: "Nueva preinscripción"
+  logout:
+    page_title: "Sesión cerrada"
+    title: "Sesión finalizada"
+    message_html: "Ha cerrado sesión correctamente.<br>Gracias por utilizar nuestra plataforma."
+    acceso: "Ir a pantalla de acceso"
+  solicitud:
+    tipo_curso:
+      titulo: "Seleccione el tipo de curso"
+      descripcion: "Seleccione el tipo de Curso de Español para continuar con el proceso de inscripción."
+    curso_cefe:
+      titulo: "Cursos de preparación al DELE"
+      descripcion: "Preparación previa a las convocatorias anuales de los exámenes DELE del Instituto Cervantes, que se realizan en Santander en el Campus de Las Llamas (Avda. de los Castros, 42)."
+    curso_cuce:
+      titulo: "Lengua y Cultura Española"
+      descripcion: "Seleccione un curso o elija la opción para iniciarlo en fechas posteriores o distintas a las predeterminadas, y así continuar con la preinscripción."
+      sin_cursos_disponibles: "No hay cursos disponibles para preinscribirse."
+    secciones:
+      datos_personales: "DATOS PERSONALES"
+      direccion: "DIRECCIÓN"
+      datos_contacto: "DATOS DE CONTACTO"
+      nivel_espanol_info: "NIVEL DE ESPAÑOL E INFORMACIÓN ADICIONAL"
+      alojamiento: "ALOJAMIENTO"
+      alojamiento_familias: "Alojamiento en familias"
+      documentacion: "DOCUMENTACIÓN"
+      detalles_pago: "DETALLES DEL PAGO"
+      proteccion_datos: "INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS"
+      cesion_imagen: "Cesión de derechos de imagen"
+    datos_personales:
+      titulo: "Datos personales"
+      descripcion: "Es importante que los datos proporcionados sean precisos y estén correctamente escritos, ya que serán utilizados para crear tu perfil de estudiante y para cualquier comunicación oficial relacionada con el curso."
+      menor_edad: "Atención. Es menor de edad, deberá aportar una autorización de los padres."
+      prefijo: "Prefijo"
+      prefijo_movil: "Prefijo móvil"
+    curso:
+      junio: "Cursos de Junio"
+      julio: "Cursos de Julio"
+      agosto: "Cursos de Agosto"
+      septiembre: "Cursos de Septiembre"
+      otras_fechas: "Otras fechas"
+      otras_fechas_seleccionadas: "Otras fechas seleccionadas"
+      otras_fechas_info: "OTRAS FECHAS: Debido a razones estrictamente académicas, los Cursos Generales de Lengua y Cultura Españolas, comenzarán cada mes en las fechas preestablecidas. Aquellos alumnos interesados en comenzar el curso en fechas posteriores o distintas a las predeterminadas en cada caso deberán indicar las fechas de inicio y fin que solicitan, quedando la matrícula supeditada a confirmación de la Secretaría de Alumnos."
+      otras_fechas_check: "Marque si desea seleccionar una fecha de inicio distinta a la que aparece a predeterminada para cada mes (Junio, Julio, Agosto y Septiembre), e indique a continuación las fechas de inicio y fin que solicita:"
+      fecha_inicio: "Fecha inicio"
+      fecha_fin: "Fecha fin"
+    alojamiento:
+      titulo: "Datos de alojamiento"
+      descripcion: "La Universidad dispone de Residencias Universitarias propias y puede facilitar y gestionar el alojamiento de sus estudiantes, en función de las plazas disponibles en cada momento. (Plazas limitadas). Alojamiento en familias: La Universidad no gestiona directamente el alojamiento en familias y actúa como mero intermediario para aquellos alumnos que deseen solicitar esta modalidad de alojamiento."
+      condiciones_precios: "Condiciones y precios alojamiento en la Residencia Las Llamas."
+      solicitado: "Se ha solicitado alojamiento."
+      no_solicitado: "No se ha solicitado alojamiento."
+      familia_si: "Sí, deseo información sobre alojamiento en familias."
+      familia_no: "No deseo información sobre alojamiento en familias."
+    documentacion:
+      titulo: "Documentación"
+      descripcion: "Para continuar con el proceso de registro de la solicitud, aporte los documentos requeridos y complete los detalles del pago."
+      documento_identidad: "Documento de identidad"
+      autorizacion_padres: "(*) Autorización firmado por los padres"
+      autorizacion_info: "(*) Si un estudiante de 16 o 17 años desea matricularse en el curso, deberá enviar un formulario de autorización cumplimentado y firmado por sus padres o tutores legales."
+      dni_no_aportado: "No se ha aportado ningún Documento de identidad"
+      autorizacion_no_aportada: "No se ha aportado ninguna documentación de Autorización firmado por los padres"
+      pago_intro: "Indique a continuación la modalidad en la que desearía realizar el pago de la solicitud de preinscripción, una vez que reciba la confirmación de reserva de plaza y presupuesto:"
+    registrar:
+      titulo: "Registro de la solicitud"
+      descripcion: "Una vez que la UIMP haya recibido los datos de esta solicitud, procederá a procesarla a la menor brevedad posible."
+      condiciones: "He leído y acepto las condiciones generales de matrícula y la normativa de cancelación del curso."
+      leer_condiciones: "Leer condiciones de matrícula y normativa de cancelación"
+    detalles:
+      titulo: "Solicitud registrada"
+      descripcion: "Una vez que la UIMP haya recibido los datos de esta solicitud, procederá a procesarla a la menor brevedad posible."
+      registrado_el: "Registrado el"
+      estado: "Estado:"
+    proteccion_datos:
+      responsable: "RESPONSABLE DEL TRATAMIENTO"
+      responsable_texto: "Universidad Internacional Menéndez Pelayo. Secretaría de Alumnos"
+      finalidad: "FINALIDAD"
+      finalidad_texto: "Gestionar su solicitud y la relación académica. Durante las clases o actividades se podrán tomar imágenes o vídeos que podrán publicarse en medios y redes sociales."
+      legitimacion: "LEGITIMACIÓN"
+      legitimacion_texto: "Cumplimiento de misión de interés público o ejercicio de poderes públicos conferidos a la UIMP"
+      destinatarios: "DESTINATARIOS"
+      destinatarios_texto: "Entidades colaboradoras, Instituto Cervantes"
+      derechos: "DERECHOS"
+      derechos_texto_html: "Acceso, rectificación, oposición y supresión de los datos, así como otros derechos. <a href=\"mailto:derechos@uimp.es\">derechos@uimp.es</a>"
+      informacion_adicional: "INFORMACIÓN ADICIONAL"
+      condiciones: "He leído y acepto las condiciones generales de matrícula y la normativa de cancelación del curso."
+      leer_condiciones: "Leer condiciones de matrícula y normativa de cancelación"
+      consentimiento_imagen: "Consiento que se utilicen mi imagen en internet con el fin de dar a conocer la entidad y difundir su actividad."
+      consentimiento_imagen_si: "Sí, consiento que se utilicen mi imagen en internet con el fin de dar a conocer la entidad y difundir su actividad."
+      consentimiento_imagen_no: "No, consiento que se utilicen mi imagen en internet con el fin de dar a conocer la entidad y difundir su actividad."
+  form:
+    placeholder:
+      seleccione: "-- seleccione --"
+    acceso:
+      privacidad: "He leído y acepto la política de privacidad"
+    solicitud:
+      tipo_documento: "Tipo Documento"
+      numero_documento: "Número Documento"
+      nombre: "Nombre"
+      apellidos: "Apellidos"
+      sexo: "Sexo"
+      fecha_nacimiento: "Fecha Nacimiento"
+      nacionalidad: "Nacionalidad"
+      ocupacion: "Ocupación"
+      pais_domicilio: "Pais de domicilio"
+      provincia: "Provincia"
+      domicilio: "Domicilio"
+      codigo_postal: "Codigo postal"
+      prefijo_telefono: "Prefijo teléfono"
+      telefono: "Teléfono"
+      prefijo_movil: "Prefijo Movil"
+      telefono_movil: "Teléfono movil"
+      email: "Email"
+      confirme_email: "Confirme email"
+      nivel_espanol: "Nivel de español"
+      justi_estudio: "¿Por qué desea estudiar español?"
+      tiempo_estudio: "¿Cuanto tiempo lleva estudiando español?"
+      como_conoce: "¿Cómo ha conocido nuestros cursos?"
+      residencias: "RESIDENCIAS UIMP - CAMPUS DE LAS LLAMAS"
+      tipo_habitacion: "Tipo de habitación"
+      fecha_inicio: "Fecha inicio"
+      fecha_fin: "Fecha fin"
+      alojamiento_familias: "Deseo información sobre alojamiento en familias"
+      no_alojamiento: "NO DESEO ALOJAMIENTO"
+      modalidad_pago: "Modalidad de pago"
+      acepto_condiciones: "He leído y acepto las condiciones generales de matrícula y la normativa de cancelación del curso."
+      consiento_imagen: "Consiento que se utlicen mi imágen en internet con el fin de dar a conocer la entiddad y difundir su actividad"
+      curso_lengua_cultura: "Cursos de Lengua y Cultura Española"
+      curso_fines_especificos: "Cursos de español con fines específicos"
+      curso_dele: "Cursos de Preparación al DELE"
+  email:
+    saludo: "Estimado/a participante:"
+    ayuda: "Si necesita ayuda para acceder a su cuenta, no dude en contactarnos."
+    despedida_html: "Atentamente,<br>Universidad Internacional Menéndez Pelayo"
+    referencia:
+      title: "Recordatorio de su referencia de registro"
+      recordatorio_html: "Le recordamos que su referencia de registro es: <strong>%referencia%</strong>"
+    registro:
+      title: "Se ha registrado su solicitud con éxito"
+      intro: "Una vez que la UIMP haya recibido los datos de esta solicitud, procederá a procesarlo a la menor brevedad posible."
+      referencia_html: "Le recordamos que su referencia de registro es: <strong>%referencia%</strong>"
+  resguardo:
+    info:
+      title: "Preinscripción guardada"
+      mensaje_html: "Su preinscripción se ha guardado correctamente.<br>Se ha enviado un correo a <span class=\"fw-semibold text-dark\">%email%</span> con toda la información."
+    pdf:
+      datos_personales: "Datos personales"
+      domicilio: "Domicilio"
+      curso: "Curso"
+      documentacion: "Documentación"
+      nombre: "Nombre:"
+      documento: "Documento:"
+      sexo: "Sexo:"
+      fecha_nacimiento: "Fecha de nacimiento:"
+      nacionalidad: "Nacionalidad:"
+      ocupacion: "Ocupacion:"
+      email: "Email:"
+      telefono: "Teléfono:"
+      movil: "Móvil:"
+      direccion: "Dirección:"
+      cp: "C.P.:"
+      provincia: "Provincia:"
+      pais: "Pais:"
+      informacion_academica: "Informacion academica"
+      nivel_espanol: "Nivel de espanol:"
+      justi_estudio: "Motivo del estudio:"
+      tiempo_estudio: "Tiempo de estudio:"
+      como_conoce: "Como ha conocido nuestros cursos:"
+      tipo: "Tipo:"
+      descripcion: "Descripcion:"
+      codigo: "Codigo:"
+      centro: "Centro:"
+      anyo_academico: "Curso academico:"
+      semana: "Semana:"
+      fechas: "Fechas:"
+      duracion: "Duración:"
+      duracion_valor: "%horas% horas / %semanas% semanas"
+      metodo_pago: "Metodo de pago:"
+      metodos_pago:
+        A: "Transferencia bancaria"
+        B: "Tarjeta de credito"
+      documento_identidad: "Documento de identidad:"
+      documento_autorizacion: "Documento de autorización:"
+      aportado: "Aportado"
+      acepto_condiciones: "Acepta condiciones:"
+      consiento_imagen: "Consiente uso de imagen:"
+      si: "Si"
+      no: "No"
+      alojamiento: "Alojamiento"
+      alojamiento_tipo: "Tipo de alojamiento:"
+      alojamiento_fechas: "Fechas de alojamiento:"
+      alojamiento_familia: "Alojamiento en familia:"
+      solicitado: "Solicitado"
+      no_alojamiento: "No se ha solicitado alojamiento"
+  validation:
+    alojamiento_opcion: "Debes seleccionar una opción de alojamiento"
+    alojamiento_tipo: "Debe seleccionar tipo de alojamiento"
+    alojamiento_fecha_inicio: "Debe indicar fecha de inicio"
+    alojamiento_fecha_fin: "Debe indicar fecha de fin"
+    alojamiento_fecha_inicio_pasada: "La fecha de inicio no puede ser menor a la fecha actual"
+    alojamiento_fecha_fin_pasada: "La fecha de fin no puede ser menor a la fecha actual"
+    alojamiento_fechas_orden: "La fecha de inicio no puede ser mayor a la fecha de fin"
+    solicitud_no_encontrada: "Solicitud no encontrada"
+    documentos_guardar_error: "Error al guardar documentos"
+    archivo_no_valido: "Archivo no válido para el campo: %campo%"
+    archivo_configuracion_no_encontrada: "No se ha encontrado la configuracion del documento"
+    archivo_formato_no_permitido: "El formato del archivo no esta permitido"
+    archivo_tamano_no_permitido: "El archivo supera el tamano maximo permitido"
+    tipo_curso_no_seleccionado: "Debes seleccionar un tipo de curso"
+
+acceso:
+  page_title: "Cursos de español para extranjeros"
+  title: "Acceso al aplicativo UIMP"
+  btn: "Acceder"
+  description: "Acceda introduciendo su documento de identificación"
+  politica_privacidad: "Leer política de privacidad"
+  ayuda_nif: "Cómo introducir el NIF, NIE o Pasaporte"
+  acepto_politica: "He leído y acepto la política de privacidad"
+  acepto_politica_obligatoria: "Debe aceptar la política de privacidad."
+  tipo_documento:
+    label: "Selecciona un tipo de documento"
+    placeholder: "Selecciona un tipo de documento"
+  num_documento:
+    label: "Número de documento"
+    help: "Introduce tu documento de identidad"
+    invalid: "El número de documento no es válido."
+  logueado:
+    titulo: "Tu sesión está activa"
+    descripcion_1: "No es necesario que te identifiques de nuevo."
+    descripcion_2: "Puedes continuar directamente desde la página de inicio."
+    ir_inicio: "Ir al inicio"
+  modal:
+    title: "Cómo introducir el NIF, NIE o Pasaporte"
+    intro: "En el formulario de validación, introduzca el documento siguiendo estas pautas:"
+    nif: "NIF:"
+    nie: "NIE:"
+    pasaporte: "Pasaporte:"
+    nif_help: "Debe escribirse completo, con todos los números y la letra final."
+    nie_help: "Con X, Y o Z inicial, números y letra final."
+    pasaporte_help: "Solo números y letras, completo."
+    nif_example: "Ej: 50875296D, 00875286B"
+    nie_example: "Ej: Z1602553X, Y000256Y"
+    pasaporte_example: "Ej: 0009999X, 5098F000"
+  sistema:
+    title: "Información del sistema"
+    optimizado: "Optimizado para Windows con Chrome o Firefox."
+    descargar_guia: "Descargar guía de configuración Chrome"
+    incidencias: "Incidencias técnicas"
+    soporte_html: "En caso de tener alguna <u>incidencia técnica</u> puede enviar un correo electrónico a: <a title=\"cau@uimp.es\" href=\"mailto:cau@uimp.es\">cau@uimp.es</a><br><u>detallando lo más posible el error producido</u> y si puede, adjuntar pantallazos de los mismos."
+
+alojamiento:
+  residencia: "Residencias UIMP - Campus de Las Llamas"
+  no: "No deseo alojamiento"
+
+tipodoc:
+  pasaporte: "PASAPORTE"
+  nif: "DOCUMENTO DE IDENTIDAD"
+  nie: "NIE"
+
+home:
+  title: "Inicio"
+
+login:
+  submit: "Preinscripción"
+  password: "Alojamiento"
+
+detalles: "Detalles"
+item_no_encontrado: "No se ha encontrado el elemento solicitado."
+solicitud_no_encontrada: "No se ha encontrado la solicitud."
+curso_no_seleccionado: "Debe seleccionar un curso."
+archivos:
+  no_encontrado: "Archivo no encontrado."
+  no_valido: "El archivo no es valido o esta corrupto."
+
+referencia:
+  label: "Referencia"
+  help: "Introduzca la referencia de registro."
+  asunto: "Recordatorio de su referencia de registro"
+  enviada: "Se ha enviado el recordatorio de la referencia."
+  no_enviada: "No se ha podido enviar el recordatorio de la referencia."
+  ya_enviada: "El recordatorio de la referencia ya ha sido enviado."
+referencia_no_coincide: "La referencia no coincide."
+
+registro_solicitud:
+  asunto: "Se ha registrado su solicitud con éxito"
+
+documentos:
+  metodo_pago_obligatorio: "Debe seleccionar una modalidad de pago."
+  acepto_condiciones_obligatorio: "Debe aceptar las condiciones generales de matrícula y la normativa de cancelación del curso."
+
+datnacto:
+  invalid: "La fecha no es válida."
+  invalid_future: "La fecha de nacimiento no puede ser posterior a la fecha actual."
+
+pai_dom:
+  required: "Debe seleccionar el país de domicilio."
+
+prvdom:
+  required: "Debe indicar la provincia."
+
+email_confirmacion:
+  invalid: "El email de confirmación no coincide."
+
+form:
+  curso_codnum: "Debe seleccionar un curso."
+  otra_fecha: "Debe indicar si solicita otras fechas."
+  otra_fini_future: "La fecha de inicio no puede ser menor a la fecha actual."
+  otra_ffin: "Debe indicar la fecha de fin."
+
+pre_telefono:
+  invalid: "El prefijo del teléfono debe ser numérico y tener entre 3 y 4 dígitos."
+
+pre_movil:
+  invalid: "El prefijo del móvil debe ser numérico y tener entre 3 y 4 dígitos."
+
+

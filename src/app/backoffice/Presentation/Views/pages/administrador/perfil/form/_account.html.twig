@@ -1,0 +1,17 @@
+<aside class="backoffice-card h-100">
+    <h2 class="h5 mb-3">{{ 'backoffice.profile.account.title'|trans }}</h2>
+
+    <dl class="row mb-0">
+        <dt class="col-sm-4 text-muted">{{ 'form.email'|trans }}</dt>
+        <dd class="col-sm-8 mb-3">{{ email }}</dd>
+
+        <dt class="col-sm-4 text-muted">{{ 'backoffice.profile.account.role'|trans }}</dt>
+        <dd class="col-sm-8 mb-0">
+            {% if isSuperUser %}
+                {{ 'backoffice.profile.account.role_admin'|trans }}
+            {% else %}
+                {{ 'backoffice.profile.account.role_user'|trans }}
+            {% endif %}
+        </dd>
+    </dl>
+</aside>

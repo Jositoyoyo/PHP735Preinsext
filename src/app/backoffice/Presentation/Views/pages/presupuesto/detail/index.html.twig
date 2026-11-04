@@ -1,0 +1,25 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+    <div class="container">
+        {% if presupuesto.estado == 'BORRADOR' %}
+            {% include '@backoffice/pages/presupuesto/detail/draft/index.html.twig' with {
+                'presupuesto': presupuesto,
+                'tasasSeleccionables': tasasSeleccionables,
+                'tasaPorId': tasaPorId,
+                'idempotencyKey': idempotencyKey,
+                'solicitud': solicitud
+            } only %}
+        {% else %}
+            {% include '@backoffice/pages/presupuesto/detail/issued/index.html.twig' with {
+                'presupuesto': presupuesto,
+                'idempotencyKey': idempotencyKey,
+                'solicitud': solicitud
+            } only %}
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ asset('js/pages/presupuestos/detail/draftLines.js') }}"></script>
+{% endblock %}

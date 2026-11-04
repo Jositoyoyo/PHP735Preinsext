@@ -1,0 +1,13 @@
+{% if errors %}
+
+<div class="alert alert-danger alert-dismissible fade show my-3" role="alert">
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <h6>{{ 'common.datos_no_validos'|trans }}</h6>
+    <ul class="icon-list" style="margin: 0;">
+        {% for error in errors %}
+        <li>{{ error|trans }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endif %}

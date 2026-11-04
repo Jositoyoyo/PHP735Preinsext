@@ -1,0 +1,28 @@
+<div class="d-flex justify-content-between align-items-start mb-1">
+
+    <div class="mt-2">
+        <span class="backoffice-kicker mb-0">
+            {{ 'backoffice.presupuestos.overview.title'|trans }}
+        </span>
+    </div>
+
+    <a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center"
+        href="{{ path('backoffice/solicitudes/gestionar', {'codnum': solicitudId}) }}">
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+        {{ 'backoffice.presupuestos.actions.request'|trans }}
+    </a>
+
+</div>
+
+<section class="backoffice-panel panel-welcome h-100">
+
+    <p>{{ 'backoffice.presupuestos.overview.empty'|trans }}</p>
+    <form method="post" action="{{ path('backoffice/presupuestos/crear', {'solicitudId': solicitudId}) }}">
+        {{ csrf_token('authenticate') }}
+        <button class="btn btn-primary btn-sm" type="submit">
+            <i class="bi bi-save me-1" aria-hidden="true"></i>
+            {{ 'backoffice.presupuestos.actions.create'|trans }}
+        </button>
+    </form>
+
+</section>

@@ -1,0 +1,27 @@
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>{{ 'backoffice.tasas.table.course'|trans }}</th>
+                <th>{{ 'backoffice.tasas.table.year'|trans }}</th>
+                <th>{{ 'backoffice.tasas.table.description'|trans }}</th>
+                <th>{{ 'backoffice.tasas.table.description_english'|trans }}</th>
+                <th class="text-end">{{ 'backoffice.tasas.table.amount'|trans }}</th>
+                <th>{{ 'backoffice.tasas.table.origin'|trans }}</th>
+                <th>{{ 'backoffice.tasas.table.actions'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tasa in tasas %}
+                {% include '@backoffice/pages/tasa/list/_row.html.twig' with {'tasa': tasa} %}
+            {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-4">
+                        {{ 'backoffice.tasas.empty'|trans }}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,16 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-lg-8">
+            {% include '@backoffice/pages/panel/_welcome.html.twig' %}
+        </div>
+
+        <div class="col-12 col-lg-4">
+            {% include '@backoffice/pages/panel/_form.html.twig' with {'form': periodForm} %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% for section in presupuesto.secciones %}
+
+<section class="budget-section section-{{ section.codigo|lower }}">
+    <h2>{{ section.tituloKey|trans({}, 'messages', presupuesto.idioma) }}</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>{{ 'backoffice.presupuestos.pdf.columns.concept'|trans({}, 'messages', presupuesto.idioma) }}</th>
+                {% if section.perfilColumnas != 'importe' %}
+                <th class="dates">{{'backoffice.presupuestos.pdf.columns.dates'|trans({}, 'messages', presupuesto.idioma) }}</th>
+                {% endif %}
+                {% if section.perfilColumnas == 'matricula' %}
+                <th class="hours">{{ 'backoffice.presupuestos.pdf.columns.hours'|trans({}, 'messages', presupuesto.idioma) }}</th>
+                <th class="weeks">{{ 'backoffice.presupuestos.pdf.columns.weeks'|trans({}, 'messages',presupuesto.idioma) }}</th>
+                {% endif %}
+                <th class="amount">
+                    {{ 'backoffice.presupuestos.pdf.columns.amount'|trans({}, 'messages', presupuesto.idioma) }}
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for linea in section.lineas %}
+            <tr>
+                <td>{{ linea.descripcion }}</td>
+                {% if section.perfilColumnas != 'importe' %}
+                <td class="dates">
+                    {% if loop.first and section.fechaInicio and section.fechaFin %}
+                    {{section.fechaInicio|date('d/m/Y') }} - {{ section.fechaFin|date('d/m/Y') }}
+                    {% endif %}
+                </td>
+                {% endif %}
+                {% if section.perfilColumnas == 'matricula' %}
+                <td class="hours">{{ loop.first ? section.numeroHoras : '' }}</td>
+                <td class="weeks">{{ loop.first ? section.numeroSemanas : '' }}</td>
+                {% endif %}
+                <td class="amount">
+                    {{ linea.importe|number_format(2, presupuesto.idioma == 'es' ? ',' : '.', presupuesto.idioma == 'es' ? '.' : ',') }} €
+                </td>
+            </tr>
+            {% endfor %}
+            <tr class="subtotal">
+                <th colspan="{{ section.perfilColumnas == 'matricula' ? 4 : (section.perfilColumnas == 'importe' ? 1 : 2) }}">
+                    {{ 'backoffice.presupuestos.pdf.section_total'|trans({'%section%': section.tituloKey|trans({}, 'messages', presupuesto.idioma)}, 'messages', presupuesto.idioma) }}
+                </th>
+                <th class="amount">
+                    {{ section.subtotal|number_format(2, presupuesto.idioma == 'es' ? ',' : '.', presupuesto.idioma == 'es' ? '.' : ',') }} €
+                </th>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+{% endfor %}

@@ -1,0 +1,13 @@
+<div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+    <div>
+        <p class="backoffice-kicker">{{ 'app.nav.admin_periodos'|trans }}</p>
+        <h1 class="mb-1">{{ 'page.admin_periodos'|trans }}</h1>
+        <p class="text-muted mb-0">{{ 'backoffice.periodos.subtitle'|trans }}</p>
+    </div>
+    <div class="d-flex align-items-start gap-2">
+        <a href="{{ path('backoffice/periodos/crear') }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+            {{ 'backoffice.periodos.actions.create'|trans }}
+        </a>
+    </div>
+</div>

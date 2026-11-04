@@ -1,0 +1,33 @@
+{% if presupuesto.estado != 'ANULADO' %}
+
+<section class="backoffice-card">
+
+    <div class="gestion-section-heading">
+        <i class="bi bi-pencil-square" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'backoffice.presupuestos.actions.send'|trans }}</h2>
+            <p class="mb-0">{{ 'backoffice.presupuestos.actions.send_description'|trans }}</p>
+        </div>
+    </div>
+
+    <form id="presupuesto-send-form" class="mt-3" method="post"
+        action="{{ path('backoffice/presupuestos/enviar', {'id': presupuesto.id}) }}"
+        onsubmit="return confirm('{{ 'backoffice.presupuestos.confirm.send'|trans|e('js') }}')">
+        {{ csrf_token('authenticate') }}
+        <input type="hidden" name="idempotencyKey" value="{{ idempotencyKey }}">
+        <label>{{ 'backoffice.presupuestos.fields.note'|trans }}</label>
+        <textarea class="form-control" id="note" name="nota" maxlength="1000" style="height: 196px;"></textarea>
+    </form>
+
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-3" role="group">
+
+        <button class="btn btn-primary w-100" type="submit" form="presupuesto-send-form">
+            <i class="bi bi-send me-1" aria-hidden="true"></i>
+            {{ 'backoffice.presupuestos.actions.send'|trans }}
+        </button>
+
+    </div>
+
+</section>
+
+{% endif %}

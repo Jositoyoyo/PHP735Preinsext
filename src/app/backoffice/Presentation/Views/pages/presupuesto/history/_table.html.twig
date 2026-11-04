@@ -1,0 +1,49 @@
+<section class="backoffice-card solicitudes-table-card p-5">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>{{ 'backoffice.presupuestos.fields.number'|trans }}</th>
+                <th>{{ 'backoffice.presupuestos.fields.version'|trans }}</th>
+                <th>{{ 'backoffice.presupuestos.fields.status'|trans }}</th>
+                <th>{{ 'backoffice.presupuestos.fields.total'|trans }}</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in presupuestos %}
+                {% set statusClass = {
+                    'BORRADOR': 'bg-warning text-dark',
+                    'EMITIDO': 'bg-success',
+                    'ENVIADO': 'bg-primary',
+                    'ERROR_ENVIO': 'bg-danger',
+                    'ANULADO': 'bg-danger'
+                }[item.estado]|default('bg-secondary') %}
+                <tr>
+                    <td>{{ item.numero|default('-') }}</td>
+                    <td>{{ item.version }}</td>
+                    <td>
+                        <span class="badge {{ statusClass }}">
+                            {{ ('backoffice.presupuestos.status.' ~ item.estado|lower)|trans }}
+                        </span>
+                    </td>
+                    <td>{{ item.total }} {{ item.moneda }}</td>
+                    <td>
+                        <a href="{{ path('backoffice/presupuestos/ver', {'id': item.id}) }}" class="btn btn-outline-secondary btn-sm">
+                            {% if item.estado == 'BORRADOR' %}
+                                <i class="bi bi-pencil me-1" aria-hidden="true"></i>
+                                {{ 'backoffice.presupuestos.actions.edit'|trans }}
+                            {% else %}
+                                <i class="bi bi-eye me-1" aria-hidden="true"></i>
+                                {{ 'backoffice.presupuestos.actions.view'|trans }}
+                            {% endif %}
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">{{ 'backoffice.presupuestos.history.empty'|trans }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>

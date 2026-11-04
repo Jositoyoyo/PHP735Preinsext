@@ -1,0 +1,25 @@
+{# alert_message.html.twig #}
+
+{% set id = id|default('alertMessage') %}
+{% set type = type|default('secondary') %}
+{% set message = message|default('') %}
+{% set visible = visible|default(false) %}
+{% set show_button = show_button|default(false) %}
+
+<div
+    id="{{ id }}"
+    class="alert alert-{{ type }} mt-2 py-2 small"
+    style="display: {{ visible ? 'block' : 'none' }}"
+    role="alert"
+>
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+    <span>{{ message }}</span>
+
+    {% if show_button %}
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"></button>
+    {% endif %}
+</div>

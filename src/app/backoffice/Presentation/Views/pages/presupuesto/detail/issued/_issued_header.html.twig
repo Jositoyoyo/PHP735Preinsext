@@ -1,0 +1,48 @@
+<section class="mb-2">
+
+    <div class="d-flex justify-content-between align-items-start">
+
+        <div class="mt-2">
+            <span class="backoffice-kicker mb-0">{{ 'backoffice.presupuestos.kicker'|trans }}</span>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+
+            {% if presupuesto.estado != 'ANULADO' %}
+            <a class="btn btn-outline-primary btn-sm d-inline-flex align-items-center"
+                target="_blank"
+                href="{{ path('backoffice/presupuestos/pdf', {'id': presupuesto.id}) }}">
+                <i class="bi bi-download me-1" aria-hidden="true"></i>
+                {{ 'backoffice.presupuestos.actions.download'|trans }}
+            </a>
+            {% endif %}
+
+            {% if presupuesto.estado == 'EMITIDO' %}
+            <form class="m-0" method="post" action="{{ path('backoffice/presupuestos/desbloquear', {'id': presupuesto.id}) }}"
+                onsubmit="return confirm('{{ 'backoffice.presupuestos.confirm.unlock'|trans|e('js') }}')">
+                {{ csrf_token('authenticate') }}
+                <input type="hidden" name="rowVersion" value="{{ presupuesto.rowVersion }}">
+                <button class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center">
+                    <i class="bi bi-pencil me-1" aria-hidden="true"></i>
+                    {{ 'backoffice.presupuestos.actions.unlock'|trans }}
+                </button>
+            </form>
+            {% endif %}
+
+            <a class="btn btn-outline-primary btn-sm d-inline-flex align-items-center"
+                href="{{ path('backoffice/presupuestos/historial', {'solicitudId': presupuesto.solicitudId}) }}">
+                <i class="bi bi-clock-history me-1" aria-hidden="true"></i>
+                {{ 'backoffice.presupuestos.actions.history'|trans }}
+            </a>
+
+            <a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center"
+                href="{{ path('backoffice/solicitudes/gestionar', {'codnum': presupuesto.solicitudId}) }}">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                {{ 'backoffice.presupuestos.actions.request'|trans }}
+            </a>
+
+        </div>
+
+    </div>
+    
+</section>

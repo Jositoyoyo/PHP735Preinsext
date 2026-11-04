@@ -1,0 +1,33 @@
+<section class="backoffice-card gestion-summary mb-4">
+    <div class="row g-3">
+        <div class="col-12 col-md-3">
+            <div class="gestion-field mb-2">
+                <span>{{ 'app.solicitudes.form.summary.codnum'|trans }}</span>
+                <strong>{{ presupuesto.numero|default('backoffice.presupuestos.draft'|trans) }} · V{{ presupuesto.version }}</strong>
+            </div>
+        </div>
+    
+        <div class="col-12 col-md-3">
+            <div class="gestion-field mb-2">
+                <span>{{ 'app.solicitudes.form.summary.fecha_alta'|trans }}</span>
+                <strong>{{ presupuesto.fechaCreacion ? presupuesto.fechaCreacion|date('d/m/Y') : '-' }}</strong>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="gestion-field mb-2">
+                <span>{{ 'app.solicitudes.form.summary.fecha_modificacion'|trans }}</span>
+                <strong>{{ presupuesto.fechaActualizacion ? presupuesto.fechaActualizacion|date('d/m/Y') : '-' }}</strong>
+            </div>
+        </div>
+        <div class="col-12 col-md-3">
+            <div class="gestion-field mb-2">
+                <span>{{ 'app.solicitudes.form.summary.estado_actual'|trans }}</span>
+                <strong>
+                    <span class="badge bg-light text-dark border">
+                        {{ ('backoffice.presupuestos.status.' ~ presupuesto.estado|lower)|trans }}
+                    </span>
+                </strong>
+            </div>
+        </div>
+    </div>
+</section>

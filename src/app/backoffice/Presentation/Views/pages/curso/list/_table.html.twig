@@ -1,0 +1,58 @@
+<section class="backoffice-card p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>{{ 'backoffice.cursos.table.codnum'|trans }}</th>
+                    <th>{{ 'backoffice.cursos.table.codalf'|trans }}</th>
+                    <th>{{ 'backoffice.cursos.table.resumen'|trans }}</th>
+                    <th>{{ 'backoffice.cursos.table.tipo'|trans }}</th>
+                    <th>{{ 'backoffice.cursos.table.num_semanas'|trans }}</th>
+                    <th>{{ 'backoffice.cursos.table.mes'|trans }}</th>
+                    <th>{{ 'backoffice.cursos.table.fechas'|trans }}</th>
+                    <th>{{ 'backoffice.cursos.table.activo'|trans }}</th>
+                    {% if isSuperUser() %}
+                        <th class="text-end">{{ 'app.solicitudes.table.acciones'|trans }}</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for curso in cursos %}
+                    <tr>
+                        <td>#{{ curso.codnum }}</td>
+                        <td><strong>{{ curso.codalf }}</strong></td>
+                        <td>{{ curso.nomes }}</td>
+                        <td>{{ curso.tipoCodalf }}</td>
+                        <td>{{ curso.numSemanas }}</td>
+                        <td>{{ curso.mes }}</td>
+                        <td>
+                            {% if curso.fechaInicio or curso.fechaFin %}
+                                {{ curso.fechaInicio }} - {{ curso.fechaFin }}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if curso.isActivo() %}
+                                <span class="badge bg-success">{{ 'backoffice.cursos.status.active'|trans }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ 'backoffice.cursos.status.inactive'|trans }}</span>
+                            {% endif %}
+                        </td>
+                        {% if isSuperUser() %}
+                            <td class="text-end">
+                                {% include '@backoffice/pages/curso/list/_actions.html.twig' with {'curso': curso} %}
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="{{ isSuperUser() ? 10 : 9 }}" class="text-center text-muted py-5">
+                            {{ 'backoffice.cursos.empty'|trans }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

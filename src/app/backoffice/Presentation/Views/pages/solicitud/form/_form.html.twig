@@ -1,0 +1,36 @@
+<section class="backoffice-card gestion-editable">
+    <div class="gestion-section-heading">
+        <i class="bi bi-pencil-square" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.form.editable.title'|trans }}</h2>
+        </div>
+    </div>
+
+    {{ form_start(form, {'action': path('backoffice/solicitudes/preferencias/actualizar', {'codnum': solicitud.codnum}), 'method': 'POST'}) }}
+        {{ csrf_token('authenticate') }}
+
+        <div class="mb-3">
+            {{ form_label(form.id_estado, null, {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.id_estado) }}
+            {{ form_errors(form.id_estado) }}
+            <div class="form-text">{{ 'app.solicitudes.form.editable.estado_help'|trans }}</div>
+        </div>
+
+        <div class="mb-3">
+            {{ form_label(form.observaciones, null, {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.observaciones) }}
+            {{ form_errors(form.observaciones) }}
+        </div>
+
+        <div class="mb-4">
+            {{ form_label(form.motivos_denegacion, null, {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.motivos_denegacion) }}
+            {{ form_errors(form.motivos_denegacion) }}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-save me-1" aria-hidden="true"></i>
+            {{ 'app.solicitudes.form.editable.save'|trans }}
+        </button>
+    {{ form_end(form, {'render_rest': false}) }}
+</section>

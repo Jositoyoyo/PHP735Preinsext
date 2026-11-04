@@ -1,0 +1,42 @@
+<tr>
+    <td>{{ tasa.id }}</td>
+    <td>{{ tasa.cursoCodigo }}</td>
+    <td>{{ tasa.anyoAcademico }}</td>
+    <td>{{ tasa.descripcion }}</td>
+    <td>{{ tasa.descripcionIngles|default('-') }}</td>
+    <td class="text-end">{{ tasa.importe }} €</td>
+    <td>
+        <span class="badge {% if tasa.origen == 'UXXI' %}bg-info text-dark{% else %}bg-secondary{% endif %}">
+            {{ tasa.origen }}
+        </span>
+    </td>
+    <td class="text-nowrap">
+        <a
+            class="btn btn-sm btn-outline-secondary"
+            href="{{ path('backoffice/tasas/ver', {'id': tasa.id}) }}"
+        >
+            {{ 'backoffice.tasas.actions.view'|trans }}
+        </a>
+        {% if isSuperUser() %}
+            <a
+                class="btn btn-sm btn-outline-secondary"
+                href="{{ path('backoffice/tasas/editar', {'id': tasa.id}) }}"
+            >
+                {{ 'backoffice.tasas.actions.edit'|trans }}
+            </a>
+            <form
+                class="d-inline"
+                method="post"
+                action="{{ path('backoffice/tasas/eliminar', {'id': tasa.id}) }}"
+            >
+                {{ csrf_token('authenticate') }}
+                <button
+                    class="btn btn-sm btn-outline-danger"
+                    onclick="return confirm('{{ 'backoffice.tasas.actions.delete_confirm'|trans|e('js') }}')"
+                >
+                    {{ 'backoffice.tasas.actions.delete'|trans }}
+                </button>
+            </form>
+        {% endif %}
+    </td>
+</tr>

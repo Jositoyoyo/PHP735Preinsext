@@ -1,0 +1,50 @@
+<section class="backoffice-card solicitudes-filters mb-4 p-5">
+
+    {{ form_start(form, {'action': path('backoffice/solicitudes'), 'method': 'GET', 'attr': {'class': 'row g-3
+    align-items-end'}}) }}
+
+    <div class="row">
+        <div class="col-12 col-md-2">
+            {{ form_label(form.id_estado, null, {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.id_estado) }}
+        </div>
+
+        <div class="col-12 col-md-3">
+            {{ form_label(form.curso_codnum, null, {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.curso_codnum) }}
+        </div>
+
+        <div class="col-12 col-md-3">
+            {{ form_label(form.texto, null, {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.texto, {'attr': {'placeholder': 'app.solicitudes.filters.texto_placeholder'|trans}}) }}
+        </div>
+
+
+        <div class="col-12 col-md-2">
+            {{ form_label(form.fecha_desde, null, {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.fecha_desde) }}
+        </div>
+        
+        <div class="col-12 col-md-2">
+            {{ form_label(form.fecha_hasta, null, {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.fecha_hasta) }}
+        </div>
+
+    </div>
+
+    <div class="row mt-3">
+
+        <div class="col-12 col-md-3 d-flex gap-2 align-items-end">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-search me-1" aria-hidden="true"></i>
+                {{ 'app.solicitudes.filters.submit'|trans }}
+            </button>
+            <a href="{{ path('backoffice/solicitudes') }}" class="btn btn-outline-secondary">
+                {{ 'app.solicitudes.filters.clear'|trans }}
+            </a>
+        </div>
+
+
+    </div>
+    {{ form_end(form, {'render_rest': false}) }}
+</section>

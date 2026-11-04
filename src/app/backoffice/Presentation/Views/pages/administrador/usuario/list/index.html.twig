@@ -1,0 +1,8 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/administrador/usuario/list/_header.html.twig' %}
+    {% include '@backoffice/pages/administrador/usuario/list/_table.html.twig' with {'users': users} %}
+</div>
+{% endblock %}

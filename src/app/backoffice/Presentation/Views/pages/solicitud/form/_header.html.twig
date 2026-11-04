@@ -1,0 +1,82 @@
+<section class="mb-2">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-2">
+
+        <div class="mt-2">
+            <span class="backoffice-kicker mb-0">{{ 'app.solicitudes.form.kicker'|trans }}</span>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="dropdown">
+
+                <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" id="solicitudActionsMenu"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-three-dots-vertical me-1" aria-hidden="true"></i>
+                    {{ 'app.solicitudes.form.actions'|trans }}
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="solicitudActionsMenu">
+
+                    {% if solicitud.estadoPreferenciaId != 'P' %}
+                    <li>
+                        <a class="dropdown-item"
+                            title="{{ 'app.solicitudes.recibos.view'|trans }}"
+                            href="{{ path('backoffice/solicitudes/recibos', {'solicitudId': solicitud.codnum}) }}">
+                            <i class="bi bi-cash-coin me-1" aria-hidden="true"></i>
+                            {{ 'app.solicitudes.recibos.view'|trans }}
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item"
+                            title="{{ 'backoffice.presupuestos.actions.open'|trans }}"
+                            href="{{ path('backoffice/presupuestos/solicitud', {'solicitudId': solicitud.codnum}) }}">
+                            <i class="bi bi-receipt me-1" aria-hidden="true"></i>
+                            {{ 'backoffice.presupuestos.actions.open'|trans }}
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li>
+                        <button type="button" class="dropdown-item" id="btnOpenLog"
+                            title="{{ 'app.solicitudes.form.log.open'|trans }}"
+                            data-log-url="{{ path('backoffice/solicitudes/historial', {'codnum': solicitud.codnum}) }}">
+                            <i class="bi bi-clock-history me-1" aria-hidden="true"></i>
+                            {{ 'app.solicitudes.form.log.open'|trans }}
+                        </button>
+                    </li>
+                    <li>
+                        <a href="{{ path('backoffice/solicitudes/pdf', {'codnum': solicitud.codnum}) }}"
+                            class="dropdown-item"
+                            target="_blank">
+                            <i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>
+                            {{ 'app.solicitudes.form.print_pdf'|trans }}
+                        </a>
+                    </li>
+                    {% if sessionData().isSuperUser() %}
+                    <li><hr class="dropdown-divider"></li>
+                    <li>
+                        <form method="post"
+                            action="{{ path('backoffice/solicitudes/eliminar', {'codnum': solicitud.codnum}) }}"
+                            class="m-0">
+                            {{ csrf_token('authenticate') }}
+                            <button type="submit" class="dropdown-item text-danger"
+                                onclick="return confirm('{{ 'app.solicitudes.form.delete_confirm'|trans|e('js') }}');">
+                                <i class="bi bi-trash me-1" aria-hidden="true"></i>
+                                {{ 'app.solicitudes.form.delete'|trans }}
+                            </button>
+                        </form>
+                    </li>
+                    {% endif %}
+
+                </ul>
+            </div>
+
+            <a href="{{ path('backoffice/solicitudes') }}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                {{ 'app.solicitudes.form.back_to_list'|trans }}
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,31 @@
+﻿{% set route = 'preinsext.solicitud.registrar' %}
+{% set state = wizard.stepState('registrar') %}
+{% set isCurrent = state == 'current' %}
+{% set isCompleted = state == 'completed' %}
+{% set isAccessible = state in ['completed', 'pending'] %}
+
+<li class="step text-center flex-fill position-relative {{ state }}"{% if isCurrent %} aria-current="step"{% endif %}>
+
+    {% if isAccessible and not isCurrent %}
+        <a href="{{ path(route) }}" class="text-decoration-none">
+    {% endif %}
+
+        <div class="circle mb-2">
+            <div class="circle-number">6</div>
+        </div>
+        <br>
+        <div class="label small">
+            {% if isCompleted %}
+            <i class="bi bi-check-circle-fill"></i>
+            {% else %}
+            <i class="bi bi-exclamation-circle"></i>
+            {% endif %}
+            {{ 'app.wizard.registrar'|trans }}
+        </div>
+
+    {% if isAccessible and not isCurrent %}
+        </a>
+    {% endif %}
+
+</li>
+

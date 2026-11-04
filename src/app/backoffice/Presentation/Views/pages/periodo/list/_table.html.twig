@@ -1,0 +1,28 @@
+<section class="backoffice-card p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>{{ 'backoffice.periodos.table.codnum'|trans }}</th>
+                    <th>{{ 'backoffice.periodos.table.descripcion'|trans }}</th>
+                    <th>{{ 'backoffice.periodos.table.anyo'|trans }}</th>
+                    <th>{{ 'backoffice.periodos.table.fecha_desde'|trans }}</th>
+                    <th>{{ 'backoffice.periodos.table.fecha_hasta'|trans }}</th>
+                    <th>{{ 'backoffice.periodos.table.abierto'|trans }}</th>
+                    <th class="text-end">{{ 'app.solicitudes.table.acciones'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for periodo in periodos %}
+                    {% include '@backoffice/pages/periodo/list/_row.html.twig' %}
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-5">
+                            {{ 'backoffice.periodos.empty'|trans }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

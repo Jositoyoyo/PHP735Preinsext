@@ -1,0 +1,32 @@
+﻿{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{ 'login.submit'|trans }}{% endblock %}
+
+{% block content %}
+
+{% include '@preinsext/components/progreso/index.html.twig' with { solicitud: solicitud, step: 'documentacion' } %}
+<div class="container">
+      
+      {% include '@preinsext/components/form_errors.html.twig' with { errors: errores } %}
+      {{ form_start(form, {'action': path('preinsext.solicitud.documentacion'), 'method': 'POST', 'attr': { 'id': 'datos-personales-form', 'enctype': 'multipart/form-data' }}) }}
+      {% include '@preinsext/pages/solicitud/documentacion/_instrucciones.html.twig' %}
+      {% include '@preinsext/pages/solicitud/documentacion/_formulario.html.twig' %}
+      {% include '@preinsext/pages/solicitud/documentacion/_botones.html.twig' %}
+      {{ form_end(form) }}
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ parent() }}
+<script src="{{ asset('js/pages/solicitud/documentacionJs.js') }}"></script>
+<script src="{{ asset('js/components/btnCancelar.js') }}"></script>
+<script>
+      $(window).on('load', () => {
+            new documentacionJs();
+            new btnCancelar();
+      });
+</script>
+{% endblock %}
+

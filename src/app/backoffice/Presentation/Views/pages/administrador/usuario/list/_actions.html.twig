@@ -1,0 +1,24 @@
+<div class="d-inline-flex gap-2 flex-wrap justify-content-end">
+    <a href="{{ path('backoffice/usuarios/editar', {'id': user.id}) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+        {{ 'backoffice.users.actions.edit'|trans }}
+    </a>
+
+    <form method="post" action="{{ path('backoffice/usuarios/credenciales', {'id': user.id}) }}" class="d-inline">
+        <button type="submit" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-envelope me-1" aria-hidden="true"></i>
+            {{ 'backoffice.users.actions.send_credentials'|trans }}
+        </button>
+    </form>
+
+    <form method="post" action="{{ path('backoffice/usuarios/eliminar', {'id': user.id}) }}" class="d-inline">
+        <button
+            type="submit"
+            class="btn btn-outline-danger btn-sm"
+            onclick="return confirm('{{ 'backoffice.users.actions.delete_confirm'|trans|e('js') }}');"
+        >
+            <i class="bi bi-trash me-1" aria-hidden="true"></i>
+            {{ 'backoffice.users.actions.delete'|trans }}
+        </button>
+    </form>
+</div>

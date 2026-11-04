@@ -1,0 +1,34 @@
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>{{ 'app.solicitudes.recibos.reference'|trans }}</th>
+                <th>{{ 'app.solicitudes.recibos.issued_at'|trans }}</th>
+                <th>{{ 'app.solicitudes.recibos.amount'|trans }}</th>
+                <th>{{ 'app.solicitudes.recibos.status'|trans }}</th>
+                <th>{{ 'app.solicitudes.recibos.collected_at'|trans }}</th>
+                <th>{{ 'app.solicitudes.recibos.collected_amount'|trans }}</th>
+                <th>{{ 'app.solicitudes.recibos.payment_method'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for recibo in recibos %}
+                <tr>
+                    <td>{{ recibo.reference }}</td>
+                    <td>{{ recibo.issuedAt|date('d/m/Y') }}</td>
+                    <td>{{ recibo.amount }} €</td>
+                    <td>
+                        {% if recibo.paid %}
+                            <span class="badge bg-success">{{ 'app.solicitudes.recibos.paid'|trans }}</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">{{ 'app.solicitudes.recibos.pending'|trans }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ recibo.collectedAt ? recibo.collectedAt|date('d/m/Y') : '-' }}</td>
+                    <td>{{ recibo.collectedAmount ? recibo.collectedAmount ~ ' €' : '-' }}</td>
+                    <td>{{ recibo.paymentMethod ? recibo.paymentMethod : '-' }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

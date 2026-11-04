@@ -1,0 +1,14 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/tasa/import/_header.html.twig' %}
+    {% include '@backoffice/pages/tasa/import/_filter.html.twig' %}
+    {% include '@backoffice/pages/tasa/import/_table.html.twig' %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/pages/tasas/importSelection.js') }}"></script>
+{% endblock %}

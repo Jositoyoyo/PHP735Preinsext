@@ -1,0 +1,15 @@
+{% extends '@preinsext/themes/white/base.html.twig' %}
+{% block title %}{{ 'detalles'|trans }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% include '@preinsext/pages/solicitud/detalles/_botones.html.twig' %}
+    {% include '@preinsext/pages/solicitud/detalles/_instrucciones.html.twig' %}
+    {% include '@preinsext/pages/solicitud/detalles/_curso.html.twig' %}
+    {% include '@preinsext/pages/solicitud/detalles/_datos_personales.html.twig' %}
+    {% include '@preinsext/pages/solicitud/detalles/_alojamiento.html.twig' %}
+    {% include '@preinsext/pages/solicitud/detalles/_documentacion.html.twig' %}
+    {% include '@preinsext/pages/solicitud/detalles/_proteccion_datos.html.twig' %}
+    {% include '@preinsext/pages/solicitud/detalles/_botones.html.twig' %}
+</div>
+{% endblock %}

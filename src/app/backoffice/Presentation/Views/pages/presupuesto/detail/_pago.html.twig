@@ -1,0 +1,15 @@
+<section class="backoffice-card gestion-readonly mb-4">
+    <div class="gestion-section-heading">
+        <i class="bi bi-credit-card" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.form.readonly.alojamiento.metodo_pago'|trans }}</h2>
+        </div>
+    </div>
+
+    <div class="gestion">
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.alojamiento.metodo_pago'|trans }}</span>
+            <strong>{{ solicitud.metodoPago|default('-') }}</strong>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,135 @@
+{{ form_widget(form.doc_dni_action) }}
+{{ form_widget(form.doc_autorizacion_action) }}
+
+<div class="p-5 mt-1 mb-2 border rounded-3">
+
+    <h5>{{ 'app.solicitud.secciones.documentacion'|trans }}</h5>
+    
+    <table class="table table-tipoDocAut">
+        <tbody>
+
+            <tr>
+                <td class="align-middle" width="280px">
+                    <strong>{{ 'app.solicitud.documentacion.documento_identidad'|trans }}</strong>
+                </td>
+
+                <td class="align-middle" width="250px">
+
+                    {% if tipoDocDNI is not null %}
+
+                        {{ form_widget(form.doc_dni, {'attr': {'style': 'display:none'}}) }}
+
+                        <a
+                            id="btn_form_doc_dni"
+                            class="btn btn-sm btn-outline-success" 
+                            href="{{ path('preinsext.solicitud.documentacion.descargar', { sol_codnum: tipoDocDNI.SolCodnum, doc_codnum: tipoDocDNI.DocCodnum }) }}"
+                            target="_blank">
+                            {{ 'app.action.ver_documento'|trans }}
+                        </a>
+
+                        <button 
+                            type="button" 
+                            class="btn btn-sm btn-outline-danger btn-cambiar-documento" 
+                            codalf="form_doc_dni">
+                            {{ 'app.action.eliminar'|trans }}
+                        </button>
+
+                    {% else %}
+
+                        {{ form_widget(form.doc_dni) }}
+
+                        <button 
+                            type="button" 
+                            style="display: none;"
+                            class="btn btn-sm btn-outline-danger mt-1 btn-quitar-documento" 
+                            codalf="form_doc_dni">
+                            {{ 'app.action.eliminar'|trans }}
+                        </button>
+
+                    {% endif %}
+
+
+                </td>
+
+                <td class="align-middle">
+                    {{ form_help(form.doc_dni) }}
+                </td>
+            </tr>
+
+            <tr style="border: #ffff 0px solid;">
+                <td class="align-middle" width="280px">
+                    <strong>{{ 'app.solicitud.documentacion.autorizacion_padres'|trans }}</strong>
+                </td>
+
+                <td class="align-middle" width="250px">
+
+                    {% if tipoDocAut is not null %}
+
+                        {{ form_widget(form.doc_autorizacion, {'attr': {'style': 'display:none'}}) }}
+
+                        <a 
+                            id="btn_form_doc_autorizacion" 
+                            class="btn btn-sm btn-outline-success" 
+                            href="{{ path('preinsext.solicitud.documentacion.descargar', { sol_codnum: tipoDocAut.SolCodnum, doc_codnum: tipoDocAut.DocCodnum }) }}"
+                            target="_blank">
+                            {{ 'app.action.ver_documento'|trans }}
+                        </a>
+
+                        <button 
+                            type="button" 
+                            class="btn btn-sm btn-outline-danger btn-cambiar-documento"
+                            codalf="form_doc_autorizacion">
+                            {{ 'app.action.eliminar'|trans }}
+                        </button>
+
+                    {% else %}
+
+                        {{ form_widget(form.doc_autorizacion) }}
+
+                        <button 
+                            type="button" 
+                            id="btn-quitar-documento"
+                            style="display: none;"
+                            class="btn btn-sm btn-outline-danger mt-1 btn-quitar-documento" 
+                            codalf="form_doc_autorizacion">
+                            {{ 'app.action.eliminar'|trans }}
+                        </button>
+
+                    {% endif %}
+                </td>
+                <td class="align-middle">
+                    {{ form_help(form.doc_autorizacion) }}
+                    <a 
+                        href="https://www.uimp.es/images/pdf/cursos-espanol/Autorizacion_de_menores_de_edad.pdf" 
+                        target="_blank"
+                        class="btn btn-warning">
+                        <i class="bi bi-file-earmark-pdf me-1"></i>
+                        {{ 'app.solicitud.documentacion.autorizacion_padres'|trans }}
+                    </a>
+                </td>
+            </tr>
+            <tr><td colspan="3"><small>{{ 'app.solicitud.documentacion.autorizacion_info'|trans }}</small></td></tr>
+
+        </tbody>
+    </table>
+
+
+    <h5>{{ 'app.solicitud.secciones.detalles_pago'|trans }}</h5>
+    <p>{{ 'app.solicitud.documentacion.pago_intro'|trans }}</p>
+
+    {% for child in form.metodo_pago %}
+        <div class="col-md-2">
+            <div class="form-check">
+                {{ form_widget(child, {'attr': {'class': 'form-check-input metodo_pago'}}) }}
+                <label class="form-check-label">{{ child.vars.label }}</label>
+            </div>
+        </div>
+    {% endfor %}
+    {{ form_errors(form.metodo_pago) }}
+
+    <button class="btn btn-primary mt-4 btn-curso" type="submit" id="btnSubmit">
+        <i class="bi bi-arrow-right me-1"></i>
+        {{ 'app.action.guardar_continuar'|trans }}
+    </button>
+
+</div>

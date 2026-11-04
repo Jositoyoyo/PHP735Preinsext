@@ -1,0 +1,31 @@
+<div class="mb-0">
+    {% include '@backoffice/pages/presupuesto/detail/draft/_draft_header.html.twig' with {
+        'presupuesto': presupuesto,
+        'idempotencyKey': idempotencyKey
+    } only %}
+    {% include '@backoffice/pages/presupuesto/detail/_summary.html.twig' with {
+        'presupuesto': presupuesto,
+        'solicitud': solicitud
+    } only %}
+</div>
+
+<div class="row g-4 align-items-start">
+
+    <div class="col-12 col-xl-12">
+    {% include '@backoffice/pages/presupuesto/detail/draft/_draft_form.html.twig' with {
+        'presupuesto': presupuesto,
+        'tasasSeleccionables': tasasSeleccionables,
+        'tasaPorId': tasaPorId,
+    } only %}
+    {% include '@backoffice/pages/presupuesto/detail/draft/_draft_totals.html.twig' with {
+        'presupuesto': presupuesto,
+        'tasasSeleccionables': tasasSeleccionables,
+        'tasaPorId': tasaPorId
+    } only %}
+    {% include '@backoffice/pages/presupuesto/detail/draft/_draft_actions.html.twig' with {
+        'presupuesto': presupuesto,
+        'tasasSeleccionables': tasasSeleccionables,
+    } only %}
+    </div>
+
+</div>

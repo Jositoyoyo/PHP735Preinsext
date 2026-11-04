@@ -1,0 +1,27 @@
+﻿<div class="p-4 p-md-5 mb-4 bg-light rounded-4 shadow-sm border">
+
+    <h2 class="fw-bold mb-3 d-flex align-items-center gap-2">
+        <i class="bi bi-globe-europe-africa text-primary"></i>
+        {{ 'app.solicitud.curso_cuce.titulo'|trans }}
+    </h2>
+
+    <p class="text-muted mb-4">
+        {{ 'app.solicitud.curso_cuce.descripcion'|trans }}
+    </p>
+
+    {% if wizard.canRegister %}
+
+        <div class="d-flex justify-content-end">
+            <a href="{{ path('preinsext.solicitud.registrar') }}"
+               class="btn btn-primary px-4 rounded-3">
+
+                <i class="bi bi-arrow-right-circle me-1"></i>
+                {{ 'app.action.registrar_solicitud'|trans }}
+            </a>
+        </div>
+
+
+    {% endif %}
+
+</div>
+

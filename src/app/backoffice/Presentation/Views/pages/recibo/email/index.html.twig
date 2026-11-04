@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="{{ locale }}">
+    <body>
+        <p>{{ 'app.solicitudes.recibos.email.greeting'|trans({}, 'messages', locale) }}</p>
+        <p>{{ 'app.solicitudes.recibos.email.message'|trans({}, 'messages', locale) }}</p>
+        {% if nota %}
+            <p>{{ nota|e|nl2br }}</p>
+        {% endif %}
+        <p>{{ 'app.solicitudes.recibos.email.closing'|trans({}, 'messages', locale) }}</p>
+    </body>
+</html>

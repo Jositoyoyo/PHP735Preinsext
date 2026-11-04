@@ -1,0 +1,45 @@
+<?php
+
+namespace Backoffice\Application\UseCase\Periodo\Create;
+
+use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
+use Base\Shared\Application\Result\Result;
+use Base\Shared\Application\Validation\ValidationErrorFormatter;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
+
+// docker exec -it php735 bash
+// cd preinsext
+// vendor/bin/phpunit app/tests/Backoffice/Integration/Application/UseCase/Security/AdministradorLoginUseCaseIntegrationTest.php --do-not-cache-result
+class CreatePeriodoUseCase
+{
+    /** @var PeriodoRepositoryInterface */
+    private $periodos;
+
+    /** @var ValidatorInterface */
+    private $validator;
+
+    public function __construct(PeriodoRepositoryInterface $periodos, ValidatorInterface $validator)
+    {
+        $this->periodos = $periodos;
+        $this->validator = $validator;
+    }
+
+    public function execute(CreatePeriodoCommand $command): Result
+    {
+        $command->normalize();
+        $violations = $this->validator->validate($command);
+
+        if (count($violations) > 0) {
+            return Result::badRequest(ValidationErrorFormatter::toString($violations));
+        }
+
+        $periodo = $this->periodos->create(
+            $command->descripcion,
+            $command->fechaDesde,
+            $command->fechaHasta,
+            $command->anyoAcademico
+        );
+
+        return Result::ok($periodo);
+    }
+}

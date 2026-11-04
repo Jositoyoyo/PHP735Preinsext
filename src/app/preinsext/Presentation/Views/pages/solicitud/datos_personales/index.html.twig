@@ -1,0 +1,30 @@
+﻿{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{ 'login.submit'|trans }}{% endblock %}
+
+{% block content %}
+{% include '@preinsext/components/progreso/index.html.twig' with { solicitud: solicitud, step: 'datos_personales' } %}
+
+<div class="container">
+    {{ form_start(form, {'action': path('preinsext.solicitud.datos-personales'),'attr': {'id': 'form'} }) }}
+    {% include '@preinsext/components/form_errors.html.twig' with { errors: errores } %}
+    {% include '@preinsext/pages/solicitud/datos_personales/_instrucciones.html.twig' %}
+    {% include '@preinsext/pages/solicitud/datos_personales/_formulario.html.twig' %}
+    {% include '@preinsext/pages/solicitud/datos_personales/_botones.html.twig' %}
+    {{ form_end(form) }}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ parent() }}
+<script src="{{ asset('js/pages/solicitud/datosPersonalesJs.js') }}"></script>
+<script src="{{ asset('js/components/btnCancelar.js') }}"></script>
+<script>
+    $(window).on('load', () => {
+        new datosPersonalesJs();
+        new btnCancelar();
+    });
+</script>
+{% endblock %}
+

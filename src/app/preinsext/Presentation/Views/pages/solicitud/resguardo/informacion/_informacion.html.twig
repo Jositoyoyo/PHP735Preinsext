@@ -1,0 +1,54 @@
+﻿<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm rounded-4 text-center">
+
+                <div class="card-body p-5">
+
+                    <!-- Icono Ã©xito -->
+                    <div class="mb-3">
+                        <div class="d-inline-flex align-items-center justify-content-center bg-success text-white rounded-circle"
+                             style="width: 64px; height: 64px;">
+                            <i class="bi bi-check-lg fs-2"></i>
+                        </div>
+                    </div>
+
+                    <!-- TÃ­tulo -->
+                    <h1 class="h3 fw-bold mb-3">
+                        {{ 'app.resguardo.info.title'|trans }}
+                    </h1>
+
+                    <!-- Mensaje -->
+                    <p class="text-muted mb-4">
+                        {{ 'app.resguardo.info.mensaje_html'|trans({'%email%': solicitud.email|default('')|e})|raw }}
+                    </p>
+
+                    <!-- Botones -->
+                    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+
+                        <a href="{{ path('preinsext.solicitud.resguardo', {'download': 'S'}) }}"
+                           class="btn btn-primary px-4"
+                           target="_blank">
+                            <i class="bi bi-file-earmark-pdf me-2"></i>
+                            {{ 'app.action.descargar_resguardo'|trans }}
+                        </a>
+
+                        <a href="{{ path('preinsext.home') }}"
+                           class="btn btn-outline-secondary px-4">
+                            <i class="bi bi-house me-2"></i>
+                            {{ 'app.action.volver_inicio'|trans }}
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+

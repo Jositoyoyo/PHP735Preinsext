@@ -1,0 +1,51 @@
+<section class="backoffice-card p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>{{ 'backoffice.users.table.nombre'|trans }}</th>
+                    <th>{{ 'backoffice.users.table.email'|trans }}</th>
+                    <th>{{ 'backoffice.users.table.role'|trans }}</th>
+                    <th>{{ 'backoffice.users.table.active'|trans }}</th>
+                    <th>{{ 'backoffice.users.table.created_at'|trans }}</th>
+                    <th class="text-end">{{ 'app.solicitudes.table.acciones'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>
+                            <strong>{{ user.nombre }}</strong>
+                            <span class="d-block text-muted small">#{{ user.id }}</span>
+                        </td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            {% if user.superUser %}
+                                <span class="badge bg-primary">{{ 'backoffice.users.role.admin'|trans }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ 'backoffice.users.role.user'|trans }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if user.active %}
+                                <span class="badge bg-success">{{ 'backoffice.users.status.active'|trans }}</span>
+                            {% else %}
+                                <span class="badge bg-danger">{{ 'backoffice.users.status.inactive'|trans }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ user.createdAt ? user.createdAt|date('d/m/Y H:i') : '-' }}</td>
+                        <td class="text-end">
+                            {% include '@backoffice/pages/administrador/usuario/list/_actions.html.twig' with {'user': user} %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">
+                            {{ 'backoffice.users.empty'|trans }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

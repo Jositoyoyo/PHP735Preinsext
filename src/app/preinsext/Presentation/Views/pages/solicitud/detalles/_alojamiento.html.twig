@@ -1,0 +1,64 @@
+{% macro readonly_field(label, value) %}
+    <label class="form-label text-muted small">{{ label }}</label>
+    <div class="form-control bg-light">{{ value is empty ? '-' : value }}</div>
+{% endmacro %}
+
+{% import _self as detalle %}
+
+<div class="col-md-12 mb-4">
+
+    <div class="p-4 p-md-5 rounded-4 shadow-sm border">
+
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                    <i class="bi bi-house-door text-primary"></i>
+                    {{ 'app.solicitud.secciones.alojamiento'|trans }}
+                </h2>
+
+                <p class="text-muted mb-0">
+                    {{ 'app.solicitud.alojamiento.descripcion'|trans }}
+                </p>
+            </div>
+
+            {% if editRoute is defined and editRoute %}
+                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}">
+                    <i class="bi bi-pencil me-1"></i>
+                    {{ 'app.action.cambiar'|trans }}
+                </a>
+            {% endif %}
+        </div>
+
+        {% if solicitud.tieneAlojamiento() %}
+            <div class="mb-4">
+                <p class="text-success mb-3 d-flex align-items-center gap-2 fw-semibold">
+                    <i class="bi bi-check-circle-fill"></i>
+                    {{ 'app.solicitud.alojamiento.solicitado'|trans }}
+                </p>
+
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        {{ detalle.readonly_field('app.form.solicitud.tipo_habitacion'|trans, solicitud.alojTipo) }}
+                    </div>
+
+                    <div class="col-md-4">
+                        {{ detalle.readonly_field('app.form.solicitud.fecha_inicio'|trans, solicitud.alojFechaInicio ? solicitud.alojFechaInicio|date('Y-m-d') : null) }}
+                    </div>
+
+                    <div class="col-md-4">
+                        {{ detalle.readonly_field('app.form.solicitud.fecha_fin'|trans, solicitud.alojFechaFin ? solicitud.alojFechaFin|date('Y-m-d') : null) }}
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="mb-4">
+                <p class="text-danger mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-x-circle"></i>
+                    {{ 'app.solicitud.alojamiento.no_solicitado'|trans }}
+                </p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>

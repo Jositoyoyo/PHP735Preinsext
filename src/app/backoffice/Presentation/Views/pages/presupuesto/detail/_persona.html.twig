@@ -1,0 +1,27 @@
+<section class="backoffice-card gestion-readonly mb-4">
+    <div class="gestion-section-heading">
+        <i class="bi bi-person-vcard" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.form.readonly.persona.title'|trans }}</h2>
+        </div>
+    </div>
+
+    <div class="gestion">
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.persona.nombre'|trans }}</span>
+            <strong>{{ solicitud.nombreCompleto|default('-') }}</strong>
+        </div>
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.persona.documento'|trans }}</span>
+            <strong>{{ solicitud.numeroDocumento|default('-') }}</strong>
+        </div>
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.persona.email'|trans }}</span>
+            <strong>{{ solicitud.email|default('-') }}</strong>
+        </div>
+        <div class="gestion-field mb-2">
+            <span>{{ 'app.solicitudes.form.readonly.persona.telefono'|trans }}</span>
+            <strong>{{ ((solicitud.preTelefono ? solicitud.preTelefono ~ ' ' : '') ~ solicitud.telefono)|trim|default('-') }}</strong>
+        </div>
+    </div>
+</section>

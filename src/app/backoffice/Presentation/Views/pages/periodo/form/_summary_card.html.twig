@@ -1,0 +1,20 @@
+<aside class="backoffice-card h-100">
+    <h2 class="h5 mb-3">{{ 'backoffice.periodos.summary.title'|trans }}</h2>
+    {% if isEdit and periodo %}
+        <dl class="row mb-0">
+            <dt class="col-sm-5 text-muted">{{ 'backoffice.periodos.table.codnum'|trans }}</dt>
+            <dd class="col-sm-7 mb-3">#{{ periodo.codnum }}</dd>
+
+            <dt class="col-sm-5 text-muted">{{ 'backoffice.periodos.table.abierto'|trans }}</dt>
+            <dd class="col-sm-7 mb-0">
+                {% if periodo.abierto %}
+                    {{ 'backoffice.periodos.status.open'|trans }}
+                {% else %}
+                    {{ 'backoffice.periodos.status.closed'|trans }}
+                {% endif %}
+            </dd>
+        </dl>
+    {% else %}
+        <p class="text-muted mb-0">{{ 'backoffice.periodos.summary.create_help'|trans }}</p>
+    {% endif %}
+</aside>

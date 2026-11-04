@@ -1,0 +1,51 @@
+{% block content %}
+    <div class="container">
+        <div class="d-flex justify-content-between mb-4">
+            <div>
+                <p class="backoffice-kicker mb-1">{{ 'app.nav.admin_tasas'|trans }}</p>
+                <h1>{{ 'backoffice.tasas.detail.title'|trans }}</h1>
+            </div>
+            <div>
+                <a class="btn btn-outline-secondary" href="{{ path('backoffice/tasas') }}">
+                    {{ 'backoffice.tasas.actions.back'|trans }}
+                </a>
+                {% if isSuperUser() %}
+                    <a
+                        class="btn btn-primary"
+                        href="{{ path('backoffice/tasas/editar', {'id': tasa.id}) }}"
+                    >
+                        {{ 'backoffice.tasas.actions.edit'|trans }}
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">ID</dt>
+                    <dd class="col-sm-9">{{ tasa.id }}</dd>
+                    <dt class="col-sm-3">UXXI ID</dt>
+                    <dd class="col-sm-9">{{ tasa.uxxiId|default('-') }}</dd>
+                    <dt class="col-sm-3">{{ 'backoffice.tasas.table.course'|trans }}</dt>
+                    <dd class="col-sm-9">{{ tasa.cursoCodigo }}</dd>
+                    <dt class="col-sm-3">{{ 'backoffice.tasas.table.year'|trans }}</dt>
+                    <dd class="col-sm-9">{{ tasa.anyoAcademico }}</dd>
+                    <dt class="col-sm-3">{{ 'backoffice.tasas.table.description'|trans }}</dt>
+                    <dd class="col-sm-9">{{ tasa.descripcion }}</dd>
+                    <dt class="col-sm-3">{{ 'backoffice.tasas.table.description_english'|trans }}</dt>
+                    <dd class="col-sm-9">{{ tasa.descripcionIngles|default('-') }}</dd>
+                    <dt class="col-sm-3">{{ 'backoffice.tasas.table.amount'|trans }}</dt>
+                    <dd class="col-sm-9">{{ tasa.importe }} €</dd>
+                    <dt class="col-sm-3">{{ 'backoffice.tasas.form.concepto_presupuesto'|trans }}</dt>
+                    <dd class="col-sm-9">{{ tasa.conceptoPresupuesto|default('-') }}</dd>
+                    <dt class="col-sm-3">{{ 'backoffice.tasas.form.ambito_presupuesto'|trans }}</dt>
+                    <dd class="col-sm-9">{{ tasa.ambitoPresupuesto|default('-') }}</dd>
+                    <dt class="col-sm-3">{{ 'backoffice.tasas.table.origin'|trans }}</dt>
+                    <dd class="col-sm-9">{{ tasa.origen }}</dd>
+                    <dt class="col-sm-3">{{ 'backoffice.tasas.detail.imported_at'|trans }}</dt>
+                    <dd class="col-sm-9">{{ tasa.fechaImportacion|default('-') }}</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+{% endblock %}

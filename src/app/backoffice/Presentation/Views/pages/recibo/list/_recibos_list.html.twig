@@ -1,0 +1,14 @@
+<section class="backoffice-card p-4 mb-1">
+    <div class="gestion-section-heading">
+        <i class="bi bi-cash-coin" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.recibos.list_title'|trans }}</h2>
+        </div>
+    </div>
+    {% if recibos|length > 0 %}
+    {% include '@backoffice/pages/recibo/list/_recibos_table.html.twig' with {'solicitud': solicitud, 'recibos':
+    recibos} only %}
+    {% else %}
+    {% include '@backoffice/pages/recibo/list/_empty_recibos.html.twig' only %}
+    {% endif %}
+</section>

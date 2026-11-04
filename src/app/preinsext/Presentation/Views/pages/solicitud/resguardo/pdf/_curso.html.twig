@@ -1,0 +1,54 @@
+<!-- CURSO -->
+<div class="section-title">{{ 'app.resguardo.pdf.curso'|trans }}</div>
+
+<div class="box">
+
+    {% set esOtraFecha = SolicitudReadModel.otraFecha == 'S' %}
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.tipo'|trans }}</span>
+        {{ SolicitudReadModel.tipoCursoNombre|default('-') }}
+    </div>
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.curso'|trans }}:</span>
+        {% if esOtraFecha %}
+            {{ 'app.solicitud.curso.otras_fechas_seleccionadas'|trans }}
+        {% else %}
+            {{ SolicitudReadModel.cursoNombre|default('-') }}
+        {% endif %}
+    </div>
+
+    {% if not esOtraFecha %}
+        <div class="row-item">
+            <span class="label">{{ 'app.resguardo.pdf.codigo'|trans }}</span>
+            {{ SolicitudReadModel.cursoCodalf|default('-') }}
+        </div>
+
+        <div class="row-item">
+            <span class="label">{{ 'app.resguardo.pdf.anyo_academico'|trans }}</span>
+            {{ SolicitudReadModel.anyoAcademico|default('-') }}
+        </div>
+    {% endif %}
+
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.fechas'|trans }}</span>
+        {% if esOtraFecha %}
+            {{ SolicitudReadModel.otraFechaInicio ? SolicitudReadModel.otraFechaInicio|date('d/m/Y') : '-' }}
+            -
+            {{ SolicitudReadModel.otraFechaFin ? SolicitudReadModel.otraFechaFin|date('d/m/Y') : '-' }}
+        {% else %}
+            {{ SolicitudReadModel.cursoFechaInicio ? SolicitudReadModel.cursoFechaInicio|date('d/m/Y') : '-' }}
+            -
+            {{ SolicitudReadModel.cursoFechaFin ? SolicitudReadModel.cursoFechaFin|date('d/m/Y') : '-' }}
+        {% endif %}
+    </div>
+
+    {% if not esOtraFecha %}
+        <div class="row-item">
+            <span class="label">{{ 'app.resguardo.pdf.duracion'|trans }}</span>
+            {{ 'app.resguardo.pdf.duracion_valor'|trans({'%horas%': SolicitudReadModel.cursoNumHoras|default('-'), '%semanas%': SolicitudReadModel.cursoNumSemanas|default('-')}) }}
+        </div>
+    {% endif %}
+
+</div>

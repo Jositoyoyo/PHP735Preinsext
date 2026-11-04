@@ -1,0 +1,114 @@
+<div id="presupuesto-draft-lines" class="table-responsive" data-next-index="{{ presupuesto.lineas|length }}"
+    data-delete-confirm="{{ 'backoffice.presupuestos.confirm.delete_line'|trans|e('html_attr') }}"
+    data-rate-duplicate="{{ 'backoffice.presupuestos.messages.rate_duplicate'|trans|e('html_attr') }}">
+
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th scope="col" class="presupuesto-line-order-column">
+                    <span class="visually-hidden">{{ 'backoffice.presupuestos.actions.reorder_line'|trans }}</span>
+                </th>
+                <th scope="col">#</th>
+                <th scope="col">{{ 'backoffice.presupuestos.fields.rate'|trans }}</th>
+                <th scope="col">{{ 'backoffice.presupuestos.fields.budget_concept'|trans }}</th>
+                <th scope="col">{{ 'backoffice.presupuestos.fields.quantity'|trans }}</th>
+                <th scope="col">{{ 'backoffice.presupuestos.fields.unit_price'|trans }}</th>
+                <th scope="col">{{ 'backoffice.presupuestos.actions.delete'|trans }}</th>
+            </tr>
+        </thead>
+        <tbody data-lines-container>
+            {% for linea in presupuesto.lineas %}
+            <tr data-line-row data-persisted="1">
+                <td class="presupuesto-line-order-column">
+                    <button class="btn btn-sm btn-link presupuesto-line-drag-handle" type="button"
+                        data-line-drag-handle aria-grabbed="false" aria-keyshortcuts="ArrowUp ArrowDown"
+                        aria-label="{{ 'backoffice.presupuestos.actions.reorder_line'|trans|e('html_attr') }}"
+                        title="{{ 'backoffice.presupuestos.actions.reorder_line'|trans|e('html_attr') }}">
+                        <i class="bi bi-grip-vertical" aria-hidden="true"></i>
+                    </button>
+                </td>
+                <td data-line-position>{{ loop.index }}</td>
+                <td>
+                    <input type="hidden" name="lineas[{{ loop.index0 }}][id]" value="{{ linea.id }}">
+                    <input type="hidden" name="lineas[{{ loop.index0 }}][_delete]" value="0" data-delete-input>
+                    <select class="form-select" name="lineas[{{ loop.index0 }}][tasaId]" data-rate-select required>
+                        <option value="">{{ 'backoffice.presupuestos.fields.select_rate'|trans }}</option>
+                        {% if linea.tasaId and tasaPorId[linea.tasaId] is not defined %}
+                        <option value="{{ linea.tasaId }}" selected disabled>{{
+                            'backoffice.presupuestos.messages.rate_unavailable'|trans }}</option>
+                        {% endif %}
+                        {% for tasa in tasasSeleccionables %}
+                        <option value="{{ tasa.id }}" data-concept="{{ tasa.conceptoPresupuesto|e('html_attr') }}"
+                            data-price="{{ tasa.importe|e('html_attr') }}" {{ tasa.id==linea.tasaId ? 'selected' : ''
+                            }}>[{{ tasa.conceptoPresupuesto }}] {{ tasa.descripcion }} — {{ tasa.importe }} EUR</option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td>
+                    <input class="form-control"
+                        value="{{ (linea.conceptoPresupuesto ?: (tasaPorId[linea.tasaId].conceptoPresupuesto ?? ''))|e('html_attr') }}"
+                        data-line-concept readonly>
+                </td>
+                <td>
+                    <input class="form-control" type="number" min="1" step="1"
+                        name="lineas[{{ loop.index0 }}][cantidad]" value="{{ linea.cantidad }}" data-line-quantity
+                        aria-label="{{ 'backoffice.presupuestos.fields.quantity'|trans|e('html_attr') }}" required>
+                </td>
+                <td>
+                    <input class="form-control" value="{{ linea.precioUnitario|e('html_attr') }}" data-line-price
+                        readonly>
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-outline-danger" type="button" data-delete-line
+                        aria-label="{{ 'backoffice.presupuestos.actions.delete_line'|trans|e('html_attr') }}">
+                        <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<button id="presupuesto-add-line" class="btn btn-primary d-inline-flex align-items-center" type="button" {{
+    tasasSeleccionables is empty ? 'disabled' : '' }}>
+    <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>
+    {{ 'backoffice.presupuestos.actions.add_line'|trans }}
+</button>
+
+<template id="presupuesto-new-line-template">
+    <tr data-line-row data-persisted="0">
+        <td class="presupuesto-line-order-column">
+            <button class="btn btn-sm btn-link presupuesto-line-drag-handle" type="button"
+                data-line-drag-handle aria-grabbed="false" aria-keyshortcuts="ArrowUp ArrowDown"
+                aria-label="{{ 'backoffice.presupuestos.actions.reorder_line'|trans|e('html_attr') }}"
+                title="{{ 'backoffice.presupuestos.actions.reorder_line'|trans|e('html_attr') }}">
+                <i class="bi bi-grip-vertical" aria-hidden="true"></i>
+            </button>
+        </td>
+        <td data-line-position></td>
+        <td>
+            <select class="form-select" data-line-field="tasaId" data-rate-select required>
+                <option value="">{{ 'backoffice.presupuestos.fields.select_rate'|trans }}</option>
+                {% for tasa in tasasSeleccionables %}
+                <option value="{{ tasa.id }}" data-concept="{{ tasa.conceptoPresupuesto|e('html_attr') }}"
+                    data-price="{{ tasa.importe|e('html_attr') }}">[{{ tasa.conceptoPresupuesto }}] {{ tasa.descripcion
+                    }} — {{ tasa.importe }} EUR</option>
+                {% endfor %}
+            </select>
+        </td>
+        <td><input class="form-control" data-line-concept readonly></td>
+        <td>
+            <input class="form-control" type="number" min="1" step="1" value="1" data-line-field="cantidad"
+                data-line-quantity aria-label="{{ 'backoffice.presupuestos.fields.quantity'|trans|e('html_attr') }}"
+                required>
+        </td>
+        <td><input class="form-control" data-line-price readonly></td>
+        <td>
+            <button class="btn btn-sm btn-outline-danger" type="button" data-delete-line
+                aria-label="{{ 'backoffice.presupuestos.actions.delete_line'|trans|e('html_attr') }}">
+                <i class="bi bi-trash" aria-hidden="true"></i>
+            </button>
+        </td>
+    </tr>
+</template>

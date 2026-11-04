@@ -1,0 +1,36 @@
+﻿{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{ 'login.submit'|trans }}{% endblock %}
+
+{% block content %}
+{% include '@preinsext/components/progreso/index.html.twig' with { solicitud: solicitud, step: 'registrar' } %}
+
+<div class="container">
+      {% include '@preinsext/pages/solicitud/registrar/_instrucciones.html.twig' %}
+      {% include '@preinsext/pages/solicitud/registrar/_curso.html.twig' %}
+      {% include '@preinsext/pages/solicitud/registrar/_alojamiento.html.twig' %}
+      {% include '@preinsext/pages/solicitud/registrar/_datos_personales.html.twig' %}
+      {% include '@preinsext/pages/solicitud/registrar/_documentacion.html.twig' %}
+
+      {{ form_start(form, {'action': path('preinsext.solicitud.registrar'), 'attr': {'id': 'form'} }) }}
+      {% include '@preinsext/components/form_errors.html.twig' with { errors: errores } %}
+      {% include '@preinsext/pages/solicitud/registrar/_proteccion_datos.html.twig' %}
+      {{ form_end(form) }}
+
+      {% include '@preinsext/pages/solicitud/registrar/_botones.html.twig' %}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ parent() }}
+<script src="{{ asset('js/pages/solicitud/registrarJs.js') }}"></script>
+<script src="{{ asset('js/components/btnCancelar.js') }}"></script>
+<script>
+    $(window).on('load', () => {
+        new registrarJs();
+        new btnCancelar();
+    });
+</script>
+{% endblock %}
+

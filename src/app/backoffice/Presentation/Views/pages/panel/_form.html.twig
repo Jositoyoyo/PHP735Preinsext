@@ -1,0 +1,30 @@
+<aside class="backoffice-card panel-period-card h-100">
+    
+    <div class="panel-card-heading">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.panel.period_selector.title'|trans }}</h2>
+            <p>{{ 'app.panel.period_selector.subtitle'|trans }}</p>
+        </div>
+    </div>
+
+    {{ form_start(form, {'action': path('backoffice/panel/periodo-seleccionar'), 'method': 'POST'}) }}
+
+        <div class="mb-3">
+            {{ form_label(form.periodo_codnum, null, {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.periodo_codnum) }}
+            {{ form_errors(form.periodo_codnum) }}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-arrow-right-circle me-1" aria-hidden="true"></i>
+            {{ 'app.panel.period_selector.submit'|trans }}
+        </button>
+
+    {{ form_end(form, {'render_rest': false}) }}
+
+    <p class="panel-period-help">
+        {{ 'app.panel.period_selector.help'|trans }}
+    </p>
+    
+</aside>

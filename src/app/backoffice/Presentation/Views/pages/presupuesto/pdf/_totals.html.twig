@@ -1,0 +1,8 @@
+<section class="budget-section section-totals">
+    <div class="totals">
+        <strong>
+            {{ 'backoffice.presupuestos.pdf.total'|trans({}, 'messages', presupuesto.idioma) }} =
+            {{ presupuesto.total|number_format(2, presupuesto.idioma == 'es' ? ',' : '.', presupuesto.idioma == 'es' ? '.' : ',') }} €
+        </strong>
+    </div>
+</section>

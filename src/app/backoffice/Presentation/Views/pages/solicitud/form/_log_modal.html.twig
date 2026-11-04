@@ -1,0 +1,38 @@
+<div class="modal fade" id="solicitudLogModal" tabindex="-1" aria-labelledby="solicitudLogModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable" style="min-width: 95%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="solicitudLogModalLabel">{{ 'app.solicitudes.form.log.title'|trans }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ 'action.close'|trans }}"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert mb-0" id="solicitudLogLoading" role="status">
+                    {{ 'app.solicitudes.form.log.loading'|trans }}
+                </div>
+                <div class="alert mb-0 d-none" id="solicitudLogEmpty">
+                    {{ 'app.solicitudes.form.log.empty'|trans }}
+                </div>
+                <div class="alert mb-0 d-none" id="solicitudLogError">
+                    {{ 'app.solicitudes.form.log.error'|trans }}
+                </div>
+                <div class="table-responsive d-none" id="solicitudLogTableWrapper">
+                    <table class="table table-sm table-striped align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{ 'app.solicitudes.form.log.table.fecha'|trans }}</th>
+                                <th scope="col">{{ 'app.solicitudes.form.log.table.estado_anterior'|trans }}</th>
+                                <th scope="col">{{ 'app.solicitudes.form.log.table.estado_nuevo'|trans }}</th>
+                                <th scope="col">{{ 'app.solicitudes.form.log.table.observaciones'|trans }}</th>
+                                <th scope="col">{{ 'app.solicitudes.form.log.table.usuario'|trans }}</th>
+                            </tr>
+                        </thead>
+                        <tbody id="solicitudLogTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{ 'action.close'|trans }}</button>
+            </div>
+        </div>
+    </div>
+</div>

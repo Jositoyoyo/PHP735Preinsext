@@ -1,0 +1,11 @@
+{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{ 'app.error.not_found_page_title'|trans }}{% endblock %}
+
+{% block content %}
+<div style="text-align:center; margin-top:100px;">
+    <h1 style="font-size:3em; color:#c0392b;">404</h1>
+    <h2>{{ 'app.error.not_found_title'|trans }}</h2>
+    <p>{{ 'app.error.not_found_message'|trans }}</p>
+</div>
+{% endblock %}

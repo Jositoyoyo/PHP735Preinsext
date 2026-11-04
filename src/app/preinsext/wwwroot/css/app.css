@@ -1,0 +1,366 @@
+html, body {
+    height: 100%;
+}
+
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.content {
+    flex: 1;
+}
+
+.curso-card {
+    cursor: pointer; /* muestra la mano al pasar el ratón */
+    position: relative; /* necesario para el pseudo-elemento */
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+/* Resaltar la tarjeta seleccionada */
+.curso-card.border-success {
+    border-width: 2px !important;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+}
+
+/* Radio oculto pero funcional */
+.radio-hidden {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Punto visible cuando está seleccionado */
+.curso-card input[type="radio"]:checked + .card-body::before {
+    content: "\25CF"; /* círculo relleno Unicode */
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 1.5rem;
+    color: #28a745; /* verde */
+}
+
+.required ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    color: red;
+    font-size: 0.9em;
+}
+.error li::before {
+    content: "⚠ ";
+}
+
+.error ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    color: red;
+    font-size: 0.9em;
+}
+.error li::before {
+    content: "⚠ ";
+}
+
+.input-error {
+    border: 2px solid #dc3545; /* rojo bootstrap */
+}
+
+
+.progressbar {
+    counter-reset: step;
+}
+
+.progressbar .step {
+    position: relative;
+    text-align: center;
+}
+
+.progressbar .step::before {
+    content: '';
+    position: absolute;
+    top: 12px; /* mitad del círculo */
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #e0e0e0;
+    z-index: -1;
+}
+
+.progressbar .step:first-child::before {
+    left: 50%;
+    width: 50%;
+}
+
+.progressbar .step:last-child::before {
+    width: 50%;
+}
+
+.progressbar .circle, .progressbar .circle-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 0.85rem;
+    color: #fff;
+}
+
+.progressbar .step.current .circle, 
+.progressbar .step.current .circle-number {
+    background-color: #0d6efd; /* azul Bootstrap primary */
+}
+
+.progressbar .step.completed .circle, 
+.progressbar .step.completed .circle-number {
+    background-color: green;
+}
+
+.progressbar .step.upcoming .circle, 
+.progressbar .step.upcoming .circle-number {
+    background-color: #e0e0e0;
+}
+
+.progressbar .step.pending .circle,
+.progressbar .step.pending .circle-number {
+    background-color: #ffc107; /* amarillo Bootstrap warning */
+} 
+
+.wizard-progress-container {
+    margin-top: 0;
+    margin-bottom: 2rem;
+}
+
+.wizard-progress {
+    --wizard-done: #198754;
+    --wizard-current: #0d6efd;
+    --wizard-pending: #b7791f;
+    --wizard-upcoming: #9aa4b2;
+    --wizard-track: #d9e2ec;
+    --wizard-surface: #ffffff;
+    --wizard-ink: #1f2937;
+    --wizard-muted: #64748b;
+    background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+    border: 1px solid #dbe4ee;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    padding: 2.15rem 1.25rem 1rem;
+}
+
+.wizard-progress .progressbar {
+    counter-reset: step;
+    gap: 0;
+    margin: 0;
+}
+
+.wizard-progress .progressbar .step {
+    --step-color: var(--wizard-upcoming);
+    color: var(--wizard-muted);
+    min-width: 0;
+    padding: 0 0.35rem;
+    position: relative;
+    text-align: center;
+}
+
+.wizard-progress .progressbar .step::before {
+    background-color: var(--wizard-track);
+    content: '';
+    height: 3px;
+    left: 0;
+    position: absolute;
+    top: 17px;
+    width: 100%;
+    z-index: 0;
+}
+
+.wizard-progress .progressbar .step.completed::before {
+    background-color: var(--wizard-done);
+}
+
+.wizard-progress .progressbar .step.current::before,
+.wizard-progress .progressbar .step.pending::before {
+    background: linear-gradient(90deg, var(--wizard-done) 0%, var(--wizard-track) 100%);
+}
+
+.wizard-progress .progressbar .step:first-child::before {
+    left: 50%;
+    width: 50%;
+}
+
+.wizard-progress .progressbar .step:last-child::before {
+    width: 50%;
+}
+
+.wizard-progress .progressbar .circle {
+    align-items: center;
+    background: var(--wizard-surface);
+    border: 2px solid var(--step-color);
+    border-radius: 999px;
+    box-shadow: 0 0 0 5px var(--wizard-surface);
+    display: inline-flex;
+    height: 36px;
+    justify-content: center;
+    margin: 0 auto 0.55rem;
+    position: relative;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    width: 36px;
+    z-index: 1;
+}
+
+.wizard-progress .progressbar .circle-number {
+    align-items: center;
+    background-color: var(--step-color);
+    border-radius: 999px;
+    color: #fff;
+    display: inline-flex;
+    font-size: 0.82rem;
+    font-weight: 700;
+    height: 26px;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    width: 26px;
+}
+
+.wizard-progress .progressbar .label {
+    color: inherit;
+    display: inline-flex;
+    gap: 0.35rem;
+    justify-content: center;
+    line-height: 1.2;
+    max-width: 8.5rem;
+    min-height: 2.4rem;
+    overflow-wrap: anywhere;
+}
+
+.wizard-progress .progressbar .step a {
+    color: inherit;
+    display: inline-block;
+}
+
+.wizard-progress .progressbar .step a:hover .circle,
+.wizard-progress .progressbar .step a:focus-visible .circle {
+    box-shadow: 0 0 0 5px var(--wizard-surface), 0 0 0 8px rgba(13, 110, 253, 0.18);
+    transform: translateY(-1px);
+}
+
+.wizard-progress .progressbar .step a:focus-visible {
+    border-radius: 8px;
+    outline: 2px solid rgba(13, 110, 253, 0.45);
+    outline-offset: 0.35rem;
+}
+
+.wizard-progress .progressbar .step.completed {
+    --step-color: var(--wizard-done);
+    color: #146c43;
+}
+
+.wizard-progress .progressbar .step.completed .circle,
+.wizard-progress .progressbar .step.completed .circle-number {
+    background-color: var(--wizard-done);
+}
+
+.wizard-progress .progressbar .step.completed .circle {
+    background-color: var(--wizard-surface);
+}
+
+.wizard-progress .progressbar .step.current {
+    --step-color: var(--wizard-current);
+    color: var(--wizard-ink);
+    font-weight: 700;
+}
+
+.wizard-progress .progressbar .step.current .circle,
+.wizard-progress .progressbar .step.current .circle-number {
+    background-color: var(--wizard-current);
+}
+
+.wizard-progress .progressbar .step.current .circle {
+    background-color: var(--wizard-surface);
+    box-shadow: 0 0 0 5px var(--wizard-surface), 0 0 0 9px rgba(13, 110, 253, 0.14);
+}
+
+.wizard-progress .progressbar .step.pending {
+    --step-color: var(--wizard-pending);
+    color: #7a5416;
+}
+
+.wizard-progress .progressbar .step.pending .circle,
+.wizard-progress .progressbar .step.pending .circle-number {
+    background-color: var(--wizard-pending);
+}
+
+.wizard-progress .progressbar .step.pending .circle {
+    background-color: var(--wizard-surface);
+}
+
+.wizard-progress .progressbar .step.upcoming {
+    --step-color: var(--wizard-upcoming);
+}
+
+.wizard-progress .progressbar .step.upcoming .circle {
+    background-color: var(--wizard-surface);
+}
+
+.wizard-progress .progressbar .step.upcoming .circle-number {
+    background-color: #eef2f7;
+    color: #6b7280;
+}
+
+@media (max-width: 767.98px) {
+    .wizard-progress {
+        margin-left: -0.75rem;
+        margin-right: -0.75rem;
+        overflow-x: auto;
+        padding: 1rem 0.85rem 0.85rem;
+        scrollbar-width: thin;
+    }
+
+    .wizard-progress .progressbar {
+        min-width: 680px;
+    }
+
+    .wizard-progress .progressbar .step {
+        flex: 0 0 112px;
+    }
+}
+
+
+
+
+
+/* Estilos para el spinner */
+.spinner {
+    position: fixed; /* Fijo para que se mantenga en la pantalla mientras la pÃ¡gina se desplaza */
+    top: 0;
+    left: 0;
+    width: 100vw; /* Ocupa toda la anchura de la pantalla */
+    height: 100vh; /* Ocupa toda la altura de la pantalla */
+    background-color: rgb(255 255 255 / 29%); /* Fondo blanco semi-transparente */
+    display: flex; /* Flexbox para centrar el contenido */
+    align-items: center; /* Centrado verticalmente */
+    justify-content: center; /* Centrado horizontalmente */
+    z-index: 1000; /* Z-index alto para asegurar que estÃ© por encima de otros elementos */
+    pointer-events: none; /* Para que no interfiera con los clics del usuario */
+    opacity: 0; /* Inicialmente oculto */
+    transition: opacity 0.3s ease; /* TransiciÃ³n suave para mostrar/ocultar */
+}
+
+.spinner-visible {
+    pointer-events: all; /* Habilitar interacciÃ³n mientras se muestra */
+    opacity: 1; /* Mostrar el loader */
+}
+
+.spinner #spinnerText
+{
+    position: inherit;
+    margin-top: 100px;
+    margin-bottom: 0;
+    background: none;
+    font-size: 1.2em;
+}

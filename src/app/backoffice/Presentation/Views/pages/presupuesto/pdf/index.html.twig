@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ presupuesto.idioma }}">
+    <head>
+        <meta charset="UTF-8">
+        {% include '@backoffice/pages/presupuesto/pdf/_styles.html.twig' %}
+    </head>
+    <body>
+        {% include '@backoffice/pages/presupuesto/pdf/_header.html.twig' with {
+            'presupuesto': presupuesto,
+            'wordmarkDataUri': wordmarkDataUri,
+            'symbolDataUri': symbolDataUri
+        } only %}
+        {% include '@backoffice/pages/presupuesto/pdf/_lines.html.twig' with {
+            'presupuesto': presupuesto
+        } only %}
+        {% include '@backoffice/pages/presupuesto/pdf/_totals.html.twig' with {
+            'presupuesto': presupuesto
+        } only %}
+        {% include '@backoffice/pages/presupuesto/pdf/_conditions.html.twig' with {
+            'presupuesto': presupuesto
+        } only %}
+    </body>
+</html>

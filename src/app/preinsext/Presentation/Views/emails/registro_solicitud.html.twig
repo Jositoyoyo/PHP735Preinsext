@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+   <meta charset="UTF-8">
+   <title>{{ 'app.email.registro.title'|trans }}</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f4f4; font-family: Arial, Helvetica, sans-serif;">
+
+   <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4; padding:20px 0;">
+      <tr>
+         <td align="center">
+
+            <table width="600" cellpadding="0" cellspacing="0"
+               style="background-color:#ffffff; border-collapse:collapse;">
+
+               <a id="logo" href="{{ path('preinsext.index') }}">
+                  <img src="https://wapps003.uimp.es//cuestprof/app/frontend/public/img/UIMP_Conf_Horizontal_RGB.png" style="width: 210px;" alt="Logo UIMP">
+               </a>
+
+               <!-- Título -->
+               <tr>
+                  <td style="padding:0 30px 10px 30px;">
+                     <h2 style="margin:0; color:#003366; font-size:20px;">
+                        {{ 'app.email.registro.title'|trans }}
+                     </h2>
+                  </td>
+               </tr>
+
+               <!-- Texto introductorio -->
+               <tr>
+                  <td style="padding:10px 30px; font-size:14px; color:#333333; line-height:1.6;">
+                     <p style="margin:0 0 15px 0;">
+                        {{ 'app.email.saludo'|trans }}
+                     </p>
+
+                     <p>{{ 'app.email.registro.intro'|trans }}</p>
+
+                     <p style="margin:0 0 15px 0;">
+                        {{ 'app.email.registro.referencia_html'|trans({'%referencia%': solicitud.Referencia})|raw }}
+                     </p>
+
+                     <p style="margin:0 0 15px 0;">
+                        {{ 'app.email.ayuda'|trans }}
+                     </p>
+                     <p style="margin:0;">
+                        {{ 'app.email.despedida_html'|trans|raw }}
+                     </p>
+
+                  </td>
+               </tr>
+
+            </table>
+
+         </td>
+      </tr>
+   </table>
+
+</body>
+
+</html>

@@ -1,0 +1,8 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/curso/list/_header.html.twig' %}
+    {% include '@backoffice/pages/curso/list/_table.html.twig' with {'cursos': cursos, 'isSuperUser()': isSuperUser()} %}
+</div>
+{% endblock %}

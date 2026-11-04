@@ -1,0 +1,35 @@
+{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{ 'acceso.page_title'|trans }}{% endblock %}
+
+{% block content %}
+
+<div class="container mt-3">
+    {% if isIndentificacion() %}
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-6">
+            {% include '@preinsext/pages/acceso/_logueado.html.twig' %}
+        </div>
+    </div>
+    {% else %}
+    <div class="row justify-content-center align-items-start g-4">
+        <div class="col-md-5">
+            {% include '@preinsext/pages/acceso/_formulario.html.twig' %}
+        </div>
+        <div class="col-md-7">
+            {% include '@preinsext/pages/acceso/_informacion.html.twig' %}
+        </div>
+    </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ parent() }}
+<script src="{{ asset('js/pages/acceso/accesoJs.js') }}"></script>
+<script>
+    $(window).on('load', () => new accesoJs());
+</script>
+{% endblock %}

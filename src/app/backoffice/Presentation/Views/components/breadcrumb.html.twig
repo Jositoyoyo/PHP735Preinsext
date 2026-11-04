@@ -1,0 +1,20 @@
+{% if showBreadcrumb() %}
+    <div class="container mb-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small mb-0">
+                <li class="breadcrumb-item">
+                    <a class="text-decoration-none" href="{{ path('backoffice/panel') }}">
+                        {{ 'app.nav.panel'|trans }}
+                    </a>
+                </li>
+                <li class="breadcrumb-item active text-muted" aria-current="page">
+                    {% if anyoAcademico() %}
+                        {{ anyoAcademico() }}
+                    {% else %}
+                        {{ 'app.panel.select_period'|trans }}
+                    {% endif %}
+                </li>
+            </ol>
+        </nav>
+    </div>
+{% endif %}

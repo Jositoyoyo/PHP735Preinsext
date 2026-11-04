@@ -1,0 +1,31 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/solicitud/form/_header.html.twig' %}
+    {% include '@backoffice/pages/solicitud/form/_summary.html.twig' %}
+
+    <div class="row g-4 align-items-start">
+        <div class="col-12 col-xl-4">
+            {% include '@backoffice/pages/solicitud/form/_form.html.twig' with {'form': gestionForm} %}
+        </div>
+
+        <div class="col-12 col-xl-8">
+            {% include '@backoffice/pages/solicitud/form/_persona.html.twig' %}
+            {% include '@backoffice/pages/solicitud/form/_adicional.html.twig' %}
+            {% include '@backoffice/pages/solicitud/form/_curso.html.twig' %}
+            {% include '@backoffice/pages/solicitud/form/_alojamiento.html.twig' %}
+            {% include '@backoffice/pages/solicitud/form/_metodo_pago.html.twig' %}
+            {% include '@backoffice/pages/solicitud/form/_documentacion.html.twig' %}
+        </div>
+    </div>
+
+    {% include '@backoffice/pages/solicitud/form/_log_modal.html.twig' %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/pages/solicitudes/form/logModal.js') }}"></script>
+    <script src="{{ asset('js/pages/solicitudes/form/assignCurso.js') }}"></script>
+{% endblock %}

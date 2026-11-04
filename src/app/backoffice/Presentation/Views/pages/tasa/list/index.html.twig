@@ -1,0 +1,10 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/tasa/list/_header.html.twig' %}
+    {% include '@backoffice/pages/tasa/list/_filters.html.twig' %}
+    {% include '@backoffice/pages/tasa/list/_table.html.twig' %}
+    {% include '@backoffice/pages/tasa/list/_pagination.html.twig' %}
+</div>
+{% endblock %}

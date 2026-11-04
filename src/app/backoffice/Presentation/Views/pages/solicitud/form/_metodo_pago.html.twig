@@ -1,0 +1,15 @@
+{% import '@backoffice/pages/solicitud/form/_macros.html.twig' as ficha %}
+
+<section class="backoffice-card gestion-readonly mb-4">
+    <div class="gestion-section-heading">
+        <i class="bi bi-credit-card" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.form.readonly.alojamiento.metodo_pago'|trans }}</h2>
+            
+        </div>
+    </div>
+
+    <div class="gestion-grid">
+        {{ ficha.info('app.solicitudes.form.readonly.alojamiento.metodo_pago'|trans, solicitud.metodoPago) }}
+    </div>
+</section>

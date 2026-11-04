@@ -1,0 +1,23 @@
+<aside class="backoffice-card h-100">
+    <h2 class="h5 mb-3">{{ 'backoffice.tipos_curso.summary.title'|trans }}</h2>
+    {% if isEdit and tipoCurso %}
+        <dl class="row mb-0">
+            <dt class="col-sm-5 text-muted">{{ 'backoffice.tipos_curso.table.codnum'|trans }}</dt>
+            <dd class="col-sm-7 mb-3">#{{ tipoCurso.codnum }}</dd>
+
+            <dt class="col-sm-5 text-muted">{{ 'backoffice.tipos_curso.table.codalf'|trans }}</dt>
+            <dd class="col-sm-7 mb-3">{{ tipoCurso.codalf }}</dd>
+
+            <dt class="col-sm-5 text-muted">{{ 'backoffice.tipos_curso.table.activo'|trans }}</dt>
+            <dd class="col-sm-7 mb-0">
+                {% if tipoCurso.isActivo() %}
+                    {{ 'backoffice.tipos_curso.status.active'|trans }}
+                {% else %}
+                    {{ 'backoffice.tipos_curso.status.inactive'|trans }}
+                {% endif %}
+            </dd>
+        </dl>
+    {% else %}
+        <p class="text-muted mb-0">{{ 'backoffice.tipos_curso.summary.create_help'|trans }}</p>
+    {% endif %}
+</aside>

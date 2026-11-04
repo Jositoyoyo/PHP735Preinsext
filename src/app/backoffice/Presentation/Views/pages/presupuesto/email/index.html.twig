@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ locale }}">
+    <body>
+        {% include '@backoffice/pages/presupuesto/email/_message.html.twig' with {
+            'presupuesto': presupuesto,
+            'locale': locale
+        } only %}
+        {% include '@backoffice/pages/presupuesto/email/_note.html.twig' with {
+            'nota': nota
+        } only %}
+        {% include '@backoffice/pages/presupuesto/email/_closing.html.twig' with {
+            'locale': locale
+        } only %}
+    </body>
+</html>

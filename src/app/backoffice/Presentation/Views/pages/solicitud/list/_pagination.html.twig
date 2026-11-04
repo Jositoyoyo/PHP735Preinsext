@@ -1,0 +1,17 @@
+{% if viewData.total > 0 %}
+<nav class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mt-3" aria-label="{{ 'app.solicitudes.pagination.label'|trans }}">
+    <span class="text-muted small">
+        {{ 'app.solicitudes.pagination.page'|trans({'%page%': filter.page, '%pages%': viewData.totalPages}) }}
+    </span>
+    <div class="btn-group">
+        {% set previousQuery = app.request.query.all|merge({'page': filter.page - 1}) %}
+        {% set nextQuery = app.request.query.all|merge({'page': filter.page + 1}) %}
+        <a class="btn btn-outline-secondary {% if not viewData.hasPreviousPage %}disabled{% endif %}" href="{{ path('backoffice/solicitudes', previousQuery) }}">
+            {{ 'app.solicitudes.pagination.previous'|trans }}
+        </a>
+        <a class="btn btn-outline-secondary {% if not viewData.hasNextPage %}disabled{% endif %}" href="{{ path('backoffice/solicitudes', nextQuery) }}">
+            {{ 'app.solicitudes.pagination.next'|trans }}
+        </a>
+    </div>
+</nav>
+{% endif %}

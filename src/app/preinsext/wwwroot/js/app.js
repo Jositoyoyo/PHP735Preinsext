@@ -1,0 +1,12 @@
+$(document).ready(function() {
+    new btnLanguage();
+    new btnExit();
+});
+
+window.addEventListener('pageshow', function(event) {
+    const navigation = performance.getEntriesByType("navigation")[0];
+
+    if (event.persisted || (navigation && navigation.type === 'back_forward')) {
+        window.location.reload();
+    }
+});

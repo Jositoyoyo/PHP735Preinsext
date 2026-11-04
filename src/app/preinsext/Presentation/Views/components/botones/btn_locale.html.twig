@@ -1,0 +1,12 @@
+<div class="dropdown">
+    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+        aria-expanded="false">{{ 'idioma.label'|trans }}</button>
+
+    <ul class="dropdown-menu dropdown-menu-end">
+        {% if currentLang() == 'en' %}
+        <li><a class="dropdown-item" href="#" data-locale="es">{{ 'idioma.opciones.es'|trans }}</a></li>
+        {% else %}
+        <li><a class="dropdown-item" href="#" data-locale="en">{{ 'idioma.opciones.en'|trans }}</a></li>
+        {% endif %}
+    </ul>
+</div>

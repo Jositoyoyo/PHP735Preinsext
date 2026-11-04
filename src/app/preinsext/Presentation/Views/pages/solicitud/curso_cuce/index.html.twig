@@ -1,0 +1,27 @@
+{% extends '@preinsext/themes/white/base.html.twig' %}
+
+{% block title %}{{ 'login.submit'|trans }}{% endblock %}
+
+{% block content %}
+{% include '@preinsext/components/progreso/index.html.twig' with { solicitud: solicitud, step: 'curso' } %}
+
+<div class="container">
+      {% include '@preinsext/components/form_errors.html.twig' with { errors: errores } %}
+      {% include '@preinsext/pages/solicitud/curso_cuce/_instrucciones.html.twig' %}
+      {% include '@preinsext/pages/solicitud/curso_cuce/_formulario.html.twig' %}
+      {% include '@preinsext/pages/solicitud/curso_cuce/_botones.html.twig' %}
+</div>  
+
+{% endblock %}  
+
+{% block scripts %}
+{{ parent() }}
+<script src="{{ asset('js/pages/solicitud/seleccionarCursoCuceJs.js') }}"></script>
+<script src="{{ asset('js/components/btnCancelar.js') }}"></script>
+<script>
+      $(window).on('load', () => {
+            new seleccionarCursoCuceJs('.curso-card', '#continuar-btn');
+            new btnCancelar();
+      });
+</script>
+{% endblock %}

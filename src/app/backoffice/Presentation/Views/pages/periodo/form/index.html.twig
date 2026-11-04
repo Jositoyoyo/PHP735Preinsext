@@ -1,0 +1,17 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/periodo/form/_header.html.twig' %}
+
+    <div class="row g-4 align-items-start">
+        <div class="col-12 col-xl-8">
+            {% include '@backoffice/pages/periodo/form/_form_card.html.twig' %}
+        </div>
+
+        <div class="col-12 col-xl-4">
+            {% include '@backoffice/pages/periodo/form/_summary_card.html.twig' %}
+        </div>
+    </div>
+</div>
+{% endblock %}

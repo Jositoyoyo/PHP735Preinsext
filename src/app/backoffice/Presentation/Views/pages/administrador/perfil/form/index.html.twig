@@ -1,0 +1,17 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    {% include '@backoffice/pages/administrador/perfil/form/_header.html.twig' %}
+
+    <div class="row g-4 align-items-start">
+        <div class="col-12 col-xl-7">
+            {% include '@backoffice/pages/administrador/perfil/form/_form.html.twig' %}
+        </div>
+
+        <div class="col-12 col-xl-5">
+            {% include '@backoffice/pages/administrador/perfil/form/_account.html.twig' %}
+        </div>
+    </div>
+</div>
+{% endblock %}

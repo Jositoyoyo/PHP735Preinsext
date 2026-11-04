@@ -1,0 +1,16 @@
+<div class="row">
+    <div class="col-md-12">
+
+        <div class="col-md-12 mt-3">
+            <div class="form-check">
+                {{ form_widget(form.acepto_condiciones, {'attr': {'class': 'form-check-input'}}) }}
+                <label class="form-check-label">
+                    {{ 'app.solicitud.registrar.condiciones'|trans }}
+                    *{{ 'app.solicitud.registrar.leer_condiciones'|trans }}
+                </label>
+                {{ form_errors(form.acepto_condiciones) }}
+            </div>
+        </div>
+
+    </div>
+</div>

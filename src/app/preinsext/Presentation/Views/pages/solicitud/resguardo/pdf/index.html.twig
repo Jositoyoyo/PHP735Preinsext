@@ -1,0 +1,67 @@
+{% extends '@preinsext/themes/pdf/base.html.twig' %}
+
+{# @var SolicitudReadModel \Preinsext\Application\ReadModel\SolicitudReadModel #}
+
+{% block content %}
+
+<style>
+    .pdf-container {
+        font-family: Arial, sans-serif;
+        font-size: 13px;
+        color: #333;
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    .box {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .label {
+        font-weight: bold;
+        width: 180px;
+        display: inline-block;
+    }
+
+    .row-item {
+        margin-bottom: 6px;
+    }
+
+    .section-title {
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+</style>
+
+<div class="pdf-container">
+
+    <div class="title">
+        Resguardo de preinscripción
+    </div>
+
+    <div class="subtitle">
+        Referencia: <strong>{{ SolicitudReadModel.referencia|default('-') }}</strong>
+    </div>
+
+    {% include '@preinsext/pages/solicitud/resguardo/pdf/_datos_personales.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
+    {% include '@preinsext/pages/solicitud/resguardo/pdf/_curso.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
+    {% include '@preinsext/pages/solicitud/resguardo/pdf/_documentacion.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
+    {% include '@preinsext/pages/solicitud/resguardo/pdf/_alojamiento.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
+
+</div>
+
+{% endblock %}

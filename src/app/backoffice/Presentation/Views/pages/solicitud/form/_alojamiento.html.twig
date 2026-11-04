@@ -1,0 +1,21 @@
+{% import '@backoffice/pages/solicitud/form/_macros.html.twig' as ficha %}
+{% set hasAlojamiento = solicitud.tieneAlojamiento() %}
+
+<section class="backoffice-card gestion-readonly mb-4">
+    <div class="gestion-section-heading">
+        <i class="bi bi-house-door" aria-hidden="true"></i>
+        <div>
+            <h2>{{ 'app.solicitudes.form.readonly.alojamiento.title'|trans }}</h2>
+            
+        </div>
+    </div>
+
+    <div class="gestion-grid">
+        {{ ficha.info('app.solicitudes.form.readonly.alojamiento.solicita'|trans, hasAlojamiento ? 'app.common.yes'|trans : 'app.common.no'|trans) }}
+        {% if hasAlojamiento %}
+        {{ ficha.info('app.solicitudes.form.readonly.alojamiento.tipo'|trans, solicitud.alojTipo) }}
+        {{ ficha.info('app.solicitudes.form.readonly.alojamiento.fecha_inicio'|trans, solicitud.alojFechaInicio ? solicitud.alojFechaInicio|date('d/m/Y') : '-') }}
+        {{ ficha.info('app.solicitudes.form.readonly.alojamiento.fecha_fin'|trans, solicitud.alojFechaFin ? solicitud.alojFechaFin|date('d/m/Y') : '-') }}
+        {% endif %}
+    </div>
+</section>

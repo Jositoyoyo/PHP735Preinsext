@@ -1,0 +1,33 @@
+<?php
+
+namespace Preinsext\Infrastructure\Persistence\Mapper;
+
+use Base\Shared\Infrastructure\Persistence\Mapper\BaseMapper;
+use Preinsext\Application\ReadModel\TipoCursoReadModel;
+
+class TipoCursoReadModelMapper
+{
+    public static function mapRowToEntity(?object $row): ?TipoCursoReadModel
+    {
+        if($row)
+        {
+            return TipoCursoReadModel::create(
+                BaseMapper::value($row, 'codnum'),
+                BaseMapper::value($row, 'codalf'),
+                BaseMapper::value($row, 'nombre'),
+                BaseMapper::value($row, 'descripcion'),
+                BaseMapper::value($row, 'activo'),
+                BaseMapper::value($row, 'tipo_codalf')
+            );
+        }
+        return null;
+    }
+
+    public static function mapRowsToEntity(array $rows = []): array
+    {
+        $usuarios = [];
+        foreach ($rows as $row) $usuarios[] = self::mapRowToEntity($row);
+        return $usuarios;
+    }
+
+}

@@ -3,35 +3,32 @@
 namespace Deployer;
 
 require __DIR__ . '/vendor/autoload.php';
-require dirname(__DIR__) . '/.support/deploy/DailyMarkdownLogWriter.php';
-require dirname(__DIR__) . '/.support/deploy/DeploymentLogWriter.php';
-require dirname(__DIR__) . '/.support/deploy/QualityLogWriter.php';
-require dirname(__DIR__) . '/.support/deploy/DeploymentVersionGenerator.php';
-require dirname(__DIR__) . '/.support/deploy/DeploymentTagPolicy.php';
-require dirname(__DIR__) . '/.support/deploy/disabled_commands.php';
-require dirname(__DIR__) . '/.support/deploy/config.php';
-require dirname(__DIR__) . '/.support/deploy/utils.php';
-require dirname(__DIR__) . '/.support/deploy/quality.php';
-require dirname(__DIR__) . '/.support/deploy/git.php';
-require dirname(__DIR__) . '/.support/deploy/deploy.php';
+require __DIR__ . '/deploy/DailyMarkdownLogWriter.php';
+require __DIR__ . '/deploy/DeploymentLogWriter.php';
+require __DIR__ . '/deploy/QualityLogWriter.php';
+require __DIR__ . '/deploy/DeploymentVersionGenerator.php';
+require __DIR__ . '/deploy/DeploymentTagPolicy.php';
+require __DIR__ . '/deploy/disabled_commands.php';
+require __DIR__ . '/deploy/config.php';
+require __DIR__ . '/deploy/utils.php';
+require __DIR__ . '/deploy/quality.php';
+require __DIR__ . '/deploy/git.php';
+require __DIR__ . '/deploy/deploy.php';
 
 // --------------------------------------------
 // Flujo de despliegue a desarrollo
 // --------------------------------------------
 desc('Realizar despliegue simple a desarrollo');
 task('deploy:desarrollo', [
-    'git:show_current',
     'utils:info',
     'deploy:confirm',
     'deploy:validate',
     'deploy:validate_path',
     'deploy:clean_remote',
-    'deploy:update_version',
     'deploy:upload_code',
     'deploy:composer_install',
     'deploy:prepare_var',
     'deploy:summary',
-    'git:tag_version_confirmed',
     'deploy:record_success',
 ])
     ->select('desarrollo');

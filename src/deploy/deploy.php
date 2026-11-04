@@ -183,10 +183,24 @@ task('deploy:composer_install', function () {
     $deployPath = parse('{{deploy_path}}');
     $composer = parse('{{bin/composer}}');
     $options = parse('{{composer_install_options}}');
+    $composerPath = $deployPath;
+
+    if (!test('[ -f ' . escapeshellarg($composerPath . '/composer.json') . ' ]')) {
+        $nestedComposerPath = $deployPath . '/src';
+        if (test('[ -f ' . escapeshellarg($nestedComposerPath . '/composer.json') . ' ]')) {
+            $composerPath = $nestedComposerPath;
+        } else {
+            throw error(
+                'No se encuentra composer.json en ' . $deployPath
+                . ' ni en ' . $nestedComposerPath
+                . '. Comprueba que deploy:upload_code haya copiado el proyecto.'
+            );
+        }
+    }
 
     run(sprintf(
         'cd %s && COMPOSER_ALLOW_SUPERUSER=1 %s install %s',
-        escapeshellarg($deployPath),
+        escapeshellarg($composerPath),
         $composer,
         $options
     ));

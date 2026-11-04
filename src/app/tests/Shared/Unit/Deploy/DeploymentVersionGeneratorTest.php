@@ -7,7 +7,7 @@ use DateTimeZone;
 use PHPUnit\Framework\TestCase;
 use Preinsext\Support\Deploy\DeploymentVersionGenerator;
 
-require_once dirname(__DIR__, 5) . '/support/deploy/DeploymentVersionGenerator.php';
+require_once dirname(__DIR__, 6) . '/.support/deploy/DeploymentVersionGenerator.php';
 
 class DeploymentVersionGeneratorTest extends TestCase
 {

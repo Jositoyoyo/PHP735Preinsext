@@ -6,7 +6,7 @@ use PHPUnit\Framework\TestCase;
 use Preinsext\Support\Deploy\DeploymentTagPolicy;
 use RuntimeException;
 
-require_once dirname(__DIR__, 5) . '/support/deploy/DeploymentTagPolicy.php';
+require_once dirname(__DIR__, 6) . '/.support/deploy/DeploymentTagPolicy.php';
 
 class DeploymentTagPolicyTest extends TestCase
 {

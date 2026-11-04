@@ -8,8 +8,8 @@ class DeploymentWorkflowTaggingTest extends TestCase
 {
     public function testEachDeploymentGeneratesVersionOnceBeforeUploadAndTagsAfterDeployment(): void
     {
-        $root = dirname(__DIR__, 5);
-        $script = (string) file_get_contents($root . '/deploy.php');
+        $root = dirname(__DIR__, 6);
+        $script = (string) file_get_contents($root . '/src/deploy.php');
 
         foreach (['desarrollo', 'produccion'] as $environment) {
             $start = strpos($script, "task('deploy:{$environment}', [");
@@ -40,9 +40,9 @@ class DeploymentWorkflowTaggingTest extends TestCase
 
     public function testOnlyDevelopmentUsesTheConfirmingUnitTestGate(): void
     {
-        $root = dirname(__DIR__, 5);
-        $script = (string) file_get_contents($root . '/deploy.php');
-        $quality = (string) file_get_contents($root . '/support/deploy/quality.php');
+        $root = dirname(__DIR__, 6);
+        $script = (string) file_get_contents($root . '/src/deploy.php');
+        $quality = (string) file_get_contents($root . '/.support/deploy/quality.php');
         $developmentStart = strpos($script, "task('deploy:desarrollo', [");
         $productionStart = strpos($script, "task('deploy:produccion', [");
         $developmentWorkflow = substr($script, $developmentStart, $productionStart - $developmentStart);
@@ -59,10 +59,10 @@ class DeploymentWorkflowTaggingTest extends TestCase
 
     public function testFailedDeploymentHookDoesNotCreateOrPushTags(): void
     {
-        $root = dirname(__DIR__, 5);
-        $script = (string) file_get_contents($root . '/support/deploy/deploy.php');
+        $root = dirname(__DIR__, 6);
+        $script = (string) file_get_contents($root . '/.support/deploy/deploy.php');
 
-        $deployScript = (string) file_get_contents($root . '/deploy.php');
+        $deployScript = (string) file_get_contents($root . '/src/deploy.php');
         self::assertStringContainsString("fail('deploy:desarrollo', 'deploy:record_failure');", $deployScript);
         self::assertStringContainsString("fail('deploy:produccion', 'deploy:record_failure');", $deployScript);
 

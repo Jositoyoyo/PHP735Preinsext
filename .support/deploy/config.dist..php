@@ -10,20 +10,25 @@ set('default_timeout', 600);
 set('bin/php', 'php');
 set('bin/composer', 'composer');
 set('local_path', dirname(__DIR__, 2));
-set('deployment_log_path', dirname(__DIR__, 2) . '/.control/deployments');
-set('quality_log_path', dirname(__DIR__, 2) . '/.control/quality');
-set('deployment_version_file', 'VERSION.json');
+set('deploy_source_path', dirname(__DIR__, 2) . '/src');
+set('deployment_log_path', dirname(__DIR__, 2) . '/.support/deployments');
+set('quality_log_path', dirname(__DIR__, 2) . '/.support/quality');
+set('deployment_version_file', 'src/VERSION.json');
 set('deployment_version_timezone', 'Europe/Madrid');
 set('backup_path', '/datos/apps/html/backups');
 set('composer_install_options', '--no-dev --prefer-dist --no-interaction --optimize-autoloader');
 set('deploy_upload_excludes', [
-    '.git',
-    '.control',
-    '.deploy/config.php',
-    'deploy',
+    '.env',
+    '.env.*',
+    'app/*/.env',
+    'app/*/.env.*',
+    'deploy.php',
     'vendor',
     'var/cache',
     'var/log',
+]);
+set('deploy_upload_excludes_produccion', [
+    'phpunit.xml.dist',
 ]);
 set('deploy_upload_excludes_produccion', [
     './.deploy',

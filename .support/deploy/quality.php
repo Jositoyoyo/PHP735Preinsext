@@ -67,7 +67,7 @@ task('quality:lint', function () {
     runQualityCommand(
         'quality:lint',
         'LINT PHP',
-        'composer exec -- parallel-lint ' . QUALITY_SOURCE_PATHS
+        'composer --working-dir=src exec -- parallel-lint ' . QUALITY_SOURCE_PATHS
     );
 });
 
@@ -76,7 +76,7 @@ task('quality:analyse', function () {
     runQualityCommand(
         'quality:analyse',
         'PHPSTAN',
-        'composer exec -- phpstan analyse ' . QUALITY_SOURCE_PATHS . ' --level=4 --memory-limit=512M'
+        'composer --working-dir=src exec -- phpstan analyse ' . QUALITY_SOURCE_PATHS . ' --level=4 --memory-limit=512M'
     );
 });
 
@@ -85,7 +85,7 @@ task('quality:cs', function () {
     runQualityCommand(
         'quality:cs',
         'PHP_CODESNIFFER',
-        'composer exec -- phpcs --standard=phpcs.xml ' . QUALITY_SOURCE_PATHS
+        'composer --working-dir=src exec -- phpcs --standard=phpcs.xml ' . QUALITY_SOURCE_PATHS
     );
 });
 
@@ -154,5 +154,6 @@ function writeQualityLog(string $taskName, string $title, string $result): void
 
 function phpunitCommand(string $suites): string
 {
-    return 'composer exec -- phpunit --testsuite ' . escapeshellarg($suites);
+    return 'composer --working-dir=src exec -- phpunit --configuration=phpunit.xml.dist --testsuite '
+        . escapeshellarg($suites);
 }

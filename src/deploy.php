@@ -3,17 +3,17 @@
 namespace Deployer;
 
 require __DIR__ . '/vendor/autoload.php';
-require __DIR__ . '/support/deploy/DailyMarkdownLogWriter.php';
-require __DIR__ . '/support/deploy/DeploymentLogWriter.php';
-require __DIR__ . '/support/deploy/QualityLogWriter.php';
-require __DIR__ . '/support/deploy/DeploymentVersionGenerator.php';
-require __DIR__ . '/support/deploy/DeploymentTagPolicy.php';
-require __DIR__ . '/support/deploy/disabled_commands.php';
-require __DIR__ . '/support/deploy/config.php';
-require __DIR__ . '/support/deploy/utils.php';
-require __DIR__ . '/support/deploy/quality.php';
-require __DIR__ . '/support/deploy/git.php';
-require __DIR__ . '/support/deploy/deploy.php';
+require dirname(__DIR__) . '/.support/deploy/DailyMarkdownLogWriter.php';
+require dirname(__DIR__) . '/.support/deploy/DeploymentLogWriter.php';
+require dirname(__DIR__) . '/.support/deploy/QualityLogWriter.php';
+require dirname(__DIR__) . '/.support/deploy/DeploymentVersionGenerator.php';
+require dirname(__DIR__) . '/.support/deploy/DeploymentTagPolicy.php';
+require dirname(__DIR__) . '/.support/deploy/disabled_commands.php';
+require dirname(__DIR__) . '/.support/deploy/config.php';
+require dirname(__DIR__) . '/.support/deploy/utils.php';
+require dirname(__DIR__) . '/.support/deploy/quality.php';
+require dirname(__DIR__) . '/.support/deploy/git.php';
+require dirname(__DIR__) . '/.support/deploy/deploy.php';
 
 // --------------------------------------------
 // Flujo de despliegue a desarrollo

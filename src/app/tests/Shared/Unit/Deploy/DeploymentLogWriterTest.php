@@ -7,8 +7,8 @@ use DateTimeZone;
 use PHPUnit\Framework\TestCase;
 use Preinsext\Support\Deploy\DeploymentLogWriter;
 
-require_once dirname(__DIR__, 5) . '/support/deploy/DailyMarkdownLogWriter.php';
-require_once dirname(__DIR__, 5) . '/support/deploy/DeploymentLogWriter.php';
+require_once dirname(__DIR__, 6) . '/.support/deploy/DailyMarkdownLogWriter.php';
+require_once dirname(__DIR__, 6) . '/.support/deploy/DeploymentLogWriter.php';
 
 class DeploymentLogWriterTest extends TestCase
 {

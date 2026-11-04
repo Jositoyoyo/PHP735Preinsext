@@ -8,8 +8,8 @@ class DeploymentRollbackWorkflowTest extends TestCase
 {
     public function testProductionRollbackSelectsAndConfirmsTagBeforeBackupAndReplacement(): void
     {
-        $root = dirname(__DIR__, 5);
-        $script = (string) file_get_contents($root . '/support/deploy/deploy.php');
+        $root = dirname(__DIR__, 6);
+        $script = (string) file_get_contents($root . '/.support/deploy/deploy.php');
         $start = strpos($script, "task('rollback:produccion', [");
         self::assertNotFalse($start);
         $end = strpos($script, "fail('rollback:produccion'", $start);
@@ -48,8 +48,8 @@ class DeploymentRollbackWorkflowTest extends TestCase
 
     public function testRollbackFailureRestoresTheSpecificBackupAndRecordsFailure(): void
     {
-        $root = dirname(__DIR__, 5);
-        $script = (string) file_get_contents($root . '/support/deploy/deploy.php');
+        $root = dirname(__DIR__, 6);
+        $script = (string) file_get_contents($root . '/.support/deploy/deploy.php');
         $failureStart = strpos($script, "task('rollback:handle_failure'");
         self::assertNotFalse($failureStart);
         $failureTask = substr($script, $failureStart);
@@ -65,8 +65,8 @@ class DeploymentRollbackWorkflowTest extends TestCase
 
     public function testRollbackStagingSetsTheApplicationVersionToTheSelectedTag(): void
     {
-        $root = dirname(__DIR__, 5);
-        $script = (string) file_get_contents($root . '/support/deploy/deploy.php');
+        $root = dirname(__DIR__, 6);
+        $script = (string) file_get_contents($root . '/.support/deploy/deploy.php');
         $prepareStart = strpos($script, "task('rollback:prepare_source'");
         self::assertNotFalse($prepareStart);
         $backupStart = strpos($script, "task('rollback:create_backup'", $prepareStart);

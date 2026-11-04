@@ -24,5 +24,6 @@ src/app/preinsext/wwwroot/node_modules/*
 src/app/preinsext/wwwroot/package-lock.json
 src/app/backoffice/wwwroot/node_modules/*
 src/app/backoffice/wwwroot/package-lock.json
-.control/
+.support/deployments/
+.support/quality/
 src/VERSION.json

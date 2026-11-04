@@ -6,8 +6,8 @@ Este documento resume la arquitectura actual de la aplicacion `preinsext`. Su ob
 
 `preinsext` es una aplicacion legacy de gestion de preinscripciones para cursos de lengua para extranjeros. El repositorio contiene dos aplicaciones web relacionadas:
 
-- `src/preinsext`: portal publico de preinscripcion, acceso por referencia y flujo guiado de solicitud.
-- `src/backoffice`: aplicacion de administracion para gestionar solicitudes, usuarios administradores, periodos academicos, cursos, tipos de curso y documentos.
+- `src/app/preinsext`: portal publico de preinscripcion, acceso por referencia y flujo guiado de solicitud.
+- `src/app/backoffice`: aplicacion de administracion para gestionar solicitudes, usuarios administradores, periodos academicos, cursos, tipos de curso y documentos.
 
 Ambas aplicaciones siguen una organizacion cercana a Clean Architecture:
 
@@ -20,25 +20,24 @@ Ambas aplicaciones siguen una organizacion cercana a Clean Architecture:
 
 ```text
 [Project Root]/
-|-- public/                         # Recursos publicos y entrada web
+|-- .proyecto/Documentacion/        # Documentacion del repositorio
+|-- .specify/                       # Herramientas y plantillas SDD
+|-- .specs/                         # Especificaciones de trabajo
+|-- .support/                       # Despliegue, base de datos y soporte
 |-- src/
-|   |-- preinsext/                  # Portal publico de preinscripcion
-|   |   |-- Application/
-|   |   |-- Domain/
-|   |   |-- Infrastructure/
-|   |   `-- Presentation/
-|   |-- backoffice/                 # Backoffice administrativo
-|   |   |-- Application/
-|   |   |-- Domain/
-|   |   |-- Infrastructure/
-|   |   `-- Presentation/
-|   `-- tests/                      # PHPUnit: Backoffice y Preinsext
-|-- database/                       # SQLite local y recursos de datos auxiliares
-|-- var/                            # Cache, logs, sesiones y temporales
-|-- composer.json                   # Dependencias y autoload PSR-4
-|-- index.php                       # Entrada del portal publico
-|-- backoffice.php                  # Entrada del backoffice
-`-- docker-compose.yml              # Entorno local
+|   |-- app/
+|   |   |-- preinsext/              # Portal publico de preinscripcion
+|   |   |-- backoffice/             # Backoffice administrativo
+|   |   |-- console/                # Aplicacion de consola
+|   |   `-- tests/                  # PHPUnit: Backoffice, Preinsext y consola
+|   |-- vendor/                     # Dependencias instaladas con Composer
+|   |-- var/                        # Cache, logs, sesiones y temporales
+|   |-- composer.json               # Dependencias y autoload PSR-4
+|   |-- phpunit.xml.dist            # Configuracion PHPUnit
+|   |-- index.php                   # Entrada del portal publico
+|   |-- backoffice.php              # Entrada del backoffice
+|   `-- console-app.php             # Entrada de consola
+`-- .gitignore
 ```
 
 ## 3. Flujo de capas
@@ -55,7 +54,7 @@ Usuario
 
 Los controladores deben mantenerse ligeros. Normalmente validan la peticion, delegan en un caso de uso y renderizan Twig o redirigen con mensajes flash. La logica de negocio debe vivir en `Application` o `Domain`, y el acceso a datos debe pasar por interfaces de repositorio.
 
-## 4. Modulo publico `src/preinsext`
+## 4. Modulo publico `src/app/preinsext`
 
 Responsabilidad: permitir al usuario iniciar, continuar y completar una solicitud de preinscripcion.
 
@@ -69,17 +68,17 @@ Areas funcionales principales:
 
 Componentes relevantes:
 
-- Controladores: `src/preinsext/Presentation/Controller`.
-- Rutas: `src/preinsext/Presentation/Routes/routes.php`.
-- Formularios Symfony: `src/preinsext/Presentation/Form`.
-- Vistas Twig: `src/preinsext/Presentation/Views`.
-- Traducciones: `src/preinsext/Presentation/Translations`.
-- Casos de uso de vistas y acciones: `src/preinsext/Application/UseCase/Solicitud/View` y `src/preinsext/Application/UseCase/Solicitud/Action`.
-- Estado de wizard y servicios de solicitud: `src/preinsext/Application/Service`.
-- Repositorios de dominio: `src/preinsext/Domain/Repository`.
-- Persistencia Oracle/SQLite: `src/preinsext/Infrastructure/Persistence`.
+- Controladores: `src/app/preinsext/Presentation/Controller`.
+- Rutas: `src/app/preinsext/Presentation/Routes/routes.php`.
+- Formularios Symfony: `src/app/preinsext/Presentation/Form`.
+- Vistas Twig: `src/app/preinsext/Presentation/Views`.
+- Traducciones: `src/app/preinsext/Presentation/Translations`.
+- Casos de uso de vistas y acciones: `src/app/preinsext/Application/UseCase/Solicitud/View` y `src/app/preinsext/Application/UseCase/Solicitud/Action`.
+- Estado de wizard y servicios de solicitud: `src/app/preinsext/Application/Service`.
+- Repositorios de dominio: `src/app/preinsext/Domain/Repository`.
+- Persistencia Oracle/SQLite: `src/app/preinsext/Infrastructure/Persistence`.
 
-## 5. Modulo backoffice `src/backoffice`
+## 5. Modulo backoffice `src/app/backoffice`
 
 Responsabilidad: gestionar operativamente las solicitudes y la configuracion administrativa.
 
@@ -96,15 +95,15 @@ Areas funcionales principales:
 
 Componentes relevantes:
 
-- Controladores: `src/backoffice/Presentation/Controller`.
-- Rutas: `src/backoffice/Presentation/Routes/routes.php`.
-- Casos de uso: `src/backoffice/Application/UseCase`.
-- Servicios de aplicacion: `src/backoffice/Application/Service`.
-- Entidades: `src/backoffice/Domain/Entity`.
-- Contratos de repositorio: `src/backoffice/Domain/Repository`.
-- Repositorios Oracle: `src/backoffice/Infrastructure/Persistence/Oracle/Repository`.
-- Consultas Oracle encapsuladas: `src/backoffice/Infrastructure/Persistence/Oracle/Database`.
-- Mappers: `src/backoffice/Infrastructure/Persistence/Mapper`.
+- Controladores: `src/app/backoffice/Presentation/Controller`.
+- Rutas: `src/app/backoffice/Presentation/Routes/routes.php`.
+- Casos de uso: `src/app/backoffice/Application/UseCase`.
+- Servicios de aplicacion: `src/app/backoffice/Application/Service`.
+- Entidades: `src/app/backoffice/Domain/Entity`.
+- Contratos de repositorio: `src/app/backoffice/Domain/Repository`.
+- Repositorios Oracle: `src/app/backoffice/Infrastructure/Persistence/Oracle/Repository`.
+- Consultas Oracle encapsuladas: `src/app/backoffice/Infrastructure/Persistence/Oracle/Database`.
+- Mappers: `src/app/backoffice/Infrastructure/Persistence/Mapper`.
 
 ## 6. Persistencia y datos
 
@@ -122,14 +121,14 @@ Tablas/vistas y objetos frecuentes por nombre de clase:
 - `AdminUsers`: usuarios administradores.
 - `PrextUimp`, `TuibPersona`, `PKGPreinsExt`: integraciones/datos UIMP.
 
-`src/preinsext/Infrastructure/Persistence/SQLite` ofrece implementaciones SQLite para entorno local o soporte auxiliar. Cuando se modifique una consulta, hay que revisar el contrato de repositorio y mantener los mappers simples y trazables.
+`src/app/preinsext/Infrastructure/Persistence/SQLite` ofrece implementaciones SQLite para entorno local o soporte auxiliar. Cuando se modifique una consulta, hay que revisar el contrato de repositorio y mantener los mappers simples y trazables.
 
 ## 7. Configuracion e inyeccion de dependencias
 
 Cada aplicacion tiene su propio bootstrap:
 
-- `src/preinsext/Presentation/Bootstrap`.
-- `src/backoffice/Presentation/Bootstrap`.
+- `src/app/preinsext/Presentation/Bootstrap`.
+- `src/app/backoffice/Presentation/Bootstrap`.
 
 Los ficheros `ServicesConfig.php` cargan servicios por bloques: sesion, kernel, eventos, Twig, aplicacion, infraestructura y formularios. Las interfaces de repositorio se enlazan a implementaciones concretas en `Presentation/Bootstrap/Services/infrastructure.php`.
 
@@ -159,10 +158,10 @@ Evitar logica compleja en Twig. Si una vista necesita datos derivados, prepararl
 
 ## 10. Testing
 
-El proyecto usa PHPUnit 8 y Mockery. Los tests estan en `src/tests`:
+El proyecto usa PHPUnit 8 y Mockery. Los tests estan en `src/app/tests`:
 
-- `src/tests/Backoffice`: casos de uso, servicios y mappers del backoffice.
-- `src/tests/Preinsext`: servicios y entidades del portal publico.
+- `src/app/tests/Backoffice`: casos de uso, servicios y mappers del backoffice.
+- `src/app/tests/Preinsext`: servicios y entidades del portal publico.
 
 Prioridad recomendada:
 
@@ -174,7 +173,7 @@ Prioridad recomendada:
 
 Dependencias principales:
 
-- PHP `^7.3` en `composer.json`; el proyecto debe mantenerse compatible con PHP 7.4.
+- PHP `^7.3` en `src/composer.json`; el proyecto debe mantenerse compatible con PHP 7.4.
 - Symfony 5.4: routing, HTTP foundation, DI, Twig, forms, validator, translation, mailer y serializer.
 - `base/application`: paquete local compartido en `../base`.
 - `dompdf/dompdf`: generacion de PDF.

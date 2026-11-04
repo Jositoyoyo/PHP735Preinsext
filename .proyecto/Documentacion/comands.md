@@ -1,8 +1,8 @@
 para correr deployer =>
 
-vendor/bin/dep
-vendor/bin/dep php-version suimpappmad23
-vendor/bin/dep info suimpappmad23
+src/vendor/bin/dep --file=src/deploy.php
+src/vendor/bin/dep --file=src/deploy.php php-version suimpappmad23
+src/vendor/bin/dep --file=src/deploy.php info suimpappmad23
 
 --------------------------------------------
 Crear la llave correctamente (EN WSL)
@@ -113,4 +113,4 @@ Available commands:
   utils:local-path          Muestra el directorio local del proyecto
   utils:php-version         Muestra la version PHP remota
   utils:ssh-info            Muestra la configuracion SSH efectiva
-root@c6fd68006ba6:/datos/apps/html/preinsext# 
+root@c6fd68006ba6:/datos/apps/html/preinsext#

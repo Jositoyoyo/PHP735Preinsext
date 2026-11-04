@@ -137,13 +137,13 @@ Todo cambio funcional debe documentarse.
 Para ello existe el directorio:
 
 ```text
-.control/changelog/
+.support/changelog/
 ```
 
 Cada día dispone de un único fichero con formato:
 
 ```text
-.control/changelog/
+.support/changelog/
 
 2026-07-31.md
 2026-08-01.md
@@ -285,7 +285,7 @@ Desarrollar
 Tests + Quality
       │
       ▼
-Actualizar .control/changelog
+Actualizar .support/changelog
       │
       ▼
 Merge → desarrollo

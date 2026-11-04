@@ -10,21 +10,20 @@ Este documento resume la finalidad de las carpetas del repositorio `preinsext`. 
 |---|---|
 | `.git/` | Metadatos internos del repositorio Git: historial, referencias, objetos y configuración local. No contiene código de la aplicación. |
 | `.github/` | Configuración y recursos de asistencia al desarrollo usados desde GitHub y herramientas compatibles. |
-| `.control/` | Registros internos de cambios, despliegues y resultados de calidad. |
+| `.support/` | Registros internos, despliegues, calidad, base de datos y recursos auxiliares. |
 | `.proyecto/` | Documentación interna del proyecto: arquitectura, procedimientos, diagramas, comandos y guías de trabajo. |
 | `.specify/` | Configuración y recursos del flujo Spec-Driven Development (SDD): plantillas, scripts, memoria y automatizaciones. |
 | `.vscode/` | Configuración compartida del editor Visual Studio Code. |
-| `app/` | Código fuente de las aplicaciones y todas las pruebas automatizadas. |
-| `specs/` | Especificaciones funcionales y técnicas de los cambios desarrollados mediante SDD. |
-| `support/` | Recursos auxiliares de mantenimiento, despliegue, base de datos y documentación operativa. |
+| `src/` | Código de la aplicación, dependencias Composer, configuración y archivos de entrada. |
+| `.specs/` | Especificaciones funcionales y técnicas de los cambios desarrollados mediante SDD. |
 
-## `.control/`
+## `.support/`
 
 | Carpeta | Descripción |
 |---|---|
-| `.control/changelog/` | Registro diario de cambios del proyecto. |
-| `.control/deployments/` | Historial de despliegues por entorno. |
-| `.control/quality/` | Resultados diarios de las tareas de calidad. |
+| `.support/changelog/` | Registro diario de cambios del proyecto. |
+| `.support/deployments/` | Historial de despliegues por entorno. |
+| `.support/quality/` | Resultados diarios de las tareas de calidad. |
 
 ## `.github/`
 
@@ -61,14 +60,14 @@ Este documento resume la finalidad de las carpetas del repositorio `preinsext`. 
 | `.specify/workflows/` | Definiciones de los flujos de trabajo disponibles. |
 | `.specify/workflows/speckit/` | Flujo específico de Spec Kit usado por el repositorio. |
 
-## `app/`: aplicaciones y código fuente
+## `src/app/`: aplicaciones y código fuente
 
 | Carpeta | Descripción |
 |---|---|
-| `app/backoffice/` | Aplicación web privada para administrar solicitudes, periodos, cursos, tasas, presupuestos y usuarios. |
-| `app/console/` | Aplicación de línea de comandos para ejecutar procesos administrativos y tareas auxiliares. |
-| `app/preinsext/` | Aplicación web pública en la que el usuario realiza y consulta su preinscripción. |
-| `app/tests/` | Pruebas automatizadas de los tres módulos y de componentes compartidos. |
+| `src/app/backoffice/` | Aplicación web privada para administrar solicitudes, periodos, cursos, tasas, presupuestos y usuarios. |
+| `src/app/console/` | Aplicación de línea de comandos para ejecutar procesos administrativos y tareas auxiliares. |
+| `src/app/preinsext/` | Aplicación web pública en la que el usuario realiza y consulta su preinscripción. |
+| `src/app/tests/` | Pruebas automatizadas de los tres módulos y de componentes compartidos. |
 
 ### Estructura común de `backoffice` y `preinsext`
 
@@ -120,59 +119,59 @@ Ambas aplicaciones web siguen una separación por capas similar a Clean Architec
 
 Las subcarpetas funcionales que aparecen dentro de `UseCase`, `Controller`, `Form`, `Views` y `Repository` separan áreas de negocio. En el backoffice incluyen, entre otras, `Administrador`, `Curso`, `Panel`, `Periodo`, `Presupuesto`, `Security`, `Solicitud`, `Tasa` y `TipoCurso`. En el portal público incluyen el acceso, la solicitud, las referencias, el periodo académico, la documentación y la página de inicio. Las carpetas de acciones (`Create`, `Get`, `Listing`, `Update`, etc.) contienen una operación concreta de esa área.
 
-### `app/console/`
+### `src/app/console/`
 
 | Carpeta | Descripción |
 |---|---|
-| `app/console/Backoffice/` | Comandos relacionados con procesos del backoffice. |
-| `app/console/Common/` | Código reutilizable por los distintos comandos. |
-| `app/console/Infrastructure/` | Implementaciones técnicas requeridas por la consola. |
-| `app/console/Infrastructure/FileSystem/` | Operaciones de lectura, escritura y gestión de archivos. |
-| `app/console/Preinsext/` | Comandos relacionados con el portal de preinscripción. |
-| `app/console/Presentation/` | Entrada de la aplicación de consola y presentación de resultados. |
-| `app/console/Presentation/Bootstrap/` | Inicialización y registro de servicios de consola. |
-| `app/console/Presentation/Config/` | Configuración de los comandos. |
-| `app/console/Presentation/Translations/` | Mensajes traducibles mostrados por la consola. |
-| `app/console/Presentation/Views/` | Plantillas o formatos de salida de los comandos. |
+| `src/app/console/Backoffice/` | Comandos relacionados con procesos del backoffice. |
+| `src/app/console/Common/` | Código reutilizable por los distintos comandos. |
+| `src/app/console/Infrastructure/` | Implementaciones técnicas requeridas por la consola. |
+| `src/app/console/Infrastructure/FileSystem/` | Operaciones de lectura, escritura y gestión de archivos. |
+| `src/app/console/Preinsext/` | Comandos relacionados con el portal de preinscripción. |
+| `src/app/console/Presentation/` | Entrada de la aplicación de consola y presentación de resultados. |
+| `src/app/console/Presentation/Bootstrap/` | Inicialización y registro de servicios de consola. |
+| `src/app/console/Presentation/Config/` | Configuración de los comandos. |
+| `src/app/console/Presentation/Translations/` | Mensajes traducibles mostrados por la consola. |
+| `src/app/console/Presentation/Views/` | Plantillas o formatos de salida de los comandos. |
 
-### `app/tests/`
+### `src/app/tests/`
 
 | Carpeta | Descripción |
 |---|---|
-| `app/tests/Backoffice/` | Pruebas del backoffice. |
-| `app/tests/Console/` | Pruebas de la aplicación de consola. |
-| `app/tests/Preinsext/` | Pruebas del portal público. |
-| `app/tests/Shared/` | Pruebas de utilidades y componentes compartidos. |
+| `src/app/tests/Backoffice/` | Pruebas del backoffice. |
+| `src/app/tests/Console/` | Pruebas de la aplicación de consola. |
+| `src/app/tests/Preinsext/` | Pruebas del portal público. |
+| `src/app/tests/Shared/` | Pruebas de utilidades y componentes compartidos. |
 | `Unit/` | Pruebas unitarias de clases aisladas. Replican las capas y áreas del código probado. |
 | `Integration/` | Pruebas de colaboración entre componentes, configuración, persistencia y repositorios. |
 | `Functional/` | Pruebas de comportamiento completo desde la capa de presentación, principalmente controladores. |
 
-## `specs/`
+## `.specs/`
 
 Cada carpeta numerada representa una iniciativa o cambio y conserva sus requisitos, diseño, plan y tareas.
 
 | Carpeta | Descripción |
 |---|---|
-| `specs/001-adaptacion-sdd-php/` | Adaptación inicial del repositorio PHP al flujo SDD. |
-| `specs/002-presupuesto-lineas-tasas/` | Especificación de líneas y tasas de presupuestos. |
-| `specs/003-presupuesto-modelo-persistencia/` | Especificación del modelo de persistencia de presupuestos. |
-| `specs/004-actualizar-modulo-tasas/` | Actualización del módulo de tasas. |
-| `specs/005-actualizar-importar-tasas/` | Actualización del proceso de importación de tasas. |
+| `.specs/001-adaptacion-sdd-php/` | Adaptación inicial del repositorio PHP al flujo SDD. |
+| `.specs/002-presupuesto-lineas-tasas/` | Especificación de líneas y tasas de presupuestos. |
+| `.specs/003-presupuesto-modelo-persistencia/` | Especificación del modelo de persistencia de presupuestos. |
+| `.specs/004-actualizar-modulo-tasas/` | Actualización del módulo de tasas. |
+| `.specs/005-actualizar-importar-tasas/` | Actualización del proceso de importación de tasas. |
 | `contracts/` | Contratos técnicos o de interfaz asociados a una especificación. |
 | `checklists/` | Listas de comprobación para validar que la especificación está completa. |
 
-## `support/`
+## `.support/`
 
 | Carpeta | Descripción |
 |---|---|
-| `support/database/` | Recursos de base de datos utilizados para mantenimiento y evolución. |
-| `support/database/Migrations/` | Scripts de migración organizados por fecha. |
-| `support/database/Migrations/<fecha>/` | Cambios SQL de una entrega concreta; las subcarpetas internas agrupan el módulo afectado, como `tasas`, `presupuestos` o `pkg_preinsext`. |
-| `support/deploy/` | Archivos de apoyo para preparar y ejecutar despliegues. |
-| `support/prompts/` | Prompts conservados para cambios o tareas específicas. |
-| `support/prompts/005-actualizar-importar-tasas/` | Prompts relacionados con la mejora de la importación de tasas. |
-| `support/scripts/` | Scripts auxiliares de operación, desarrollo o mantenimiento. |
-| `support/templates/` | Plantillas reutilizables para tareas de soporte. |
+| `.support/database/` | Recursos de base de datos utilizados para mantenimiento y evolución. |
+| `.support/database/Migrations/` | Scripts de migración organizados por fecha. |
+| `.support/database/Migrations/<fecha>/` | Cambios SQL de una entrega concreta; las subcarpetas internas agrupan el módulo afectado, como `tasas`, `presupuestos` o `pkg_preinsext`. |
+| `.support/deploy/` | Archivos de apoyo para preparar y ejecutar despliegues. |
+| `.support/prompts/` | Prompts conservados para cambios o tareas específicas. |
+| `.support/prompts/005-actualizar-importar-tasas/` | Prompts relacionados con la mejora de la importación de tasas. |
+| `.support/scripts/` | Scripts auxiliares de operación, desarrollo o mantenimiento. |
+| `.support/templates/` | Plantillas reutilizables para tareas de soporte. |
 
 ## Criterio rápido para localizar código
 
@@ -181,5 +180,5 @@ Cada carpeta numerada representa una iniciativa o cambio y conserva sus requisit
 - Si cambia una página, formulario o ruta, se busca en `Presentation/`.
 - Si cambia el acceso a Oracle, se busca en `Infrastructure/Persistence/Oracle/`.
 - Si cambia CSS, JavaScript, imágenes o documentos públicos, se busca en `wwwroot/`.
-- Si se añade una prueba, debe ubicarse en `app/tests/` dentro del módulo y tipo de prueba correspondientes.
-- Si el cambio nace de una especificación, su documentación se encuentra en `specs/` y sus recursos operativos pueden estar en `support/`.
+- Si se añade una prueba, debe ubicarse en `src/app/tests/` dentro del módulo y tipo de prueba correspondientes.
+- Si el cambio nace de una especificación, su documentación se encuentra en `.specs/` y sus recursos operativos pueden estar en `.support/`.

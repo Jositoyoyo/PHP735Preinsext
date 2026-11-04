@@ -28,7 +28,7 @@ Cada tipo de cambio sigue un flujo diferente.
 
 Para cualquier funcionalidad nueva:
 
-1. Crear una nueva iniciativa en `specs/`.
+1. Crear una nueva iniciativa en `.specs/`.
 2. Ejecutar `speckit.specify`.
 3. Resolver dudas con `speckit.clarify` (si es necesario).
 4. Generar el plan con `speckit.plan`.
@@ -50,7 +50,7 @@ Para corregir un error:
 4. Añadir o actualizar una prueba que reproduzca el error.
 5. Corregir únicamente la causa del problema.
 6. Verificar que la prueba pasa correctamente.
-7. Actualizar el registro diario en `.control/changelog/YYYY-MM-DD.md`.
+7. Actualizar el registro diario en `.support/changelog/YYYY-MM-DD.md`.
 
 Si el bug implica un cambio funcional importante deberá abrirse una nueva especificación.
 
@@ -61,7 +61,7 @@ Si el bug implica un cambio funcional importante deberá abrirse una nueva espec
 Cuando una funcionalidad ya existe pero necesita evolucionar:
 
 - Si modifica el comportamiento funcional → crear una nueva especificación.
-- Si únicamente mejora rendimiento, legibilidad o mantenibilidad → puede implementarse directamente manteniendo la trazabilidad en el registro diario `.control/changelog/YYYY-MM-DD.md`.
+- Si únicamente mejora rendimiento, legibilidad o mantenibilidad → puede implementarse directamente manteniendo la trazabilidad en el registro diario `.support/changelog/YYYY-MM-DD.md`.
 
 ---
 
@@ -111,7 +111,7 @@ Antes de realizar cualquier cambio:
 - El proyecto compila.
 - Las pruebas pasan correctamente.
 - No existen errores de lint.
-- Se ha actualizado el registro diario en `.control/changelog/YYYY-MM-DD.md` cuando corresponde.
+- Se ha actualizado el registro diario en `.support/changelog/YYYY-MM-DD.md` cuando corresponde.
 - El cambio afecta únicamente al alcance previsto.
 - No existen cambios accidentales.
 

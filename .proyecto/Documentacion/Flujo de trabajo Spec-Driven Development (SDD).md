@@ -24,7 +24,7 @@ Esto permite construir funcionalidades de forma incremental, trazable y con un a
                     speckit.specify.prompt
                               │
                               ▼
-                  specs/001-mi-feature/
+                  .specs/001-mi-feature/
                       ├── spec.md
                       └── checklists/
                               │
@@ -84,7 +84,7 @@ La especificación define:
 El resultado es la creación de la carpeta de la iniciativa:
 
 ```text
-specs/
+.specs/
 └── 001-mi-feature/
     ├── spec.md
     ├── plan.md
@@ -272,7 +272,7 @@ Prueba
 Durante el proceso pueden aparecer los siguientes documentos:
 
 ```text
-specs/
+.specs/
 └── 001-feature/
     ├── spec.md
     ├── plan.md

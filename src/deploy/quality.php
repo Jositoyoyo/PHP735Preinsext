@@ -32,7 +32,7 @@ task('quality:unit_test_confirmed', function () {
         phpunitCommand(QUALITY_UNIT_TEST_SUITES),
         true
     );
-});
+})->hidden();
 
 desc('Ejecuta los tests de integracion');
 task('quality:integration_test', function () {
@@ -67,7 +67,7 @@ task('quality:lint', function () {
     runQualityCommand(
         'quality:lint',
         'LINT PHP',
-        'composer --working-dir=src exec -- parallel-lint ' . QUALITY_SOURCE_PATHS
+        qualityComposerExec('parallel-lint ' . QUALITY_SOURCE_PATHS)
     );
 });
 
@@ -76,7 +76,7 @@ task('quality:analyse', function () {
     runQualityCommand(
         'quality:analyse',
         'PHPSTAN',
-        'composer --working-dir=src exec -- phpstan analyse ' . QUALITY_SOURCE_PATHS . ' --level=4 --memory-limit=512M'
+        qualityComposerExec('phpstan analyse ' . QUALITY_SOURCE_PATHS . ' --level=4 --memory-limit=512M')
     );
 });
 
@@ -85,7 +85,7 @@ task('quality:cs', function () {
     runQualityCommand(
         'quality:cs',
         'PHP_CODESNIFFER',
-        'composer --working-dir=src exec -- phpcs --standard=phpcs.xml ' . QUALITY_SOURCE_PATHS
+        qualityComposerExec('phpcs --standard=phpcs.xml ' . QUALITY_SOURCE_PATHS)
     );
 });
 
@@ -154,6 +154,13 @@ function writeQualityLog(string $taskName, string $title, string $result): void
 
 function phpunitCommand(string $suites): string
 {
-    return 'composer --working-dir=src exec -- phpunit --configuration=phpunit.xml.dist --testsuite '
+    return qualityComposerExec('phpunit --configuration=phpunit.xml.dist --testsuite ')
         . escapeshellarg($suites);
+}
+
+function qualityComposerExec(string $command): string
+{
+    $projectPath = rtrim(parse('{{local_path}}'), '/\\');
+
+    return 'composer --working-dir=' . escapeshellarg($projectPath) . ' exec -- ' . $command;
 }

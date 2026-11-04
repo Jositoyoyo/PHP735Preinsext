@@ -7,12 +7,10 @@ require __DIR__ . '/deploy/DailyMarkdownLogWriter.php';
 require __DIR__ . '/deploy/DeploymentLogWriter.php';
 require __DIR__ . '/deploy/QualityLogWriter.php';
 require __DIR__ . '/deploy/DeploymentVersionGenerator.php';
-require __DIR__ . '/deploy/DeploymentTagPolicy.php';
 require __DIR__ . '/deploy/disabled_commands.php';
 require __DIR__ . '/deploy/config.php';
 require __DIR__ . '/deploy/utils.php';
 require __DIR__ . '/deploy/quality.php';
-require __DIR__ . '/deploy/git.php';
 require __DIR__ . '/deploy/deploy.php';
 
 // --------------------------------------------
@@ -40,7 +38,6 @@ fail('deploy:desarrollo', 'deploy:record_failure');
 // --------------------------------------------
 desc('Realizar despliegue simple a produccion');
 task('deploy:produccion', [
-    'git:show_current',
     'utils:info',
     'deploy:confirm',
     'quality:unit_test_confirmed',
@@ -52,7 +49,6 @@ task('deploy:produccion', [
     'deploy:composer_install',
     'deploy:prepare_var',
     'deploy:summary',
-    'git:tag_version_confirmed',
     'deploy:record_success',
 ])
     ->select('produccion');
@@ -65,7 +61,6 @@ fail('deploy:produccion', 'deploy:record_failure');
 // --------------------------------------------
 desc('Rollback para desarrollo');
 task('rollback:desarrollo', [
-    'git:show_current',
     'rollback:confirm',
     'deploy:validate',
     'deploy:validate_path',
@@ -85,7 +80,6 @@ fail('deploy:desarrollo', 'deploy:record_failure');
 // --------------------------------------------
 desc('Rollback para produccion');
 task('rollback:produccion', [
-    'git:show_current',
     'rollback:confirm',
     'deploy:validate',
     'deploy:validate_path',

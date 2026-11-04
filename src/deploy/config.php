@@ -6,10 +6,6 @@ namespace Deployer;
 // Configuracion global
 // ----------------------------------------
 set('application', 'preinsext');
-set('repository', 'https://github.com/Jositoyoyo/preinsext.git');
-set('git_clean_ignore_paths', [
-    '.deploy/*_cop.php',
-]);
 set('default_timeout', 600);
 set('bin/php', 'php');
 set('bin/composer', 'composer');
@@ -51,11 +47,6 @@ set('default_selector', function ()
         return 'all';
     }
 
-    if (strpos((string) $command, 'git:') === 0) 
-    {
-        return 'localhost';
-    }
-
     if (strpos((string) $command, 'quality:') === 0) 
     {
         return 'localhost';
@@ -78,7 +69,6 @@ host('desarrollo')
     ->setIdentityFile('/root/.ssh/id_rsa')
     ->set('deploy_path', '/datos/apps/html/preinsext')
     ->set('clean_remote_src_before_upload', true)
-    ->set('branch', 'desarrollo')
     ->set('stage', 'desarrollo');
 
 host('produccion')
@@ -87,5 +77,4 @@ host('produccion')
     ->set('port', 22)
     ->set('deploy_path', '/datos/apps/html/preinsext')
     ->set('clean_remote_src_before_upload', true)
-    ->set('branch', 'master')
     ->set('stage', 'produccion');

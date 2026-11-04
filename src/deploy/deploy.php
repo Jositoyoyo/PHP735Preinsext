@@ -6,10 +6,8 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Deployer\Exception\GracefulShutdownException;
 use Preinsext\Support\Deploy\DeploymentLogWriter;
-use Preinsext\Support\Deploy\DeploymentTagPolicy;
 use Preinsext\Support\Deploy\DeploymentVersionGenerator;
 use RuntimeException;
-use Throwable;
 
 function writeDeploymentLog(string $result, string $detail): void
 {
@@ -74,16 +72,11 @@ task('deploy:update_version', function () {
     $versionFile = parse('{{deployment_version_file}}');
     $versionPath = $localPath . DIRECTORY_SEPARATOR . $versionFile;
     $timezone = parse('{{deployment_version_timezone}}');
-    $git = 'git -C ' . escapeshellarg($localPath) . ' ';
-
-    $commitHash = trim(runLocally($git . 'rev-parse HEAD'));
-    $commitMessage = trim(runLocally($git . 'log -1 --pretty=%B'));
-    $nameStatus = runLocally($git . 'diff-tree --root --no-commit-id --name-status -r HEAD');
     $metadata = DeploymentVersionGenerator::now(
         $timezone,
-        $commitHash,
-        $commitMessage,
-        DeploymentVersionGenerator::parseNameStatus($nameStatus)
+        '',
+        'Despliegue manual',
+        []
     );
 
     if (file_put_contents($versionPath, $metadata, LOCK_EX) === false) {
@@ -232,30 +225,15 @@ task('deploy:summary', function () {
 
     writeln($version);
     writeln('deployed_at: ' . date('Y-m-d H:i:s'));
-    if (has('rollback_tag')) {
-        writeln('tag: ' . get('rollback_tag'));
-    } else {
-        $branch = has('branch') ? get('branch') : trim(runLocally('git branch --show-current'));
-        writeln('branch: ' . $branch);
-    }
+    writeln('source: manual');
     writeln('environment: ' . $environment);
 });
 
 desc('Registra un despliegue finalizado correctamente');
 task('deploy:record_success', function () {
-    if (has('rollback_tag')) {
-        $detail = 'Rollback completado usando el tag ' . get('rollback_tag') . '.';
-    } else {
-        $detail = 'Despliegue completado correctamente.';
-    }
-
-    if (has('deployment_tag_skipped') && get('deployment_tag_skipped')) {
-        $detail .= ' Se omitio la creacion y publicacion del tag de version.';
-    }
-
     writeDeploymentLog(
         DeploymentLogWriter::RESULT_SUCCESS,
-        $detail
+        'Despliegue o rollback manual completado correctamente.'
     );
 })->hidden();
 

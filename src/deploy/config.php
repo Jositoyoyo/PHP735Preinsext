@@ -20,7 +20,6 @@ set('deployment_version_timezone', 'Europe/Madrid');
 set('backup_path', '/datos/apps/html/backups');
 set('composer_install_options', '--no-dev --prefer-dist --no-interaction --optimize-autoloader');
 set('deploy_upload_excludes', [
-    'deploy.php',
     'vendor',
     'var/cache',
     'var/log',

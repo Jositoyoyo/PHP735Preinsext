@@ -22,6 +22,26 @@ Los puntos de entrada web son `index.php` para el portal y `backoffice.php` para
 
 Consulta `composer.json` antes de cambiar versiones. No guardes credenciales ni archivos de entorno con secretos en el repositorio.
 
+## Clonar los repositorios
+
+La URL SSH del repositorio de Preinsext es:
+
+```text
+root@192.168.1.12:/datos/git/preinsext.git
+```
+
+Preinsext requiere también el paquete local `base/application`. Clona ambos repositorios como carpetas hermanas dentro de una carpeta de trabajo:
+
+```bash
+mkdir proyectos-uimp
+cd proyectos-uimp
+git clone root@192.168.1.12:/datos/git/preinsext.git preinsext
+git clone root@192.168.1.12:/datos/git/base.git base
+composer --working-dir=preinsext/src install
+```
+
+Necesitas acceso SSH autorizado a los repositorios. Si tu equipo proporciona un alias SSH o una URL distinta, utiliza los datos vigentes de Git.
+
 ## Preparación local
 
 El proyecto usa el contenedor Docker `php735` como entorno estándar. Desde una terminal:

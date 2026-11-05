@@ -3,18 +3,9 @@
 namespace Deployer;
 
 require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/deploy/bootstrap.php';
 require __DIR__ . '/deploy/config.php';
 require __DIR__ . '/deploy/quality.php';
-
-// importar desde base de despliegue
-require __DIR__ . '/deploy/DailyMarkdownLogWriter.php';
-require __DIR__ . '/deploy/DeploymentLogWriter.php';
-require __DIR__ . '/deploy/QualityLogWriter.php';
-require __DIR__ . '/deploy/DeploymentVersionGenerator.php';
-require __DIR__ . '/deploy/disabled_commands.php';
-require __DIR__ . '/deploy/utils.php';
-require __DIR__ . '/deploy/deploy.php';
-///
 
 // --------------------------------------------
 // Flujo de despliegue a desarrollo
@@ -31,8 +22,7 @@ task('deploy:desarrollo', [
     'deploy:prepare_var',
     'deploy:summary',
     'deploy:record_success',
-])
-    ->select('desarrollo');
+])->select('desarrollo');
 
 fail('deploy:desarrollo', 'deploy:record_failure');
 
@@ -53,14 +43,12 @@ task('deploy:produccion', [
     'deploy:prepare_var',
     'deploy:summary',
     'deploy:record_success',
-])
-    ->select('produccion');
+])->select('produccion');
 
 fail('deploy:produccion', 'deploy:record_failure');
 
-
 // --------------------------------------------
-// Flujo de rollback en desarrollo
+// Flujos de rollback
 // --------------------------------------------
 desc('Rollback para desarrollo');
 task('rollback:desarrollo', [
@@ -76,11 +64,8 @@ task('rollback:desarrollo', [
     'deploy:record_success',
 ])->select('desarrollo');
 
-fail('deploy:desarrollo', 'deploy:record_failure');
+fail('rollback:desarrollo', 'deploy:record_failure');
 
-// --------------------------------------------
-// Flujo de rollback en desarrollo
-// --------------------------------------------
 desc('Rollback para produccion');
 task('rollback:produccion', [
     'rollback:confirm',
@@ -95,6 +80,4 @@ task('rollback:produccion', [
     'deploy:record_success',
 ])->select('produccion');
 
-fail('deploy:produccion', 'deploy:record_failure');
-
-
+fail('rollback:produccion', 'deploy:record_failure');

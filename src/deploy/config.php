@@ -2,6 +2,8 @@
 
 namespace Deployer;
 
+use Base\Deploy\QualityLogWriter;
+
 // ----------------------------------------
 // Configuracion global
 // ----------------------------------------
@@ -57,7 +59,7 @@ set('default_selector', function ()
 
 localhost()->set(
     'quality_log_environment',
-    \Preinsext\Support\Deploy\QualityLogWriter::environmentForCommand(
+    QualityLogWriter::environmentForCommand(
         (string) getRequestedCliCommand($_SERVER['argv'] ?? [])
     )
 );

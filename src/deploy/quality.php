@@ -2,7 +2,7 @@
 
 namespace Deployer;
 
-use Preinsext\Support\Deploy\QualityLogWriter;
+use Base\Deploy\QualityLogWriter;
 use Throwable;
 
 // ----------------------------------------

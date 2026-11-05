@@ -3,15 +3,18 @@
 namespace Deployer;
 
 require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . '/deploy/config.php';
+require __DIR__ . '/deploy/quality.php';
+
+// importar desde base de despliegue
 require __DIR__ . '/deploy/DailyMarkdownLogWriter.php';
 require __DIR__ . '/deploy/DeploymentLogWriter.php';
 require __DIR__ . '/deploy/QualityLogWriter.php';
 require __DIR__ . '/deploy/DeploymentVersionGenerator.php';
 require __DIR__ . '/deploy/disabled_commands.php';
-require __DIR__ . '/deploy/config.php';
 require __DIR__ . '/deploy/utils.php';
-require __DIR__ . '/deploy/quality.php';
 require __DIR__ . '/deploy/deploy.php';
+///
 
 // --------------------------------------------
 // Flujo de despliegue a desarrollo
@@ -90,7 +93,7 @@ task('rollback:produccion', [
     'deploy:prepare_var',
     'deploy:summary',
     'deploy:record_success',
-])->select('desarrollo');
+])->select('produccion');
 
 fail('deploy:produccion', 'deploy:record_failure');
 

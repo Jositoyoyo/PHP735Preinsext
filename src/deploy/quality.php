@@ -9,8 +9,7 @@ use Throwable;
 // Calidad y tests
 // ----------------------------------------
 const QUALITY_SOURCE_PATHS = 'app/backoffice app/preinsext';
-const QUALITY_TEST_SUITES = 'Backoffice Unit,Backoffice Integration,Backoffice Functional,'
-    . 'Preinsext Unit,Preinsext Integration,Preinsext Functional';
+const QUALITY_TEST_SUITES = 'Backoffice Unit,Backoffice Integration,Backoffice Functional,' . 'Preinsext Unit,Preinsext Integration,Preinsext Functional';
 const QUALITY_UNIT_TEST_SUITES = 'Backoffice Unit,Preinsext Unit';
 const QUALITY_INTEGRATION_TEST_SUITES = 'Backoffice Integration,Preinsext Integration';
 const QUALITY_FUNCTIONAL_TEST_SUITES = 'Backoffice Functional,Preinsext Functional';

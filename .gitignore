@@ -10,20 +10,18 @@ node_modules/
 *.log
 *.cache
 .env*
-!/.env.example
+!src/app/preinsext/.env.example
+!src/app/backoffice/.env.example
 .DS_Store
 Thumbs.db
 *.tmp
 *.swp
 .idea/
-.vscode/
 
 src/composer.lock
-preinsext.code-workspace
 src/app/preinsext/wwwroot/node_modules/*
 src/app/preinsext/wwwroot/package-lock.json
 src/app/backoffice/wwwroot/node_modules/*
 src/app/backoffice/wwwroot/package-lock.json
 .support/deployments/
 .support/quality/
-src/VERSION.json

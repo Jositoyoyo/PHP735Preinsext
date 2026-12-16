@@ -1,0 +1,33 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Listen Xdebug Docker Web",
+            "type": "php",
+            "request": "launch",
+            "hostname": "0.0.0.0",
+            "port": 9003,
+            "pathMappings": {
+                "/datos/apps/html/preinsext": "D:/php/php735/preinsext",
+                "/datos/apps/html/base": "D:/php/php735/base"
+            },
+            "ignore": [
+                "**/vendor/**/*.php"
+            ]
+        },
+        {
+            "name": "Listen Xdebug Docker CLI",
+            "type": "php",
+            "request": "launch",
+            "hostname": "0.0.0.0",
+            "port": 9003,
+            "pathMappings": {
+                "/datos/apps/html/preinsext": "D:/php/php735/preinsext",
+                "/datos/apps/html/base": "D:/php/php735/base"
+            },
+            "ignore": [
+                "**/vendor/**/*.php"
+            ]
+        }
+    ]
+}

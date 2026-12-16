@@ -1,0 +1,17 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "PHPUnit Docker",
+            "type": "shell",
+            "command": "docker exec php735 bash -lc \"cd /datos/apps/html/preinsext && vendor/bin/phpunit\"",
+            "problemMatcher": []
+        },
+        {
+            "label": "PHPUnit Docker Xdebug",
+            "type": "shell",
+            "command": "docker exec -e XDEBUG_TRIGGER=VSCODE -e XDEBUG_MODE=debug php735 bash -lc \"cd /datos/apps/html/preinsext && vendor/bin/phpunit\"",
+            "problemMatcher": []
+        }
+    ]
+}

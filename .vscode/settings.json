@@ -1,0 +1,16 @@
+{
+    "intelephense.environment.phpVersion": "7.4.33",
+    "intelephense.files.associations": [
+        "*.php"
+    ],
+    "intelephense.files.exclude": [
+        "**/.git/**",
+        "**/node_modules/**",
+        "**/var/cache/**",
+        "**/var/log/**"
+    ],
+    "intelephense.environment.includePaths": [
+        "D:/php/php735/base",
+        "D:/php/php735/preinsext"
+    ]
+}

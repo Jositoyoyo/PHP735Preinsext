@@ -5,6 +5,8 @@ namespace Backoffice\Application\UseCase\Curso\Create;
 use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Backoffice\Domain\Repository\Curso\CursoActivoConfigurationException;
+use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
+use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
 use Base\Shared\Application\Result\Result;
 use Backoffice\Application\UseCase\Curso\CursoValidation;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -16,11 +18,13 @@ class CreateCursoUseCase
 
     /** @var ValidatorInterface */
     private $validator;
+    private $uimp;
 
-    public function __construct(CursoRepositoryInterface $cursos, ValidatorInterface $validator)
+    public function __construct(CursoRepositoryInterface $cursos, ValidatorInterface $validator, UimpRepositoryInterface $uimp)
     {
         $this->cursos = $cursos;
         $this->validator = $validator;
+        $this->uimp = $uimp;
     }
 
     public function execute(CreateCursoCommand $command): Result
@@ -30,6 +34,9 @@ class CreateCursoUseCase
 
         if (count($violations) > 0) {
             return CursoValidation::invalid($violations);
+        }
+        if (!preg_match('/^[0-9]+$/D', $command->numSemanas) || $this->uimp->findSemanaByNumeroIncludingInactive($command->numSemanas) === null) {
+            return CursoValidation::invalidWeeks();
         }
 
         $curso = Curso::add(
@@ -51,6 +58,8 @@ class CreateCursoUseCase
 
         try {
             $this->cursos->insert($curso);
+        } catch (CursoSemanaInvalidaException $exception) {
+            return CursoValidation::invalidWeeks();
         } catch (CursoActivoConfigurationException $exception) {
             return Result::error('backoffice.cursos.messages.active_configuration_error');
         }

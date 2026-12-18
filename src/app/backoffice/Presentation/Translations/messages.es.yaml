@@ -619,6 +619,7 @@ backoffice:
 
     messages:
       codalf_required: "El codigo del curso es obligatorio."
+      invalid_weeks: "El número de semanas no existe en el catálogo."
       all_required: "Todos los campos son obligatorios."
       required: "Este campo es obligatorio."
       active_configuration_error: "No se puede crear el curso: falta configurar su estado activo en la base de datos. Contacta con el administrador."

@@ -5,6 +5,7 @@ namespace Backoffice\Infrastructure\Persistence\Oracle\Repository\Curso;
 use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Backoffice\Domain\Repository\Curso\CursoActivoConfigurationException;
+use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextCursos;
 use Backoffice\Infrastructure\Persistence\Mapper\Curso\CursoMapper;
 
@@ -79,6 +80,7 @@ class OracleCursoRepository implements CursoRepositoryInterface
                 'anio' => $curso->getAnio(),
             ]);
         } catch (\Throwable $exception) {
+            $this->rethrowInvalidWeeks($exception);
             $message = strtoupper($exception->getMessage());
             if (strpos($message, 'ORA-01400') !== false && strpos($message, 'PREXT_CURSOS') !== false && strpos($message, 'ACTIVO') !== false) {
                 throw new CursoActivoConfigurationException('Course active status is missing in the database.', 0, $exception);
@@ -89,6 +91,7 @@ class OracleCursoRepository implements CursoRepositoryInterface
 
     public function update(Curso $curso): void
     {
+        try {
         $this->cursos->update((string) $curso->getCodnum(), [
             'codalf' => $curso->getCodalf(),
             'nomes' => $curso->getNomes(),
@@ -105,6 +108,18 @@ class OracleCursoRepository implements CursoRepositoryInterface
             'mes' => $curso->getMes(),
             'anio' => $curso->getAnio(),
         ]);
+        } catch (\Throwable $exception) {
+            $this->rethrowInvalidWeeks($exception);
+            throw $exception;
+        }
+    }
+
+    private function rethrowInvalidWeeks(\Throwable $exception): void
+    {
+        $message = strtoupper($exception->getMessage());
+        if (strpos($message, 'ORA-02291') !== false && preg_match('/\bPREXT_CURSOS_FK3\b/', $message)) {
+            throw new CursoSemanaInvalidaException('Invalid course weeks.', 0, $exception);
+        }
     }
 
     public function delete(Curso $curso): void

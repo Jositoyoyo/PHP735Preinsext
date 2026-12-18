@@ -123,4 +123,9 @@ class OracleUimpRepository implements UimpRepositoryInterface
         return $this->repository->findSemanaByNumero($numero);
     }
 
+    public function findSemanaByNumeroIncludingInactive(string $numero): ?object
+    {
+        return $this->repository->findSemanaByNumeroIncludingInactive($numero);
+    }
+
 }

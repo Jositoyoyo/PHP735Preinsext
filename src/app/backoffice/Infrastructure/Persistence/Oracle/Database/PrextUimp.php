@@ -143,4 +143,11 @@ class PrextUimp extends OracleDatabase
         $this->query->bindParam('numero', $numero);
         return $this->query->execute()->fetchObject();
     }
+
+    public function findSemanaByNumeroIncludingInactive(string $numero): ?object
+    {
+        $this->query->prepare('SELECT numero FROM uimpadm.vprext_semanas WHERE numero = :numero');
+        $this->query->bindParam(':numero', $numero);
+        return $this->query->execute()->fetchObject();
+    }
 }

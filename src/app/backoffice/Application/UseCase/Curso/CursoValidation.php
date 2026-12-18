@@ -8,6 +8,12 @@ use Symfony\Component\Validator\ConstraintViolationListInterface;
 
 class CursoValidation
 {
+    public static function invalidWeeks(): Result
+    {
+        $message = 'backoffice.cursos.messages.invalid_weeks';
+        return Result::badRequest($message, null, ['errors' => ['num_semanas' => $message]]);
+    }
+
     public static function invalid(ConstraintViolationListInterface $violations): Result
     {
         $aliases = ['anyAnyaca' => 'any_anyaca', 'tipoCodalf' => 'tipo_codalf', 'fechaInicio' => 'fecha_inicio', 'fechaFin' => 'fecha_fin', 'numSemanas' => 'num_semanas'];

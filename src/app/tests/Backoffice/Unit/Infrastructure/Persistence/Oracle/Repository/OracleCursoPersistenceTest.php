@@ -4,6 +4,7 @@ namespace Tests\Backoffice\Unit\Infrastructure\Persistence\Oracle\Repository;
 
 use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoActivoConfigurationException;
+use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextCursos;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\Curso\OracleCursoRepository;
 use Base\Shared\Contract\Persistence\Oracle\OracleConnectionInterface;
@@ -48,4 +49,26 @@ class OracleCursoPersistenceTest extends TestCase
         $this->expectException(CursoActivoConfigurationException::class);
         $repository->insert($curso);
     }
+
+    /** @dataProvider writeMethods */
+    public function testWeekForeignKeyIsMappedForBothWrites(string $method): void
+    {
+        $database = $this->createMock(PrextCursos::class);
+        $database->method($method)->willThrowException(new \RuntimeException('ORA-20104 (ORA-02291: UIMPADM.PREXT_CURSOS_FK3)'));
+        $repository = new OracleCursoRepository($database);
+        $curso = Curso::create('3', '1', 'Nombre', 'Name', 'Descripción', 'Description', '2', '2026-27', '48', '15/06/26', '26/06/26', '50', '5', '6', '2026');
+        $this->expectException(CursoSemanaInvalidaException::class);
+        $repository->$method($curso);
+    }
+
+    public function testOtherForeignKeysAreNotMappedToWeeks(): void
+    {
+        $database = $this->createMock(PrextCursos::class);
+        $database->method('insert')->willThrowException(new \RuntimeException('ORA-02291 UIMPADM.PREXT_CURSOS_FK30'));
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('FK30');
+        (new OracleCursoRepository($database))->insert(Curso::add('1', 'Nombre', 'Name', 'Descripción', 'Description', '2', '2026-27', '48', '15/06/26', '26/06/26', '50', '2', '6', '2026'));
+    }
+
+    public function writeMethods(): array { return [['insert'], ['update']]; }
 }

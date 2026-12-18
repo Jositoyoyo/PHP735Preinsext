@@ -1,6 +1,7 @@
 {% set currentRoute = wizard.stepRoute('curso') %}
 {% set route = wizard.nextRoute %}
 <div class="mt-2 text-end">
+    <a href="{{ path('preinsext.solicitud.tipo-curso') }}" class="btn btn-outline-secondary">{{ 'app.solicitud.curso_cefe.volver_tipo'|trans }}</a>
 
     {% if route and route != currentRoute %}
     <a href="{{ path(route) }}" class="btn btn-primary">

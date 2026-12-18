@@ -152,8 +152,10 @@ app:
       titulo: "Select the course type"
       descripcion: "Select the type of Spanish Course to continue with the registration process."
     curso_cefe:
-      titulo: "DELE preparation courses"
-      descripcion: "Preparation prior to the annual DELE exam sessions of Instituto Cervantes, held in Santander at the Las Llamas Campus (Avda. de los Castros, 42)."
+      titulo: "Spanish for Specific Purposes"
+      descripcion: "Select a course to continue with your application."
+      sin_cursos_disponibles: "There are no courses available for pre-registration."
+      volver_tipo: "Back to course types"
     curso_cuce:
       titulo: "Spanish Language and Culture"
       descripcion: "Select a course or choose the option to start it on later or different dates than those preset, and continue with the pre-registration."

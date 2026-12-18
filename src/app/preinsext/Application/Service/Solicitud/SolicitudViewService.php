@@ -97,6 +97,17 @@ class SolicitudViewService implements ISolicitudViewService
         return $this->cursoRepository->findByAnyAnyacaTipoCodalf($anyAnyaca, $tipo_codalf);
     }
 
+    public function getCursosCefe(Solicitud $solicitud): array
+    {
+        $tipo = $this->tipoCursoRepository->findOneByCodNum((string) $solicitud->getTipoCodnum());
+        $anyo = (string) $solicitud->getAnyAnyaca();
+        if ($tipo === null || !$tipo->isActivo() || !$tipo->getTipoCodalf() || $anyo === '') {
+            return [];
+        }
+
+        return $this->cursoRepository->findByAnyAnyacaTipoCodalf($anyo, $tipo->getTipoCodalf());
+    }
+
     public function getCursosPorMes(array $cursos): array
     {
         return $this->cursosPorMesGrouper->group($cursos);

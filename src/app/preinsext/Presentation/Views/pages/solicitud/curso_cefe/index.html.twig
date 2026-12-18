@@ -3,9 +3,11 @@
 {% block title %}{{ 'login.submit'|trans }}{% endblock %}
 
 {% block content %}
+{% set wizard = wizard_state('curso', solicitud) %}
 {% include '@preinsext/components/progreso/index.html.twig' with { solicitud: solicitud, step: 'curso' } %}
 
 <div class="container">
+      {% include '@preinsext/components/form_errors.html.twig' with { errors: errores } %}
       {% include '@preinsext/pages/solicitud/curso_cefe/_instrucciones.html.twig' %}
       {% include '@preinsext/pages/solicitud/curso_cefe/_formulario.html.twig' %}
       {% include '@preinsext/pages/solicitud/curso_cefe/_botones.html.twig' %}

@@ -2,7 +2,7 @@
 
     <div class="col-md-12 col-lg-12 order-md-last">
 
-        <form action="{{ path(''preinsext.solicitud.curso-cefe'') }}"
+        <form action="{{ path('preinsext.solicitud.curso-cefe') }}"
               method="post"
               name="form"
               id="form">
@@ -26,7 +26,7 @@
                                     <h5 class="fw-bold mb-2">
                                         {{ curso.codalf }}
                                         <span class="text-muted fw-normal">
-                                            {{ curso.num_semanas }} {{ curso.semana }}
+                                            {{ curso.numSemanas }} {{ curso.semana }}
                                         </span>
                                     </h5>
 
@@ -58,6 +58,8 @@
 
                     </div>
 
+                {% else %}
+                    <p class="text-muted">{{ 'app.solicitud.curso_cefe.sin_cursos_disponibles'|trans }}</p>
                 {% endfor %}
 
             </div>

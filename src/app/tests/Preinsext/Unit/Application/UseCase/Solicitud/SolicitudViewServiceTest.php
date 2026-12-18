@@ -8,6 +8,7 @@ use Preinsext\Application\Abstractions\Repository\SolicitudDetailRepositoryInter
 use Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface;
 use Preinsext\Application\ReadModel\CursoReadModel;
 use Preinsext\Application\ReadModel\SolicitudReadModel;
+use Preinsext\Application\ReadModel\TipoCursoReadModel;
 use Preinsext\Application\Service\Curso\CursosCucePorMesGrouper;
 use Preinsext\Application\Service\Solicitud\SolicitudViewService;
 use Preinsext\Domain\Entity\Documentacion;
@@ -48,16 +49,29 @@ class SolicitudViewServiceTest extends TestCase
         self::assertSame('app.solicitud.curso.junio', $grouped[6]['translationKey']);
     }
 
+    public function testLoadsSpecificCoursesUsingSelectedTypeAndSolicitudYear(): void
+    {
+        $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026-27', 'es');
+        $solicitud->setTipoCodnum('2');
+        $types = $this->createMock(TipoCursoRepositoryInterface::class);
+        $types->expects(self::once())->method('findOneByCodNum')->with('2')->willReturn(TipoCursoReadModel::create('2', 'CEFE', 'Tipo', '', 'S', '48'));
+        $courses = $this->createMock(CursoRepositoryInterface::class);
+        $courses->expects(self::once())->method('findByAnyAnyacaTipoCodalf')->with('2026-27', '48')->willReturn([]);
+        $service = $this->service(null, null, $courses, $types);
+        self::assertSame([], $service->getCursosCefe($solicitud));
+    }
+
     private function service(
         ?SolicitudRepositoryInterface $solicitudes = null,
         ?SolicitudDetailRepositoryInterface $details = null,
-        ?CursoRepositoryInterface $courses = null
+        ?CursoRepositoryInterface $courses = null,
+        ?TipoCursoRepositoryInterface $types = null
     ): SolicitudViewService {
         return new SolicitudViewService(
             $solicitudes ?? $this->createMock(SolicitudRepositoryInterface::class),
             $details ?? $this->createMock(SolicitudDetailRepositoryInterface::class),
             $this->createMock(SolicitudesDocumentacionRepositoryInterface::class),
-            $this->createMock(TipoCursoRepositoryInterface::class),
+            $types ?? $this->createMock(TipoCursoRepositoryInterface::class),
             $courses ?? $this->createMock(CursoRepositoryInterface::class),
             new CursosCucePorMesGrouper()
         );

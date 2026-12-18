@@ -152,8 +152,10 @@ app:
       titulo: "Seleccione el tipo de curso"
       descripcion: "Seleccione el tipo de Curso de Español para continuar con el proceso de inscripción."
     curso_cefe:
-      titulo: "Cursos de preparación al DELE"
-      descripcion: "Preparación previa a las convocatorias anuales de los exámenes DELE del Instituto Cervantes, que se realizan en Santander en el Campus de Las Llamas (Avda. de los Castros, 42)."
+      titulo: "Español con fines específicos"
+      descripcion: "Seleccione un curso para continuar con la preinscripción."
+      sin_cursos_disponibles: "No hay cursos disponibles para preinscribirse."
+      volver_tipo: "Volver a tipos de curso"
     curso_cuce:
       titulo: "Lengua y Cultura Española"
       descripcion: "Seleccione un curso o elija la opción para iniciarlo en fechas posteriores o distintas a las predeterminadas, y así continuar con la preinscripción."

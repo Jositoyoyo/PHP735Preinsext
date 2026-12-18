@@ -10,8 +10,8 @@ class SolicitudCursoCefeActionUseCaseIntegrationTest extends OracleSolicitudInte
 {
     public function testSelectsAndPersistsAnActiveCefeCourse(): void
     {
-        $draft = $this->createDraft();
         $course = $this->activeCourse('52');
+        $draft = $this->createDraft($course->getAnyAnyaca());
         $tipoCodnum = $this->activeTipoFor($course->getTipoCodalf());
         if ($tipoCodnum === null) {
             self::markTestSkipped('No active course type exists for the selected CEFE course.');
@@ -19,7 +19,7 @@ class SolicitudCursoCefeActionUseCaseIntegrationTest extends OracleSolicitudInte
         $draft->setTipoCodnum($tipoCodnum);
         $this->solicitudes->actualizarSolicitud($draft);
 
-        $result = (new SolicitudCursoCefeActionUseCase($this->solicitudes, $this->cursos))->handle(
+        $result = (new SolicitudCursoCefeActionUseCase($this->solicitudes, $this->cursos, $this->tiposCurso))->handle(
             new SolicitudCursoCefeCommand($draft->getCodnum(), $course->getCodnum())
         );
         self::assertTrue($result->isSuccess());
@@ -29,7 +29,7 @@ class SolicitudCursoCefeActionUseCaseIntegrationTest extends OracleSolicitudInte
     public function testRejectsCourseWhenNoTypeHasBeenSelected(): void
     {
         $draft = $this->createDraft();
-        $result = (new SolicitudCursoCefeActionUseCase($this->solicitudes, $this->cursos))->handle(
+        $result = (new SolicitudCursoCefeActionUseCase($this->solicitudes, $this->cursos, $this->tiposCurso))->handle(
             new SolicitudCursoCefeCommand($draft->getCodnum(), '999999999999')
         );
 

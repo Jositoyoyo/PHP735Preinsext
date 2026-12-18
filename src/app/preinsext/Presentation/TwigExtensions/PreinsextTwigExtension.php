@@ -39,7 +39,7 @@ class PreinsextTwigExtension extends AbstractExtension
         $this->sessionService = new PreinsextSessionService($session);
         $this->wizardService = $wizardService;
         $this->periodoAcademicoAvailabilityService = $periodoAcademicoAvailabilityService;
-        $this->getVersion = new GetVersion(__DIR__ . '/../../VERSION.json');
+        $this->getVersion = new GetVersion(__DIR__ . '/../../../../VERSION.json');
     }
 
     public function getFunctions()

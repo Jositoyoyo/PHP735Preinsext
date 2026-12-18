@@ -34,6 +34,8 @@ class AdministradorPasswordChangeFormController extends BaseController
             return $this->redirect('index');
         }
 
+        $form = $this->buildForm();
+
         if ($request->isMethod('POST')) 
         {
             if (($response = $this->processSubmittedForm($request, $adminId)) !== null) 
@@ -42,7 +44,6 @@ class AdministradorPasswordChangeFormController extends BaseController
             }
         }
 
-        $form = $this->buildForm();
         return $this->render('@backoffice/pages/security/password_change/form/index.html.twig', [
             'form' => $form->createView(),
         ]);

@@ -623,7 +623,7 @@ backoffice:
       nomen: "Nombre en ingles"
       desces: "Descripcion en espanol"
       descen: "Descripcion en ingles"
-      tipo_codalf: "Codigo tipo"
+      tipo_codalf: "Tipo"
       activo: "Tipo de curso activo"
 
     actions:

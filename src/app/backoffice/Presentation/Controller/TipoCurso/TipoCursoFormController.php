@@ -77,22 +77,25 @@ class TipoCursoFormController extends BaseController
             return $context['redirect'];
         }
 
-        $data = $request->request->all('tipo_curso_form');
-        $this->tipoCursoFormType->createForm($data);
+        $this->tipoCursoFormType->createForm($context['initialData']);
         $form = $this->tipoCursoFormType->getForm();
+        $form->submit($request->request->all('tipo_curso_form'));
 
-        $result = $context['isEdit']
-            ? $this->updateTipoCursoUseCase->execute((string) $context['codnum'], UpdateTipoCursoCommand::fromArray($data))
-            : $this->createTipoCursoUseCase->execute(CreateTipoCursoCommand::fromArray($data));
+        if ($form->isSubmitted() && $form->isValid()) {
+            $data = $form->getData();
+            $result = $context['isEdit']
+                ? $this->updateTipoCursoUseCase->execute((string) $context['codnum'], UpdateTipoCursoCommand::fromArray($data))
+                : $this->createTipoCursoUseCase->execute(CreateTipoCursoCommand::fromArray($data));
 
-        if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
-            $this->tipoCursoFormType->setErrorsList([
-                'codalf' => $result->getMessage(),
-                'nomes' => $result->getMessage(),
-            ]);
-        } else {
-            $this->flashBag('success', $context['isEdit'] ? 'backoffice.tipos_curso.messages.saved' : 'backoffice.tipos_curso.messages.created');
-            return $this->redirect('backoffice/tipos_curso');
+            if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
+                $this->tipoCursoFormType->setErrorsList([
+                    'codalf' => $result->getMessage(),
+                    'nomes' => $result->getMessage(),
+                ]);
+            } else {
+                $this->flashBag('success', $context['isEdit'] ? 'backoffice.tipos_curso.messages.saved' : 'backoffice.tipos_curso.messages.created');
+                return $this->redirect('backoffice/tipos_curso');
+            }
         }
 
         return $this->render('@backoffice/pages/tipo_curso/form/index.html.twig', [

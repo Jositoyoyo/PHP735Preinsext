@@ -34,6 +34,7 @@ use Backoffice\Domain\Repository\Uxxi\UxxiRepositoryInterface;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Backoffice\Domain\Repository\Centro\CentroRepositoryInterface;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\UxxiTipoCursoRepositoryInterface;
 use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
 use Backoffice\Domain\Repository\Solicitud\SolicitudPreferenciasRepositoryInterface;
 use Backoffice\Domain\Repository\Tasa\TasaRepositoryInterface;
@@ -49,6 +50,7 @@ use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextUxxiPlanes;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextCursos;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextCentros;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextTipocurso;
+use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextUxxiTipoCurso;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextUimp;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextSolicitudesHistorial;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextSolicitudesPreferencias;
@@ -78,6 +80,7 @@ use Backoffice\Infrastructure\Persistence\Oracle\Repository\Curso\OracleCursoDet
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\Curso\OracleCursoListRepository;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\Uxxi\OracleUxxiPlanesRepository;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso\OracleTipoCursoRepository;
+use Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso\OracleUxxiTipoCursoRepository;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso\OracleTipoCursoListRepository;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso\OracleTipoCursoDetailRepository;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\PrextUimp\OracleUimpRepository;
@@ -117,6 +120,7 @@ return function (ContainerConfigurator $configurator) {
     $services->set(PrextCentros::class);
     $services->set(PrextPeriodos::class);
     $services->set(PrextTipocurso::class);
+    $services->set(PrextUxxiTipoCurso::class);
     $services->set(PrextUimp::class);
     $services->set(PrextSolicitudes::class);
     $services->set(PrextSolicitudesCursos::class);
@@ -170,6 +174,8 @@ return function (ContainerConfigurator $configurator) {
     $services->set(OracleTipoCursoRepository::class)
         ->arg('$tiposCurso', service(PrextTipocurso::class));
 
+    $services->set(OracleUxxiTipoCursoRepository::class);
+
     $services->set(OracleTipoCursoListRepository::class)
         ->arg('$tiposCurso', service(PrextTipocurso::class));
 
@@ -217,6 +223,7 @@ return function (ContainerConfigurator $configurator) {
     $services->alias(PeriodoListRepositoryInterface::class, OraclePeriodoListRepository::class);
     $services->alias(PeriodoDetailRepositoryInterface::class, OraclePeriodoDetailRepository::class);
     $services->alias(TipoCursoRepositoryInterface::class, OracleTipoCursoRepository::class);
+    $services->alias(UxxiTipoCursoRepositoryInterface::class, OracleUxxiTipoCursoRepository::class);
     $services->alias(TipoCursoListRepositoryInterface::class, OracleTipoCursoListRepository::class);
     $services->alias(TipoCursoDetailRepositoryInterface::class, OracleTipoCursoDetailRepository::class);
     $services->alias(UimpRepositoryInterface::class, OracleUimpRepository::class);

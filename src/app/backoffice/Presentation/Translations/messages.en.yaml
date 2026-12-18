@@ -585,7 +585,7 @@ backoffice:
       nomen: "English name"
       desces: "Spanish description"
       descen: "English description"
-      tipo_codalf: "Type code"
+      tipo_codalf: "Type"
       activo: "Active course type"
 
     actions:

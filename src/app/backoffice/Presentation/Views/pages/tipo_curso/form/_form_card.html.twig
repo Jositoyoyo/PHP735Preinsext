@@ -14,33 +14,34 @@
     </div>
 
     {{ form_start(form, {'method': 'POST'}) }}
+        {{ form_errors(form) }}
         <div class="row g-3">
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-6">
                 {{ form_label(form.codalf, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.codalf) }}
                 {{ form_errors(form.codalf) }}
             </div>
-            <div class="col-12 col-md-4">
-                {{ form_label(form.nomes, null, {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.nomes) }}
-                {{ form_errors(form.nomes) }}
-            </div>
-            <div class="col-12 col-md-4">
-                {{ form_label(form.nomen, null, {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.nomen) }}
-                {{ form_errors(form.nomen) }}
-            </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-6">
                 {{ form_label(form.tipo_codalf, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.tipo_codalf) }}
                 {{ form_errors(form.tipo_codalf) }}
             </div>
-            <div class="col-12 col-lg-6">
+            <div class="col-12 col-md-6">
+                {{ form_label(form.nomes, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.nomes) }}
+                {{ form_errors(form.nomes) }}
+            </div>
+            <div class="col-12 col-md-6">
+                {{ form_label(form.nomen, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.nomen) }}
+                {{ form_errors(form.nomen) }}
+            </div>
+            <div class="col-12 col-md-6">
                 {{ form_label(form.desces, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.desces) }}
                 {{ form_errors(form.desces) }}
             </div>
-            <div class="col-12 col-lg-6">
+            <div class="col-12 col-md-6">
                 {{ form_label(form.descen, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.descen) }}
                 {{ form_errors(form.descen) }}

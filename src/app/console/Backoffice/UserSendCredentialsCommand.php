@@ -42,19 +42,18 @@ class UserSendCredentialsCommand extends BaseCommand
     {
         $this
             ->setDescription('Genera y envia credenciales temporales a un administrador.')
-            ->addOption('id', null, InputOption::VALUE_REQUIRED, 'Identificador del administrador');
+            ->addOption('codnum', null, InputOption::VALUE_REQUIRED, 'Identificador del administrador');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $id = $input->getOption('id');
-        if (!is_string($id) || !ctype_digit($id) || (int) $id <= 0) {
-            $output->writeln('<error>El parametro --id es obligatorio y debe ser un entero positivo.</error>');
-
+        $codnum = $input->getOption('codnum');
+        if (!is_string($codnum) || !ctype_digit($codnum) || (int) $codnum <= 0) {
+            $output->writeln('<error>El parametro --codnum es obligatorio y debe ser un entero positivo.</error>');
             return Command::INVALID;
         }
 
-        $administrador = $this->administrators->findById($id);
+        $administrador = $this->administrators->findById($codnum);
         if ($administrador === null) {
             $output->writeln('<info>Usuario no encontrado</info>');
             return Command::INVALID;

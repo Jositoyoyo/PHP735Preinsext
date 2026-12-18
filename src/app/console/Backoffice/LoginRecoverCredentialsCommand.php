@@ -50,7 +50,12 @@ class LoginRecoverCredentialsCommand extends BaseCommand
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
 
-        $email = $input->getOption('email') ?? '';
+        $email = $input->getOption('email');
+
+        if (!is_string($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $output->writeln('<error>El parametro --email es obligatorio y debe ser un email valido.</error>');
+            return Command::INVALID;
+        }
 
         if (!$administrador = $this->adminUsersRepository->findByEmail($email))
         {

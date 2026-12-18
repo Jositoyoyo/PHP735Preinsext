@@ -22,7 +22,7 @@ class AdministradorSendCredentialsController extends BaseController
     public function __invoke(Request $request): Response
     {
         
-        if (!$id = $request->attributes->get('id')) 
+        if (!$codnum = $request->attributes->get('id')) 
         {
             $this->flashBag('danger', 'backoffice.users.messages.not_found');
             return $this->redirect('backoffice/usuarios');
@@ -33,7 +33,7 @@ class AdministradorSendCredentialsController extends BaseController
                 'php',
                 'console-app.php',
                 'backoffice:user-send-credentials',
-                '--id=' . $id,
+                '--codnum=' . $codnum,
             ])
         );
 

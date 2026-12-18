@@ -61,7 +61,7 @@ class CursoFormControllerTest extends TestCase
     private function controller(CreateCursoUseCase $create, FormInterface $form): CursoFormController
     {
         $type = $this->createMock(CursoFormType::class);
-        $type->expects(self::once())->method('createForm')->with(['centro' => '2']);
+        $type->expects(self::once())->method('createForm')->with(['centro' => '2', 'anio' => (int) date('Y')]);
         $type->method('getForm')->willReturn($form);
         $controller = new class($create, $this->createMock(GetCursoUseCase::class), $this->createMock(UpdateCursoUseCase::class), $type) extends CursoFormController {
             public $renderData = [];

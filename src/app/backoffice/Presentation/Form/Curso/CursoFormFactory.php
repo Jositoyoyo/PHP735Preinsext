@@ -17,7 +17,7 @@ class CursoFormFactory extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        foreach (['codalf', 'nomes', 'nomen', 'desces', 'descen', 'centro', 'anio'] as $field) {
+        foreach (['codalf', 'nomes', 'nomen', 'desces', 'descen'] as $field) {
             $type = in_array($field, ['desces', 'descen'], true) ? TextareaType::class : TextType::class;
             $attr = ['class' => 'form-control'];
             if ($type === TextareaType::class) {
@@ -31,7 +31,7 @@ class CursoFormFactory extends AbstractType
             ]);
         }
 
-        foreach (['any_anyaca' => 'anyos', 'tipo_codalf' => 'tipos'] as $field => $choiceOption) {
+        foreach (['any_anyaca' => 'anyos', 'tipo_codalf' => 'tipos', 'centro' => 'centros'] as $field => $choiceOption) {
             $builder->add($field, ChoiceType::class, [
                 'label' => 'backoffice.cursos.form.' . $field,
                 'translation_domain' => 'messages',
@@ -39,14 +39,14 @@ class CursoFormFactory extends AbstractType
                 'attr' => ['class' => 'form-select'],
                 'required' => $field === 'any_anyaca',
                 'placeholder' => '',
-                'choices' => $field === 'tipo_codalf' ? array_values(array_map('strval', array_keys($options['tipos']))) : $options[$choiceOption],
-                'choice_label' => $field === 'tipo_codalf'
-                    ? static function ($value) use ($options) { return $options['tipos'][$value]; }
+                'choices' => $field !== 'any_anyaca' ? array_values(array_map('strval', array_keys($options[$choiceOption]))) : $options[$choiceOption],
+                'choice_label' => $field !== 'any_anyaca'
+                    ? static function ($value) use ($options, $choiceOption) { return $options[$choiceOption][$value]; }
                     : null,
             ]);
         }
 
-        foreach (['numhor', 'num_semanas', 'mes'] as $field) {
+        foreach (['numhor', 'num_semanas', 'mes', 'anio'] as $field) {
             $builder->add($field, IntegerType::class, [
                 'label' => 'backoffice.cursos.form.' . $field,
                 'translation_domain' => 'messages',
@@ -81,7 +81,7 @@ class CursoFormFactory extends AbstractType
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['csrf_protection' => true, 'anyos' => [], 'tipos' => []]);
+        $resolver->setDefaults(['csrf_protection' => true, 'anyos' => [], 'tipos' => [], 'centros' => []]);
     }
 
     public function getBlockPrefix(): string

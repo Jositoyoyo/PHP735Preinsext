@@ -3,6 +3,8 @@
 namespace Tests\Backoffice\Unit\Presentation\Form;
 
 use Backoffice\Domain\Entity\Periodo\Periodo;
+use Backoffice\Domain\Entity\Centro\Centro;
+use Backoffice\Domain\Repository\Centro\CentroRepositoryInterface;
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
@@ -31,6 +33,7 @@ class CursoFormTypeTest extends TestCase
         self::assertSame('2020-21', $view['any_anyaca']->vars['value']);
         self::assertSame('99', $view['tipo_codalf']->vars['value']);
         self::assertSame('7', $view['centro']->vars['value']);
+        self::assertSame('7', $view['centro']->vars['choices'][1]->label);
         self::assertSame('2026-06-15', $view['fecha_inicio']->vars['value']);
         self::assertCount(2, $form->get('any_anyaca')->getConfig()->getOption('choices'));
         $choices = $view['tipo_codalf']->vars['choices'];
@@ -38,6 +41,34 @@ class CursoFormTypeTest extends TestCase
         self::assertSame('51', $choices[0]->value);
         self::assertSame('99', $choices[1]->label);
         self::assertSame('99', $choices[1]->value);
+    }
+
+    public function testCentersUseNamesAndCodesIncludingRepeatedNames(): void
+    {
+        $type = $this->formType(null, [new Centro('2', 'Sede'), new Centro('3', 'Sede'), new Centro('4', null)]);
+        $type->createForm(['centro' => '2', 'anio' => 2026]);
+        $view = $type->getForm()->createView();
+        self::assertSame('2', $view['centro']->vars['value']);
+        self::assertSame(['Sede', 'Sede', '4'], array_map(static function ($choice) { return $choice->label; }, $view['centro']->vars['choices']));
+        self::assertSame(['2', '3', '4'], array_map(static function ($choice) { return $choice->value; }, $view['centro']->vars['choices']));
+        self::assertSame('2026', $view['anio']->vars['value']);
+    }
+
+    public function testEditKeepsExistingYearAndInvalidSubmissionKeepsNewValues(): void
+    {
+        $type = $this->formType();
+        $type->createForm(['centro' => '7', 'anio' => 2020]);
+        $form = $type->getForm();
+        self::assertSame('2020', $form->createView()['anio']->vars['value']);
+        $token = $form->createView()['_token']->vars['value'];
+        $form->submit([
+            '_token' => $token, 'codalf' => '6662', 'any_anyaca' => '2026-27',
+            'centro' => '7', 'anio' => '2024', 'tipo_codalf' => 'invalid',
+        ]);
+        self::assertFalse($form->isValid());
+        $view = $form->createView();
+        self::assertSame('7', $view['centro']->vars['value']);
+        self::assertSame('2024', $view['anio']->vars['value']);
     }
 
     public function testActiveSelectionDisplaysSpanishNameAndKeepsCode(): void
@@ -77,12 +108,15 @@ class CursoFormTypeTest extends TestCase
             '_token' => $token, 'codalf' => '6662', 'any_anyaca' => '2026-27',
             'tipo_codalf' => '51', 'centro' => '2', 'fecha_inicio' => '2026-06-15',
             'fecha_fin' => '2026-06-26', 'numhor' => '50', 'num_semanas' => '2', 'mes' => '6',
+            'anio' => '2026',
         ]);
         self::assertTrue($form->isValid(), (string) $form->getErrors(true));
         self::assertSame('15/06/26', $form->getData()['fecha_inicio']);
         self::assertSame('26/06/26', $form->getData()['fecha_fin']);
         self::assertSame(50, $form->getData()['numhor']);
         self::assertSame('51', $form->getData()['tipo_codalf']);
+        self::assertSame('2', $form->getData()['centro']);
+        self::assertSame(2026, $form->getData()['anio']);
     }
 
     /** @dataProvider invalidSubmissions */
@@ -104,10 +138,12 @@ class CursoFormTypeTest extends TestCase
             'number' => [['numhor' => 'abc']],
             'date' => [['fecha_inicio' => '2026-02-30']],
             'csrf' => [['_token' => 'invalid']],
+            'center' => [['centro' => 'invalid']],
+            'calendar year' => [['anio' => 'invalid']],
         ];
     }
 
-    private function formType(?array $courseTypes = null): CursoFormType
+    private function formType(?array $courseTypes = null, ?array $centerList = null): CursoFormType
     {
         $request = new Request();
         $request->setSession(new Session(new MockArraySessionStorage()));
@@ -124,6 +160,8 @@ class CursoFormTypeTest extends TestCase
         $periodos->method('findAll')->willReturn([$periodo, $periodo]);
         $tipos = $this->createMock(TipoCursoRepositoryInterface::class);
         $tipos->method('findActive')->willReturn($courseTypes ?? [TipoCurso::create('1', 'X', 'Tipo', null, null, null, 'S', '51')]);
-        return new CursoFormType($factory, $periodos, $tipos);
+        $centros = $this->createMock(CentroRepositoryInterface::class);
+        $centros->method('findAll')->willReturn($centerList ?? [new Centro('2', 'Sede')]);
+        return new CursoFormType($factory, $periodos, $tipos, $centros);
     }
 }

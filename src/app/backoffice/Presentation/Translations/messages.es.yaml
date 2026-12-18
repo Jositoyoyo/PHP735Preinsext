@@ -565,7 +565,7 @@ backoffice:
       numhor: "Número horas"
       num_semanas: "Semanas"
       mes: "Mes"
-      anio: "Anio"
+      anio: "Año"
 
     sections:
       main: "Datos principales"

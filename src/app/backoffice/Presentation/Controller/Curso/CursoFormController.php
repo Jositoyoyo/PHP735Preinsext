@@ -111,7 +111,7 @@ class CursoFormController extends BaseController
         $codnum = $codnumParam !== null ? (string) $codnumParam : null;
         $isEdit = $codnum !== null;
         $curso = null;
-        $initialData = ['centro' => '2'];
+        $initialData = ['centro' => '2', 'anio' => (int) date('Y')];
 
         if ($isEdit) {
             $result = $this->getCursoUseCase->execute((string) $codnum);

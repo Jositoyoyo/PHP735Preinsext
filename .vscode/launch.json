@@ -8,7 +8,7 @@
             "hostname": "0.0.0.0",
             "port": 9003,
             "pathMappings": {
-                "/datos/apps/html/preinsext": "D:/php/php735/preinsext",
+                "/datos/apps/html/preinsext": "D:/php/php735/preinsext/src",
                 "/datos/apps/html/base": "D:/php/php735/base"
             },
             "ignore": [
@@ -22,7 +22,7 @@
             "hostname": "0.0.0.0",
             "port": 9003,
             "pathMappings": {
-                "/datos/apps/html/preinsext": "D:/php/php735/preinsext",
+                "/datos/apps/html/preinsext": "D:/php/php735/preinsext/src",
                 "/datos/apps/html/base": "D:/php/php735/base"
             },
             "ignore": [

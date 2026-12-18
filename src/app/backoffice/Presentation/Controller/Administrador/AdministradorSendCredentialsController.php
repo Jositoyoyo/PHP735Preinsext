@@ -32,8 +32,8 @@ class AdministradorSendCredentialsController extends BaseController
             CommandRequest::fromParts([
                 'php',
                 'console-app.php',
-                'backoffice:security-recover-credentials',
-                '--codnum=' . $id,
+                'backoffice:user-send-credentials',
+                '--id=' . $id,
             ])
         );
 

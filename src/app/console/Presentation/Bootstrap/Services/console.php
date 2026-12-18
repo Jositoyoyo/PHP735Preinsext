@@ -16,7 +16,7 @@ use Console\Preinsext\ReferenciaEnviarEmailCommand;
 
 //Backoffice
 use Console\Backoffice\LoginRecoverCredentialsCommand; // TODO => hay que trabajar esto
-use Console\Backoffice\UserSendCredentialsCommand; // TODO => hay que implementar
+use Console\Backoffice\UserSendCredentialsCommand;
 
 return static function (ContainerConfigurator $configurator): void 
 {
@@ -52,7 +52,7 @@ return static function (ContainerConfigurator $configurator): void
                 'service' => ReferenciaEnviarEmailCommand::class,
                 'description' => 'Envia el email de referencia.',
             ],
-            'backoffice:security-recover-credentials' => [
+            'backoffice:login-recover-credentials' => [
                 'service' => LoginRecoverCredentialsCommand::class,
                 'description' => 'Resetea y envia las credenciales de acceso de un administrador.',
             ],

@@ -24,7 +24,7 @@ class BackofficeTwigExtension extends AbstractExtension
     {
         $this->sessionService = new BackofficeSessionService($session);
         $this->requestStack   = $requestStack;
-        $this->getVersion     = new GetVersion(__DIR__ . '/../../../../VERSION.json');
+        $this->getVersion     = new GetVersion(__DIR__ . '/../../VERSION.json');
     }
 
     public function getFunctions()

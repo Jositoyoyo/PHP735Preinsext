@@ -15,7 +15,7 @@ use Base\Shared\Contract\Email\MailerInterface;
 class LoginRecoverCredentialsCommand extends BaseCommand
 {
     
-    protected static $defaultName = 'backoffice:security-recover-credentials';
+    protected static $defaultName = 'backoffice:login-recover-credentials';
 
     /** @var AdministradorRepositoryInterface */
     private $adminUsersRepository;
@@ -44,15 +44,15 @@ class LoginRecoverCredentialsCommand extends BaseCommand
     {
         $this
             ->setDescription('Resetea y envia por email la contrasena temporal de un administrador.')
-            ->addOption('codnum', null, InputOption::VALUE_REQUIRED, 'Email del administrador');
+            ->addOption('email', null, InputOption::VALUE_REQUIRED, 'Email del administrador');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
 
-        $codnum = $input->getOption('codnum');
+        $email = $input->getOption('email') ?? '';
 
-        if (!$administrador = $this->adminUsersRepository->findById($codnum))
+        if (!$administrador = $this->adminUsersRepository->findByEmail($email))
         {
             $output->writeln('<info>Usuario no encontrado</info>');
             return Command::INVALID;
@@ -65,7 +65,7 @@ class LoginRecoverCredentialsCommand extends BaseCommand
         }
 
         $plainPassword = $this->passwordGenerator->generate(16);
-        $hashPassword = $this->passwordHasher->hash($plainPassword);
+        $hashPassword  = $this->passwordHasher->hash($plainPassword);
 
         $administrador->setTemporaryPassword($hashPassword, new \DateTime('+24 hours'));
         $this->adminUsersRepository->update($administrador);

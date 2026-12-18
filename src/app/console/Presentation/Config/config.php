@@ -52,7 +52,7 @@ return [
     ],
 
     'twig' => [
-        'default_path'      => $baseDir . '/src/console/Presentation/Views',
+        'default_path'      => $projectDir . '/Presentation/Views',
         'cache_path'        => $baseDir . '/var/twig/console',
         'debug'             => (bool) $_ENV['TWIG_DEBUG'],
         'auto_reload'       => (bool) $_ENV['TWIG_AUTO_RELOAD'],

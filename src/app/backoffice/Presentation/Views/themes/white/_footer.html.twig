@@ -24,7 +24,11 @@
         {% if versionDetails.available %}
             <p class="mb-2">
                 <strong>{{ 'app.footer.version_details.commit'|trans }}:</strong>
-                <code>{{ versionDetails.commit.hash|slice(0, 7) }}</code>
+                {% if versionDetails.commit.hash is empty %}
+                    <span>{{ 'app.footer.version_details.none'|trans }}</span>
+                {% else %}
+                    <code>{{ versionDetails.commit.hash|slice(0, 7) }}</code>
+                {% endif %}
             </p>
             <p class="mb-2">
                 <strong>{{ 'app.footer.version_details.message'|trans }}:</strong>

@@ -12,6 +12,20 @@
             "type": "shell",
             "command": "docker exec -e XDEBUG_TRIGGER=VSCODE -e XDEBUG_MODE=debug php735 bash -lc \"cd /datos/apps/html/preinsext && vendor/bin/phpunit\"",
             "problemMatcher": []
+        },
+        {
+            "label": "Consola Docker Xdebug",
+            "type": "shell",
+            "command": "docker exec -e XDEBUG_TRIGGER=VSCODE -e XDEBUG_MODE=debug -w /datos/apps/html/preinsext php735 php console-app.php ${input:consoleArguments}",
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "consoleArguments",
+            "type": "promptString",
+            "description": "Comando y argumentos de la consola",
+            "default": "list"
         }
     ]
 }

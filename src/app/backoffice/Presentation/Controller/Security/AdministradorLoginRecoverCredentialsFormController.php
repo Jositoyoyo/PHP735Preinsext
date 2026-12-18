@@ -9,9 +9,6 @@ use Backoffice\Presentation\Form\Security\RecoverCredentialsFormType;
 use Base\Shared\Contract\CommandRunner\CommandRequest;
 use Base\Shared\Contract\CommandRunner\CommandRunnerInterface;
 
-// docker exec -it php735 bash
-// cd preinsext
-// vendor/bin/phpunit app/tests/Backoffice/Functional/LoginRecoverCredentialsFormControllerTest.php --do-not-cache-result
 class AdministradorLoginRecoverCredentialsFormController extends BaseController
 {
     /** @var CommandRunnerInterface */
@@ -65,7 +62,7 @@ class AdministradorLoginRecoverCredentialsFormController extends BaseController
             CommandRequest::fromParts([
                 'php',
                 'console-app.php',
-                'backoffice:security-recover-credentials',
+                'backoffice:login-recover-credentials',
                 '--email=' . $email,
             ])
         );

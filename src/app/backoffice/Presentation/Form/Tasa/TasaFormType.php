@@ -24,17 +24,25 @@ class TasaFormType extends MyFormType
     {
         $preserveExisting = $options['preserve_existing'] ?? false;
         unset($options['preserve_existing']);
-        $codes = $this->toChoices($this->choices->findCourseCodes());
+        $codes = [];
+        foreach ($this->choices->findCourseCodes() as $label => $code) {
+            $code = trim((string) $code);
+            if ($code !== '') { $codes[is_int($label) ? $code : (string) $label] = $code; }
+        }
         $years = $this->toChoices($this->choices->findAcademicYears());
         if ($preserveExisting && $data !== null) {
             $code = trim((string) $data->cursoCodigo);
             if ($code !== '') {
-                $codes[$code] = $code;
+                if (!in_array($code, $codes, true)) { $codes[$code] = $code; }
             }
             $year = trim((string) $data->anyoAcademico);
             if ($year !== '') {
                 $years[$year] = $year;
             }
+        }
+        if ($data !== null && trim((string) $data->anyoAcademico) !== '') {
+            $year = trim((string) $data->anyoAcademico);
+            $years[$year] = $year;
         }
         $options['course_codes'] = $codes;
         $options['academic_years'] = $years;

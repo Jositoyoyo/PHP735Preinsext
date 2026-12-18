@@ -34,6 +34,8 @@ class TasaCreateFormController extends BaseController
         }
         
         $command = new CreateTasaCommand();
+        $command->anyoAcademico = $this->getSessionService()->getSelectedPeriodoAnyoAcademico();
+        $command->ambitoPresupuesto = 'GENERAL';
         $this->formType->createForm($command, ['data_class' => CreateTasaCommand::class]);
         return $request->isMethod('POST') ? $this->handleActionRequest($request, $command) : $this->renderView();
 

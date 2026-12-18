@@ -5,12 +5,11 @@
         var selectAll = document.getElementById('select-all-tasas');
         var importButton = document.getElementById('import-selected-tasas');
         var concept = document.getElementById('concepto-presupuesto');
-        var scope = document.getElementById('ambito-presupuesto');
         var selections = Array.prototype.slice.call(
             document.querySelectorAll('.tasa-selection:not(:disabled)')
         );
 
-        if (!selectAll || !importButton || !concept || !scope) {
+        if (!selectAll || !importButton || !concept) {
             return;
         }
 
@@ -20,8 +19,7 @@
             }).length;
 
             importButton.disabled = selected === 0
-                || concept.value === ''
-                || scope.value === '';
+                || concept.value === '';
             selectAll.checked = selections.length > 0 && selected === selections.length;
             selectAll.indeterminate = selected > 0 && selected < selections.length;
         }
@@ -36,7 +34,6 @@
             checkbox.addEventListener('change', refresh);
         });
         concept.addEventListener('change', refresh);
-        scope.addEventListener('change', refresh);
         refresh();
     }
 

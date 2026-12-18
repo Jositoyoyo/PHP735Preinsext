@@ -37,7 +37,7 @@ class TasaFormControllerTest extends TestCase
     {
         $create = $this->createMock(CreateTasaUseCase::class);
         $create->expects(self::once())->method('execute')->with(self::callback(static function (CreateTasaCommand $command): bool {
-            return $command->cursoCodigo === '6663' && $command->anyoAcademico === '2026-27' && $command->importe === '125,50';
+            return $command->cursoCodigo === '6663' && $command->anyoAcademico === '2026-27' && $command->importe === '125,50' && $command->ambitoPresupuesto === 'GENERAL';
         }))->willReturn(Result::created(null, 'saved'));
         $controller = $this->createController($create);
         self::assertTrue($controller($this->request($this->data()))->isRedirect('/tasas'));
@@ -48,10 +48,10 @@ class TasaFormControllerTest extends TestCase
         $repository = $this->createMock(TasaRepositoryInterface::class);
         $repository->expects(self::never())->method('save');
         $controller = $this->createController(new CreateTasaUseCase($repository, ValidatorFactory::create()));
-        $request = $this->request(array_merge($this->data(), ['descripcionIngles' => '', 'conceptoPresupuesto' => '', 'ambitoPresupuesto' => '', 'importe' => '1.234']));
+        $request = $this->request(array_merge($this->data(), ['descripcionIngles' => '', 'conceptoPresupuesto' => '', 'importe' => '1.234']));
         self::assertSame(200, $controller($request)->getStatusCode());
         $form = $controller->renderData['form'];
-        foreach (['descripcionIngles', 'conceptoPresupuesto', 'ambitoPresupuesto', 'importe'] as $field) {
+        foreach (['descripcionIngles', 'conceptoPresupuesto', 'importe'] as $field) {
             self::assertGreaterThan(0, count($form[$field]->vars['errors']));
         }
     }
@@ -68,10 +68,10 @@ class TasaFormControllerTest extends TestCase
     public function testEditAcceptsOnlyTrustedHistoricalChoices(): void
     {
         $get = $this->createMock(GetTasaUseCase::class);
-        $get->method('execute')->willReturn(Result::ok(Tasa::manual('9999', '2020-21', 'Tasa', '48.00', 'Fee', null, 'OTRO', 'GENERAL')));
+        $get->method('execute')->willReturn(Result::ok(Tasa::manual('9999', '2020-21', 'Tasa', '48.00', 'Fee', null, 'OTRO', 'CEFE')));
         $update = $this->createMock(UpdateTasaUseCase::class);
         $update->expects(self::once())->method('execute')->with('5', self::callback(static function (UpdateTasaCommand $command): bool {
-            return $command->cursoCodigo === '9999' && $command->anyoAcademico === '2020-21';
+            return $command->cursoCodigo === '9999' && $command->anyoAcademico === '2020-21' && $command->ambitoPresupuesto === 'GENERAL';
         }))->willReturn(Result::ok(null, 'saved'));
         $controller = new class($update, $get, $this->formType()) extends TasaEditFormController {
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response { return new Response('', $status, $headers); }
@@ -101,12 +101,12 @@ class TasaFormControllerTest extends TestCase
 
     public function invalidInputs(): array
     {
-        return ['course' => [['cursoCodigo' => '9999']], 'year' => [['anyoAcademico' => '2099-00']], 'csrf' => [['_token' => 'wrong']]];
+        return ['course' => [['cursoCodigo' => '9999']], 'scope tampering' => [['ambitoPresupuesto' => 'CEFE']], 'csrf' => [['_token' => 'wrong']]];
     }
 
     private function data(): array
     {
-        return ['_token' => 'valid', 'cursoCodigo' => '6663', 'anyoAcademico' => '2026-27', 'importe' => '125,50', 'descripcion' => 'Tasa', 'descripcionIngles' => 'Fee', 'conceptoPresupuesto' => 'OTRO', 'ambitoPresupuesto' => 'GENERAL'];
+        return ['_token' => 'valid', 'cursoCodigo' => '6663', 'anyoAcademico' => '2099-00', 'importe' => '125,50', 'descripcion' => 'Tasa', 'descripcionIngles' => 'Fee', 'conceptoPresupuesto' => 'OTRO'];
     }
 
     private function request(array $data): Request
@@ -129,6 +129,7 @@ class TasaFormControllerTest extends TestCase
         $session = new Session(new MockArraySessionStorage());
         $admin = AdminSessionData::empty();
         $admin->setSuperUser(true);
+        $admin->setSelectedPeriodoAnyoAcademico('2026-27');
         $session->set('backoffice_session', $admin);
         $translator = $this->createMock(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);

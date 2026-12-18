@@ -25,6 +25,7 @@ class CreateTasaUseCase
 
     public function execute(CreateTasaCommand $command): Result
     {
+        $command->ambitoPresupuesto = 'GENERAL';
         $command->normalize();
 
         $violations = $this->validator->validate($command);

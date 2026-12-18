@@ -65,17 +65,6 @@
                     <option value="OTRO">{{ 'backoffice.tasas.conceptos.otro'|trans }}</option>
                 </select>
             </div>
-            <div class="col-md-4">
-                <label class="form-label" for="ambito-presupuesto">
-                    {{ 'backoffice.tasas.import.ambito_presupuesto'|trans }}
-                </label>
-                <select id="ambito-presupuesto" class="form-select" name="ambito_presupuesto" required>
-                    <option value="">{{ 'backoffice.tasas.import.classification_placeholder'|trans }}</option>
-                    <option value="CEFE">{{ 'backoffice.tasas.ambitos.cefe'|trans }}</option>
-                    <option value="CUCE">{{ 'backoffice.tasas.ambitos.cuce'|trans }}</option>
-                    <option value="GENERAL">{{ 'backoffice.tasas.ambitos.general'|trans }}</option>
-                </select>
-            </div>
             <div class="col-md-4 text-end">
                 <button id="import-selected-tasas" class="btn btn-primary" type="submit" disabled
                     onclick="return confirm('{{ 'backoffice.tasas.actions.import_confirm'|trans|e('js') }}')">

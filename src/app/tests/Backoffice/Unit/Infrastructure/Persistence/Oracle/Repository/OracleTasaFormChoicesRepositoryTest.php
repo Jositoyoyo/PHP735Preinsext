@@ -15,7 +15,7 @@ class OracleTasaFormChoicesRepositoryTest extends TestCase
     {
         $query = $this->createMock(OracleQueryInterface::class);
         $query->expects(self::once())->method('prepare')->with(self::callback(static function (string $sql) use ($table): bool {
-            return strpos($sql, 'SELECT DISTINCT') !== false && strpos($sql, $table) !== false;
+            return (strpos($sql, 'SELECT DISTINCT') !== false || strpos($sql, 'ROW_NUMBER()') !== false) && strpos($sql, $table) !== false;
         }))->willReturnSelf();
         $query->method('execute')->willReturnSelf();
         $query->method('fetchObjectAll')->willReturn([(object) [$column => '6663'], (object) [strtolower($column) => '6663'], (object) [$column => null]]);
@@ -23,7 +23,7 @@ class OracleTasaFormChoicesRepositoryTest extends TestCase
         $connection->method('createQuery')->willReturn($query);
         $database = new PrextTasaFormChoices();
         $database->setConnection($connection);
-        self::assertSame(['6663'], (new OracleTasaFormChoicesRepository($database))->$method());
+        self::assertSame($method === 'findCourseCodes' ? [6663 => '6663'] : ['6663'], (new OracleTasaFormChoicesRepository($database))->$method());
     }
 
     public function queries(): array

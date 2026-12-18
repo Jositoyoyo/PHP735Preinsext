@@ -1,4 +1,11 @@
 backoffice:
+  tasas:
+    messages:
+      curso_codigo_invalid: "Selecciona un curso."
+      descripcion_invalid: "La descripción es obligatoria."
+      descripcion_ingles_invalid: "La descripción en inglés es obligatoria."
+      importe_invalid: "Introduce un importe no negativo con hasta dos decimales."
+      import_concept_required: "Selecciona un concepto de presupuesto."
   cursos:
     messages:
       required: "Este campo es obligatorio."

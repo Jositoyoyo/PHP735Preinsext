@@ -1,4 +1,11 @@
 backoffice:
+  tasas:
+    messages:
+      curso_codigo_invalid: "Select a course."
+      descripcion_invalid: "The description is required."
+      descripcion_ingles_invalid: "The English description is required."
+      importe_invalid: "Enter a non-negative amount with up to two decimals."
+      import_concept_required: "Select a budget concept."
   cursos:
     messages:
       required: "This field is required."

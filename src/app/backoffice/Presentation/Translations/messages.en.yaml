@@ -667,7 +667,7 @@ backoffice:
       all: "All"
     import:
       title: "Import fees from UXXI"
-      subtitle: "Search by course and academic year and select the fees to import."
+      subtitle: "Search fees by academic year and, optionally, by course code."
       search: "Search UXXI"
       empty: "UXXI returned no fees for the selected filters."
       concepto_presupuesto: "Budget concept"
@@ -737,7 +737,7 @@ backoffice:
       created: "Fee created successfully."
       saved: "Fee updated successfully."
       deleted: "Fee deleted successfully."
-      import_filter_invalid: "Enter a valid academic year and course code."
+      import_filter_invalid: "Enter a valid academic year and, optionally, a course code of up to four characters."
       import_failed: "The import could not be completed and all changes were rolled back."
       import_ambiguous: "UXXI returns more than one description or amount for the same key."
       import_inconsistent: "The UXXI identifier already belongs to another course or academic year."

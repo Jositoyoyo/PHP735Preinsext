@@ -18,7 +18,16 @@ class OracleTasaFormChoicesRepository implements TasaFormChoicesRepositoryInterf
 
     public function findCourseCodes(): array
     {
-        return $this->values($this->choices->findCourseCodes(), 'codalf');
+        $choices = [];
+        foreach ($this->choices->findCourseCodes() as $row) {
+            $code = trim((string) BaseMapper::value($row, 'codalf'));
+            $name = trim((string) BaseMapper::value($row, 'nomes'));
+            if ($code !== '') {
+                $label = $name !== '' ? $code . ' — ' . $name : $code;
+                $choices[$label] = $code;
+            }
+        }
+        return $choices;
     }
 
     public function findAcademicYears(): array

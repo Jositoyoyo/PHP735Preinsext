@@ -10,8 +10,7 @@ class PrextUxxiTasas extends OracleDatabase
         string $anyoAcademico,
         string $cursoCodigo
     ): array {
-        $this->query->prepare(
-            'SELECT
+        $sql = 'SELECT
                 tas.codnum,
                 tas.pla_codalf,
                 tas.desid1,
@@ -22,12 +21,16 @@ class PrextUxxiTasas extends OracleDatabase
                 tas.cim_codnum,
                 tas.any_anyaca
             FROM uimpadm.vprext_uxxi_tasas tas
-            WHERE tas.any_anyaca = :anyo_academico
-                AND tas.pla_codalf = :curso_codigo
-            ORDER BY tas.codnum, tas.desid1, tas.desid3, tas.impeco'
-        );
+            WHERE tas.any_anyaca = :anyo_academico';
+        if ($cursoCodigo !== '') {
+            $sql .= ' AND tas.pla_codalf = :curso_codigo';
+        }
+        $sql .= ' ORDER BY tas.codnum, tas.desid1, tas.desid3, tas.impeco';
+        $this->query->prepare($sql);
         $this->query->bindParam(':anyo_academico', $anyoAcademico);
-        $this->query->bindParam(':curso_codigo', $cursoCodigo);
+        if ($cursoCodigo !== '') {
+            $this->query->bindParam(':curso_codigo', $cursoCodigo);
+        }
 
         return $this->query->execute(true)->fetchObjectAll();
     }

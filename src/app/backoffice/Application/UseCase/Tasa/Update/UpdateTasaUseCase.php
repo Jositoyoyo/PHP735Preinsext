@@ -29,6 +29,8 @@ class UpdateTasaUseCase
             return Result::notFound('backoffice.tasas.messages.not_found');
         }
 
+        $command->anyoAcademico = $tasa->getAnyoAcademico();
+        $command->ambitoPresupuesto = 'GENERAL';
         $command->normalize();
         $violations = $this->validator->validate($command);
         if (count($violations) > 0) 

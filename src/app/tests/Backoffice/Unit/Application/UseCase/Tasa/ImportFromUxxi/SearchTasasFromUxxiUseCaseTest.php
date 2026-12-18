@@ -18,7 +18,9 @@ class SearchTasasFromUxxiUseCaseTest extends TestCase
     {
         $repository = new SearchInMemoryTasaRepository();
         $repository->save(Tasa::imported('20', 'A001', '2026-27', 'Anterior', '20', 'Previous'));
-        $repository->save(Tasa::imported('30', 'A001', '2026-27', 'Matrícula', '30', 'Tuition'));
+        $unchanged = Tasa::imported('30', 'A001', '2026-27', 'Matrícula', '30', 'Tuition');
+        $unchanged->classifyForBudget('MATRICULA', 'GENERAL');
+        $repository->save($unchanged);
         $repository->save(Tasa::imported('40', 'B002', '2026-27', 'Matrícula', '40', 'Tuition'));
 
         $result = $this->useCase([
@@ -76,6 +78,22 @@ class SearchTasasFromUxxiUseCaseTest extends TestCase
         self::assertTrue($this->useCase([], new SearchInMemoryTasaRepository())
             ->execute(new SearchTasasFromUxxiCommand('2026', 'ABCDE'))
             ->isFailure());
+    }
+
+    public function testBlankCourseListsMultipleCoursesAndMakesNonGeneralSelectable(): void
+    {
+        $repository = new SearchInMemoryTasaRepository();
+        $existing = Tasa::imported('10', 'A001', '2026-27', 'Matrícula', '10', 'Tuition');
+        $existing->classifyForBudget('MATRICULA', 'CEFE');
+        $repository->save($existing);
+        $other = new UxxiTasaRowReadModel('20', 'B002', 'Other', 'Other', '20', '7', 'D', '550', '2026-27');
+        $source = $this->createMock(UxxiTasaQueryRepositoryInterface::class);
+        $source->expects(self::once())->method('findByAcademicYearAndCourse')->with('2026-27', '')->willReturn([$this->row('10', '10'), $other]);
+        $result = (new SearchTasasFromUxxiUseCase($source, $repository, new NullLogger()))->execute(new SearchTasasFromUxxiCommand('2026-27', ''));
+        self::assertTrue($result->isSuccess());
+        self::assertCount(2, $result->getData()->getItems());
+        self::assertTrue($result->getData()->getItems()[0]->isSelectable());
+        self::assertSame(SearchTasaFromUxxiItemReadModel::STATUS_CHANGED, $result->getData()->getItems()[0]->getStatus());
     }
 
     private function row(string $amount, string $id): UxxiTasaRowReadModel

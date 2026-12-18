@@ -65,7 +65,6 @@ class SearchTasasFromUxxiUseCase
     public static function isValidFilter(string $year, string $course): bool
     {
         return preg_match('/^\d{4}-\d{2}$/', $year) === 1
-            && $course !== ''
             && strlen($course) <= 4;
     }
 
@@ -118,7 +117,8 @@ class SearchTasasFromUxxiUseCase
 
         $unchanged = $existing->getDescripcion() === $candidate->getDescripcion()
             && $existing->getDescripcionIngles() === $candidate->getDescripcionIngles()
-            && $existing->getImporte() === $candidate->getImporte();
+            && $existing->getImporte() === $candidate->getImporte()
+            && $existing->getAmbitoPresupuesto() === 'GENERAL';
 
         return new SearchTasaFromUxxiItemReadModel(
             $row,

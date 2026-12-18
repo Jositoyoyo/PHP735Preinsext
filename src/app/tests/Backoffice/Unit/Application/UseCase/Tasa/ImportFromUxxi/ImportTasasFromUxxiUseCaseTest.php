@@ -28,7 +28,27 @@ class ImportTasasFromUxxiUseCaseTest extends TestCase
         self::assertSame(1, $summary->getTotalCreadas());
         self::assertSame('20', $repository->first()->getUxxiId());
         self::assertSame('MATRICULA', $repository->first()->getConceptoPresupuesto());
-        self::assertSame('CEFE', $repository->first()->getAmbitoPresupuesto());
+        self::assertSame('GENERAL', $repository->first()->getAmbitoPresupuesto());
+    }
+
+    public function testImportsMultipleCoursesWithoutFilterAndForcesGeneral(): void
+    {
+        $first = $this->row('10', '10');
+        $second = new UxxiTasaRowReadModel('20', 'B002', 'Other', 'Other', '20', '7', 'D', '550', '2026-27');
+        $repository = new InMemoryTasaRepository();
+        $existing = Tasa::imported('10', 'A001', '2026-27', 'Matrícula', '10', 'Tuition');
+        $existing->classifyForBudget('MATRICULA', 'CEFE');
+        $repository->save($existing);
+        $result = $this->useCase([$first, $second], $repository, new ImmediateTransactionManager())->execute(new ImportTasasFromUxxiCommand('2026-27', '', [$first->getSelectionId(), $second->getSelectionId()], 'MATRICULA', 'CEFE'));
+        self::assertTrue($result->isSuccess());
+        self::assertSame(1, $result->getData()->getTotalActualizadas());
+        self::assertSame(1, $result->getData()->getTotalCreadas());
+        foreach ($repository->all() as $rate) { self::assertSame('GENERAL', $rate->getAmbitoPresupuesto()); }
+        $invalid = $this->useCase([$second], new InMemoryTasaRepository(), new ImmediateTransactionManager())->execute(new ImportTasasFromUxxiCommand('2026-27', 'A001', [$second->getSelectionId()], 'MATRICULA', 'GENERAL'));
+        self::assertTrue($invalid->isFailure());
+        $otherYear = new UxxiTasaRowReadModel('30', 'B002', 'Other', 'Other', '20', '7', 'D', '550', '2025-26');
+        $invalid = $this->useCase([$otherYear], new InMemoryTasaRepository(), new ImmediateTransactionManager())->execute(new ImportTasasFromUxxiCommand('2026-27', '', [$otherYear->getSelectionId()], 'MATRICULA', 'GENERAL'));
+        self::assertTrue($invalid->isFailure());
     }
 
     public function testIsIdempotentAndSynchronizesBothDescriptionsAndAmount(): void
@@ -47,7 +67,7 @@ class ImportTasasFromUxxiUseCaseTest extends TestCase
         self::assertSame('Tuition', $repository->first()->getDescripcionIngles());
         self::assertSame('20.00', $repository->first()->getImporte());
         self::assertSame('MATRICULA', $repository->first()->getConceptoPresupuesto());
-        self::assertSame('CEFE', $repository->first()->getAmbitoPresupuesto());
+        self::assertSame('GENERAL', $repository->first()->getAmbitoPresupuesto());
     }
 
     public function testCommandNormalizesClassificationAndAppliesItToWholeBatch(): void
@@ -155,12 +175,8 @@ class ImportTasasFromUxxiUseCaseTest extends TestCase
     {
         $invalidPairs = [
             ['', 'CEFE', 'backoffice.tasas.messages.import_concept_required'],
-            ['MATRICULA', '', 'backoffice.tasas.messages.import_scope_required'],
             ['SECRETARIA', 'CEFE', 'backoffice.tasas.messages.import_concept_invalid'],
-            ['MATRICULA', 'CURSO', 'backoffice.tasas.messages.import_scope_invalid'],
-            ['MATRICULA', 'TIPO_CURSO', 'backoffice.tasas.messages.import_scope_invalid'],
             ['UNKNOWN', 'CEFE', 'backoffice.tasas.messages.import_concept_invalid'],
-            ['MATRICULA', 'UNKNOWN', 'backoffice.tasas.messages.import_scope_invalid'],
         ];
 
         foreach ($invalidPairs as $pair) {

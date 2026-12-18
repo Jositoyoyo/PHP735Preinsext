@@ -62,7 +62,7 @@ class TasaEditFormController extends BaseController
             $tasa->getImporte(),
             $tasa->getDescripcionIngles(),
             $tasa->getConceptoPresupuesto(),
-            $tasa->getAmbitoPresupuesto()
+            'GENERAL'
         );
         $this->formType->createForm($command, [
             'data_class' => UpdateTasaCommand::class,

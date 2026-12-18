@@ -4,7 +4,7 @@ namespace Backoffice\Application\Abstractions\Persistence\Tasa;
 
 interface TasaFormChoicesRepositoryInterface
 {
-    /** @return string[] */
+    /** @return array<string, string> Display label to course code. */
     public function findCourseCodes(): array;
 
     /** @return string[] */

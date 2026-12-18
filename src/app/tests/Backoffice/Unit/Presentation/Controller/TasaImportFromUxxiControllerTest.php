@@ -44,7 +44,7 @@ class TasaImportFromUxxiControllerTest extends TestCase
                     && $command->getCursoCodigo() === 'A001'
                     && $command->getSelectionIds() === ['selection']
                     && $command->getConceptoPresupuesto() === 'MATRICULA'
-                    && $command->getAmbitoPresupuesto() === 'CEFE';
+                    && $command->getAmbitoPresupuesto() === 'GENERAL';
             }))
             ->willReturn(Result::badRequest('backoffice.tasas.messages.import_selection_invalid'));
         $controller = $this->controller($useCase, true, true);
@@ -88,7 +88,11 @@ class TasaImportFromUxxiControllerTest extends TestCase
         $csrf = $this->createMock(CsrfTokenManagerInterface::class);
         $csrf->method('isTokenValid')->willReturn($validCsrf);
         $controller->setCsrfTokenManager($csrf);
-        $controller->setSession(new Session(new MockArraySessionStorage()));
+        $session = new Session(new MockArraySessionStorage());
+        $admin = \Backoffice\Presentation\Session\AdminSessionData::empty();
+        $admin->setSelectedPeriodoAnyoAcademico('2026-27');
+        $session->set('backoffice_session', $admin);
+        $controller->setSession($session);
 
         $translator = $this->createMock(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);

@@ -33,10 +33,13 @@ class TasaImportFromUxxiController extends BaseController
         }
 
         $year     = (string) $request->request->get('anyo_academico', '');
+        if ($year === '' || $year !== (string) $this->getSessionService()->getSelectedPeriodoAnyoAcademico()) {
+            $this->flashBag('danger', 'backoffice.tasas.messages.import_filter_invalid');
+            return $this->redirect('backoffice/tasas/importar');
+        }
         $course   = (string) $request->request->get('curso_codigo', '');
         $selected = $request->request->all('selected');
         $concept  = (string) $request->request->get('concepto_presupuesto', '');
-        $scope    = (string) $request->request->get('ambito_presupuesto', '');
         
         $result = $this->useCase->execute(
             new ImportTasasFromUxxiCommand(
@@ -44,7 +47,7 @@ class TasaImportFromUxxiController extends BaseController
                 $course,
                 $selected,
                 $concept,
-                $scope
+                'GENERAL'
             )
         );
         

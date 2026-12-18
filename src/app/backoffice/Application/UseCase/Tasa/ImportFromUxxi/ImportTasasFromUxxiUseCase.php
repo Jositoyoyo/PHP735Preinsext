@@ -6,7 +6,6 @@ use Backoffice\Application\Abstractions\Persistence\Tasa\UxxiTasaQueryRepository
 use Backoffice\Application\Abstractions\Persistence\Transaction\TransactionManagerInterface;
 use Backoffice\Application\ReadModel\Tasa\ImportTasasResultReadModel;
 use Backoffice\Application\ReadModel\Tasa\UxxiTasaRowReadModel;
-use Backoffice\Domain\Entity\Tasa\TasaAmbitoPresupuesto;
 use Backoffice\Domain\Entity\Tasa\TasaConceptoPresupuesto;
 use Backoffice\Domain\Exception\InvalidTasaException;
 use Backoffice\Domain\Repository\Tasa\TasaRepositoryInterface;
@@ -53,12 +52,6 @@ class ImportTasasFromUxxiUseCase
         if (!TasaConceptoPresupuesto::isValid($command->getConceptoPresupuesto())) {
             return Result::badRequest('backoffice.tasas.messages.import_concept_invalid');
         }
-        if ($command->getAmbitoPresupuesto() === '') {
-            return Result::badRequest('backoffice.tasas.messages.import_scope_required');
-        }
-        if (!TasaAmbitoPresupuesto::isValid($command->getAmbitoPresupuesto())) {
-            return Result::badRequest('backoffice.tasas.messages.import_scope_invalid');
-        }
 
         try {
             $groups = UxxiTasaRowGrouper::group(
@@ -83,7 +76,7 @@ class ImportTasasFromUxxiUseCase
                     $this->importRow(
                         $row,
                         $command->getConceptoPresupuesto(),
-                        $command->getAmbitoPresupuesto(),
+                        'GENERAL',
                         $summary
                     );
                 }
@@ -120,7 +113,7 @@ class ImportTasasFromUxxiUseCase
             }
 
             $row = reset($groups[$selectionId]);
-            if ($row->getCursoCodigo() !== $command->getCursoCodigo()
+            if (($command->getCursoCodigo() !== '' && $row->getCursoCodigo() !== $command->getCursoCodigo())
                 || $row->getAnyoAcademico() !== $command->getAnyoAcademico()) {
                 return null;
             }

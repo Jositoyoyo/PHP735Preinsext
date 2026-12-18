@@ -23,12 +23,11 @@
                                 <!-- CONTENIDO -->
                                 <div>
 
-                                    <h5 class="fw-bold mb-2">
+                                    <h5 class="fw-bold mb-2" title="{{ curso.codalf }} - {{ curso.nombre }}">
                                         {{ curso.nombre }}
                                     </h5>
 
                                     <p class="text-muted small mb-3">
-                                        {{ curso.codalf }}
                                         <span class="text-muted fw-normal">
                                             {% set fechas = course_date_range(curso.fechaInicio, curso.fechaFin) %}
                                             {% if fechas %}

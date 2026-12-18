@@ -20,12 +20,17 @@
                 {{ form_widget(form.cursoCodigo) }}
                 {{ form_errors(form.cursoCodigo) }}
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-2">
                 {{ form_label(form.anyoAcademico, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.anyoAcademico) }}
                 {{ form_errors(form.anyoAcademico) }}
             </div>
             <div class="col-12 col-md-4">
+                {{ form_label(form.conceptoPresupuesto) }}
+                {{ form_widget(form.conceptoPresupuesto, {'attr': {'class': 'form-select'}}) }}
+                {{ form_errors(form.conceptoPresupuesto) }}
+            </div>
+            <div class="col-12 col-md-2">
                 {{ form_label(form.importe, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.importe) }}
                 {{ form_errors(form.importe) }}
@@ -44,11 +49,7 @@
             </div>
         </div>
         <div class="row g-3 mb-4">
-            <div class="col-12 col-md-6">
-                {{ form_label(form.conceptoPresupuesto) }}
-                {{ form_widget(form.conceptoPresupuesto, {'attr': {'class': 'form-select'}}) }}
-                {{ form_errors(form.conceptoPresupuesto) }}
-            </div>
+     
             <div class="col-12 col-md-6">
                 {{ form_label(form.ambitoPresupuesto) }}
                 {{ form_widget(form.ambitoPresupuesto, {'attr': {'class': 'form-select'}}) }}

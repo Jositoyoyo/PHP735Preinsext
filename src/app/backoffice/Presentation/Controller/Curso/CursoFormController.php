@@ -12,6 +12,7 @@ use Backoffice\Presentation\Form\Curso\CursoFormType;
 use Base\Shared\Application\Result\ResultCode;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Form\FormError;
 
 class CursoFormController extends BaseController
 {
@@ -87,11 +88,13 @@ class CursoFormController extends BaseController
                 ? $this->updateCursoUseCase->execute((string) $context['codnum'], UpdateCursoCommand::fromArray($data))
                 : $this->createCursoUseCase->execute(CreateCursoCommand::fromArray($data));
 
-            if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
-                $this->cursoFormType->setErrorsList([
-                    'codalf' => $result->getMessage(),
-                    'any_anyaca' => $result->getMessage(),
-                ]);
+            if ($result->isFailure()) {
+                $errors = $result->getMeta()['errors'] ?? [];
+                if ($errors === []) {
+                    $form->addError(new FormError($this->translator($result->getMessage())));
+                } else {
+                    $this->cursoFormType->setErrorsList($errors);
+                }
             } else {
                 $this->flashBag('success', $context['isEdit'] ? 'backoffice.cursos.messages.saved' : 'backoffice.cursos.messages.created');
                 return $this->redirect('backoffice/cursos');

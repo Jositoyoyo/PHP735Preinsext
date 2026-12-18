@@ -13,19 +13,19 @@ class CreateCursoCommand
      */
     public $codalf;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $nomes;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $nomen;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $desces;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $descen;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $centro;
 
     /**
@@ -35,25 +35,25 @@ class CreateCursoCommand
      */
     public $anyAnyaca;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $tipoCodalf;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $fechaInicio;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $fechaFin;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $numhor;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $numSemanas;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $mes;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $anio;
 
     public function __construct(
@@ -121,6 +121,9 @@ class CreateCursoCommand
         $this->fechaInicio = self::trimOrNull($this->fechaInicio);
         $this->fechaFin = self::trimOrNull($this->fechaFin);
         $this->numhor = self::trimOrNull($this->numhor);
+        $this->numSemanas = self::trimOrNull($this->numSemanas);
+        $this->mes = self::trimOrNull($this->mes);
+        $this->anio = self::trimOrNull($this->anio);
     }
 
     private static function stringOrNull(array $data, string $key): ?string

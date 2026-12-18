@@ -103,12 +103,16 @@ class CursoFormTypeTest extends TestCase
         $type = $this->formType();
         $type->createForm(['centro' => '2']);
         $form = $type->getForm();
+        foreach (['codalf', 'any_anyaca', 'nomes', 'nomen', 'desces', 'descen', 'tipo_codalf', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
+            self::assertTrue($form->get($field)->isRequired(), $field);
+        }
         $token = $form->createView()['_token']->vars['value'];
         $form->submit([
             '_token' => $token, 'codalf' => '6662', 'any_anyaca' => '2026-27',
             'tipo_codalf' => '51', 'centro' => '2', 'fecha_inicio' => '2026-06-15',
             'fecha_fin' => '2026-06-26', 'numhor' => '50', 'num_semanas' => '2', 'mes' => '6',
             'anio' => '2026',
+            'nomes' => 'Nombre', 'nomen' => 'Name', 'desces' => 'Descripción', 'descen' => 'Description',
         ]);
         self::assertTrue($form->isValid(), (string) $form->getErrors(true));
         self::assertSame('15/06/26', $form->getData()['fecha_inicio']);

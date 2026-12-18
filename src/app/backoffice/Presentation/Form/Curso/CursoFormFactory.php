@@ -27,7 +27,7 @@ class CursoFormFactory extends AbstractType
                 'label' => 'backoffice.cursos.form.' . $field,
                 'translation_domain' => 'messages',
                 'attr' => $attr,
-                'required' => $field === 'codalf',
+                'required' => true,
             ]);
         }
 
@@ -37,7 +37,7 @@ class CursoFormFactory extends AbstractType
                 'translation_domain' => 'messages',
                 'choice_translation_domain' => false,
                 'attr' => ['class' => 'form-select'],
-                'required' => $field === 'any_anyaca',
+                'required' => true,
                 'placeholder' => '',
                 'choices' => $field !== 'any_anyaca' ? array_values(array_map('strval', array_keys($options[$choiceOption]))) : $options[$choiceOption],
                 'choice_label' => $field !== 'any_anyaca'
@@ -51,7 +51,7 @@ class CursoFormFactory extends AbstractType
                 'label' => 'backoffice.cursos.form.' . $field,
                 'translation_domain' => 'messages',
                 'attr' => ['class' => 'form-control'],
-                'required' => false,
+                'required' => true,
             ]);
         }
 
@@ -64,7 +64,7 @@ class CursoFormFactory extends AbstractType
                 'input_format' => 'd/m/y',
                 'attr' => ['class' => 'form-control'],
                 'invalid_message' => 'backoffice.cursos.messages.invalid_date',
-                'required' => false,
+                'required' => true,
             ]);
             $builder->get($field)->addEventListener(FormEvents::PRE_SUBMIT, static function (FormEvent $event): void {
                 $value = $event->getData();

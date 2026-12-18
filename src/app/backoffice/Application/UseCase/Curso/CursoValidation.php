@@ -1,0 +1,24 @@
+<?php
+
+namespace Backoffice\Application\UseCase\Curso;
+
+use Base\Shared\Application\Result\Result;
+use Base\Shared\Application\Validation\ValidationErrorFormatter;
+use Symfony\Component\Validator\ConstraintViolationListInterface;
+
+class CursoValidation
+{
+    public static function invalid(ConstraintViolationListInterface $violations): Result
+    {
+        $aliases = ['anyAnyaca' => 'any_anyaca', 'tipoCodalf' => 'tipo_codalf', 'fechaInicio' => 'fecha_inicio', 'fechaFin' => 'fecha_fin', 'numSemanas' => 'num_semanas'];
+        $errors = [];
+        foreach ($violations as $violation) {
+            $path = $violation->getPropertyPath();
+            $field = $aliases[$path] ?? $path;
+            if (!isset($errors[$field])) {
+                $errors[$field] = $violation->getMessage();
+            }
+        }
+        return Result::badRequest(ValidationErrorFormatter::toString($violations), null, ['errors' => $errors]);
+    }
+}

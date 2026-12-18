@@ -5,7 +5,7 @@ namespace Backoffice\Application\UseCase\Curso\Update;
 use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Base\Shared\Application\Result\Result;
-use Base\Shared\Application\Validation\ValidationErrorFormatter;
+use Backoffice\Application\UseCase\Curso\CursoValidation;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class UpdateCursoUseCase
@@ -33,7 +33,7 @@ class UpdateCursoUseCase
         $violations = $this->validator->validate($command);
 
         if (count($violations) > 0) {
-            return Result::badRequest(ValidationErrorFormatter::toString($violations));
+            return CursoValidation::invalid($violations);
         }
 
         $curso = Curso::create(

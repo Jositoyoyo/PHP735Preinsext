@@ -4,8 +4,9 @@ namespace Backoffice\Application\UseCase\Curso\Create;
 
 use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
+use Backoffice\Domain\Repository\Curso\CursoActivoConfigurationException;
 use Base\Shared\Application\Result\Result;
-use Base\Shared\Application\Validation\ValidationErrorFormatter;
+use Backoffice\Application\UseCase\Curso\CursoValidation;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class CreateCursoUseCase
@@ -28,7 +29,7 @@ class CreateCursoUseCase
         $violations = $this->validator->validate($command);
 
         if (count($violations) > 0) {
-            return Result::badRequest(ValidationErrorFormatter::toString($violations));
+            return CursoValidation::invalid($violations);
         }
 
         $curso = Curso::add(
@@ -48,7 +49,11 @@ class CreateCursoUseCase
             $command->anio
         );
 
-        $this->cursos->insert($curso);
+        try {
+            $this->cursos->insert($curso);
+        } catch (CursoActivoConfigurationException $exception) {
+            return Result::error('backoffice.cursos.messages.active_configuration_error');
+        }
 
         return Result::ok($curso);
     }

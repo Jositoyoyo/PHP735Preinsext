@@ -610,6 +610,8 @@ backoffice:
 
     messages:
       codalf_required: "El codigo del curso es obligatorio."
+      required: "Este campo es obligatorio."
+      active_configuration_error: "No se puede crear el curso: falta configurar su estado activo en la base de datos. Contacta con el administrador."
       anyo_required: "El anyo academico es obligatorio."
       not_found: "No se ha encontrado el curso indicado."
       forbidden: "Solo un superadministrador puede crear, editar o borrar cursos."

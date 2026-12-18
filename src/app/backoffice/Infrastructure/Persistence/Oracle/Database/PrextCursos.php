@@ -106,8 +106,8 @@ class PrextCursos extends OracleDatabase
             [':p_centro', $data['centro'], 255],
             [':p_any_anyaca', $data['any_anyaca'], 10],
             [':p_tipo_codalf', $data['tipo_codalf'], 50],
-            [':p_fecha_inicio', $data['fecha_inicio'], 10],
-            [':p_fecha_fin', $data['fecha_fin'], 10],
+            [':p_fecha_inicio', self::procedureDate($data['fecha_inicio']), 10],
+            [':p_fecha_fin', self::procedureDate($data['fecha_fin']), 10],
             [':p_numhor', $data['numhor'], 50],
             [':p_num_semanas', $data['num_semanas'], 50],
             [':p_mes', $data['mes'], 50],
@@ -127,8 +127,6 @@ class PrextCursos extends OracleDatabase
             :p_codalf,
             :p_nomes,
             :p_nomen,
-            :p_desces,
-            :p_descen,
             :p_centro,
             :p_any_anyaca,
             :p_tipo_codalf,
@@ -145,13 +143,11 @@ class PrextCursos extends OracleDatabase
             [':p_codalf', $data['codalf'], 50],
             [':p_nomes', $data['nomes'], 255],
             [':p_nomen', $data['nomen'], 255],
-            [':p_desces', $data['desces'], 4000],
-            [':p_descen', $data['descen'], 4000],
             [':p_centro', $data['centro'], 255],
             [':p_any_anyaca', $data['any_anyaca'], 10],
             [':p_tipo_codalf', $data['tipo_codalf'], 50],
-            [':p_fecha_inicio', $data['fecha_inicio'], 10],
-            [':p_fecha_fin', $data['fecha_fin'], 10],
+            [':p_fecha_inicio', self::procedureDate($data['fecha_inicio']), 10],
+            [':p_fecha_fin', self::procedureDate($data['fecha_fin']), 10],
             [':p_numhor', $data['numhor'], 50],
             [':p_num_semanas', $data['num_semanas'], 50],
             [':p_mes', $data['mes'], 50],
@@ -169,6 +165,20 @@ class PrextCursos extends OracleDatabase
         ];
 
         $this->query->callProcedure($sql, $inputParams);
+    }
+
+    private static function procedureDate(?string $value): ?string
+    {
+        if ($value === null || $value === '') {
+            return $value;
+        }
+        foreach (['Y-m-d', 'd/m/y', 'd/m/Y'] as $format) {
+            $date = \DateTimeImmutable::createFromFormat('!' . $format, $value);
+            if ($date !== false && $date->format($format) === $value) {
+                return $date->format('Y-m-d');
+            }
+        }
+        throw new \InvalidArgumentException('Invalid course date.');
     }
 
     public function activate(string $codnum, string $activo): void

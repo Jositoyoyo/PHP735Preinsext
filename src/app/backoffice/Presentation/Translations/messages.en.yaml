@@ -572,6 +572,8 @@ backoffice:
 
     messages:
       codalf_required: "Course code is required."
+      required: "This field is required."
+      active_configuration_error: "The course cannot be created because its active status is not configured in the database. Contact the administrator."
       anyo_required: "Academic year is required."
       not_found: "The selected course was not found."
       forbidden: "Only a super administrator can create, edit or delete courses."

@@ -4,6 +4,7 @@ namespace Backoffice\Infrastructure\Persistence\Oracle\Repository\Curso;
 
 use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
+use Backoffice\Domain\Repository\Curso\CursoActivoConfigurationException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextCursos;
 use Backoffice\Infrastructure\Persistence\Mapper\Curso\CursoMapper;
 
@@ -62,20 +63,28 @@ class OracleCursoRepository implements CursoRepositoryInterface
 
     public function insert(Curso $curso): void
     {
-        $this->cursos->insert([
-            'codalf' => $curso->getCodalf(),
-            'nomes' => $curso->getNomes(),
-            'nomen' => $curso->getNomen(),
-            'centro' => $curso->getCentro(),
-            'any_anyaca' => $curso->getAnyAnyaca(),
-            'tipo_codalf' => $curso->getTipoCodalf(),
-            'fecha_inicio' => $curso->getFechaInicio(),
-            'fecha_fin' => $curso->getFechaFin(),
-            'numhor' => $curso->getNumhor(),
-            'num_semanas' => $curso->getNumSemanas(),
-            'mes' => $curso->getMes(),
-            'anio' => $curso->getAnio(),
-        ]);
+        try {
+            $this->cursos->insert([
+                'codalf' => $curso->getCodalf(),
+                'nomes' => $curso->getNomes(),
+                'nomen' => $curso->getNomen(),
+                'centro' => $curso->getCentro(),
+                'any_anyaca' => $curso->getAnyAnyaca(),
+                'tipo_codalf' => $curso->getTipoCodalf(),
+                'fecha_inicio' => $curso->getFechaInicio(),
+                'fecha_fin' => $curso->getFechaFin(),
+                'numhor' => $curso->getNumhor(),
+                'num_semanas' => $curso->getNumSemanas(),
+                'mes' => $curso->getMes(),
+                'anio' => $curso->getAnio(),
+            ]);
+        } catch (\Throwable $exception) {
+            $message = strtoupper($exception->getMessage());
+            if (strpos($message, 'ORA-01400') !== false && strpos($message, 'PREXT_CURSOS') !== false && strpos($message, 'ACTIVO') !== false) {
+                throw new CursoActivoConfigurationException('Course active status is missing in the database.', 0, $exception);
+            }
+            throw $exception;
+        }
     }
 
     public function update(Curso $curso): void

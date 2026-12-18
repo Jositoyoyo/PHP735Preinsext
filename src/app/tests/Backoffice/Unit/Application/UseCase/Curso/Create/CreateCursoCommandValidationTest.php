@@ -3,6 +3,8 @@
 namespace Tests\Backoffice\Unit\Application\UseCase\Curso\Create;
 
 use Backoffice\Application\UseCase\Curso\Create\CreateCursoCommand;
+use Backoffice\Application\UseCase\Curso\Update\UpdateCursoCommand;
+use Backoffice\Application\UseCase\Curso\CursoValidation;
 use Base\Shared\Application\Validation\ValidatorFactory;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\ConstraintViolationInterface;
@@ -23,6 +25,9 @@ class CreateCursoCommandValidationTest extends TestCase
         $valid = CreateCursoCommand::fromArray([
             'codalf' => ' ESP ', 'any_anyaca' => ' 2026 ', 'desces' => ' Descripcion ES ',
             'descen' => ' Description EN ', 'num_semanas' => ' 4 ',
+            'nomes' => 'Nombre', 'nomen' => 'Name', 'centro' => '2', 'tipo_codalf' => '48',
+            'fecha_inicio' => '15/06/26', 'fecha_fin' => '26/06/26', 'numhor' => '50',
+            'mes' => '6', 'anio' => '2026',
         ]);
         $valid->normalize();
 
@@ -37,6 +42,18 @@ class CreateCursoCommandValidationTest extends TestCase
         $invalid->normalize();
         self::assertContains('backoffice.cursos.messages.codalf_required', $this->messagesFor($invalid));
         self::assertContains('backoffice.cursos.messages.anyo_required', $this->messagesFor($invalid));
+        self::assertCount(14, $this->messagesFor($invalid));
+
+        $update = UpdateCursoCommand::fromArray([]);
+        $update->normalize();
+        $violations = $this->validator->validate($update);
+        self::assertCount(14, $violations);
+        $errors = CursoValidation::invalid($violations)->getMeta()['errors'];
+        self::assertCount(14, $errors);
+        self::assertArrayHasKey('any_anyaca', $errors);
+        self::assertArrayHasKey('tipo_codalf', $errors);
+        self::assertArrayHasKey('fecha_inicio', $errors);
+        self::assertArrayHasKey('num_semanas', $errors);
     }
 
     private function messagesFor($request): array

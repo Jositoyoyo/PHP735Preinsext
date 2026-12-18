@@ -468,7 +468,7 @@ backoffice:
       open: "Open"
       close: "Close"
       import_planes_preins: "Import courses from Preins plans"
-      import_planes_preins_confirm: "Are you sure you want to import courses from Preins plans?"
+      import_planes_preins_confirm: "Only courses with enrollment enabled will be imported. Are you sure you want to continue?"
       truncate_cursos: "Delete courses"
       truncate_cursos_confirm: "Are you sure you want to delete all courses? This action will empty the courses table."
     status:

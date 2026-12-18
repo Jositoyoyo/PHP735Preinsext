@@ -3,8 +3,7 @@
 Urgentes
 -----------------------------------
 
-- editar SQL para propuestas
-- actualizar vistas SQL en produccion
+- actualizar las nuevas y viejas vistas SQL en produccion
 
 - revisar los fomularios de backoffice
 - vista importar desde uxxi, poner el aviso

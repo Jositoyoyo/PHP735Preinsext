@@ -503,7 +503,7 @@ backoffice:
       open: "Abrir"
       close: "Cerrar"
       import_planes_preins: "Importar cursos desde Uxxi"
-      import_planes_preins_confirm: "Seguro que quieres importar los cursos desde Uxxi?"
+      import_planes_preins_confirm: "Solo se importarán los cursos que tengan la matrícula habilitada. ¿Seguro que quiere continuar?"
       truncate_cursos: "Eliminar cursos"
       truncate_cursos_confirm: "Seguro que quieres eliminar todos los cursos? Esta accion vaciara la tabla de cursos."
 

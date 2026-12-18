@@ -12,6 +12,7 @@ use Backoffice\Presentation\Form\TipoCurso\TipoCursoFormType;
 use Base\Shared\Application\Result\ResultCode;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Form\FormError;
 
 class TipoCursoFormController extends BaseController
 {
@@ -88,8 +89,17 @@ class TipoCursoFormController extends BaseController
                 : $this->createTipoCursoUseCase->execute(CreateTipoCursoCommand::fromArray($data));
 
             if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
-                $errors = $result->getMeta()['errors'] ?? ['codalf' => $result->getMessage()];
-                $this->tipoCursoFormType->setErrorsList($errors);
+                $errors = $result->getMeta()['errors'] ?? [];
+                foreach ($errors as $field => $message) {
+                    if ($form->has($field)) {
+                        $this->tipoCursoFormType->setErrorsList([$field => $message]);
+                    } else {
+                        $form->addError(new FormError($this->translator($message)));
+                    }
+                }
+                if ($errors === []) {
+                    $form->addError(new FormError($this->translator($result->getMessage())));
+                }
             } else {
                 $this->flashBag('success', $context['isEdit'] ? 'backoffice.tipos_curso.messages.saved' : 'backoffice.tipos_curso.messages.created');
                 return $this->redirect('backoffice/tipos_curso');
@@ -128,7 +138,6 @@ class TipoCursoFormController extends BaseController
 
             $tipoCurso = $result->getData();
             $initialData = [
-                'codalf' => $tipoCurso->getCodalf(),
                 'nomes' => $tipoCurso->getNomes(),
                 'nomen' => $tipoCurso->getNomen(),
                 'desces' => $tipoCurso->getDesces(),

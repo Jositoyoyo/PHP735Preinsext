@@ -30,6 +30,7 @@ class UpdateTipoCursoUseCase
             return Result::badRequest('backoffice.tipos_curso.messages.not_found');
         }
 
+        $command->codalf = $current->getCodalf();
         $command->normalize();
         $violations = $this->validator->validate($command);
 
@@ -41,11 +42,6 @@ class UpdateTipoCursoUseCase
         if ($sameType !== null && $sameType->getCodnum() !== $codnum) {
             return TipoCursoValidation::duplicate('tipo_codalf');
         }
-        $sameCode = $this->tiposCurso->findOneByCodalf($command->codalf);
-        if ($sameCode !== null && $sameCode->getCodnum() !== $codnum) {
-            return TipoCursoValidation::duplicate('codalf');
-        }
-
         $tipoCurso = TipoCurso::create(
             $codnum,
             $command->codalf,

@@ -35,9 +35,9 @@ class TipoCursoFormControllerTest extends TestCase
         $create = $this->createMock(CreateTipoCursoUseCase::class);
         $create->expects(self::never())->method('execute');
         $controller = $this->controller($create, $this->createMock(GetTipoCursoUseCase::class), $this->createMock(UpdateTipoCursoUseCase::class));
-        $response = $controller($this->request(['codalf' => 'CEFE', 'nomes' => 'Curso', 'tipo_codalf' => 'invalid']));
+        $response = $controller($this->request(['nomes' => 'Curso', 'tipo_codalf' => 'invalid']));
         self::assertSame(200, $response->getStatusCode());
-        self::assertSame('CEFE', $controller->renderData['form']['codalf']->vars['value']);
+        self::assertSame('Curso', $controller->renderData['form']['nomes']->vars['value']);
         self::assertCount(1, $controller->renderData['form']['tipo_codalf']->vars['errors']);
     }
 
@@ -45,10 +45,10 @@ class TipoCursoFormControllerTest extends TestCase
     {
         $create = $this->createMock(CreateTipoCursoUseCase::class);
         $create->expects(self::once())->method('execute')->with(self::callback(static function (CreateTipoCursoCommand $command): bool {
-            return $command->tipoCodalf === '48' && $command->activo && $command->codalf === 'CEFE';
+            return $command->tipoCodalf === '48' && $command->activo && $command->codalf === null;
         }))->willReturn(Result::ok());
         $controller = $this->controller($create, $this->createMock(GetTipoCursoUseCase::class), $this->createMock(UpdateTipoCursoUseCase::class));
-        self::assertTrue($controller($this->request(['codalf' => 'CEFE', 'nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48', 'activo' => '1']))->isRedirect('/tipos'));
+        self::assertTrue($controller($this->request(['nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48', 'activo' => '1']))->isRedirect('/tipos'));
     }
 
     public function testDuplicateErrorIsShownOnTypeAndPreservesCode(): void
@@ -57,11 +57,25 @@ class TipoCursoFormControllerTest extends TestCase
         $message = 'backoffice.tipos_curso.messages.tipo_exists';
         $create->method('execute')->willReturn(Result::badRequest($message, null, ['errors' => ['tipo_codalf' => $message]]));
         $controller = $this->controller($create, $this->createMock(GetTipoCursoUseCase::class), $this->createMock(UpdateTipoCursoUseCase::class));
-        $response = $controller($this->request(['codalf' => 'AU', 'nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48']));
+        $response = $controller($this->request(['nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48']));
         self::assertSame(200, $response->getStatusCode());
-        self::assertSame('AU', $controller->renderData['form']['codalf']->vars['value']);
+        self::assertSame('Curso', $controller->renderData['form']['nomes']->vars['value']);
         self::assertCount(1, $controller->renderData['form']['tipo_codalf']->vars['errors']);
         self::assertSame($message, $controller->renderData['form']['tipo_codalf']->vars['errors'][0]->getMessage());
+    }
+
+    public function testGenerationFailureIsVisibleAsFormError(): void
+    {
+        $create = $this->createMock(CreateTipoCursoUseCase::class);
+        $message = 'backoffice.tipos_curso.messages.code_generation_failed';
+        $create->method('execute')->willReturn(Result::badRequest($message));
+        $controller = $this->controller($create, $this->createMock(GetTipoCursoUseCase::class), $this->createMock(UpdateTipoCursoUseCase::class));
+        $response = $controller($this->request(['nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48']));
+        self::assertSame(200, $response->getStatusCode());
+        $form = $controller->renderData['form'];
+        self::assertSame('Curso', $form['nomes']->vars['value']);
+        self::assertCount(1, $form->vars['errors']);
+        self::assertSame($message, $form->vars['errors'][0]->getMessage());
     }
 
     public function testEditKeepsHistoricalType(): void
@@ -73,7 +87,7 @@ class TipoCursoFormControllerTest extends TestCase
             return $command->tipoCodalf === '99' && !$command->activo;
         }))->willReturn(Result::ok());
         $controller = $this->controller($this->createMock(CreateTipoCursoUseCase::class), $get, $update);
-        $request = $this->request(['codalf' => 'CEFE', 'nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '99']);
+        $request = $this->request(['nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '99']);
         $request->attributes->set('codnum', '2');
         self::assertTrue($controller($request)->isRedirect('/tipos'));
     }

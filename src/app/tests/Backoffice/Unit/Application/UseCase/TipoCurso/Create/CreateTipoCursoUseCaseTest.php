@@ -6,6 +6,7 @@ use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
 use Backoffice\Application\UseCase\TipoCurso\Create\CreateTipoCursoCommand;
 use Backoffice\Application\UseCase\TipoCurso\Create\CreateTipoCursoUseCase;
+use Backoffice\Application\UseCase\TipoCurso\Create\TipoCursoCodeGenerator;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\ConstraintViolation;
 use Symfony\Component\Validator\ConstraintViolationList;
@@ -22,7 +23,7 @@ class CreateTipoCursoUseCaseTest extends TestCase
             new ConstraintViolation('backoffice.tipos_curso.messages.codalf_required', null, [], null, 'codalf', null),
         ]));
 
-        $result = (new CreateTipoCursoUseCase($repository, $validator))->execute(
+        $result = (new CreateTipoCursoUseCase($repository, $validator, new TipoCursoCodeGenerator()))->execute(
             CreateTipoCursoCommand::fromArray(['nomes' => 'Curso'])
         );
 
@@ -34,12 +35,12 @@ class CreateTipoCursoUseCaseTest extends TestCase
     {
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->expects(self::once())->method('insert')->with(self::callback(function (TipoCurso $tipoCurso): bool {
-            return $tipoCurso->getCodalf() === 'CUCE' && $tipoCurso->getNomes() === 'Curso' && $tipoCurso->isActivo();
+            return preg_match('/^[A-Z0-9]{10}$/D', $tipoCurso->getCodalf()) === 1 && $tipoCurso->getNomes() === 'Curso' && $tipoCurso->isActivo();
         }));
         $validator = $this->createMock(ValidatorInterface::class);
         $validator->expects(self::once())->method('validate')->willReturn(new ConstraintViolationList());
 
-        $result = (new CreateTipoCursoUseCase($repository, $validator))->execute(CreateTipoCursoCommand::fromArray([
+        $result = (new CreateTipoCursoUseCase($repository, $validator, new TipoCursoCodeGenerator()))->execute(CreateTipoCursoCommand::fromArray([
             'codalf' => ' CUCE ', 'nomes' => ' Curso ', 'activo' => '1', 'tipo_codalf' => '51',
         ]));
 

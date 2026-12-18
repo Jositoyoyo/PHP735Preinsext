@@ -16,15 +16,19 @@ class CreateTipoCursoUseCase
 
     /** @var ValidatorInterface */
     private $validator;
+    /** @var TipoCursoCodeGenerator */
+    private $codeGenerator;
 
-    public function __construct(TipoCursoRepositoryInterface $tiposCurso, ValidatorInterface $validator)
+    public function __construct(TipoCursoRepositoryInterface $tiposCurso, ValidatorInterface $validator, TipoCursoCodeGenerator $codeGenerator)
     {
         $this->tiposCurso = $tiposCurso;
         $this->validator = $validator;
+        $this->codeGenerator = $codeGenerator;
     }
 
     public function execute(CreateTipoCursoCommand $command): Result
     {
+        $command->codalf = null;
         $command->normalize();
         $violations = $this->validator->validate($command);
 
@@ -35,27 +39,24 @@ class CreateTipoCursoUseCase
         if ($this->tiposCurso->findOneByTipoCodalf($command->tipoCodalf) !== null) {
             return TipoCursoValidation::duplicate('tipo_codalf');
         }
-        if ($this->tiposCurso->findOneByCodalf($command->codalf) !== null) {
-            return TipoCursoValidation::duplicate('codalf');
+        for ($attempt = 0; $attempt < 10; $attempt++) {
+            $code = $this->codeGenerator->generate();
+            if ($this->tiposCurso->findOneByCodalf($code) !== null) {
+                continue;
+            }
+            $tipoCurso = TipoCurso::create(
+                null, $code, $command->nomes, $command->nomen, $command->desces,
+                $command->descen, $command->activo ? 'S' : 'N', $command->tipoCodalf
+            );
+            try {
+                $this->tiposCurso->insert($tipoCurso);
+                return Result::ok($tipoCurso);
+            } catch (DuplicateTipoCursoException $exception) {
+                if ($exception->getField() !== 'codalf') {
+                    return TipoCursoValidation::duplicate($exception->getField());
+                }
+            }
         }
-
-        $tipoCurso = TipoCurso::create(
-            null,
-            $command->codalf,
-            $command->nomes,
-            $command->nomen,
-            $command->desces,
-            $command->descen,
-            $command->activo ? 'S' : 'N',
-            $command->tipoCodalf
-        );
-
-        try {
-            $this->tiposCurso->insert($tipoCurso);
-        } catch (DuplicateTipoCursoException $exception) {
-            return TipoCursoValidation::duplicate($exception->getField());
-        }
-
-        return Result::ok($tipoCurso);
+        return Result::badRequest('backoffice.tipos_curso.messages.code_generation_failed');
     }
 }

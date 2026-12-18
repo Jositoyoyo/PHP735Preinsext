@@ -11,7 +11,6 @@ class CreateTipoCursoCommand
     /**
      * @var string|null
      *
-     * @Assert\NotBlank(message="backoffice.tipos_curso.messages.codalf_required")
      */
     public $codalf;
 
@@ -81,7 +80,7 @@ class CreateTipoCursoCommand
     /** @Assert\Callback */
     public function validateByteLengths(ExecutionContextInterface $context): void
     {
-        foreach (['codalf' => 4, 'nomes' => 40, 'nomen' => 40, 'desces' => 100, 'descen' => 100] as $field => $limit) {
+        foreach (['codalf' => 10, 'nomes' => 40, 'nomen' => 40, 'desces' => 100, 'descen' => 100] as $field => $limit) {
             if ($this->{$field} !== null && strlen($this->{$field}) > $limit) {
                 $context->buildViolation('backoffice.tipos_curso.messages.' . $field . '_too_long')
                     ->atPath($field)

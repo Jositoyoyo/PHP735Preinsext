@@ -15,12 +15,6 @@ class TipoCursoFormFactory extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('codalf', TextType::class, [
-                'label' => 'backoffice.tipos_curso.form.codalf',
-                'translation_domain' => 'messages',
-                'attr' => ['class' => 'form-control'],
-                'required' => true,
-            ])
             ->add('nomes', TextType::class, [
                 'label' => 'backoffice.tipos_curso.form.nomes',
                 'translation_domain' => 'messages',

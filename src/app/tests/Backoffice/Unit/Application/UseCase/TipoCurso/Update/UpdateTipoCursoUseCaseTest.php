@@ -32,7 +32,7 @@ class UpdateTipoCursoUseCaseTest extends TestCase
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->method('findOneByCodNum')->willReturn(TipoCurso::create('10', 'OLD', 'Old', null, null, null, 'S', '51'));
         $repository->expects(self::once())->method('update')->with(self::callback(function (TipoCurso $tipoCurso): bool {
-            return $tipoCurso->getCodnum() === '10' && $tipoCurso->getCodalf() === 'CEFE' && !$tipoCurso->isActivo();
+            return $tipoCurso->getCodnum() === '10' && $tipoCurso->getCodalf() === 'OLD' && !$tipoCurso->isActivo();
         }));
         $validator = $this->createMock(ValidatorInterface::class);
         $validator->expects(self::once())->method('validate')->willReturn(new ConstraintViolationList());
@@ -42,6 +42,6 @@ class UpdateTipoCursoUseCaseTest extends TestCase
         ]));
 
         self::assertTrue($result->isSuccess());
-        self::assertSame('CEFE', $result->getData()->getCodalf());
+        self::assertSame('OLD', $result->getData()->getCodalf());
     }
 }

@@ -33,7 +33,7 @@ class TipoCursoFormTypeTest extends TestCase
         $view = $form->createView()['tipo_codalf'];
         self::assertSame('99', $view->vars['value']);
         self::assertSame('99', $view->vars['choices'][3]->label);
-        $form->submit(['codalf' => 'CEFE', 'nomes' => 'Curso', 'tipo_codalf' => '99', 'activo' => '1']);
+        $form->submit(['nomes' => 'Curso', 'tipo_codalf' => '99', 'activo' => '1']);
         self::assertTrue($form->isValid());
         self::assertSame('99', $form->getData()['tipo_codalf']);
         self::assertTrue($form->getData()['activo']);
@@ -44,9 +44,9 @@ class TipoCursoFormTypeTest extends TestCase
         $type = $this->formType();
         $type->createForm(['activo' => true]);
         $form = $type->getForm();
-        $form->submit(['codalf' => 'CEFE', 'nomes' => 'Curso', 'tipo_codalf' => 'untrusted']);
+        $form->submit(['nomes' => 'Curso', 'tipo_codalf' => 'untrusted']);
         self::assertFalse($form->isValid());
-        self::assertSame('CEFE', $form->createView()['codalf']->vars['value']);
+        self::assertSame('Curso', $form->createView()['nomes']->vars['value']);
         self::assertFalse($form->getData()['activo']);
     }
 
@@ -55,7 +55,8 @@ class TipoCursoFormTypeTest extends TestCase
         $type = $this->formType();
         $type->createForm();
         $form = $type->getForm();
-        foreach (['codalf', 'tipo_codalf', 'nomes', 'nomen', 'desces', 'descen'] as $field) {
+        self::assertFalse($form->has('codalf'));
+        foreach (['tipo_codalf', 'nomes', 'nomen', 'desces', 'descen'] as $field) {
             self::assertTrue($form->get($field)->isRequired());
         }
         self::assertFalse($form->get('activo')->isRequired());

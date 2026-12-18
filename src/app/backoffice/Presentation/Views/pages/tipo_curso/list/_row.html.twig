@@ -1,11 +1,9 @@
 <tr>
     <td>#{{ tipoCurso.codnum }}</td>
-    <td><strong>{{ tipoCurso.codalf }}</strong></td>
     <td>{{ tipoCurso.nomes }}</td>
     <td>{{ tipoCurso.nomen }}</td>
     <td>{{ tipoCurso.desces }}</td>
     <td>{{ tipoCurso.descen }}</td>
-    <td>{{ tipoCurso.tipoCodalf }}</td>
     <td>
         {% if tipoCurso.isActivo() %}
             <span class="badge bg-success">{{ 'backoffice.tipos_curso.status.active'|trans }}</span>

@@ -29,7 +29,6 @@ class CreateTipoCursoCommandValidationTest extends TestCase
 
         $invalid = CreateTipoCursoCommand::fromArray([]);
         $invalid->normalize();
-        self::assertContains('backoffice.tipos_curso.messages.codalf_required', $this->messagesFor($invalid));
         self::assertContains('backoffice.tipos_curso.messages.nomes_required', $this->messagesFor($invalid));
         self::assertContains('backoffice.tipos_curso.messages.nomen_required', $this->messagesFor($invalid));
         self::assertContains('backoffice.tipos_curso.messages.desces_required', $this->messagesFor($invalid));
@@ -40,7 +39,7 @@ class CreateTipoCursoCommandValidationTest extends TestCase
     public function testRejectsValuesExceedingOracleByteLimits(): void
     {
         $command = CreateTipoCursoCommand::fromArray([
-            'codalf' => 'ABCDE', 'nomes' => str_repeat('á', 21), 'nomen' => str_repeat('x', 41),
+            'codalf' => 'ABCDEFGHIJK', 'nomes' => str_repeat('á', 21), 'nomen' => str_repeat('x', 41),
             'desces' => str_repeat('á', 51), 'descen' => str_repeat('x', 101), 'tipo_codalf' => '51',
         ]);
         $command->normalize();

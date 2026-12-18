@@ -4,6 +4,7 @@ namespace Tests\Backoffice\Unit\Application\UseCase\TipoCurso;
 
 use Backoffice\Application\UseCase\TipoCurso\Create\CreateTipoCursoCommand;
 use Backoffice\Application\UseCase\TipoCurso\Create\CreateTipoCursoUseCase;
+use Backoffice\Application\UseCase\TipoCurso\Create\TipoCursoCodeGenerator;
 use Backoffice\Application\UseCase\TipoCurso\Update\UpdateTipoCursoCommand;
 use Backoffice\Application\UseCase\TipoCurso\Update\UpdateTipoCursoUseCase;
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
@@ -15,60 +16,68 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class DuplicateTipoCursoTest extends TestCase
 {
-    /** @dataProvider duplicateFields */
-    public function testCreateRejectsDuplicatesBeforeInsert(string $field, string $method): void
+    public function testRetriesExistingCodeAndConcurrentCollision(): void
     {
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
-        $repository->method($method)->willReturn($this->entity('2'));
+        $repository->expects(self::exactly(3))->method('findOneByCodalf')->willReturnOnConsecutiveCalls($this->entity('2'), null, null);
+        $calls = 0;
+        $repository->expects(self::exactly(2))->method('insert')->willReturnCallback(static function (TipoCurso $tipo) use (&$calls): void {
+            if ($calls++ === 0) {
+                throw new DuplicateTipoCursoException('codalf', new \RuntimeException());
+            }
+            self::assertSame('CCCCCCCCCC', $tipo->getCodalf());
+        });
+        $generator = $this->createMock(TipoCursoCodeGenerator::class);
+        $generator->expects(self::exactly(3))->method('generate')->willReturnOnConsecutiveCalls('AAAAAAAAAA', 'BBBBBBBBBB', 'CCCCCCCCCC');
+        $result = (new CreateTipoCursoUseCase($repository, $this->validator(), $generator))->execute($this->command(false));
+        self::assertTrue($result->isSuccess());
+        self::assertSame('CCCCCCCCCC', $result->getData()->getCodalf());
+    }
+
+    public function testReturnsErrorAfterTenCollisions(): void
+    {
+        $repository = $this->createMock(TipoCursoRepositoryInterface::class);
+        $repository->expects(self::exactly(10))->method('findOneByCodalf')->willReturn($this->entity('2'));
         $repository->expects(self::never())->method('insert');
-        $result = (new CreateTipoCursoUseCase($repository, $this->validator()))->execute($this->command(false));
-        self::assertTrue($result->isFailure());
-        self::assertArrayHasKey($field, $result->getMeta()['errors']);
+        $generator = $this->createMock(TipoCursoCodeGenerator::class);
+        $generator->expects(self::exactly(10))->method('generate')->willReturn('AAAAAAAAAA');
+        $result = (new CreateTipoCursoUseCase($repository, $this->validator(), $generator))->execute($this->command(false));
+        self::assertSame('backoffice.tipos_curso.messages.code_generation_failed', $result->getMessage());
     }
 
-    /** @dataProvider duplicateFields */
-    public function testUpdateRejectsOtherRecord(string $field, string $method): void
+    public function testDuplicateTypeIsNotRetried(): void
     {
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
-        $repository->method('findOneByCodNum')->willReturn($this->entity('1'));
-        $repository->method($method)->willReturn($this->entity('2'));
-        $repository->expects(self::never())->method('update');
-        $result = (new UpdateTipoCursoUseCase($repository, $this->validator()))->execute('1', $this->command(true));
-        self::assertArrayHasKey($field, $result->getMeta()['errors']);
+        $repository->method('insert')->willThrowException(new DuplicateTipoCursoException('tipo_codalf', new \RuntimeException()));
+        $generator = $this->createMock(TipoCursoCodeGenerator::class);
+        $generator->expects(self::once())->method('generate')->willReturn('AAAAAAAAAA');
+        $result = (new CreateTipoCursoUseCase($repository, $this->validator(), $generator))->execute($this->command(false));
+        self::assertArrayHasKey('tipo_codalf', $result->getMeta()['errors']);
     }
 
-    public function testUpdateAllowsSameRecordForBothValues(): void
+    public function testExistingTypeIsRejectedBeforeGeneratingCode(): void
+    {
+        $repository = $this->createMock(TipoCursoRepositoryInterface::class);
+        $repository->method('findOneByTipoCodalf')->willReturn($this->entity('2'));
+        $generator = $this->createMock(TipoCursoCodeGenerator::class);
+        $generator->expects(self::never())->method('generate');
+        $result = (new CreateTipoCursoUseCase($repository, $this->validator(), $generator))->execute($this->command(false));
+        self::assertArrayHasKey('tipo_codalf', $result->getMeta()['errors']);
+    }
+
+    public function testUpdatePreservesCodeEvenWhenCommandIsManipulated(): void
     {
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->method('findOneByCodNum')->willReturn($this->entity('1'));
         $repository->method('findOneByTipoCodalf')->willReturn($this->entity('1'));
-        $repository->method('findOneByCodalf')->willReturn($this->entity('1'));
-        $repository->expects(self::once())->method('update');
-        self::assertTrue((new UpdateTipoCursoUseCase($repository, $this->validator()))->execute('1', $this->command(true))->isSuccess());
-    }
-
-    /** @dataProvider duplicateFields */
-    public function testConcurrentConstraintFailureMapsToField(string $field, string $method): void
-    {
-        $repository = $this->createMock(TipoCursoRepositoryInterface::class);
-        $repository->method('insert')->willThrowException(new DuplicateTipoCursoException($field, new \RuntimeException()));
-        $result = (new CreateTipoCursoUseCase($repository, $this->validator()))->execute($this->command(false));
-        self::assertArrayHasKey($field, $result->getMeta()['errors']);
-    }
-
-    /** @dataProvider duplicateFields */
-    public function testConcurrentUpdateFailureMapsToField(string $field, string $method): void
-    {
-        $repository = $this->createMock(TipoCursoRepositoryInterface::class);
-        $repository->method('findOneByCodNum')->willReturn($this->entity('1'));
-        $repository->method('update')->willThrowException(new DuplicateTipoCursoException($field, new \RuntimeException()));
+        $repository->expects(self::once())->method('update')->with(self::callback(static function (TipoCurso $tipo): bool { return $tipo->getCodalf() === 'AU'; }));
         $result = (new UpdateTipoCursoUseCase($repository, $this->validator()))->execute('1', $this->command(true));
-        self::assertArrayHasKey($field, $result->getMeta()['errors']);
+        self::assertSame('AU', $result->getData()->getCodalf());
     }
 
-    public function duplicateFields(): array
+    public function testGeneratorProducesTenUppercaseAlphanumericCharacters(): void
     {
-        return ['type' => ['tipo_codalf', 'findOneByTipoCodalf'], 'code' => ['codalf', 'findOneByCodalf']];
+        self::assertSame(1, preg_match('/^[A-Z0-9]{10}$/D', (new TipoCursoCodeGenerator())->generate()));
     }
 
     private function validator(): ValidatorInterface
@@ -80,7 +89,7 @@ class DuplicateTipoCursoTest extends TestCase
 
     private function command(bool $update): CreateTipoCursoCommand
     {
-        $data = ['codalf' => 'AU', 'nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48'];
+        $data = ['codalf' => 'TAMPERED', 'nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48'];
         return $update ? UpdateTipoCursoCommand::fromArray($data) : CreateTipoCursoCommand::fromArray($data);
     }
 

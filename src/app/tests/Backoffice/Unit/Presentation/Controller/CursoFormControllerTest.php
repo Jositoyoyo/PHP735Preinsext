@@ -61,7 +61,7 @@ class CursoFormControllerTest extends TestCase
     private function controller(CreateCursoUseCase $create, FormInterface $form): CursoFormController
     {
         $type = $this->createMock(CursoFormType::class);
-        $type->expects(self::once())->method('createForm')->with(['centro' => '2', 'anio' => (int) date('Y')]);
+        $type->expects(self::once())->method('createForm')->with(['centro' => '2', 'anio' => (int) date('Y'), 'any_anyaca' => '2026-27']);
         $type->method('getForm')->willReturn($form);
         $controller = new class($create, $this->createMock(GetCursoUseCase::class), $this->createMock(UpdateCursoUseCase::class), $type) extends CursoFormController {
             public $renderData = [];
@@ -74,6 +74,7 @@ class CursoFormControllerTest extends TestCase
         $session = new Session(new MockArraySessionStorage());
         $admin = AdminSessionData::empty();
         $admin->setSuperUser(true);
+        $admin->setSelectedPeriodoAnyoAcademico('2026-27');
         $session->set('backoffice_session', $admin);
         $translator = $this->createMock(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);

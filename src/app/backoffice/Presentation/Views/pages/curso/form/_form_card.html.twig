@@ -18,10 +18,15 @@
         <p class="text-muted small">{{ 'backoffice.cursos.messages.all_required'|trans }}</p>
         <h3 class="h6 text-muted mb-3">{{ 'backoffice.cursos.sections.main'|trans }}</h3>
         <div class="row g-3 mb-4">
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-2">
                 {{ form_label(form.codalf, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.codalf) }}
                 {{ form_errors(form.codalf) }}
+            </div>
+            <div class="col-12 col-md-6">
+                {{ form_label(form.centro, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.centro) }}
+                {{ form_errors(form.centro) }}
             </div>
             <div class="col-12 col-md-4">
                 {{ form_label(form.any_anyaca, null, {'label_attr': {'class': 'form-label'}}) }}
@@ -32,16 +37,18 @@
 
         <h3 class="h6 text-muted mb-3">{{ 'backoffice.cursos.sections.academic'|trans }}</h3>
         <div class="row g-3 mb-4">
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-6">
                 {{ form_label(form.nomes, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.nomes) }}
                 {{ form_errors(form.nomes) }}
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-6">
                 {{ form_label(form.nomen, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.nomen) }}
                 {{ form_errors(form.nomen) }}
             </div>
+        </div>
+        <div class="row g-3 mb-4">
             <div class="col-12 col-md-6">
                 {{ form_label(form.desces, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.desces) }}
@@ -52,12 +59,14 @@
                 {{ form_widget(form.descen) }}
                 {{ form_errors(form.descen) }}
             </div>
-            <div class="col-12 col-md-4">
+        </div>
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-10">
                 {{ form_label(form.tipo_codalf, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.tipo_codalf) }}
                 {{ form_errors(form.tipo_codalf) }}
             </div>
-            <div class="col-12 col-md-4">
+            <div class="col-12 col-md-2">
                 {{ form_label(form.numhor, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.numhor) }}
                 {{ form_errors(form.numhor) }}
@@ -90,15 +99,6 @@
                 {{ form_label(form.anio, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.anio) }}
                 {{ form_errors(form.anio) }}
-            </div>
-        </div>
-
-        <h3 class="h6 text-muted mb-3">{{ 'backoffice.cursos.sections.location'|trans }}</h3>
-        <div class="row g-3">
-            <div class="col-12 col-md-6">
-                {{ form_label(form.centro, null, {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.centro) }}
-                {{ form_errors(form.centro) }}
             </div>
         </div>
 

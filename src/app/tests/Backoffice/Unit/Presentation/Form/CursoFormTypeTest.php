@@ -101,14 +101,15 @@ class CursoFormTypeTest extends TestCase
     public function testValidSubmissionConvertsDatesAndNumbers(): void
     {
         $type = $this->formType();
-        $type->createForm(['centro' => '2']);
+        $type->createForm(['centro' => '2', 'any_anyaca' => '2026-27']);
         $form = $type->getForm();
-        foreach (['codalf', 'any_anyaca', 'nomes', 'nomen', 'desces', 'descen', 'tipo_codalf', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
+        foreach (['codalf', 'nomes', 'nomen', 'desces', 'descen', 'tipo_codalf', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
             self::assertTrue($form->get($field)->isRequired(), $field);
         }
+        self::assertTrue($form->get('any_anyaca')->isDisabled());
         $token = $form->createView()['_token']->vars['value'];
         $form->submit([
-            '_token' => $token, 'codalf' => '6662', 'any_anyaca' => '2026-27',
+            '_token' => $token, 'codalf' => '6662', 'any_anyaca' => '1999-00',
             'tipo_codalf' => '51', 'centro' => '2', 'fecha_inicio' => '2026-06-15',
             'fecha_fin' => '2026-06-26', 'numhor' => '50', 'num_semanas' => '2', 'mes' => '6',
             'anio' => '2026',
@@ -120,7 +121,18 @@ class CursoFormTypeTest extends TestCase
         self::assertSame(50, $form->getData()['numhor']);
         self::assertSame('51', $form->getData()['tipo_codalf']);
         self::assertSame('2', $form->getData()['centro']);
+        self::assertSame('2026-27', $form->getData()['any_anyaca']);
         self::assertSame(2026, $form->getData()['anio']);
+    }
+
+    public function testExistingAcademicYearCannotBeChanged(): void
+    {
+        $type = $this->formType();
+        $type->createForm(['any_anyaca' => '2020-21']);
+        $form = $type->getForm();
+        $form->submit(['_token' => $form->createView()['_token']->vars['value'], 'any_anyaca' => '2026-27']);
+        self::assertTrue($form->get('any_anyaca')->isDisabled());
+        self::assertSame('2020-21', $form->getData()['any_anyaca']);
     }
 
     public function testEmptyFieldsShowErrorsEvenWhenAnotherFieldIsInvalid(): void
@@ -134,7 +146,7 @@ class CursoFormTypeTest extends TestCase
         ]);
 
         self::assertFalse($form->isValid());
-        foreach (['codalf', 'any_anyaca', 'nomes', 'nomen', 'desces', 'descen', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
+        foreach (['codalf', 'nomes', 'nomen', 'desces', 'descen', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
             self::assertGreaterThan(0, count($form->get($field)->getErrors()), $field);
         }
         self::assertGreaterThan(0, count($form->get('tipo_codalf')->getErrors()));
@@ -154,7 +166,6 @@ class CursoFormTypeTest extends TestCase
     public function invalidSubmissions(): array
     {
         return [
-            'year' => [['any_anyaca' => '1999-00']],
             'type' => [['tipo_codalf' => 'untrusted']],
             'number' => [['numhor' => 'abc']],
             'date' => [['fecha_inicio' => '2026-02-30']],

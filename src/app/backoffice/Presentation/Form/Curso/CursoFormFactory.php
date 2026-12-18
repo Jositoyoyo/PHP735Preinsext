@@ -39,6 +39,7 @@ class CursoFormFactory extends AbstractType
                 'translation_domain' => 'messages',
                 'choice_translation_domain' => false,
                 'attr' => ['class' => 'form-select'],
+                'disabled' => $field === 'any_anyaca',
                 'required' => true,
                 'constraints' => [new NotBlank(['message' => 'backoffice.cursos.messages.required'])],
                 'placeholder' => '',

@@ -1,3 +1,6 @@
 backoffice:
+  cursos:
+    messages:
+      invalid_date: "Enter a valid date."
   validation:
     placeholder: "Validation pending definition."

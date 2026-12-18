@@ -2,67 +2,56 @@
 
 namespace Backoffice\Presentation\Form\Curso;
 
-use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
+use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
 use Base\Shared\Presentation\Form\MyFormType;
 use Symfony\Component\Form\FormFactoryInterface;
 
 class CursoFormType extends MyFormType
 {
-    /** @var FormFactoryInterface */
     private $formFactory;
+    private $periodos;
+    private $tiposCurso;
 
-    /** @var UimpRepositoryInterface */
-    private $uimpRepository;
-
-    public function __construct(FormFactoryInterface $formFactory, UimpRepositoryInterface $uimpRepository)
-    {
+    public function __construct(
+        FormFactoryInterface $formFactory,
+        PeriodoRepositoryInterface $periodos,
+        TipoCursoRepositoryInterface $tiposCurso
+    ) {
         $this->formFactory = $formFactory;
-        $this->uimpRepository = $uimpRepository;
+        $this->periodos = $periodos;
+        $this->tiposCurso = $tiposCurso;
     }
 
     public function createForm($data = null): void
     {
+        $anyos = [];
+        foreach ($this->periodos->findAll() as $periodo) {
+            $anyo = trim($periodo->getAnyoAcademico());
+            if ($anyo !== '') {
+                $anyos[$anyo] = $anyo;
+            }
+        }
+        $tipos = [];
+        foreach ($this->tiposCurso->findActive() as $tipo) {
+            $codigo = trim((string) $tipo->getTipoCodalf());
+            if ($codigo !== '') {
+                $tipos[$codigo] = $codigo;
+            }
+        }
+        // Only values loaded from the existing course can extend the choices.
+        $anyoActual = trim((string) ($data['any_anyaca'] ?? ''));
+        if ($anyoActual !== '') {
+            $anyos[$anyoActual] = $anyoActual;
+        }
+        $tipoActual = trim((string) ($data['tipo_codalf'] ?? ''));
+        if ($tipoActual !== '') {
+            $tipos[$tipoActual] = $tipoActual;
+        }
+
         $this->form = $this->formFactory->create(CursoFormFactory::class, $data, [
-            'meses' => $this->buildChoices($this->uimpRepository->findAllMeses(), 'mes'),
-            'semanas' => $this->buildChoices($this->uimpRepository->findAllSemanas(), 'numero'),
+            'anyos' => $anyos,
+            'tipos' => $tipos,
         ]);
-    }
-
-    private function buildChoices(array $rows, string $idField): array
-    {
-        $choices = [];
-        foreach ($rows as $row) {
-            $id = (string) $this->value($row, $idField);
-            if ($id === '') {
-                $id = (string) $this->value($row, 'codnum');
-            }
-
-            if ($id === '') {
-                continue;
-            }
-
-            $label = trim((string) $this->value($row, 'descripcion'));
-            if ($label === '') {
-                $label = trim((string) $this->value($row, 'desc1'));
-            }
-
-            $choices[$label !== '' ? $label : $id] = $id;
-        }
-
-        return $choices;
-    }
-
-    private function value(object $row, string $field)
-    {
-        if (isset($row->{$field})) {
-            return $row->{$field};
-        }
-
-        $upperField = strtoupper($field);
-        if (isset($row->{$upperField})) {
-            return $row->{$upperField};
-        }
-
-        return null;
     }
 }

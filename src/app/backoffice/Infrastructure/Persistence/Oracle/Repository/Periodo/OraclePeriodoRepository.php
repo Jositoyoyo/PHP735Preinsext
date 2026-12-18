@@ -3,6 +3,7 @@
 namespace Backoffice\Infrastructure\Persistence\Oracle\Repository\Periodo;
 
 use Backoffice\Domain\Entity\Periodo\Periodo;
+use Backoffice\Domain\Repository\Periodo\DuplicatePeriodoException;
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use Backoffice\Infrastructure\Persistence\Mapper\Periodo\PeriodoMapper;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextPeriodos;
@@ -27,6 +28,11 @@ class OraclePeriodoRepository implements PeriodoRepositoryInterface
         return PeriodoMapper::mapRowToEntity($this->periodosAcademicos->findById($codnum));
     }
 
+    public function findByAnyoAcademico(string $anyoAcademico): ?Periodo
+    {
+        return PeriodoMapper::mapRowToEntity($this->periodosAcademicos->findByAnyoAcademico($anyoAcademico));
+    }
+
     public function findLatest(): ?Periodo
     {
         return PeriodoMapper::mapRowToEntity($this->periodosAcademicos->findLatest());
@@ -39,14 +45,22 @@ class OraclePeriodoRepository implements PeriodoRepositoryInterface
 
     public function create(string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico): ?Periodo
     {
-        return PeriodoMapper::mapRowToEntity(
-            $this->periodosAcademicos->create($descripcion, $fechaDesde, $fechaHasta, $anyoAcademico)
-        );
+        try {
+            return PeriodoMapper::mapRowToEntity(
+                $this->periodosAcademicos->create($descripcion, $fechaDesde, $fechaHasta, $anyoAcademico)
+            );
+        } catch (\Throwable $exception) {
+            $this->rethrowDuplicate($exception);
+        }
     }
 
     public function update(string $codnum, string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico): void
     {
-        $this->periodosAcademicos->update($codnum, $descripcion, $fechaDesde, $fechaHasta, $anyoAcademico);
+        try {
+            $this->periodosAcademicos->update($codnum, $descripcion, $fechaDesde, $fechaHasta, $anyoAcademico);
+        } catch (\Throwable $exception) {
+            $this->rethrowDuplicate($exception);
+        }
     }
 
     public function open(string $codnum): void
@@ -58,5 +72,15 @@ class OraclePeriodoRepository implements PeriodoRepositoryInterface
     public function close(string $codnum): void
     {
         $this->periodosAcademicos->close($codnum);
+    }
+
+    private function rethrowDuplicate(\Throwable $exception): void
+    {
+        if (stripos($exception->getMessage(), 'ORA-00001') !== false
+            && stripos($exception->getMessage(), 'PREXT_PERIODOS_UK1') !== false) {
+            throw new DuplicatePeriodoException('Academic year already exists.', 0, $exception);
+        }
+
+        throw $exception;
     }
 }

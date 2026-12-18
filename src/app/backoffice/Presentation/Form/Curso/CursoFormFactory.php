@@ -4,71 +4,81 @@ namespace Backoffice\Presentation\Form\Curso;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class CursoFormFactory extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $fields = [
-            'codalf' => true,
-            'nomes' => false,
-            'nomen' => false,
-            'desces' => false,
-            'descen' => false,
-            'centro' => false,
-            'any_anyaca' => true,
-            'tipo_codalf' => false,
-            'fecha_inicio' => false,
-            'fecha_fin' => false,
-            'numhor' => false,
-            'anio' => false,
-        ];
-
-        foreach ($fields as $field => $required) {
+        foreach (['codalf', 'nomes', 'nomen', 'desces', 'descen', 'centro', 'anio'] as $field) {
             $type = in_array($field, ['desces', 'descen'], true) ? TextareaType::class : TextType::class;
             $attr = ['class' => 'form-control'];
             if ($type === TextareaType::class) {
                 $attr['rows'] = 4;
             }
-
             $builder->add($field, $type, [
                 'label' => 'backoffice.cursos.form.' . $field,
                 'translation_domain' => 'messages',
                 'attr' => $attr,
-                'required' => $required,
+                'required' => $field === 'codalf',
             ]);
         }
 
-        $builder->add('num_semanas', ChoiceType::class, [
-            'label' => 'backoffice.cursos.form.num_semanas',
-            'translation_domain' => 'messages',
-            'attr' => ['class' => 'form-control'],
-            'required' => false,
-            'placeholder' => '',
-            'choices' => $options['semanas'],
-        ]);
+        foreach (['any_anyaca' => 'anyos', 'tipo_codalf' => 'tipos'] as $field => $choiceOption) {
+            $builder->add($field, ChoiceType::class, [
+                'label' => 'backoffice.cursos.form.' . $field,
+                'translation_domain' => 'messages',
+                'choice_translation_domain' => false,
+                'attr' => ['class' => 'form-select'],
+                'required' => $field === 'any_anyaca',
+                'placeholder' => '',
+                'choices' => $options[$choiceOption],
+            ]);
+        }
 
-        $builder->add('mes', ChoiceType::class, [
-            'label' => 'backoffice.cursos.form.mes',
-            'translation_domain' => 'messages',
-            'attr' => ['class' => 'form-control'],
-            'required' => false,
-            'placeholder' => '',
-            'choices' => $options['meses'],
-        ]);
+        foreach (['numhor', 'num_semanas', 'mes'] as $field) {
+            $builder->add($field, IntegerType::class, [
+                'label' => 'backoffice.cursos.form.' . $field,
+                'translation_domain' => 'messages',
+                'attr' => ['class' => 'form-control'],
+                'required' => false,
+            ]);
+        }
+
+        foreach (['fecha_inicio', 'fecha_fin'] as $field) {
+            $builder->add($field, DateType::class, [
+                'label' => 'backoffice.cursos.form.' . $field,
+                'translation_domain' => 'messages',
+                'widget' => 'single_text',
+                'input' => 'string',
+                'input_format' => 'd/m/y',
+                'attr' => ['class' => 'form-control'],
+                'invalid_message' => 'backoffice.cursos.messages.invalid_date',
+                'required' => false,
+            ]);
+            $builder->get($field)->addEventListener(FormEvents::PRE_SUBMIT, static function (FormEvent $event): void {
+                $value = $event->getData();
+                if ($value === null || $value === '') {
+                    return;
+                }
+                if (!is_string($value) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $value, $parts)
+                    || !checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])) {
+                    $event->setData('invalid');
+                }
+            });
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults([
-            'csrf_protection' => true,
-            'meses' => [],
-            'semanas' => [],
-        ]);
+        $resolver->setDefaults(['csrf_protection' => true, 'anyos' => [], 'tipos' => []]);
     }
 
     public function getBlockPrefix(): string

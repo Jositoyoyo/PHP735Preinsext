@@ -10,6 +10,8 @@ interface PeriodoRepositoryInterface
 
     public function findById(string $codnum): ?Periodo;
 
+    public function findByAnyoAcademico(string $anyoAcademico): ?Periodo;
+
     public function findLatest(): ?Periodo;
 
     public function findOpen(): array;

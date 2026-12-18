@@ -76,17 +76,16 @@ class PeriodoFormController extends BaseController
         $form = $this->periodoFormType->getForm();
 
         $data = $request->request->all('periodo_form');
+        $form->submit($data);
         $result = $context['isEdit']
             ? $this->updatePeriodoUseCase->execute((string) $context['codnum'], UpdatePeriodoCommand::fromArray($data))
             : $this->createPeriodoUseCase->execute(CreatePeriodoCommand::fromArray($data));
 
         if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
-            $this->periodoFormType->setErrorsList([
-                'descripcion' => $result->getMessage(),
-                'anyo_academico' => $result->getMessage(),
-                'fecha_desde' => $result->getMessage(),
-                'fecha_hasta' => $result->getMessage(),
-            ]);
+            $fields = $result->getMessage() === 'backoffice.periodos.messages.anyo_exists'
+                ? ['anyo_academico']
+                : ['descripcion', 'anyo_academico', 'fecha_desde', 'fecha_hasta'];
+            $this->periodoFormType->setErrorsList(array_fill_keys($fields, $result->getMessage()));
         } else {
             $this->flashBag('success', $context['isEdit'] ? 'backoffice.periodos.messages.saved' : 'backoffice.periodos.messages.created');
             return $this->redirect('backoffice/periodos');

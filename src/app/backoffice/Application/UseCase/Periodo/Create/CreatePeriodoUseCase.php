@@ -3,6 +3,7 @@
 namespace Backoffice\Application\UseCase\Periodo\Create;
 
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
+use Backoffice\Domain\Repository\Periodo\DuplicatePeriodoException;
 use Base\Shared\Application\Result\Result;
 use Base\Shared\Application\Validation\ValidationErrorFormatter;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -33,12 +34,20 @@ class CreatePeriodoUseCase
             return Result::badRequest(ValidationErrorFormatter::toString($violations));
         }
 
-        $periodo = $this->periodos->create(
-            $command->descripcion,
-            $command->fechaDesde,
-            $command->fechaHasta,
-            $command->anyoAcademico
-        );
+        if ($this->periodos->findByAnyoAcademico($command->anyoAcademico) !== null) {
+            return Result::badRequest('backoffice.periodos.messages.anyo_exists');
+        }
+
+        try {
+            $periodo = $this->periodos->create(
+                $command->descripcion,
+                $command->fechaDesde,
+                $command->fechaHasta,
+                $command->anyoAcademico
+            );
+        } catch (DuplicatePeriodoException $exception) {
+            return Result::badRequest('backoffice.periodos.messages.anyo_exists');
+        }
 
         return Result::ok($periodo);
     }

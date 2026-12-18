@@ -28,6 +28,13 @@ class PrextPeriodos extends OracleDatabase
         return $row ?: null;
     }
 
+    public function findByAnyoAcademico(string $anyoAcademico): ?object
+    {
+        $this->query->prepare('SELECT * FROM uimpadm.vprext_periodos WHERE any_anyaca = :anyo_academico');
+        $this->query->bindParam(':anyo_academico', $anyoAcademico);
+        return $this->query->execute()->fetchObject() ?: null;
+    }
+
     public function findLatest(): ?object
     {
         $sql = "SELECT * FROM uimpadm.vprext_periodos ORDER BY codnum DESC FETCH FIRST 1 ROWS ONLY";

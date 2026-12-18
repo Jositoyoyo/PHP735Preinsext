@@ -77,22 +77,25 @@ class CursoFormController extends BaseController
             return $context['redirect'];
         }
 
-        $data = $request->request->all('curso_form');
-        $this->cursoFormType->createForm($data);
+        $this->cursoFormType->createForm($context['initialData']);
         $form = $this->cursoFormType->getForm();
+        $form->submit($request->request->all('curso_form'));
 
-        $result = $context['isEdit']
-            ? $this->updateCursoUseCase->execute((string) $context['codnum'], UpdateCursoCommand::fromArray($data))
-            : $this->createCursoUseCase->execute(CreateCursoCommand::fromArray($data));
+        if ($form->isSubmitted() && $form->isValid()) {
+            $data = $form->getData();
+            $result = $context['isEdit']
+                ? $this->updateCursoUseCase->execute((string) $context['codnum'], UpdateCursoCommand::fromArray($data))
+                : $this->createCursoUseCase->execute(CreateCursoCommand::fromArray($data));
 
-        if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
-            $this->cursoFormType->setErrorsList([
-                'codalf' => $result->getMessage(),
-                'any_anyaca' => $result->getMessage(),
-            ]);
-        } else {
-            $this->flashBag('success', $context['isEdit'] ? 'backoffice.cursos.messages.saved' : 'backoffice.cursos.messages.created');
-            return $this->redirect('backoffice/cursos');
+            if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
+                $this->cursoFormType->setErrorsList([
+                    'codalf' => $result->getMessage(),
+                    'any_anyaca' => $result->getMessage(),
+                ]);
+            } else {
+                $this->flashBag('success', $context['isEdit'] ? 'backoffice.cursos.messages.saved' : 'backoffice.cursos.messages.created');
+                return $this->redirect('backoffice/cursos');
+            }
         }
 
         return $this->render('@backoffice/pages/curso/form/index.html.twig', [
@@ -108,7 +111,7 @@ class CursoFormController extends BaseController
         $codnum = $codnumParam !== null ? (string) $codnumParam : null;
         $isEdit = $codnum !== null;
         $curso = null;
-        $initialData = [];
+        $initialData = ['centro' => '2'];
 
         if ($isEdit) {
             $result = $this->getCursoUseCase->execute((string) $codnum);

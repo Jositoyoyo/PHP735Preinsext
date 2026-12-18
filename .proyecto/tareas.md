@@ -4,7 +4,12 @@ Urgentes
 -----------------------------------
 
 - editar SQL para propuestas
-- poner en produccion y publicar cursos con guia
+- actualizar vistas SQL en produccion
+
+- revisar los fomularios de backoffice
+- vista importar desde uxxi, poner el aviso
+- importan con csv curos y tasas
+
 
 -----------------------------------
 medias

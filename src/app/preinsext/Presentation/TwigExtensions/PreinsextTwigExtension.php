@@ -56,6 +56,7 @@ class PreinsextTwigExtension extends AbstractExtension
             new TwigFunction('wizard_state', [$this, 'getWizardState']),
             new TwigFunction('canCreateNewSolicitudes', [$this, 'canCreateNewSolicitudes']),
             new TwigFunction('currentLang', [$this, 'getCurrentLang']),
+            new TwigFunction('course_date_range', [$this, 'getCourseDateRange']),
             new TwigFunction('cardColumnClass', [$this, 'getCardColumnClass']),
             new TwigFunction('app_version', [$this, 'appVersion']),
             new TwigFunction('hostname', [$this, 'hostname']),
@@ -124,6 +125,41 @@ class PreinsextTwigExtension extends AbstractExtension
         }
 
         return 'en';
+    }
+
+    public function getCourseDateRange(?string $start, ?string $end): ?array
+    {
+        $inicio = $this->parseCourseDate($start);
+        $fin = $this->parseCourseDate($end);
+        if ($inicio === null || $fin === null || $inicio > $fin) {
+            return null;
+        }
+
+        return [
+            'format' => $inicio->format('Y') !== $fin->format('Y') ? 'different_years'
+                : ($inicio->format('m') !== $fin->format('m') ? 'different_months' : 'same_month'),
+            'start_day' => $inicio->format('j'),
+            'start_month' => $inicio->format('m'),
+            'start_year' => $inicio->format('Y'),
+            'end_day' => $fin->format('j'),
+            'end_month' => $fin->format('m'),
+            'end_year' => $fin->format('Y'),
+        ];
+    }
+
+    private function parseCourseDate(?string $value): ?\DateTimeImmutable
+    {
+        if ($value === null || trim($value) === '') {
+            return null;
+        }
+        $value = trim($value);
+        foreach (['Y-m-d', 'd/m/y', 'd/m/Y', 'd-m-y', 'd-m-Y', 'Y/m/d', 'Ymd'] as $format) {
+            $date = \DateTimeImmutable::createFromFormat('!' . $format, $value);
+            if ($date !== false && $date->format($format) === $value) {
+                return $date;
+            }
+        }
+        return null;
     }
 
     public function getCardColumnClass(int $total = 0): string

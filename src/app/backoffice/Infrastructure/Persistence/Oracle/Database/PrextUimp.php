@@ -120,7 +120,7 @@ class PrextUimp extends OracleDatabase
 
     public function findAllMeses(): array
     {
-        $this->query->prepare("SELECT mes, desces, descen FROM uimpadm.vprext_meses WHERE activo = 'S' ORDER BY 1 ASC");
+        $this->query->prepare("SELECT mes, desces, descen FROM uimpadm.vprext_meses ORDER BY 1 ASC");
         return $this->query->execute()->fetchObjectAll();
     }
 

@@ -23,15 +23,27 @@
                                 <!-- CONTENIDO -->
                                 <div>
 
-                                    <h5 class="fw-bold mb-2">
-                                        {{ curso.codalf }}
-                                        <span class="text-muted fw-normal">
-                                            {{ curso.numSemanas }} {{ curso.semana }}
-                                        </span>
-                                    </h5>
+                                    <h3 class="fw-bold mb-2">
+                                        {{ curso.nombre }}
+                                    </h3>
 
                                     <p class="text-muted small mb-3">
-                                        {{ curso.nombre }}
+                                        {{ curso.codalf }}
+                                        <span class="text-muted fw-normal">
+                                            {% set fechas = course_date_range(curso.fechaInicio, curso.fechaFin) %}
+                                            {% if fechas %}
+                                                {{ ('app.solicitud.curso_cefe.fechas.' ~ fechas.format)|trans({
+                                                    '%inicio_dia%': fechas.start_day,
+                                                    '%inicio_mes%': ('app.solicitud.curso_cefe.meses.m' ~ fechas.start_month)|trans,
+                                                    '%inicio_anio%': fechas.start_year,
+                                                    '%fin_dia%': fechas.end_day,
+                                                    '%fin_mes%': ('app.solicitud.curso_cefe.meses.m' ~ fechas.end_month)|trans,
+                                                    '%fin_anio%': fechas.end_year
+                                                }) }}
+                                            {% else %}
+                                                {{ 'app.solicitud.curso_cefe.fechas.no_disponibles'|trans }}
+                                            {% endif %}
+                                        </span>
                                     </p>
 
                                 </div>

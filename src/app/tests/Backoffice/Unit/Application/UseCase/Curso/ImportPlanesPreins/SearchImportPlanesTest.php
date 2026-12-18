@@ -6,6 +6,7 @@ use Backoffice\Application\ReadModel\Plan\PlanReadModel;
 use Backoffice\Application\Service\Plan\PlanPeriodoFormatter;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPreinsCommand;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPreinsUseCase;
+use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPersistenceException;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\SearchPlanesUseCase;
 use Backoffice\Domain\Entity\Periodo\Periodo;
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
@@ -102,6 +103,71 @@ class SearchImportPlanesTest extends TestCase
         self::assertTrue($import->execute(new ImportPlanesPreinsCommand('1', '', [], '2026-27'))->isFailure());
         self::assertTrue($import->execute(new ImportPlanesPreinsCommand('1', '', [str_repeat('a', 64)], '2026-27'))->isFailure());
         self::assertTrue($import->execute(new ImportPlanesPreinsCommand('1', '', [SearchPlanesUseCase::selectionId($this->plan('6662'))], '2025-26'))->isFailure());
+    }
+
+    public function testPreparesAllPlansBeforeAnyInsert(): void
+    {
+        $periods = $this->periods();
+        $first = $this->plan('6662');
+        $second = PlanReadModel::create('6663', 'STE', 'Nombre', 'Name', '1', '2', 'Centro', '2026-27', '48', 'Tipo', '2026-03-01', '2026-03-10', '50', 'Descripcion', 'Corta');
+        $plans = $this->createMock(UxxiRepositoryInterface::class);
+        $plans->method('findByYearAndCode')->willReturn([$first, $second]);
+        $courses = $this->createMock(CursoRepositoryInterface::class);
+        $courses->expects(self::never())->method('insert');
+        $types = $this->types();
+        $uimp = $this->createMock(UimpRepositoryInterface::class);
+        $uimp->method('findAllMeses')->willReturn([(object) ['mes' => '6', 'desces' => 'junio', 'descen' => 'June']]);
+        $useCase = new ImportPlanesPreinsUseCase($periods, $plans, $courses, $types, $uimp, new PlanPeriodoFormatter(), new SearchPlanesUseCase($periods, $plans, $types));
+        $this->expectException(\InvalidArgumentException::class);
+        $useCase->execute(new ImportPlanesPreinsCommand('1', '', [SearchPlanesUseCase::selectionId($first), SearchPlanesUseCase::selectionId($second)], '2026-27'));
+    }
+
+    public function testFailureAfterFirstInsertReportsPersistenceFailure(): void
+    {
+        $periods = $this->periods();
+        $first = $this->plan('6662');
+        $second = $this->plan('6663');
+        $plans = $this->createMock(UxxiRepositoryInterface::class);
+        $plans->method('findByYearAndCode')->willReturn([$first, $second]);
+        $courses = $this->createMock(CursoRepositoryInterface::class);
+        $courses->method('existsByImportKey')->willReturn(false);
+        $calls = 0;
+        $courses->expects(self::exactly(2))->method('insert')->willReturnCallback(static function () use (&$calls): void {
+            if (++$calls === 2) { throw new \RuntimeException('database details'); }
+        });
+        $types = $this->types();
+        $uimp = $this->createMock(UimpRepositoryInterface::class);
+        $uimp->method('findAllMeses')->willReturn([(object) ['mes' => '6', 'desces' => 'junio', 'descen' => 'June']]);
+        $useCase = new ImportPlanesPreinsUseCase($periods, $plans, $courses, $types, $uimp, new PlanPeriodoFormatter(), new SearchPlanesUseCase($periods, $plans, $types));
+        $this->expectException(ImportPlanesPersistenceException::class);
+        $useCase->execute(new ImportPlanesPreinsCommand('1', '', [SearchPlanesUseCase::selectionId($first), SearchPlanesUseCase::selectionId($second)], '2026-27'));
+    }
+
+    /** @dataProvider calendarMonths */
+    public function testCanPrepareCourseForEveryMonth(int $month): void
+    {
+        $date = sprintf('2026-%02d-05', $month);
+        $plan = PlanReadModel::create('6662', 'STE', 'Nombre', 'Name', '1', '2', 'Centro', '2026-27', '48', 'Tipo', $date, $date, '50', 'Descripcion', 'Corta');
+        $months = [];
+        foreach (range(1, 12) as $number) { $months[] = (object) ['mes' => (string) $number, 'desces' => 'mes' . $number, 'descen' => 'month' . $number]; }
+        $ranges = (new PlanPeriodoFormatter())->formatearSimple($plan, $months);
+        self::assertSame((string) $month, $ranges[0]->mes);
+        self::assertStringContainsString('mes' . $month, $ranges[0]->nomes);
+        self::assertStringContainsString('month' . $month, $ranges[0]->nomen);
+    }
+
+    public function calendarMonths(): array
+    {
+        return array_map(static function ($month): array { return [$month]; }, range(1, 12));
+    }
+
+    public function testPreparesRangeAcrossYears(): void
+    {
+        $plan = PlanReadModel::create('6662', 'STE', 'Nombre', 'Name', '1', '2', 'Centro', '2026-27', '48', 'Tipo', '2026-12-29', '2027-01-05', '50', 'Descripcion', 'Corta');
+        $months = [(object) ['mes' => '12', 'desces' => 'diciembre', 'descen' => 'December'], (object) ['mes' => '1', 'desces' => 'enero', 'descen' => 'January']];
+        $range = (new PlanPeriodoFormatter())->formatearSimple($plan, $months)[0];
+        self::assertStringContainsString('29 de diciembre de 2026 al 5 de enero de 2027', $range->nomes);
+        self::assertStringContainsString('December 29, 2026 to January 5, 2027', $range->nomen);
     }
 
     private function periods(): PeriodoRepositoryInterface

@@ -105,6 +105,7 @@ class ImportPlanesPreinsUseCase
 
         $created = 0;
         $skipped = 0;
+        $prepared = [];
 
         foreach ($planes as $plan) 
         {
@@ -121,46 +122,54 @@ class ImportPlanesPreinsUseCase
             }
 
             $rangos = $this->buildRangos($plan, $tipoCodalf, $semanas, $meses);
+            $prepared[] = ['plan' => $plan, 'tipo' => $tipoCodalf, 'rangos' => $rangos];
+        }
 
-            foreach ($rangos as $rango) {
-                $numSemanas = (string) $rango->num_semanas;
-                $mes = (string) $rango->mes;
-                $anio = (string) $rango->anio;
+        try {
+            foreach ($prepared as $item) {
+                $plan = $item['plan'];
+                $tipoCodalf = $item['tipo'];
+                foreach ($item['rangos'] as $rango) {
+                    $numSemanas = (string) $rango->num_semanas;
+                    $mes = (string) $rango->mes;
+                    $anio = (string) $rango->anio;
 
-                if ($this->cursos->existsByImportKey(
-                    $plan->getCodalf(),
-                    $numSemanas,
-                    $mes,
-                    $anio,
-                    $plan->getAnyAnyaca(),
-                    $tipoCodalf
-                )) {
-                    $skipped++;
-                    continue;
+                    if ($this->cursos->existsByImportKey(
+                        $plan->getCodalf(),
+                        $numSemanas,
+                        $mes,
+                        $anio,
+                        $plan->getAnyAnyaca(),
+                        $tipoCodalf
+                    )) {
+                        $skipped++;
+                        continue;
+                    }
+
+                    $curso = Curso::create(
+                        null,
+                        $plan->getCodalf(),
+                        $rango->nomes,
+                        $rango->nomen,
+                        '',
+                        '',
+                        $plan->getCentro(),
+                        $plan->getAnyAnyaca(),
+                        $plan->getTipoCodalf(),
+                        $rango->fecha_inicio,
+                        $rango->fecha_fin,
+                        $plan->getNumhor(),
+                        $numSemanas,
+                        $mes,
+                        $anio
+                    );
+
+                    $this->cursos->insert($curso);
+                    $created++;
                 }
-
-                $curso = Curso::create(
-                    null,
-                    $plan->getCodalf(),
-                    $rango->nomes,
-                    $rango->nomen,
-                    '',
-                    '',
-                    $plan->getCentro(),
-                    $plan->getAnyAnyaca(),
-                    $plan->getTipoCodalf(),
-                    $rango->fecha_inicio,
-                    $rango->fecha_fin,
-                    $plan->getNumhor(),
-                    $numSemanas,
-                    $mes,
-                    $anio
-                );
-
-                $this->cursos->insert($curso);
-
-                $created++;
             }
+        } catch (\Throwable $exception) {
+            throw new ImportPlanesPersistenceException('Course import persistence failed.', 0, $exception);
         }
 
         return Result::ok([

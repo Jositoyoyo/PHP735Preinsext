@@ -12,7 +12,7 @@ class CursosCucePorMesGrouperTest extends TestCase
     {
         $grouped = (new CursosCucePorMesGrouper())->group([]);
 
-        self::assertSame([6, 7, 8, 9], array_keys($grouped));
+        self::assertSame(range(1, 12), array_keys($grouped));
         self::assertSame('app.solicitud.curso.junio', $grouped[6]['translationKey']);
         self::assertSame('app.solicitud.curso.julio', $grouped[7]['translationKey']);
         self::assertSame('app.solicitud.curso.agosto', $grouped[8]['translationKey']);
@@ -20,23 +20,28 @@ class CursosCucePorMesGrouperTest extends TestCase
         self::assertSame([], $grouped[6]['cursos']);
     }
 
-    public function testGroupPlacesCoursesByMonthAndIgnoresNonCuceMonths(): void
+    public function testGroupPlacesCoursesInEveryMonth(): void
     {
         $junio = $this->curso('1', 6);
         $julio = $this->curso('2', 7);
-        $fueraCuce = $this->curso('3', 10);
+        $octubre = $this->curso('3', 10);
 
-        $grouped = (new CursosCucePorMesGrouper())->group([$julio, $fueraCuce, $junio]);
+        $grouped = (new CursosCucePorMesGrouper())->group([$julio, $octubre, $junio]);
 
         self::assertSame([$junio], $grouped[6]['cursos']);
         self::assertSame([$julio], $grouped[7]['cursos']);
         self::assertSame([], $grouped[8]['cursos']);
         self::assertSame([], $grouped[9]['cursos']);
+        self::assertSame([$octubre], $grouped[10]['cursos']);
+        foreach (range(1, 12) as $month) {
+            $course = $this->curso((string) $month, $month);
+            self::assertSame([$course], (new CursosCucePorMesGrouper())->group([$course])[$month]['cursos']);
+        }
     }
 
     public function testGetMesesReturnsCuceMonths(): void
     {
-        self::assertSame([6, 7, 8, 9], (new CursosCucePorMesGrouper())->getMeses());
+        self::assertSame(range(1, 12), (new CursosCucePorMesGrouper())->getMeses());
     }
 
     private function curso(string $codnum, int $mes): CursoReadModel

@@ -73,9 +73,11 @@
                     {{ detalle.readonly_field('app.resguardo.pdf.duracion'|trans, solicitud.cursoNumHoras) }}
                 </div>
 
-                <div class="col-md-3">
-                    {{ detalle.readonly_field('app.resguardo.pdf.semana'|trans, solicitud.cursoNumSemanas) }}
-                </div>
+                {% if solicitud.cursoTipoCodalf == '51' %}
+                    <div class="col-md-3">
+                        {{ detalle.readonly_field('app.resguardo.pdf.semana'|trans, solicitud.cursoNumSemanas) }}
+                    </div>
+                {% endif %}
             </div>
             
         {% endif %}

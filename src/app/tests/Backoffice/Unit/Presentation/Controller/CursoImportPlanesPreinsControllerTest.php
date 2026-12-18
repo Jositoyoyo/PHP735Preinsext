@@ -4,11 +4,13 @@ namespace Tests\Backoffice\Unit\Presentation\Controller;
 
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPreinsUseCase;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPreinsCommand;
+use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPersistenceException;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\SearchPlanesUseCase;
 use Backoffice\Presentation\Controller\Curso\CursoImportPlanesPreinsController;
 use Backoffice\Presentation\Session\AdminSessionData;
 use Base\Shared\Application\Result\Result;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -51,6 +53,40 @@ class CursoImportPlanesPreinsControllerTest extends TestCase
         self::assertTrue($controller($request)->isRedirect('/cursos'));
     }
 
+    public function testSearchFailureShowsSafeMessage(): void
+    {
+        $search = $this->createMock(SearchPlanesUseCase::class);
+        $search->method('execute')->willThrowException(new \RuntimeException('private database details'));
+        $controller = $this->controller($search, $this->createMock(ImportPlanesPreinsUseCase::class), true);
+        $request = Request::create('/cursos/importar?curso_codigo=6662');
+        $request->attributes->set('periodoCodnum', '1');
+        self::assertSame(200, $controller($request)->getStatusCode());
+        self::assertSame('backoffice.cursos.import.search_failed', $controller->renderData['error']);
+    }
+
+    /** @dataProvider importFailures */
+    public function testImportFailuresShowAppropriateSafeMessage(\Throwable $exception, string $message): void
+    {
+        $search = $this->createMock(SearchPlanesUseCase::class);
+        $import = $this->createMock(ImportPlanesPreinsUseCase::class);
+        $import->method('execute')->willThrowException($exception);
+        $session = new Session(new MockArraySessionStorage());
+        $controller = $this->controller($search, $import, true, $session);
+        $request = Request::create('/cursos/importar', 'POST', ['_token' => 'valid', 'anyo_academico' => '2026-27', 'curso_codigo' => '6662', 'selected' => [str_repeat('a', 64)]]);
+        $request->attributes->set('periodoCodnum', '1');
+        self::assertTrue($controller($request)->isRedirect());
+        self::assertSame([$message], $session->getFlashBag()->get('danger'));
+        self::assertSame([], $session->getFlashBag()->get('success'));
+    }
+
+    public function importFailures(): array
+    {
+        return [
+            [new \RuntimeException('private database details'), 'backoffice.cursos.import.import_failure'],
+            [new ImportPlanesPersistenceException('private database details'), 'backoffice.cursos.import.import_partial_failure'],
+        ];
+    }
+
     /** @dataProvider invalidPostCases */
     public function testRejectsInvalidPostBeforeImport(array $data, string $periodId, bool $superUser): void
     {
@@ -74,9 +110,9 @@ class CursoImportPlanesPreinsControllerTest extends TestCase
         ];
     }
 
-    private function controller(SearchPlanesUseCase $search, ImportPlanesPreinsUseCase $import, bool $superUser): CursoImportPlanesPreinsController
+    private function controller(SearchPlanesUseCase $search, ImportPlanesPreinsUseCase $import, bool $superUser, ?Session $session = null): CursoImportPlanesPreinsController
     {
-        $controller = new class($import, $search) extends CursoImportPlanesPreinsController {
+        $controller = new class($import, $search, $this->createMock(LoggerInterface::class)) extends CursoImportPlanesPreinsController {
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {
@@ -84,7 +120,7 @@ class CursoImportPlanesPreinsControllerTest extends TestCase
                 return new Response('', $status, $headers);
             }
         };
-        $session = new Session(new MockArraySessionStorage());
+        $session = $session ?: new Session(new MockArraySessionStorage());
         $admin = AdminSessionData::empty();
         $admin->setSuperUser($superUser);
         $admin->setSelectedPeriodoCodnum('1');

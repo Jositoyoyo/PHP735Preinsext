@@ -6,10 +6,18 @@ class CursosCucePorMesGrouper
 {
     private const MESES_CUCE = 
     [
+        1 => 'app.solicitud.curso.enero',
+        2 => 'app.solicitud.curso.febrero',
+        3 => 'app.solicitud.curso.marzo',
+        4 => 'app.solicitud.curso.abril',
+        5 => 'app.solicitud.curso.mayo',
         6 => 'app.solicitud.curso.junio',
         7 => 'app.solicitud.curso.julio',
         8 => 'app.solicitud.curso.agosto',
         9 => 'app.solicitud.curso.septiembre',
+        10 => 'app.solicitud.curso.octubre',
+        11 => 'app.solicitud.curso.noviembre',
+        12 => 'app.solicitud.curso.diciembre',
     ];
 
     public function group(array $cursos): array

@@ -5,10 +5,13 @@ namespace Backoffice\Presentation\Controller\Curso;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPreinsCommand;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPreinsUseCase;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\SearchPlanesUseCase;
+use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPersistenceException;
 use Backoffice\Presentation\Controller\BaseController;
+use Base\Shared\Application\Result\Result;
 use Base\Shared\Application\Result\ResultCode;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Psr\Log\LoggerInterface;
 
 class CursoImportPlanesPreinsController extends BaseController
 {
@@ -16,11 +19,13 @@ class CursoImportPlanesPreinsController extends BaseController
     /** @var ImportPlanesPreinsUseCase */
     private $importarPlanesPreinsUseCase;
     private $search;
+    private $logger;
 
-    public function __construct(ImportPlanesPreinsUseCase $importarPlanesPreinsUseCase, SearchPlanesUseCase $search)
+    public function __construct(ImportPlanesPreinsUseCase $importarPlanesPreinsUseCase, SearchPlanesUseCase $search, LoggerInterface $logger)
     {
         $this->importarPlanesPreinsUseCase = $importarPlanesPreinsUseCase;
         $this->search = $search;
+        $this->logger = $logger;
     }
 
     public function __invoke(Request $request): Response
@@ -46,7 +51,12 @@ class CursoImportPlanesPreinsController extends BaseController
         if (!$request->isMethod('POST')) {
             $code = trim((string) $request->query->get('curso_codigo', ''));
             $searched = $request->query->has('curso_codigo');
-            $result = $searched ? $this->search->execute($periodoCodnum, $code) : null;
+            try {
+                $result = $searched ? $this->search->execute($periodoCodnum, $code) : null;
+            } catch (\Throwable $exception) {
+                $this->logger->error('Course import search failed', ['exception_type' => get_class($exception), 'error_code' => $exception->getCode()]);
+                $result = Result::error('backoffice.cursos.import.search_failed');
+            }
             if ($result !== null && $result->isSuccess() && $result->getData()['year'] !== $year) {
                 $this->flashBag('danger', 'backoffice.cursos.import.period_changed');
                 return $this->redirect('backoffice/cursos');
@@ -72,7 +82,16 @@ class CursoImportPlanesPreinsController extends BaseController
             $this->flashBag('danger', 'backoffice.cursos.import.selection_required');
             return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code]);
         }
-        $result = $this->importarPlanesPreinsUseCase->execute(new ImportPlanesPreinsCommand($periodoCodnum, $code, $data['selected'], $year));
+        try {
+            $result = $this->importarPlanesPreinsUseCase->execute(new ImportPlanesPreinsCommand($periodoCodnum, $code, $data['selected'], $year));
+        } catch (\Throwable $exception) {
+            $cause = $exception->getPrevious() ?: $exception;
+            $this->logger->error('Course import failed', ['exception_type' => get_class($cause), 'error_code' => $cause->getCode(), 'persistence_started' => $exception instanceof ImportPlanesPersistenceException]);
+            $this->flashBag('danger', $exception instanceof ImportPlanesPersistenceException
+                ? 'backoffice.cursos.import.import_partial_failure'
+                : 'backoffice.cursos.import.import_failure');
+            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code]);
+        }
         if ($result->getStatusCode() !== ResultCode::OK) {
             $this->flashBag('danger', $result->getMessage());
             return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code]);

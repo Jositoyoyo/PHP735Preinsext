@@ -25,7 +25,7 @@ class CursoImportPlanesPreinsControllerTest extends TestCase
     public function testGetSearchUsesSelectedPeriodAndCode(): void
     {
         $search = $this->createMock(SearchPlanesUseCase::class);
-        $search->expects(self::once())->method('execute')->with('1', '6662')->willReturn(Result::ok(['year' => '2026-27', 'items' => []]));
+        $search->expects(self::once())->method('execute')->with('1', '6662', '')->willReturn(Result::ok(['year' => '2026-27', 'items' => []]));
         $import = $this->createMock(ImportPlanesPreinsUseCase::class);
         $import->expects(self::never())->method('execute');
         $controller = $this->controller($search, $import, true);

@@ -14,7 +14,7 @@ class SolicitudWizardServiceTest extends TestCase
 {
     public function testResolveStartsAtTipoCursoWhenSolicitudIsEmpty(): void
     {
-        $state = (new SolicitudWizardService())->resolve(
+        $state = ($this->wizard())->resolve(
             Solicitud::nuevaSolicitud('NIF', '12345678Z', 'REF001', '2026'),
             SolicitudWizardState::STEP_TIPO_CURSO
         );
@@ -32,7 +32,7 @@ class SolicitudWizardServiceTest extends TestCase
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', 'REF001', '2026');
         $solicitud->setTipoCodnum('1');
 
-        $state = (new SolicitudWizardService())->resolve($solicitud);
+        $state = ($this->wizard())->resolve($solicitud);
 
         self::assertSame(SolicitudWizardService::ROUTE_CURSO_CUCE, $state->getStepRoute(SolicitudWizardState::STEP_CURSO));
         self::assertSame(SolicitudWizardService::ROUTE_CURSO_CUCE, $state->getNextRoute());
@@ -45,17 +45,26 @@ class SolicitudWizardServiceTest extends TestCase
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', 'REF001', '2026');
         $solicitud->setTipoCodnum('2');
 
-        $state = (new SolicitudWizardService())->resolve($solicitud);
+        $state = ($this->wizard())->resolve($solicitud);
 
         self::assertSame(SolicitudWizardService::ROUTE_CURSO_CEFE, $state->getStepRoute(SolicitudWizardState::STEP_CURSO));
         self::assertSame(SolicitudWizardService::ROUTE_CURSO_CEFE, $state->getNextRoute());
+    }
+
+    public function testOtherCourseTypesUseCefeRoute(): void
+    {
+        $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026', 'en');
+        $solicitud->setTipoCodnum('3');
+        self::assertSame(SolicitudWizardService::ROUTE_CURSO_CEFE, $this->wizard()->resolve($solicitud)->getNextRoute());
+        $solicitud->setTipoCodnum('4');
+        self::assertSame(SolicitudWizardService::ROUTE_CURSO_CUCE, $this->wizard()->resolve($solicitud)->getNextRoute());
     }
 
     public function testResolveProgressesToTheNextIncompleteStep(): void
     {
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', 'REF001', '2026');
         $solicitud->setIdEstado('B');
-        $wizard = new SolicitudWizardService();
+        $wizard = $this->wizard();
 
         self::assertSame(SolicitudWizardService::ROUTE_TIPO_CURSO, $wizard->resolve($solicitud)->getNextRoute());
 
@@ -82,16 +91,16 @@ class SolicitudWizardServiceTest extends TestCase
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', 'REF001', '2026');
         $solicitud->setTipoCodnum('unknown');
 
-        $state = (new SolicitudWizardService())->resolve($solicitud);
+        $state = ($this->wizard())->resolve($solicitud);
 
         self::assertNull($state->getStepRoute(SolicitudWizardState::STEP_CURSO));
-        self::assertNull($state->getNextRoute());
+        self::assertSame(SolicitudWizardService::ROUTE_TIPO_CURSO, $state->getNextRoute());
         self::assertFalse($state->isStepAccessible(SolicitudWizardState::STEP_CURSO));
     }
 
     public function testResolveAllowsRegistrationOnlyWhenSolicitudIsCompleteAndNotRegistered(): void
     {
-        $state = (new SolicitudWizardService())->resolve($this->completeSolicitud('B'));
+        $state = ($this->wizard())->resolve($this->completeSolicitud('B'));
 
         self::assertTrue($state->getCanRegister());
         self::assertSame(SolicitudWizardService::ROUTE_REGISTRAR, $state->getNextRoute());
@@ -104,7 +113,7 @@ class SolicitudWizardServiceTest extends TestCase
 
     public function testResolveBlocksRegistrationWhenSolicitudIsAlreadyRegistered(): void
     {
-        $state = (new SolicitudWizardService())->resolve($this->completeSolicitud('P'));
+        $state = ($this->wizard())->resolve($this->completeSolicitud('P'));
 
         self::assertFalse($state->getCanRegister());
         self::assertNull($state->getNextRoute());
@@ -132,5 +141,16 @@ class SolicitudWizardServiceTest extends TestCase
             'ES', '28', '28001', '+34', '910000000', '+34', '600000000',
             'ana@example.test', 'B2', 'S', '2', 'web'
         );
+    }
+
+    private function wizard(): SolicitudWizardService
+    {
+        $types = $this->createMock(\Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface::class);
+        $types->method('findOneByCodNum')->willReturnCallback(static function ($id) {
+            if ($id === '1' || $id === '4') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create($id, 'CUCE', 'CUCE', null, 'S', '51'); }
+            if ($id === '2' || $id === '3') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create($id, 'CEFE', 'Tipo', null, 'S', '48'); }
+            return null;
+        });
+        return new SolicitudWizardService($types);
     }
 }

@@ -50,10 +50,13 @@ class CursoImportPlanesPreinsController extends BaseController
 
         if (!$request->isMethod('POST')) {
             $code = trim((string) $request->query->get('curso_codigo', ''));
+            $courseType = trim((string) $request->query->get('tipo_curso', ''));
             $searched = $request->query->has('curso_codigo');
             try {
-                $result = $searched ? $this->search->execute($periodoCodnum, $code) : null;
+                $types = $this->search->getCourseTypes();
+                $result = $searched ? $this->search->execute($periodoCodnum, $code, $courseType) : null;
             } catch (\Throwable $exception) {
+                $types = [];
                 $this->logger->error('Course import search failed', ['exception_type' => get_class($exception), 'error_code' => $exception->getCode()]);
                 $result = Result::error('backoffice.cursos.import.search_failed');
             }
@@ -63,6 +66,7 @@ class CursoImportPlanesPreinsController extends BaseController
             }
             return $this->render('@backoffice/pages/curso/import/index.html.twig', [
                 'periodoCodnum' => $periodoCodnum, 'anyoAcademico' => $year, 'cursoCodigo' => $code,
+                'courseType' => $courseType, 'courseTypes' => $types,
                 'searched' => $searched, 'items' => $result !== null && $result->isSuccess() ? $result->getData()['items'] : [],
                 'error' => $result !== null && $result->isFailure() ? $result->getMessage() : null,
             ]);
@@ -73,28 +77,33 @@ class CursoImportPlanesPreinsController extends BaseController
             return $this->redirect('backoffice/cursos');
         }
         $data = $request->request->all();
+        if (isset($data['tipo_curso']) && !is_string($data['tipo_curso'])) {
+            $this->flashBag('danger', 'backoffice.cursos.import.invalid_type');
+            return $this->redirect('backoffice/cursos');
+        }
         if (($data['anyo_academico'] ?? '') !== $year) {
             $this->flashBag('danger', 'backoffice.cursos.import.selection_invalid');
             return $this->redirect('backoffice/cursos');
         }
         $code = isset($data['curso_codigo']) && is_string($data['curso_codigo']) ? $data['curso_codigo'] : '';
+        $courseType = isset($data['tipo_curso']) && is_string($data['tipo_curso']) ? $data['tipo_curso'] : '';
         if (!isset($data['selected']) || !is_array($data['selected']) || $data['selected'] === []) {
             $this->flashBag('danger', 'backoffice.cursos.import.selection_required');
-            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code]);
+            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code, 'tipo_curso' => $courseType]);
         }
         try {
-            $result = $this->importarPlanesPreinsUseCase->execute(new ImportPlanesPreinsCommand($periodoCodnum, $code, $data['selected'], $year));
+            $result = $this->importarPlanesPreinsUseCase->execute(new ImportPlanesPreinsCommand($periodoCodnum, $code, $data['selected'], $year, $courseType));
         } catch (\Throwable $exception) {
             $cause = $exception->getPrevious() ?: $exception;
             $this->logger->error('Course import failed', ['exception_type' => get_class($cause), 'error_code' => $cause->getCode(), 'persistence_started' => $exception instanceof ImportPlanesPersistenceException]);
             $this->flashBag('danger', $exception instanceof ImportPlanesPersistenceException
                 ? 'backoffice.cursos.import.import_partial_failure'
                 : 'backoffice.cursos.import.import_failure');
-            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code]);
+            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code, 'tipo_curso' => $courseType]);
         }
         if ($result->getStatusCode() !== ResultCode::OK) {
             $this->flashBag('danger', $result->getMessage());
-            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code]);
+            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code, 'tipo_curso' => $courseType]);
         }
 
         $data = (array) $result->getData();

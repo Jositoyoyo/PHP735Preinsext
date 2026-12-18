@@ -54,6 +54,7 @@ class PreinsextTwigExtension extends AbstractExtension
             new TwigFunction('numdoc', [$this, 'getNumdoc']),
             new TwigFunction('sessionData', [$this, 'getSessionData']),
             new TwigFunction('wizard_state', [$this, 'getWizardState']),
+            new TwigFunction('course_type_route', [$this, 'getCourseTypeRoute']),
             new TwigFunction('canCreateNewSolicitudes', [$this, 'canCreateNewSolicitudes']),
             new TwigFunction('currentLang', [$this, 'getCurrentLang']),
             new TwigFunction('course_date_range', [$this, 'getCourseDateRange']),
@@ -112,6 +113,11 @@ class PreinsextTwigExtension extends AbstractExtension
     public function canCreateNewSolicitudes(): bool
     {
         return $this->periodoAcademicoAvailabilityService->canCreateNewSolicitudes();
+    }
+
+    public function getCourseTypeRoute(?string $codnum): ?string
+    {
+        return $this->wizardService->getCourseRouteForType($codnum);
     }
 
     public function getCurrentLang(): string

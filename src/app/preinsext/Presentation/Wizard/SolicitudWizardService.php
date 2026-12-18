@@ -3,9 +3,16 @@
 namespace Preinsext\Presentation\Wizard;
 
 use Preinsext\Domain\Entity\Solicitud;
+use Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface;
 
 class SolicitudWizardService
 {
+    private $tiposCurso;
+
+    public function __construct(TipoCursoRepositoryInterface $tiposCurso)
+    {
+        $this->tiposCurso = $tiposCurso;
+    }
     const ROUTE_TIPO_CURSO       = 'preinsext.solicitud.tipo-curso';
     const ROUTE_CURSO_CUCE       = 'preinsext.solicitud.curso-cuce';
     const ROUTE_CURSO_CEFE       = 'preinsext.solicitud.curso-cefe';
@@ -85,7 +92,7 @@ class SolicitudWizardService
         }
 
         if (!$solicitud->cursoCompletado()) {
-            return $stepRoutes[SolicitudWizardState::STEP_CURSO];
+            return $stepRoutes[SolicitudWizardState::STEP_CURSO] ?? self::ROUTE_TIPO_CURSO;
         }
 
         if (!$solicitud->alojamientoCompletado()) {
@@ -109,13 +116,19 @@ class SolicitudWizardService
 
     private function resolveCourseRoute(Solicitud $solicitud): ?string
     {
-        switch ($solicitud->getTipoCodnum()) {
-            case '1':
-                return self::ROUTE_CURSO_CUCE;
-            case '2':
-                return self::ROUTE_CURSO_CEFE;
-            default:
-                return null;
+        return $this->getCourseRouteForType($solicitud->getTipoCodnum());
+    }
+
+    public function getCourseRouteForType(?string $codnum): ?string
+    {
+        if ($codnum === null || $codnum === '') {
+            return null;
         }
+        $tipo = $this->tiposCurso->findOneByCodNum($codnum);
+        if ($tipo === null) {
+            return null;
+        }
+        return strtoupper(trim((string) $tipo->getCodalf())) === 'CUCE'
+            ? self::ROUTE_CURSO_CUCE : self::ROUTE_CURSO_CEFE;
     }
 }

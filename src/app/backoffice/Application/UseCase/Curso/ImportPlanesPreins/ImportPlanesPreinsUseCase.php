@@ -71,7 +71,7 @@ class ImportPlanesPreinsUseCase
         if (count($selected) !== count(array_unique($selected))) {
             return Result::badRequest('backoffice.cursos.import.selection_invalid');
         }
-        $searchResult = $this->search->execute($periodoCodnum, $command->getCourseCode());
+        $searchResult = $this->search->execute($periodoCodnum, $command->getCourseCode(), $command->getCourseType());
         if ($searchResult->isFailure()) {
             return $searchResult;
         }
@@ -92,13 +92,13 @@ class ImportPlanesPreinsUseCase
             $planes[] = $available[$id];
         }
 
-        $tipoCursos = $this->tiposCurso->findActive();
+        $tipoCursos = $this->tiposCurso->findAll();
 
         if (!$tipoCursos) {
-            return Result::badRequest('backoffice.periodos.messages.import_no_active_course_types');
+            return Result::badRequest('backoffice.cursos.import.no_types');
         }
 
-        $tiposCursoActivos = $this->buildTiposCursoActivosMap($tipoCursos);
+        $tiposCursoDisponibles = $this->buildTiposCursoMap($tipoCursos);
 
         $meses   = $this->uimp->findAllMeses();
         $semanas = $this->uimp->findAllSemanas();
@@ -111,7 +111,7 @@ class ImportPlanesPreinsUseCase
         {
             $tipoCodalf = $plan->getTipoCodalf();
 
-            if (!$tipoCodalf || !isset($tiposCursoActivos[$tipoCodalf])) {
+            if (!$tipoCodalf || !isset($tiposCursoDisponibles[$tipoCodalf])) {
                 $skipped++;
                 continue;
             }
@@ -180,7 +180,7 @@ class ImportPlanesPreinsUseCase
         ]);
     }
 
-    private function buildTiposCursoActivosMap(array $tipoCursos): array
+    private function buildTiposCursoMap(array $tipoCursos): array
     {
         $tiposCursoActivos = [];
 

@@ -31,6 +31,31 @@ class SearchImportPlanesTest extends TestCase
         self::assertTrue($items[1]['selectable']);
     }
 
+    public function testInactiveTypeCanBeFilteredAndImported(): void
+    {
+        $periods = $this->periods();
+        $plan = $this->plan('6662');
+        $plans = $this->createMock(UxxiRepositoryInterface::class);
+        $plans->method('findByYearAndCode')->willReturn([$plan]);
+        $types = $this->createMock(TipoCursoRepositoryInterface::class);
+        $types->method('findAll')->willReturn([TipoCurso::create('1', 'A', 'Tipo', null, null, null, 'N', '48'), TipoCurso::create('2', 'B', 'Otro', null, null, null, 'S', '77')]);
+        $types->expects(self::never())->method('open');
+        $courses = $this->createMock(CursoRepositoryInterface::class);
+        $courses->method('existsByImportKey')->willReturn(false);
+        $courses->expects(self::once())->method('insert')->with(self::callback(static function ($course): bool { return $course->getTipoCodalf() === '48'; }));
+        $uimp = $this->createMock(UimpRepositoryInterface::class);
+        $uimp->method('findAllMeses')->willReturn([(object) ['mes' => '6', 'desces' => 'junio', 'descen' => 'June']]);
+        $search = new SearchPlanesUseCase($periods, $plans, $types);
+        $result = $search->execute('1', '', '48');
+        self::assertTrue($result->getData()['items'][0]['selectable']);
+        self::assertSame('backoffice.cursos.import.inactive_type', $result->getData()['items'][0]['warning']);
+        self::assertTrue($search->execute('1', '', '99')->isFailure());
+        $import = new ImportPlanesPreinsUseCase($periods, $plans, $courses, $types, $uimp, new PlanPeriodoFormatter(), $search);
+        self::assertSame([], $search->execute('1', '', '77')->getData()['items']);
+        self::assertTrue($import->execute(new ImportPlanesPreinsCommand('1', '', [SearchPlanesUseCase::selectionId($plan)], '2026-27', '77'))->isFailure());
+        self::assertTrue($import->execute(new ImportPlanesPreinsCommand('1', '', [SearchPlanesUseCase::selectionId($plan)], '2026-27', '48'))->isSuccess());
+    }
+
     public function testSearchFiltersByCodeAndMarksInactiveOrInvalidPlans(): void
     {
         $periods = $this->periods();
@@ -74,6 +99,7 @@ class SearchImportPlanesTest extends TestCase
         $plans->method('findByYearAndCode')->with('2026-27', '6662')->willReturn([$plan]);
         $types = $this->createMock(TipoCursoRepositoryInterface::class);
         $types->method('findActive')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '51')]);
+        $types->method('findAll')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '51')]);
         $courses = $this->createMock(CursoRepositoryInterface::class);
         $courses->expects(self::exactly(2))->method('existsByImportKey')->willReturnOnConsecutiveCalls(true, false);
         $courses->expects(self::once())->method('insert');
@@ -181,6 +207,7 @@ class SearchImportPlanesTest extends TestCase
     {
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->method('findActive')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '48')]);
+        $repository->method('findAll')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '48')]);
         return $repository;
     }
 

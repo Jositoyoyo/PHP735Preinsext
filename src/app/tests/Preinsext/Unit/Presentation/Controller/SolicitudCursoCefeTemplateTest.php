@@ -23,7 +23,7 @@ class SolicitudCursoCefeTemplateTest extends TestCase
     {
         $loader = new FilesystemLoader(dirname(__DIR__, 5) . '/preinsext/Presentation/Views/pages/solicitud/curso_cefe');
         $twig = new Environment($loader, ['strict_variables' => true]);
-        $extension = new PreinsextTwigExtension(new RequestStack(), $this->createMock(SessionInterface::class), new SolicitudWizardService(), $this->createMock(IPeriodoAcademicoAvailabilityService::class));
+        $extension = new PreinsextTwigExtension(new RequestStack(), $this->createMock(SessionInterface::class), $this->wizard(), $this->createMock(IPeriodoAcademicoAvailabilityService::class));
         $twig->addExtension($extension);
         $twig->addFilter(new TwigFilter('trans', static function ($value) { return $value; }));
         $twig->addFunction(new TwigFunction('path', static function ($route) { return '/' . $route; }));
@@ -38,7 +38,7 @@ class SolicitudCursoCefeTemplateTest extends TestCase
         self::assertStringContainsString('app.action.seleccionado', $selected);
         $empty = $twig->render('_formulario.html.twig', ['solicitud' => $solicitud, 'cursos' => []]);
         self::assertStringContainsString('app.solicitud.curso_cefe.sin_cursos_disponibles', $empty);
-        $wizard = (new SolicitudWizardService())->resolve($solicitud, 'curso');
+        $wizard = ($this->wizard())->resolve($solicitud, 'curso');
         self::assertStringContainsString('preinsext.solicitud.tipo-curso', $twig->render('_botones.html.twig', ['wizard' => $wizard]));
     }
 
@@ -52,7 +52,7 @@ class SolicitudCursoCefeTemplateTest extends TestCase
         $translator->addResource('yaml', $base . '/Translations/messages.' . $locale . '.yaml', $locale);
         $twig->addFilter(new TwigFilter('trans', [$translator, 'trans']));
         $twig->addFunction(new TwigFunction('path', static function ($route) { return '/' . $route; }));
-        $extension = new PreinsextTwigExtension(new RequestStack(), $this->createMock(SessionInterface::class), new SolicitudWizardService(), $this->createMock(IPeriodoAcademicoAvailabilityService::class));
+        $extension = new PreinsextTwigExtension(new RequestStack(), $this->createMock(SessionInterface::class), $this->wizard(), $this->createMock(IPeriodoAcademicoAvailabilityService::class));
         $twig->addExtension($extension);
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026-27', 'es');
         $curso = CursoReadModel::create('C1', 'A123', 'Curso', null, null, '2026-27', '48', $start, $end, null, 2, null, null, 'TWO-WEEK');
@@ -86,5 +86,16 @@ class SolicitudCursoCefeTemplateTest extends TestCase
         self::assertStringNotContainsString('app.resguardo.pdf.semana', $twig->render('_curso.html.twig', ['solicitud' => $solicitud]));
         $solicitud['cursoTipoCodalf'] = '51';
         self::assertStringContainsString('app.resguardo.pdf.semana', $twig->render('_curso.html.twig', ['solicitud' => $solicitud]));
+    }
+
+    private function wizard(): SolicitudWizardService
+    {
+        $types = $this->createMock(\Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface::class);
+        $types->method('findOneByCodNum')->willReturnCallback(static function ($id) {
+            if ($id === '1') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create('1', 'CUCE', 'CUCE', null, 'S', '51'); }
+            if ($id === '2' || $id === '3') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create($id, 'CEFE', 'Tipo', null, 'S', '48'); }
+            return null;
+        });
+        return new SolicitudWizardService($types);
     }
 }

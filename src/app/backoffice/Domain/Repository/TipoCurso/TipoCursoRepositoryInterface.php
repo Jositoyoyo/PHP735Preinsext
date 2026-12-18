@@ -6,6 +6,7 @@ use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 
 interface TipoCursoRepositoryInterface
 {
+    public function findAll(): array;
     public function findActive(): array;
 
     public function findOneByCodNum(string $codnum): ?TipoCurso;

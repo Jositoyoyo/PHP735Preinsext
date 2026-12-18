@@ -82,8 +82,19 @@ class SolicitudCursoCefeControllerTest extends TestCase
         $generator = $this->createMock(UrlGeneratorInterface::class);
         $generator->method('generate')->willReturn('/alojamiento');
         $controller->setSession($session);
-        $controller->setWizardService(new SolicitudWizardService());
+        $controller->setWizardService($this->wizard());
         $controller->setUrlGenerator($generator);
         return $controller;
+    }
+
+    private function wizard(): SolicitudWizardService
+    {
+        $types = $this->createMock(\Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface::class);
+        $types->method('findOneByCodNum')->willReturnCallback(static function ($id) {
+            if ($id === '1') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create('1', 'CUCE', 'CUCE', null, 'S', '51'); }
+            if ($id === '2' || $id === '3') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create($id, 'CEFE', 'Tipo', null, 'S', '48'); }
+            return null;
+        });
+        return new SolicitudWizardService($types);
     }
 }

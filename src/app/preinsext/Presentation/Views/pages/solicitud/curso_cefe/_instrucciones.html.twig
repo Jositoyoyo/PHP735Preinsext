@@ -3,7 +3,7 @@
     <!-- TITULO -->
     <h2 class="fw-bold mb-3 d-flex align-items-center gap-2">
         <i class="bi bi-award text-primary"></i>
-        {{ 'app.solicitud.curso_cefe.titulo'|trans }}
+        {{ tipoCurso and tipoCurso.nombre ? tipoCurso.nombre : 'app.solicitud.curso_cefe.titulo'|trans }}
     </h2>
 
     <!-- DESCRIPCIÃ“N -->

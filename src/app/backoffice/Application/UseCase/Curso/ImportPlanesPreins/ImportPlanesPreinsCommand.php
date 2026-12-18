@@ -9,13 +9,15 @@ class ImportPlanesPreinsCommand
     private $courseCode;
     private $selected;
     private $expectedYear;
+    private $courseType;
 
-    public function __construct(string $periodoCodnum, string $courseCode = '', array $selected = [], string $expectedYear = '')
+    public function __construct(string $periodoCodnum, string $courseCode = '', array $selected = [], string $expectedYear = '', string $courseType = '')
     {
         $this->periodoCodnum = $periodoCodnum;
         $this->courseCode = trim($courseCode);
         $this->selected = $selected;
         $this->expectedYear = $expectedYear;
+        $this->courseType = trim($courseType);
     }
 
     public function getPeriodoCodnum(): string
@@ -26,4 +28,5 @@ class ImportPlanesPreinsCommand
     public function getCourseCode(): string { return $this->courseCode; }
     public function getSelected(): array { return $this->selected; }
     public function getExpectedYear(): string { return $this->expectedYear; }
+    public function getCourseType(): string { return $this->courseType; }
 }

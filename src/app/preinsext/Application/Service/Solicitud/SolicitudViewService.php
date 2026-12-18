@@ -92,6 +92,11 @@ class SolicitudViewService implements ISolicitudViewService
         return $this->tipoCursoRepository->findActive();
     }
 
+    public function getTipoCurso(string $codnum)
+    {
+        return $this->tipoCursoRepository->findOneByCodNum($codnum);
+    }
+
     public function getcursosCuce(string $anyAnyaca, string $tipo_codalf = '51'): array
     {
         return $this->cursoRepository->findByAnyAnyacaTipoCodalf($anyAnyaca, $tipo_codalf);

@@ -22,6 +22,11 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
         return TipoCursoMapper::mapRowsToEntity($this->tiposCurso->findActive());
     }
 
+    public function findAll(): array
+    {
+        return TipoCursoMapper::mapRowsToEntity($this->tiposCurso->findAll());
+    }
+
     public function findOneByCodNum(string $codnum): ?TipoCurso
     {
         return TipoCursoMapper::mapRowToEntity($this->tiposCurso->findOneByCodNum($codnum));

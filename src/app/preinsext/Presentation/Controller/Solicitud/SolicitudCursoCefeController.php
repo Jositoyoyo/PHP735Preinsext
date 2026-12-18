@@ -57,6 +57,7 @@ class SolicitudCursoCefeController extends BaseController
     {
         return $this->render('@preinsext/pages/solicitud/curso_cefe/index.html.twig', [
             'solicitud' => $solicitud,
+            'tipoCurso' => $this->view->getTipoCurso((string) $solicitud->getTipoCodnum()),
             'cursos' => $this->view->getCursosCefe($solicitud),
             'errores' => $errores,
         ]);

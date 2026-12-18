@@ -12,6 +12,7 @@
         <div class="row g-3 align-items-end">
             <div class="col-12 col-md-3"><label class="form-label" for="import-year">{{ 'backoffice.cursos.form.any_anyaca'|trans }}</label><input id="import-year" class="form-control" value="{{ anyoAcademico }}" readonly></div>
             <div class="col-12 col-md-4"><label class="form-label" for="import-code">{{ 'backoffice.cursos.form.codalf'|trans }}</label><input id="import-code" name="curso_codigo" class="form-control" maxlength="4" value="{{ cursoCodigo }}"></div>
+            <div class="col-12 col-md-3"><label class="form-label" for="import-type">{{ 'backoffice.cursos.form.tipo_codalf'|trans }}</label><select id="import-type" name="tipo_curso" class="form-select"><option value="">{{ 'backoffice.cursos.import.all_types'|trans }}</option>{% for type in courseTypes %}{% if type.tipoCodalf %}<option value="{{ type.tipoCodalf }}" {% if courseType == type.tipoCodalf %}selected{% endif %}>{{ type.nomes }}{% if not type.activo or type.activo == 'N' %} ({{ 'backoffice.cursos.import.inactive'|trans }}){% endif %}</option>{% endif %}{% endfor %}</select></div>
             <div class="col-12 col-md-3"><button class="btn btn-primary" type="submit">{{ 'backoffice.cursos.import.search'|trans }}</button></div>
         </div>
     </form>
@@ -24,6 +25,7 @@
                 {{ csrf_token('authenticate') }}
                 <input type="hidden" name="anyo_academico" value="{{ anyoAcademico }}">
                 <input type="hidden" name="curso_codigo" value="{{ cursoCodigo }}">
+                <input type="hidden" name="tipo_curso" value="{{ courseType }}">
                 <div class="table-responsive backoffice-card">
                     <table class="table table-striped align-middle">
                         <thead><tr><th>{{ 'backoffice.cursos.import.select'|trans }}</th><th>{{ 'backoffice.cursos.form.codalf'|trans }}</th><th>{{ 'backoffice.cursos.form.nomes'|trans }}</th><th>{{ 'backoffice.cursos.form.tipo_codalf'|trans }}</th><th>{{ 'backoffice.cursos.form.centro'|trans }}</th><th>{{ 'backoffice.cursos.form.fecha_inicio'|trans }}</th><th>{{ 'backoffice.cursos.form.fecha_fin'|trans }}</th><th>{{ 'backoffice.cursos.import.status'|trans }}</th></tr></thead>
@@ -32,7 +34,7 @@
                                 <td><input type="checkbox" name="selected[]" value="{{ item.id }}" {% if not item.selectable %}disabled{% endif %} aria-label="{{ 'backoffice.cursos.import.select_code'|trans({'%code%': item.plan.codalf}) }}"></td>
                                 <td>{{ item.plan.codalf }}</td><td>{{ item.plan.nomid1 }}</td><td>{{ item.plan.tipocurso|default(item.plan.tipoCodalf) }}</td><td>{{ item.plan.centroNom|default(item.plan.centro) }}</td>
                                 <td>{{ item.plan.fechaInicio ? item.plan.fechaInicio|date('d/m/Y') : '-' }}</td><td>{{ item.plan.fechaFin ? item.plan.fechaFin|date('d/m/Y') : '-' }}</td>
-                                <td>{% if item.reason %}<span class="text-danger">{{ item.reason|trans }}</span>{% else %}{{ 'backoffice.cursos.import.available'|trans }}{% endif %}</td>
+                                <td>{% if item.reason %}<span class="text-danger">{{ item.reason|trans }}</span>{% elseif item.warning %}<span class="text-warning">{{ item.warning|trans }}</span>{% else %}{{ 'backoffice.cursos.import.available'|trans }}{% endif %}</td>
                             </tr>
                         {% endfor %}</tbody>
                     </table>

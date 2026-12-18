@@ -21,7 +21,12 @@ class SearchPlanesUseCase
         $this->tipos = $tipos;
     }
 
-    public function execute(string $periodId, string $code): Result
+    public function getCourseTypes(): array
+    {
+        return $this->tipos->findAll();
+    }
+
+    public function execute(string $periodId, string $code, string $courseType = ''): Result
     {
         $code = trim($code);
         if (strlen($code) > 4) {
@@ -31,24 +36,36 @@ class SearchPlanesUseCase
         if ($period === null || trim($period->getAnyoAcademico()) === '') {
             return Result::badRequest('backoffice.periodos.messages.not_found');
         }
-        $active = [];
-        foreach ($this->tipos->findActive() as $tipo) {
-            $active[(string) $tipo->getTipoCodalf()] = true;
+        $types = [];
+        foreach ($this->getCourseTypes() as $tipo) {
+            $typeCode = trim((string) $tipo->getTipoCodalf());
+            if ($typeCode !== '') {
+                $types[$typeCode] = $tipo->isActivo();
+            }
+        }
+        $courseType = trim($courseType);
+        if ($courseType !== '' && !array_key_exists($courseType, $types)) {
+            return Result::badRequest('backoffice.cursos.import.invalid_type');
         }
         $items = [];
         foreach ($this->planes->findByYearAndCode($period->getAnyoAcademico(), $code !== '' ? $code : null) as $plan) {
+            $typeCode = (string) $plan->getTipoCodalf();
+            if ($courseType !== '' && $typeCode !== $courseType) {
+                continue;
+            }
             $id = self::selectionId($plan);
             $start = $plan->getFechaInicio();
             $end = $plan->getFechaFin();
             $selectable = $plan->getCodalf() !== null && $plan->getCodalf() !== ''
-                && isset($active[(string) $plan->getTipoCodalf()]) && $start !== null && $end !== null && $start <= $end;
+                && array_key_exists($typeCode, $types) && $start !== null && $end !== null && $start <= $end;
             if (isset($items[$id])) {
                 $items[$id]['selectable'] = false;
                 $items[$id]['reason'] = 'backoffice.cursos.import.ambiguous';
                 continue;
             }
             $items[$id] = ['id' => $id, 'plan' => $plan, 'selectable' => $selectable,
-                'reason' => $selectable ? '' : 'backoffice.cursos.import.unavailable'];
+                'reason' => $selectable ? '' : (array_key_exists($typeCode, $types) ? 'backoffice.cursos.import.unavailable' : 'backoffice.cursos.import.missing_type'),
+                'warning' => $selectable && !$types[$typeCode] ? 'backoffice.cursos.import.inactive_type' : ''];
         }
         return Result::ok(['year' => $period->getAnyoAcademico(), 'items' => array_values($items)]);
     }

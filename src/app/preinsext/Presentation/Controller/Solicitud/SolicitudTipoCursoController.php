@@ -82,7 +82,7 @@ class SolicitudTipoCursoController extends \Preinsext\Presentation\Controller\Ba
             SolicitudWizardState::STEP_TIPO_CURSO
         );
 
-        return $this->redirect($wizardState->getNextRoute());
+        return $this->redirect($wizardState->getNextRouteOrDefault('preinsext.home'));
 
     }
 

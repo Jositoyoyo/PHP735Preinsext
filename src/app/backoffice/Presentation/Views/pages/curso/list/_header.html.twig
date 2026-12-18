@@ -13,14 +13,11 @@
     </a>
 
     {% if selectedPeriodoCodnum() %}
-    <form method="post"
-        action="{{ path('backoffice/cursos/importar_planes_preins', {'periodoCodnum': selectedPeriodoCodnum() }) }}">
-        <button type="submit" class="btn btn-primary btn-sm"
+    <a class="btn btn-primary btn-sm" href="{{ path('backoffice/cursos/importar_planes_preins', {'periodoCodnum': selectedPeriodoCodnum() }) }}"
             onclick="return confirm('{{ 'backoffice.periodos.actions.import_planes_preins_confirm'|trans|e('js') }}');">
             <i class="bi bi-database-add me-1" aria-hidden="true"></i>
             {{ 'backoffice.periodos.actions.import_planes_preins'|trans }}
-        </button>
-    </form>
+    </a>
     {% endif %}
 
 </div>

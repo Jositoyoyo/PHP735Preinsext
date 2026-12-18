@@ -497,6 +497,23 @@ backoffice:
       closed: "Period closed successfully."
 
   cursos:
+    import:
+      title: "Import courses from UXXI"
+      subtitle: "Search for plans and select those you want to import."
+      back: "Back"
+      search: "Search UXXI"
+      select: "Select"
+      select_code: "Select plan %code%"
+      status: "Status"
+      available: "Available"
+      unavailable: "Inactive type or invalid dates."
+      ambiguous: "Identical plans cannot be selected."
+      empty: "No plans found."
+      submit: "Import selected"
+      invalid_code: "The code can contain at most four characters."
+      selection_required: "Select at least one plan."
+      selection_invalid: "The selection is no longer valid. Search again."
+      period_changed: "The selected period has changed. Search again."
     subtitle: "Manage the courses available for applications."
     empty: "There are no courses registered."
 

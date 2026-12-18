@@ -252,7 +252,7 @@ $cursoDeactivateRoute->setRequirement('codnum', '\d+');
 $routes->add('backoffice/cursos/desactivar', $cursoDeactivateRoute);
 
 $cursoImportPlanesRoute = new Route('/cursos/periodo/{periodoCodnum}/importar-planes-preins', ['_controller' => CursoImportPlanesPreinsController::class]);
-$cursoImportPlanesRoute->setMethods(['POST']);
+$cursoImportPlanesRoute->setMethods(['GET', 'POST']);
 $cursoImportPlanesRoute->setRequirement('periodoCodnum', '\d+');
 $routes->add('backoffice/cursos/importar_planes_preins', $cursoImportPlanesRoute);
 

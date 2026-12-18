@@ -22,6 +22,11 @@ class OracleUxxiPlanesRepository implements UxxiRepositoryInterface
         return UxxiPlanesMappers::mapRowsToEntity($rows);
     }
 
+    public function findByYearAndCode(string $year, ?string $code): array
+    {
+        return UxxiPlanesMappers::mapRowsToEntity($this->planesPreins->findByYearAndCode($year, $code));
+    }
+
     public function findByAnyAnyacaAndFechaInicioBetween(string $any_anyaca, \DateTimeInterface $fechaDesde, \DateTimeInterface $fechaHasta): array 
     {
         $rows = $this->planesPreins->findByAnyAnyacaAndFechaInicioBetween(

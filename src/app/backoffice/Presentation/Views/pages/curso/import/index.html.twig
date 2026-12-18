@@ -1,0 +1,45 @@
+{% extends '@backoffice/themes/white/base.html.twig' %}
+
+{% block content %}
+<div class="container">
+    <div class="text-end mb-2"><a class="btn btn-outline-secondary" href="{{ path('backoffice/cursos') }}">{{ 'backoffice.cursos.import.back'|trans }}</a></div>
+    <section class="backoffice-panel mb-3">
+        <p class="backoffice-kicker">{{ 'app.nav.admin_cursos'|trans }}</p>
+        <h1>{{ 'backoffice.cursos.import.title'|trans }}</h1>
+        <p class="text-muted">{{ 'backoffice.cursos.import.subtitle'|trans }}</p>
+    </section>
+    <form method="get" class="backoffice-card mb-3">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-3"><label class="form-label" for="import-year">{{ 'backoffice.cursos.form.any_anyaca'|trans }}</label><input id="import-year" class="form-control" value="{{ anyoAcademico }}" readonly></div>
+            <div class="col-12 col-md-4"><label class="form-label" for="import-code">{{ 'backoffice.cursos.form.codalf'|trans }}</label><input id="import-code" name="curso_codigo" class="form-control" maxlength="4" value="{{ cursoCodigo }}"></div>
+            <div class="col-12 col-md-3"><button class="btn btn-primary" type="submit">{{ 'backoffice.cursos.import.search'|trans }}</button></div>
+        </div>
+    </form>
+    {% if error %}<div class="alert alert-danger">{{ error|trans }}</div>{% endif %}
+    {% if searched and not error %}
+        {% if items is empty %}
+            <div class="alert alert-info">{{ 'backoffice.cursos.import.empty'|trans }}</div>
+        {% else %}
+            <form method="post" action="{{ path('backoffice/cursos/importar_planes_preins', {'periodoCodnum': periodoCodnum}) }}">
+                {{ csrf_token('authenticate') }}
+                <input type="hidden" name="anyo_academico" value="{{ anyoAcademico }}">
+                <input type="hidden" name="curso_codigo" value="{{ cursoCodigo }}">
+                <div class="table-responsive backoffice-card">
+                    <table class="table table-striped align-middle">
+                        <thead><tr><th>{{ 'backoffice.cursos.import.select'|trans }}</th><th>{{ 'backoffice.cursos.form.codalf'|trans }}</th><th>{{ 'backoffice.cursos.form.nomes'|trans }}</th><th>{{ 'backoffice.cursos.form.tipo_codalf'|trans }}</th><th>{{ 'backoffice.cursos.form.centro'|trans }}</th><th>{{ 'backoffice.cursos.form.fecha_inicio'|trans }}</th><th>{{ 'backoffice.cursos.form.fecha_fin'|trans }}</th><th>{{ 'backoffice.cursos.import.status'|trans }}</th></tr></thead>
+                        <tbody>{% for item in items %}
+                            <tr>
+                                <td><input type="checkbox" name="selected[]" value="{{ item.id }}" {% if not item.selectable %}disabled{% endif %} aria-label="{{ 'backoffice.cursos.import.select_code'|trans({'%code%': item.plan.codalf}) }}"></td>
+                                <td>{{ item.plan.codalf }}</td><td>{{ item.plan.nomid1 }}</td><td>{{ item.plan.tipocurso|default(item.plan.tipoCodalf) }}</td><td>{{ item.plan.centroNom|default(item.plan.centro) }}</td>
+                                <td>{{ item.plan.fechaInicio ? item.plan.fechaInicio|date('d/m/Y') : '-' }}</td><td>{{ item.plan.fechaFin ? item.plan.fechaFin|date('d/m/Y') : '-' }}</td>
+                                <td>{% if item.reason %}<span class="text-danger">{{ item.reason|trans }}</span>{% else %}{{ 'backoffice.cursos.import.available'|trans }}{% endif %}</td>
+                            </tr>
+                        {% endfor %}</tbody>
+                    </table>
+                </div>
+                <div class="mt-3"><button class="btn btn-primary" type="submit">{{ 'backoffice.cursos.import.submit'|trans }}</button></div>
+            </form>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

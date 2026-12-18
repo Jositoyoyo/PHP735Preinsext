@@ -3,6 +3,8 @@
 Urgentes
 -----------------------------------
 
+- actuaslizar los formularios
+
 - actualizar las nuevas y viejas vistas SQL en produccion
 
 - revisar los fomularios de backoffice
@@ -10,11 +12,14 @@ Urgentes
 - importan con csv curos y tasas
 
 
------------------------------------
-medias
------------------------------------
+- investigar lo de los codigo
+- revisar el error
+- revisar el front, seguro que hay errores
+- modifcar tipos cursos
 
-- que puedan importan no admin los cursos
+-probar en PRE y PRO todo el flujo completo
+- hacer curso
+
+
 - vista para los otros cursos
 - crear usuario ssardina
-- ver verion del proyecto

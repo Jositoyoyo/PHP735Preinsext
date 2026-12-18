@@ -4,6 +4,7 @@ namespace Backoffice\Presentation\Controller\Curso;
 
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPreinsCommand;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPreinsUseCase;
+use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\SearchPlanesUseCase;
 use Backoffice\Presentation\Controller\BaseController;
 use Base\Shared\Application\Result\ResultCode;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,10 +15,12 @@ class CursoImportPlanesPreinsController extends BaseController
     
     /** @var ImportPlanesPreinsUseCase */
     private $importarPlanesPreinsUseCase;
+    private $search;
 
-    public function __construct(ImportPlanesPreinsUseCase $importarPlanesPreinsUseCase)
+    public function __construct(ImportPlanesPreinsUseCase $importarPlanesPreinsUseCase, SearchPlanesUseCase $search)
     {
         $this->importarPlanesPreinsUseCase = $importarPlanesPreinsUseCase;
+        $this->search = $search;
     }
 
     public function __invoke(Request $request): Response
@@ -28,15 +31,51 @@ class CursoImportPlanesPreinsController extends BaseController
         }
 
         $periodoCodnum = trim((string) $request->attributes->get('periodoCodnum', ''));
-        if ($periodoCodnum <= 0) {
+        $session = $this->getSessionService();
+        if ($periodoCodnum === '' || $periodoCodnum !== (string) $session->getSessionData()->getSelectedPeriodoCodnum()) {
             $this->flashBag('danger', 'backoffice.periodos.messages.not_found');
             return $this->redirect('backoffice/cursos');
         }
 
-        $result = $this->importarPlanesPreinsUseCase->execute(new ImportPlanesPreinsCommand($periodoCodnum));
+        $year = (string) $session->getSelectedPeriodoAnyoAcademico();
+        if ($year === '') {
+            $this->flashBag('danger', 'backoffice.periodos.messages.not_found');
+            return $this->redirect('backoffice/cursos');
+        }
+
+        if (!$request->isMethod('POST')) {
+            $code = trim((string) $request->query->get('curso_codigo', ''));
+            $searched = $request->query->has('curso_codigo');
+            $result = $searched ? $this->search->execute($periodoCodnum, $code) : null;
+            if ($result !== null && $result->isSuccess() && $result->getData()['year'] !== $year) {
+                $this->flashBag('danger', 'backoffice.cursos.import.period_changed');
+                return $this->redirect('backoffice/cursos');
+            }
+            return $this->render('@backoffice/pages/curso/import/index.html.twig', [
+                'periodoCodnum' => $periodoCodnum, 'anyoAcademico' => $year, 'cursoCodigo' => $code,
+                'searched' => $searched, 'items' => $result !== null && $result->isSuccess() ? $result->getData()['items'] : [],
+                'error' => $result !== null && $result->isFailure() ? $result->getMessage() : null,
+            ]);
+        }
+
+        if (!$this->handleCsrfToken($request)) {
+            $this->flashBag('danger', 'backoffice.tasas.messages.csrf_invalid');
+            return $this->redirect('backoffice/cursos');
+        }
+        $data = $request->request->all();
+        if (($data['anyo_academico'] ?? '') !== $year) {
+            $this->flashBag('danger', 'backoffice.cursos.import.selection_invalid');
+            return $this->redirect('backoffice/cursos');
+        }
+        $code = isset($data['curso_codigo']) && is_string($data['curso_codigo']) ? $data['curso_codigo'] : '';
+        if (!isset($data['selected']) || !is_array($data['selected']) || $data['selected'] === []) {
+            $this->flashBag('danger', 'backoffice.cursos.import.selection_required');
+            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code]);
+        }
+        $result = $this->importarPlanesPreinsUseCase->execute(new ImportPlanesPreinsCommand($periodoCodnum, $code, $data['selected'], $year));
         if ($result->getStatusCode() !== ResultCode::OK) {
             $this->flashBag('danger', $result->getMessage());
-            return $this->redirect('backoffice/cursos');
+            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code]);
         }
 
         $data = (array) $result->getData();

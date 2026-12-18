@@ -30,6 +30,7 @@ class ImportPlanesPreinsUseCase
 
     /** @var PlanPeriodoFormatter */
     private $planPeriodoFormatter;
+    private $search;
 
     public function __construct(
         PeriodoRepositoryInterface $periodos,
@@ -37,7 +38,8 @@ class ImportPlanesPreinsUseCase
         CursoRepositoryInterface $cursos,
         TipoCursoRepositoryInterface $tiposCurso,
         UimpRepositoryInterface $uimp,
-        PlanPeriodoFormatter $planPeriodoFormatter
+        PlanPeriodoFormatter $planPeriodoFormatter,
+        SearchPlanesUseCase $search
     ) {
         $this->periodos = $periodos;
         $this->planes = $planes;
@@ -45,6 +47,7 @@ class ImportPlanesPreinsUseCase
         $this->tiposCurso = $tiposCurso;
         $this->uimp = $uimp;
         $this->planPeriodoFormatter = $planPeriodoFormatter;
+        $this->search = $search;
     }
 
     public function execute(ImportPlanesPreinsCommand $command): Result
@@ -56,6 +59,39 @@ class ImportPlanesPreinsUseCase
             return Result::badRequest('backoffice.periodos.messages.not_found');
         }
 
+        $selected = $command->getSelected();
+        if ($selected === []) {
+            return Result::badRequest('backoffice.cursos.import.selection_required');
+        }
+        foreach ($selected as $id) {
+            if (!is_string($id) || !preg_match('/^[a-f0-9]{64}$/D', $id)) {
+                return Result::badRequest('backoffice.cursos.import.selection_invalid');
+            }
+        }
+        if (count($selected) !== count(array_unique($selected))) {
+            return Result::badRequest('backoffice.cursos.import.selection_invalid');
+        }
+        $searchResult = $this->search->execute($periodoCodnum, $command->getCourseCode());
+        if ($searchResult->isFailure()) {
+            return $searchResult;
+        }
+        if ($searchResult->getData()['year'] !== $command->getExpectedYear()) {
+            return Result::badRequest('backoffice.cursos.import.period_changed');
+        }
+        $available = [];
+        foreach ($searchResult->getData()['items'] as $item) {
+            if ($item['selectable']) {
+                $available[$item['id']] = $item['plan'];
+            }
+        }
+        $planes = [];
+        foreach ($selected as $id) {
+            if (!isset($available[$id])) {
+                return Result::badRequest('backoffice.cursos.import.selection_invalid');
+            }
+            $planes[] = $available[$id];
+        }
+
         $tipoCursos = $this->tiposCurso->findActive();
 
         if (!$tipoCursos) {
@@ -63,12 +99,6 @@ class ImportPlanesPreinsUseCase
         }
 
         $tiposCursoActivos = $this->buildTiposCursoActivosMap($tipoCursos);
-
-        $planes = $this->planes->findByAnyAnyacaAndFechaInicioBetween(
-            $periodo->getAnyoAcademico(),
-            $periodo->getFechaDesde(),
-            $periodo->getFechaHasta()
-        );
 
         $meses   = $this->uimp->findAllMeses();
         $semanas = $this->uimp->findAllSemanas();

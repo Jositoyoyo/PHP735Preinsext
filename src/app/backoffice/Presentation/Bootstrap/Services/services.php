@@ -99,6 +99,7 @@ use Backoffice\Application\UseCase\Periodo\Close\ClosePeriodoUseCase;
 use Backoffice\Application\UseCase\Periodo\Create\CreatePeriodoUseCase;
 use Backoffice\Application\UseCase\Periodo\Get\GetPeriodoUseCase;
 use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\ImportPlanesPreinsUseCase;
+use Backoffice\Application\UseCase\Curso\ImportPlanesPreins\SearchPlanesUseCase;
 use Backoffice\Application\UseCase\Periodo\Listing\ListPeriodosUseCase;
 use Backoffice\Application\UseCase\Periodo\Open\OpenPeriodoUseCase;
 use Backoffice\Application\UseCase\Periodo\Update\UpdatePeriodoUseCase;
@@ -159,6 +160,7 @@ return function (ContainerConfigurator $configurator) {
     $services->set(GetPeriodoUseCase::class);
     $services->set(GetSolicitudGetUseCase::class);
     $services->set(ImportPlanesPreinsUseCase::class);
+    $services->set(SearchPlanesUseCase::class);
     $services->set(SolicitudDocumentoDownloadUseCase::class);
     $services->set(ListPeriodosUseCase::class);
     $services->set(SolicitudListUseCase::class);

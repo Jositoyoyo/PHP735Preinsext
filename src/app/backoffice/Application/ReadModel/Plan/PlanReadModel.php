@@ -77,9 +77,9 @@ class PlanReadModel
         return $self;
     }
 
-    private static function parseDate(string $value): ?DateTimeImmutable
+    private static function parseDate(?string $value): ?DateTimeImmutable
     {
-        if ($value === '') {
+        if ($value === null || $value === '') {
             return null;
         }
 

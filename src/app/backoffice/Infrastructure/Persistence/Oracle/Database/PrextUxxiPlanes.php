@@ -6,6 +6,20 @@ use Base\Shared\Infrastructure\Persistence\Oracle\OracleDatabase;
 
 class PrextUxxiPlanes extends OracleDatabase
 {
+    public function findByYearAndCode(string $year, ?string $code): array
+    {
+        $sql = 'SELECT * FROM uimpadm.vprext_uxxi_planes WHERE any_anyaca = :any_anyaca';
+        if ($code !== null) {
+            $sql .= ' AND codalf = :codalf';
+        }
+        $sql .= ' ORDER BY codalf, fecha_inicio, tipo_codalf';
+        $this->query->prepare($sql);
+        $this->query->bindParam(':any_anyaca', $year);
+        if ($code !== null) {
+            $this->query->bindParam(':codalf', $code);
+        }
+        return $this->query->execute()->fetchObjectAll();
+    }
     public function findByAnyAnyaca(string $any_anyaca): array
     {
         $sql = "SELECT * FROM uimpadm.vprext_uxxi_planes WHERE any_anyaca = :any_anyaca";

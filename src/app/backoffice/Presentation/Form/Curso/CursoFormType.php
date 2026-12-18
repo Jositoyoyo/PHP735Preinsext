@@ -36,7 +36,8 @@ class CursoFormType extends MyFormType
         foreach ($this->tiposCurso->findActive() as $tipo) {
             $codigo = trim((string) $tipo->getTipoCodalf());
             if ($codigo !== '') {
-                $tipos[$codigo] = $codigo;
+                $nombre = trim((string) $tipo->getNomes());
+                $tipos[$codigo] = $nombre !== '' ? $nombre : $codigo;
             }
         }
         // Only values loaded from the existing course can extend the choices.
@@ -45,7 +46,7 @@ class CursoFormType extends MyFormType
             $anyos[$anyoActual] = $anyoActual;
         }
         $tipoActual = trim((string) ($data['tipo_codalf'] ?? ''));
-        if ($tipoActual !== '') {
+        if ($tipoActual !== '' && !array_key_exists($tipoActual, $tipos)) {
             $tipos[$tipoActual] = $tipoActual;
         }
 

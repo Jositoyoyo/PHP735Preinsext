@@ -39,7 +39,10 @@ class CursoFormFactory extends AbstractType
                 'attr' => ['class' => 'form-select'],
                 'required' => $field === 'any_anyaca',
                 'placeholder' => '',
-                'choices' => $options[$choiceOption],
+                'choices' => $field === 'tipo_codalf' ? array_values(array_map('strval', array_keys($options['tipos']))) : $options[$choiceOption],
+                'choice_label' => $field === 'tipo_codalf'
+                    ? static function ($value) use ($options) { return $options['tipos'][$value]; }
+                    : null,
             ]);
         }
 

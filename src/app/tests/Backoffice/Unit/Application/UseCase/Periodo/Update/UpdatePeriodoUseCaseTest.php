@@ -10,9 +10,23 @@ use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Base\Shared\Application\Validation\ValidatorFactory;
 
 class UpdatePeriodoUseCaseTest extends TestCase
 {
+    public function testInvalidEditDoesNotCheckDuplicateOrUpdate(): void
+    {
+        $repository = $this->createMock(PeriodoRepositoryInterface::class);
+        $repository->method('findById')->willReturn($this->periodo('1'));
+        $repository->expects(self::never())->method('findByAnyoAcademico');
+        $repository->expects(self::never())->method('update');
+        $result = (new UpdatePeriodoUseCase($repository, ValidatorFactory::create()))->execute(
+            '1', new UpdatePeriodoCommand('Periodo', '2026', '2026-01-01', '2026-12-31')
+        );
+        self::assertTrue($result->isFailure());
+        self::assertSame('backoffice.periodos.messages.anyo_invalid', $result->getMeta()['errors']['anyo_academico']);
+    }
+
     /** @dataProvider cases */
     public function testChecksExistingYear(?string $matchingId, bool $race, bool $expectedSuccess): void
     {

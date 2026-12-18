@@ -5,7 +5,7 @@ namespace Backoffice\Application\UseCase\Periodo\Update;
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use Backoffice\Domain\Repository\Periodo\DuplicatePeriodoException;
 use Base\Shared\Application\Result\Result;
-use Base\Shared\Application\Validation\ValidationErrorFormatter;
+use Backoffice\Application\UseCase\Periodo\PeriodoValidation;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class UpdatePeriodoUseCase
@@ -33,7 +33,7 @@ class UpdatePeriodoUseCase
         $violations = $this->validator->validate($command);
 
         if (count($violations) > 0) {
-            return Result::badRequest(ValidationErrorFormatter::toString($violations));
+            return PeriodoValidation::invalid($violations);
         }
 
         $existing = $this->periodos->findByAnyoAcademico($command->anyoAcademico);

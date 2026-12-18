@@ -22,7 +22,7 @@ class PeriodoFormFactory extends AbstractType
             ->add('anyo_academico', TextType::class, [
                 'label' => 'backoffice.periodos.form.anyo_academico',
                 'translation_domain' => 'messages',
-                'attr' => ['class' => 'form-control'],
+                'attr' => ['class' => 'form-control', 'placeholder' => '2026-27', 'maxlength' => 7],
                 'required' => true,
             ])
             ->add('fecha_desde', DateType::class, [

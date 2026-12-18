@@ -53,7 +53,7 @@ class UpdatePeriodoUseCaseIntegrationTest extends OraclePeriodoIntegrationTestCa
         $useCase = new UpdatePeriodoUseCase($this->repository, $this->validator());
 
         $result = $useCase->execute('0', new UpdatePeriodoCommand(
-            'Periodo inexistente', '2041', '2041-01-01', '2041-12-31'
+            'Periodo inexistente', '2041-42', '2041-01-01', '2041-12-31'
         ));
 
         self::assertFalse($result->isSuccess());

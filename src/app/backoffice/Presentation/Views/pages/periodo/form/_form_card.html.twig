@@ -14,28 +14,29 @@
     </div>
 
     {{ form_start(form, {'method': 'POST'}) }}
+        {{ form_errors(form) }}
         <div class="row g-3">
             <div class="col-12">
                 {{ form_label(form.descripcion, null, {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.descripcion) }}
+                {{ form_widget(form.descripcion, {'attr': form.descripcion.vars.errors|length ? {'class': 'form-control is-invalid', 'aria-invalid': 'true'} : {}}) }}
                 {{ form_errors(form.descripcion) }}
             </div>
 
             <div class="col-12 col-md-4">
                 {{ form_label(form.anyo_academico, null, {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.anyo_academico) }}
+                {{ form_widget(form.anyo_academico, {'attr': form.anyo_academico.vars.errors|length ? {'class': 'form-control is-invalid', 'aria-invalid': 'true'} : {}}) }}
                 {{ form_errors(form.anyo_academico) }}
             </div>
 
             <div class="col-12 col-md-4">
                 {{ form_label(form.fecha_desde, null, {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.fecha_desde) }}
+                {{ form_widget(form.fecha_desde, {'attr': form.fecha_desde.vars.errors|length ? {'class': 'form-control is-invalid', 'aria-invalid': 'true'} : {}}) }}
                 {{ form_errors(form.fecha_desde) }}
             </div>
 
             <div class="col-12 col-md-4">
                 {{ form_label(form.fecha_hasta, null, {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.fecha_hasta) }}
+                {{ form_widget(form.fecha_hasta, {'attr': form.fecha_hasta.vars.errors|length ? {'class': 'form-control is-invalid', 'aria-invalid': 'true'} : {}}) }}
                 {{ form_errors(form.fecha_hasta) }}
             </div>
         </div>

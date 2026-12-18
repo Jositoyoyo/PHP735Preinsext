@@ -480,6 +480,8 @@ backoffice:
     messages:
       descripcion_required: "Description is required."
       anyo_required: "Academic year is required."
+      anyo_invalid: "The academic year must use the 2026-27 format."
+      fecha_required: "The date is required."
       anyo_exists: "A period already exists for this academic year."
       fecha_invalid: "Dates must be valid."
       date_range_invalid: "Start date cannot be after end date."

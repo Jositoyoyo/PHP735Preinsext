@@ -12,6 +12,7 @@ use Backoffice\Presentation\Form\Periodo\PeriodoFormType;
 use Base\Shared\Application\Result\ResultCode;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Form\FormError;
 
 class PeriodoFormController extends BaseController
 {
@@ -82,10 +83,14 @@ class PeriodoFormController extends BaseController
             : $this->createPeriodoUseCase->execute(CreatePeriodoCommand::fromArray($data));
 
         if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
-            $fields = $result->getMessage() === 'backoffice.periodos.messages.anyo_exists'
-                ? ['anyo_academico']
-                : ['descripcion', 'anyo_academico', 'fecha_desde', 'fecha_hasta'];
-            $this->periodoFormType->setErrorsList(array_fill_keys($fields, $result->getMessage()));
+            $errors = $result->getMeta()['errors'] ?? ($result->getMessage() === 'backoffice.periodos.messages.anyo_exists'
+                ? ['anyo_academico' => $result->getMessage()]
+                : []);
+            if ($errors === []) {
+                $form->addError(new FormError($this->translator($result->getMessage())));
+            } else {
+                $this->periodoFormType->setErrorsList($errors);
+            }
         } else {
             $this->flashBag('success', $context['isEdit'] ? 'backoffice.periodos.messages.saved' : 'backoffice.periodos.messages.created');
             return $this->redirect('backoffice/periodos');

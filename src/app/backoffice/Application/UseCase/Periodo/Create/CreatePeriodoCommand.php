@@ -18,13 +18,14 @@ class CreatePeriodoCommand
      * @var string|null
      *
      * @Assert\NotBlank(message="backoffice.periodos.messages.anyo_required")
+     * @Assert\Regex(pattern="/^\d{4}-\d{2}$/D", message="backoffice.periodos.messages.anyo_invalid")
      */
     public $anyoAcademico;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.periodos.messages.fecha_required") */
     public $fechaDesde;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.periodos.messages.fecha_required") */
     public $fechaHasta;
 
     public function __construct(?string $descripcion, ?string $anyoAcademico, ?string $fechaDesde, ?string $fechaHasta)
@@ -58,14 +59,16 @@ class CreatePeriodoCommand
      */
     public function validateDates(ExecutionContextInterface $context): void
     {
-        if (!$this->isValidDate($this->fechaDesde) || !$this->isValidDate($this->fechaHasta)) {
-            $context->buildViolation('backoffice.periodos.messages.fecha_invalid')
-                ->atPath('fechaDesde')
-                ->addViolation();
-            return;
+        $validDesde = $this->isValidDate($this->fechaDesde);
+        $validHasta = $this->isValidDate($this->fechaHasta);
+        if ($this->fechaDesde !== null && !$validDesde) {
+            $context->buildViolation('backoffice.periodos.messages.fecha_invalid')->atPath('fechaDesde')->addViolation();
+        }
+        if ($this->fechaHasta !== null && !$validHasta) {
+            $context->buildViolation('backoffice.periodos.messages.fecha_invalid')->atPath('fechaHasta')->addViolation();
         }
 
-        if ((string) $this->fechaDesde > (string) $this->fechaHasta) {
+        if ($validDesde && $validHasta && (string) $this->fechaDesde > (string) $this->fechaHasta) {
             $context->buildViolation('backoffice.periodos.messages.date_range_invalid')
                 ->atPath('fechaDesde')
                 ->addViolation();

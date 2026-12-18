@@ -121,7 +121,7 @@ abstract class OraclePeriodoIntegrationTestCase extends TestCase
      */
     protected function uniquePeriodoData(string $label): array
     {
-        $academicYear = (string) random_int(2100, 9999);
+        $academicYear = sprintf('%04d-%02d', random_int(2100, 9999), random_int(0, 99));
         $dateYear = (string) random_int(2000, 2049);
 
         return [

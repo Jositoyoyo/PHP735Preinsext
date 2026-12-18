@@ -518,6 +518,8 @@ backoffice:
     messages:
       descripcion_required: "La descripción es obligatoria."
       anyo_required: "El año académico es obligatorio."
+      anyo_invalid: "El año académico debe tener el formato 2026-27."
+      fecha_required: "La fecha es obligatoria."
       anyo_exists: "Ya existe un periodo para este año académico."
       fecha_invalid: "Las fechas deben ser válidas."
       date_range_invalid: "La fecha de inicio no puede ser mayor que la fecha fin."

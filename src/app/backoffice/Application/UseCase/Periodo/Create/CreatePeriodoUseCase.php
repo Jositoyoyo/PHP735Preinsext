@@ -5,7 +5,7 @@ namespace Backoffice\Application\UseCase\Periodo\Create;
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use Backoffice\Domain\Repository\Periodo\DuplicatePeriodoException;
 use Base\Shared\Application\Result\Result;
-use Base\Shared\Application\Validation\ValidationErrorFormatter;
+use Backoffice\Application\UseCase\Periodo\PeriodoValidation;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 // docker exec -it php735 bash
@@ -31,7 +31,7 @@ class CreatePeriodoUseCase
         $violations = $this->validator->validate($command);
 
         if (count($violations) > 0) {
-            return Result::badRequest(ValidationErrorFormatter::toString($violations));
+            return PeriodoValidation::invalid($violations);
         }
 
         if ($this->periodos->findByAnyoAcademico($command->anyoAcademico) !== null) {

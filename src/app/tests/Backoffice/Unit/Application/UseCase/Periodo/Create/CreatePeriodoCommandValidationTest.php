@@ -21,7 +21,7 @@ class CreatePeriodoCommandValidationTest extends TestCase
     public function testRequestValidatesDateFormatAndRange(): void
     {
         $valid = CreatePeriodoCommand::fromArray([
-            'descripcion' => ' Periodo ', 'anyo_academico' => '2026',
+            'descripcion' => ' Periodo ', 'anyo_academico' => '2026-27',
             'fecha_desde' => '2026-01-01', 'fecha_hasta' => '2026-12-31',
         ]);
         $valid->normalize();
@@ -29,14 +29,14 @@ class CreatePeriodoCommandValidationTest extends TestCase
         self::assertSame('Periodo', $valid->descripcion);
 
         $invalidDate = CreatePeriodoCommand::fromArray([
-            'descripcion' => 'Periodo', 'anyo_academico' => '2026',
+            'descripcion' => 'Periodo', 'anyo_academico' => '2026-27',
             'fecha_desde' => '01/01/2026', 'fecha_hasta' => '2026-12-31',
         ]);
         $invalidDate->normalize();
         self::assertContains('backoffice.periodos.messages.fecha_invalid', $this->messagesFor($invalidDate));
 
         $invalidRange = CreatePeriodoCommand::fromArray([
-            'descripcion' => 'Periodo', 'anyo_academico' => '2026',
+            'descripcion' => 'Periodo', 'anyo_academico' => '2026-27',
             'fecha_desde' => '2026-12-31', 'fecha_hasta' => '2026-01-01',
         ]);
         $invalidRange->normalize();

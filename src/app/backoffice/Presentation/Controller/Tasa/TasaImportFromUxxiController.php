@@ -4,6 +4,7 @@ namespace Backoffice\Presentation\Controller\Tasa;
 
 use Backoffice\Application\UseCase\Tasa\ImportFromUxxi\ImportTasasFromUxxiCommand;
 use Backoffice\Application\UseCase\Tasa\ImportFromUxxi\ImportTasasFromUxxiUseCase;
+use Backoffice\Application\UseCase\Tasa\ImportFromUxxi\TasaImportPage;
 use Backoffice\Presentation\Controller\BaseController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -40,6 +41,13 @@ class TasaImportFromUxxiController extends BaseController
         $course   = (string) $request->request->get('curso_codigo', '');
         $selected = $request->request->all('selected');
         $concept  = (string) $request->request->get('concepto_presupuesto', '');
+        try {
+            $pagination = TasaImportPage::fromArray($request->request->all());
+        } catch (\InvalidArgumentException $exception) {
+            $this->flashBag('danger', 'backoffice.tasas.messages.import_pagination_invalid');
+            return $this->redirect('backoffice/tasas/importar');
+        }
+        $filters = ['anyo_academico' => $year, 'curso_codigo' => $course, 'page' => $pagination->page, 'limit' => $pagination->limit, 'sort' => $pagination->sort, 'direction' => $pagination->direction];
         
         $result = $this->useCase->execute(
             new ImportTasasFromUxxiCommand(
@@ -47,14 +55,15 @@ class TasaImportFromUxxiController extends BaseController
                 $course,
                 $selected,
                 $concept,
-                'GENERAL'
+                'GENERAL',
+                $pagination
             )
         );
         
         if ($result->isFailure()) 
         {
             $this->flashBag('danger', $result->getMessage());
-            return $this->redirect('backoffice/tasas/importar', ['anyo_academico' => $year, 'curso_codigo' => $course]);
+            return $this->redirect('backoffice/tasas/importar', $filters);
         }
 
         $summary = $result->getData();
@@ -74,7 +83,7 @@ class TasaImportFromUxxiController extends BaseController
             $this->flashBag('warning', sprintf('%s / %s: %s', $error->getUxxiId(), $error->getCursoCodigo(), $this->translator($error->getMensaje())));
         }
 
-        return $this->redirect('backoffice/tasas/importar', ['anyo_academico' => $year, 'curso_codigo' => $course]);
+        return $this->redirect('backoffice/tasas/importar', $filters);
         
     }
 }

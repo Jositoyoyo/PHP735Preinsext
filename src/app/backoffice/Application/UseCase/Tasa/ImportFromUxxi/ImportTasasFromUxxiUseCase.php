@@ -54,12 +54,9 @@ class ImportTasasFromUxxiUseCase
         }
 
         try {
-            $groups = UxxiTasaRowGrouper::group(
-                $this->source->findByAcademicYearAndCourse(
-                    $command->getAnyoAcademico(),
-                    $command->getCursoCodigo()
-                )
-            );
+            $page = $command->getPagination();
+            $source = $this->source->findPage($command->getAnyoAcademico(), $command->getCursoCodigo(), $page->page, $page->limit, $page->sort, $page->direction);
+            $groups = UxxiTasaRowGrouper::group($source['rows']);
             $selectedRows = $this->resolveSelections($command, $groups);
             if ($selectedRows === null) {
                 return Result::badRequest(

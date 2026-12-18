@@ -36,6 +36,20 @@ class TasaFormFactory extends AbstractType
             'placeholder' => '', 'choices' => $options['academic_years'], 'choice_translation_domain' => false,
         ]);
 
+        $builder->add('conceptoPresupuesto', ChoiceType::class, [
+            'label' => 'backoffice.tasas.form.concepto_presupuesto',
+            'required' => true,
+            'constraints' => [new NotBlank(['message' => 'backoffice.tasas.messages.import_concept_required'])],
+            'attr' => ['class' => 'form-select'],
+            'placeholder' => 'backoffice.tasas.form.sin_clasificar',
+            'choices' => [
+                'backoffice.tasas.conceptos.matricula'   => 'MATRICULA',
+                'backoffice.tasas.conceptos.alojamiento' => 'ALOJAMIENTO',
+                'backoffice.tasas.conceptos.dia_extra'   => 'DIA_EXTRA',
+                'backoffice.tasas.conceptos.otro'        => 'OTRO',
+            ],
+        ]);
+
         $builder->add('descripcion', TextType::class, [
             'label' => 'backoffice.tasas.form.descripcion',
             'required' => true,
@@ -61,18 +75,7 @@ class TasaFormFactory extends AbstractType
             ]
         ]);
 
-        $builder->add('conceptoPresupuesto', ChoiceType::class, [
-            'label' => 'backoffice.tasas.form.concepto_presupuesto',
-            'required' => true,
-            'constraints' => [new NotBlank(['message' => 'backoffice.tasas.messages.import_concept_required'])],
-            'placeholder' => 'backoffice.tasas.form.sin_clasificar',
-            'choices' => [
-                'backoffice.tasas.conceptos.matricula'   => 'MATRICULA',
-                'backoffice.tasas.conceptos.alojamiento' => 'ALOJAMIENTO',
-                'backoffice.tasas.conceptos.dia_extra'   => 'DIA_EXTRA',
-                'backoffice.tasas.conceptos.otro'        => 'OTRO',
-            ],
-        ]);
+
     }
 
     public function configureOptions(OptionsResolver $resolver): void

@@ -22,4 +22,10 @@ class OracleUxxiTasaQueryRepository implements UxxiTasaQueryRepositoryInterface
             $this->database->findByAcademicYearAndCourse($any_anyaca, $pla_codalf)
         );
     }
+
+    public function findPage(string $year, string $course, int $page, int $limit, string $sort, string $direction): array
+    {
+        $result = $this->database->findPage($year, $course, $page, $limit, $sort, $direction);
+        return ['rows' => UxxiTasaRowMapper::mapRows($result['rows']), 'total' => $result['total']];
+    }
 }

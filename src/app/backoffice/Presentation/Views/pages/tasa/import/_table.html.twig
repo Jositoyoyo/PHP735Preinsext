@@ -6,6 +6,10 @@
     {{ csrf_token('authenticate') }}
     <input type="hidden" name="anyo_academico" value="{{ anyoAcademico }}">
     <input type="hidden" name="curso_codigo" value="{{ cursoCodigo }}">
+    <input type="hidden" name="page" value="{{ pagination.page }}">
+    <input type="hidden" name="limit" value="{{ pagination.limit }}">
+    <input type="hidden" name="sort" value="{{ pagination.sort }}">
+    <input type="hidden" name="direction" value="{{ pagination.direction }}">
     <div class="table-responsive">
         <table class="table table-striped align-middle">
             <thead>
@@ -77,5 +81,13 @@
 
     {% endif %}
 </form>
+{% endif %}
+{% if searched and not error and (searchResult.total > pagination.limit or pagination.page > 1) %}
+    {% set totalPages = max(1, (searchResult.total / pagination.limit)|round(0, 'ceil')) %}
+    {% set params = {'anyo_academico': anyoAcademico, 'curso_codigo': cursoCodigo, 'limit': pagination.limit, 'sort': pagination.sort, 'direction': pagination.direction} %}
+    <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="{{ 'backoffice.tasas.import.pagination'|trans }}">
+        <span>{{ 'backoffice.tasas.import.page_summary'|trans({'%page%': pagination.page, '%pages%': totalPages, '%total%': searchResult.total}) }}</span>
+        <div class="btn-group"><a class="btn btn-outline-secondary{% if pagination.page <= 1 %} disabled{% endif %}" href="{{ path('backoffice/tasas/importar', params|merge({'page': max(1, pagination.page - 1)})) }}">{{ 'backoffice.tasas.actions.previous'|trans }}</a><a class="btn btn-outline-secondary{% if pagination.page >= totalPages %} disabled{% endif %}" href="{{ path('backoffice/tasas/importar', params|merge({'page': pagination.page + 1})) }}">{{ 'backoffice.tasas.actions.next'|trans }}</a></div>
+    </nav>
 {% endif %}
 {% endif %}

@@ -8,13 +8,16 @@ class SearchTasasFromUxxiCommand
     private $anyoAcademico;
     /** @var string */
     private $cursoCodigo;
+    private $pagination;
 
-    public function __construct(string $anyoAcademico, string $cursoCodigo)
+    public function __construct(string $anyoAcademico, string $cursoCodigo, ?TasaImportPage $pagination = null)
     {
         $this->anyoAcademico = trim($anyoAcademico);
         $this->cursoCodigo = trim($cursoCodigo);
+        $this->pagination = $pagination ?: new TasaImportPage();
     }
 
     public function getAnyoAcademico(): string { return $this->anyoAcademico; }
     public function getCursoCodigo(): string { return $this->cursoCodigo; }
+    public function getPagination(): TasaImportPage { return $this->pagination; }
 }

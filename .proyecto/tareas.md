@@ -3,8 +3,6 @@
 Urgentes
 -----------------------------------
 
-- actuaslizar los formularios
-
 - actualizar las nuevas y viejas vistas SQL en produccion
 
 - revisar los fomularios de backoffice

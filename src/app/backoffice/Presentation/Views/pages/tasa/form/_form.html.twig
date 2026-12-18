@@ -26,7 +26,7 @@
                 {{ form_errors(form.anyoAcademico) }}
             </div>
             <div class="col-12 col-md-4">
-                {{ form_label(form.conceptoPresupuesto) }}
+                {{ form_label(form.conceptoPresupuesto, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.conceptoPresupuesto, {'attr': {'class': 'form-select'}}) }}
                 {{ form_errors(form.conceptoPresupuesto) }}
             </div>

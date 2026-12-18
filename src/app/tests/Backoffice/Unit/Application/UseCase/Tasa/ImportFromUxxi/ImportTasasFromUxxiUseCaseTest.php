@@ -31,6 +31,20 @@ class ImportTasasFromUxxiUseCaseTest extends TestCase
         self::assertSame('GENERAL', $repository->first()->getAmbitoPresupuesto());
     }
 
+    public function testRejectsSelectionOutsideTheRequestedPage(): void
+    {
+        $visible = $this->row('10', '10');
+        $outside = $this->row('20', '20');
+        $source = $this->createMock(UxxiTasaQueryRepositoryInterface::class);
+        $source->expects(self::once())->method('findPage')->with('2026-27', 'A001', 2, 200, 'importe', 'DESC')->willReturn(['rows' => [$visible], 'total' => 301]);
+        $repository = new InMemoryTasaRepository();
+        $useCase = new ImportTasasFromUxxiUseCase($source, $repository, new ImmediateTransactionManager(), new NullLogger());
+        $page = new \Backoffice\Application\UseCase\Tasa\ImportFromUxxi\TasaImportPage(2, 200, 'importe', 'DESC');
+        $result = $useCase->execute(new ImportTasasFromUxxiCommand('2026-27', 'A001', [$outside->getSelectionId()], 'MATRICULA', 'GENERAL', $page));
+        self::assertTrue($result->isFailure());
+        self::assertSame(0, $repository->count());
+    }
+
     public function testImportsMultipleCoursesWithoutFilterAndForcesGeneral(): void
     {
         $first = $this->row('10', '10');
@@ -181,7 +195,7 @@ class ImportTasasFromUxxiUseCaseTest extends TestCase
 
         foreach ($invalidPairs as $pair) {
             $source = $this->createMock(UxxiTasaQueryRepositoryInterface::class);
-            $source->expects(self::never())->method('findByAcademicYearAndCourse');
+            $source->expects(self::never())->method('findPage');
             $transactions = new RecordingTransactionManager();
             $useCase = new ImportTasasFromUxxiUseCase(
                 $source,
@@ -240,7 +254,7 @@ class ImportTasasFromUxxiUseCaseTest extends TestCase
         TransactionManagerInterface $transactions
     ): ImportTasasFromUxxiUseCase {
         $source = $this->createMock(UxxiTasaQueryRepositoryInterface::class);
-        $source->method('findByAcademicYearAndCourse')->willReturn($rows);
+        $source->method('findPage')->willReturn(['rows' => $rows, 'total' => count($rows)]);
 
         return new ImportTasasFromUxxiUseCase(
             $source,

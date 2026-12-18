@@ -5,6 +5,7 @@ namespace Backoffice\Presentation\Controller\Tasa;
 use Backoffice\Application\UseCase\Tasa\ImportFromUxxi\SearchTasasFromUxxiCommand;
 use Backoffice\Application\ReadModel\Tasa\SearchTasasFromUxxiResultReadModel;
 use Backoffice\Application\UseCase\Tasa\ImportFromUxxi\SearchTasasFromUxxiUseCase;
+use Backoffice\Application\UseCase\Tasa\ImportFromUxxi\TasaImportPage;
 use Backoffice\Presentation\Controller\BaseController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,10 +31,16 @@ class TasaImportFromUxxiFormController extends BaseController
         $searched = $request->query->has('anyo_academico') || $request->query->has('curso_codigo');
         $result   = new SearchTasasFromUxxiResultReadModel([]);
         $error    = null;
+        try {
+            $pagination = TasaImportPage::fromArray($request->query->all());
+        } catch (\InvalidArgumentException $exception) {
+            $pagination = new TasaImportPage();
+            $error = 'backoffice.tasas.messages.import_pagination_invalid';
+        }
 
-        if ($searched) 
+        if ($searched && $error === null)
         {
-            $searchResult = $this->search->execute(new SearchTasasFromUxxiCommand($year, $course));
+            $searchResult = $this->search->execute(new SearchTasasFromUxxiCommand($year, $course, $pagination));
             if ($searchResult->isFailure()) {
                 $error = $searchResult->getMessage();
             } else {
@@ -47,6 +54,7 @@ class TasaImportFromUxxiFormController extends BaseController
             'searched' => $searched,
             'searchResult' => $result,
             'error' => $error,
+            'pagination' => $pagination,
         ]);
     }
 }

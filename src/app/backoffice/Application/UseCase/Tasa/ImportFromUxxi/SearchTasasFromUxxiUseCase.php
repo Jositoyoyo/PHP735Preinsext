@@ -40,18 +40,15 @@ class SearchTasasFromUxxiUseCase
 
         try {
             $items = [];
-            $groups = UxxiTasaRowGrouper::group(
-                $this->source->findByAcademicYearAndCourse(
-                    $command->getAnyoAcademico(),
-                    $command->getCursoCodigo()
-                )
-            );
+            $page = $command->getPagination();
+            $source = $this->source->findPage($command->getAnyoAcademico(), $command->getCursoCodigo(), $page->page, $page->limit, $page->sort, $page->direction);
+            $groups = UxxiTasaRowGrouper::group($source['rows']);
 
             foreach ($groups as $rows) {
                 $items[] = $this->classify($rows);
             }
 
-            return Result::ok(new SearchTasasFromUxxiResultReadModel($items));
+            return Result::ok(new SearchTasasFromUxxiResultReadModel($items, $source['total']));
         } catch (\Throwable $exception) {
             $this->logger->error(
                 'Technical failure searching UXXI fees.',

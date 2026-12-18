@@ -12,6 +12,9 @@
             <label for="curso-codigo" class="form-label">{{ 'backoffice.tasas.form.curso_codigo'|trans }}</label>
             <input id="curso-codigo" class="form-control" name="curso_codigo" maxlength="4" value="{{ cursoCodigo }}">
         </div>
+        <div class="col-md-2"><label for="page-limit" class="form-label">{{ 'backoffice.tasas.import.per_page'|trans }}</label><select id="page-limit" name="limit" class="form-select">{% for size in [100, 200, 500] %}<option value="{{ size }}" {% if pagination.limit == size %}selected{% endif %}>{{ size }}</option>{% endfor %}</select></div>
+        <div class="col-md-2"><label for="page-sort" class="form-label">{{ 'backoffice.tasas.import.order_by'|trans }}</label><select id="page-sort" name="sort" class="form-select"><option value="curso" {% if pagination.sort == 'curso' %}selected{% endif %}>{{ 'backoffice.tasas.table.course'|trans }}</option><option value="importe" {% if pagination.sort == 'importe' %}selected{% endif %}>{{ 'backoffice.tasas.table.amount'|trans }}</option></select></div>
+        <div class="col-md-2"><label for="page-direction" class="form-label">{{ 'backoffice.tasas.import.direction'|trans }}</label><select id="page-direction" name="direction" class="form-select"><option value="ASC" {% if pagination.direction == 'ASC' %}selected{% endif %}>{{ 'backoffice.tasas.import.ascending'|trans }}</option><option value="DESC" {% if pagination.direction == 'DESC' %}selected{% endif %}>{{ 'backoffice.tasas.import.descending'|trans }}</option></select></div>
         <div class="col-md-3">
             <button class="btn btn-primary" type="submit">
                 <i class="bi bi-search me-1"></i>{{ 'backoffice.tasas.import.search'|trans }}

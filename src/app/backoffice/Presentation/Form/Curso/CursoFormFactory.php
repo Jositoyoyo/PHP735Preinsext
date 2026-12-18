@@ -12,6 +12,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\NotBlank;
 
 class CursoFormFactory extends AbstractType
 {
@@ -28,6 +29,7 @@ class CursoFormFactory extends AbstractType
                 'translation_domain' => 'messages',
                 'attr' => $attr,
                 'required' => true,
+                'constraints' => [new NotBlank(['message' => 'backoffice.cursos.messages.required'])],
             ]);
         }
 
@@ -38,6 +40,7 @@ class CursoFormFactory extends AbstractType
                 'choice_translation_domain' => false,
                 'attr' => ['class' => 'form-select'],
                 'required' => true,
+                'constraints' => [new NotBlank(['message' => 'backoffice.cursos.messages.required'])],
                 'placeholder' => '',
                 'choices' => $field !== 'any_anyaca' ? array_values(array_map('strval', array_keys($options[$choiceOption]))) : $options[$choiceOption],
                 'choice_label' => $field !== 'any_anyaca'
@@ -52,6 +55,7 @@ class CursoFormFactory extends AbstractType
                 'translation_domain' => 'messages',
                 'attr' => ['class' => 'form-control'],
                 'required' => true,
+                'constraints' => [new NotBlank(['message' => 'backoffice.cursos.messages.required'])],
             ]);
         }
 
@@ -65,6 +69,7 @@ class CursoFormFactory extends AbstractType
                 'attr' => ['class' => 'form-control'],
                 'invalid_message' => 'backoffice.cursos.messages.invalid_date',
                 'required' => true,
+                'constraints' => [new NotBlank(['message' => 'backoffice.cursos.messages.required'])],
             ]);
             $builder->get($field)->addEventListener(FormEvents::PRE_SUBMIT, static function (FormEvent $event): void {
                 $value = $event->getData();

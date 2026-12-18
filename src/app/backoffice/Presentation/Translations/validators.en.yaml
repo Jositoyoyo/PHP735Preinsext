@@ -1,6 +1,7 @@
 backoffice:
   cursos:
     messages:
+      required: "This field is required."
       invalid_date: "Enter a valid date."
   validation:
     placeholder: "Validation pending definition."

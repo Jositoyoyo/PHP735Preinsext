@@ -18,6 +18,8 @@ interface TipoCursoRepositoryInterface
 
     public function update(TipoCurso $tipoCurso): void;
 
+    public function delete(TipoCurso $tipoCurso): void;
+
     public function open(TipoCurso $tipoCurso): void;
 
     public function close(TipoCurso $tipoCurso): void;

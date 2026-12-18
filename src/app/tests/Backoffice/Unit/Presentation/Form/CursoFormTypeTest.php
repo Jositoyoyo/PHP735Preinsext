@@ -123,6 +123,23 @@ class CursoFormTypeTest extends TestCase
         self::assertSame(2026, $form->getData()['anio']);
     }
 
+    public function testEmptyFieldsShowErrorsEvenWhenAnotherFieldIsInvalid(): void
+    {
+        $type = $this->formType();
+        $type->createForm();
+        $form = $type->getForm();
+        $form->submit([
+            '_token' => $form->createView()['_token']->vars['value'],
+            'tipo_codalf' => 'invalid',
+        ]);
+
+        self::assertFalse($form->isValid());
+        foreach (['codalf', 'any_anyaca', 'nomes', 'nomen', 'desces', 'descen', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
+            self::assertGreaterThan(0, count($form->get($field)->getErrors()), $field);
+        }
+        self::assertGreaterThan(0, count($form->get('tipo_codalf')->getErrors()));
+    }
+
     /** @dataProvider invalidSubmissions */
     public function testRejectsInvalidInput(array $values): void
     {

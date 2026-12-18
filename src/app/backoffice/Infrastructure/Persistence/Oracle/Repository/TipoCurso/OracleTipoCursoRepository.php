@@ -60,6 +60,11 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
         $this->tiposCurso->setActive((string) $tipoCurso->getCodnum(), 'S');
     }
 
+    public function delete(TipoCurso $tipoCurso): void
+    {
+        $this->tiposCurso->delete((string) $tipoCurso->getCodnum());
+    }
+
     public function close(TipoCurso $tipoCurso): void
     {
         $this->tiposCurso->setActive((string) $tipoCurso->getCodnum(), 'N');

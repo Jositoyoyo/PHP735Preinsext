@@ -2,8 +2,8 @@
 
 namespace Backoffice\Presentation\Controller\TipoCurso;
 
-use Backoffice\Application\UseCase\TipoCurso\Close\CloseTipoCursoCommand;
-use Backoffice\Application\UseCase\TipoCurso\Close\CloseTipoCursoUseCase;
+use Backoffice\Application\UseCase\TipoCurso\Delete\DeleteTipoCursoCommand;
+use Backoffice\Application\UseCase\TipoCurso\Delete\DeleteTipoCursoUseCase;
 use Backoffice\Presentation\Controller\BaseController;
 use Base\Shared\Application\Result\ResultCode;
 use Symfony\Component\HttpFoundation\Request;
@@ -11,12 +11,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 class TipoCursoDeleteController extends BaseController
 {
-    /** @var CloseTipoCursoUseCase */
-    private $closeTipoCursoUseCase;
+    /** @var DeleteTipoCursoUseCase */
+    private $deleteTipoCursoUseCase;
 
-    public function __construct(CloseTipoCursoUseCase $closeTipoCursoUseCase)
+    public function __construct(DeleteTipoCursoUseCase $deleteTipoCursoUseCase)
     {
-        $this->closeTipoCursoUseCase = $closeTipoCursoUseCase;
+        $this->deleteTipoCursoUseCase = $deleteTipoCursoUseCase;
     }
 
     public function __invoke(Request $request): Response
@@ -32,7 +32,7 @@ class TipoCursoDeleteController extends BaseController
             return $this->redirect('backoffice/tipos_curso');
         }
 
-        $result = $this->closeTipoCursoUseCase->execute(new CloseTipoCursoCommand($codnum));
+        $result = $this->deleteTipoCursoUseCase->execute(new DeleteTipoCursoCommand($codnum));
 
         if ($result->getStatusCode() === ResultCode::OK) {
             $this->flashBag('success', 'backoffice.tipos_curso.messages.deleted');

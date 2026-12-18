@@ -87,6 +87,7 @@ use Backoffice\Application\UseCase\Curso\Listing\ListCursosUseCase;
 use Backoffice\Application\UseCase\Curso\Truncate\TruncateCursosUseCase;
 use Backoffice\Application\UseCase\Curso\Update\UpdateCursoUseCase;
 use Backoffice\Application\UseCase\TipoCurso\Close\CloseTipoCursoUseCase;
+use Backoffice\Application\UseCase\TipoCurso\Delete\DeleteTipoCursoUseCase;
 use Backoffice\Application\UseCase\TipoCurso\Create\CreateTipoCursoUseCase;
 use Backoffice\Application\UseCase\TipoCurso\Create\TipoCursoCodeGenerator;
 use Backoffice\Application\UseCase\TipoCurso\Get\GetTipoCursoUseCase;
@@ -179,6 +180,7 @@ return function (ContainerConfigurator $configurator) {
     $services->set(TruncateCursosUseCase::class);
     $services->set(UpdateCursoUseCase::class);
     $services->set(CloseTipoCursoUseCase::class);
+    $services->set(DeleteTipoCursoUseCase::class);
     $services->set(CreateTipoCursoUseCase::class);
     $services->set(TipoCursoCodeGenerator::class);
     $services->set(GetTipoCursoUseCase::class);

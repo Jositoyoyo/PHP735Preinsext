@@ -2,8 +2,6 @@
     <table class="table table-striped align-middle">
         <thead>
             <tr>
-                <th>ID</th>
-                <th>{{ 'backoffice.tasas.table.course'|trans }}</th>
                 <th>{{ 'backoffice.tasas.table.year'|trans }}</th>
                 <th>{{ 'backoffice.tasas.table.description'|trans }}</th>
                 <th>{{ 'backoffice.tasas.table.description_english'|trans }}</th>
@@ -17,7 +15,7 @@
                 {% include '@backoffice/pages/tasa/list/_row.html.twig' with {'tasa': tasa} %}
             {% else %}
                 <tr>
-                    <td colspan="8" class="text-center text-muted py-4">
+                    <td colspan="6" class="text-center text-muted py-4">
                         {{ 'backoffice.tasas.empty'|trans }}
                     </td>
                 </tr>

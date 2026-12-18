@@ -37,7 +37,7 @@ class TasaFormControllerTest extends TestCase
     {
         $create = $this->createMock(CreateTasaUseCase::class);
         $create->expects(self::once())->method('execute')->with(self::callback(static function (CreateTasaCommand $command): bool {
-            return $command->cursoCodigo === '6663' && $command->anyoAcademico === '2026-27' && $command->importe === '125,50' && $command->ambitoPresupuesto === 'GENERAL';
+            return $command->cursoCodigo === 'MNA' && $command->anyoAcademico === '2026-27' && $command->importe === '125,50' && $command->ambitoPresupuesto === 'GENERAL';
         }))->willReturn(Result::created(null, 'saved'));
         $controller = $this->createController($create);
         self::assertTrue($controller($this->request($this->data()))->isRedirect('/tasas'));
@@ -106,7 +106,7 @@ class TasaFormControllerTest extends TestCase
 
     private function data(): array
     {
-        return ['_token' => 'valid', 'cursoCodigo' => '6663', 'anyoAcademico' => '2099-00', 'importe' => '125,50', 'descripcion' => 'Tasa', 'descripcionIngles' => 'Fee', 'conceptoPresupuesto' => 'OTRO'];
+        return ['_token' => 'valid', 'anyoAcademico' => '2099-00', 'importe' => '125,50', 'descripcion' => 'Tasa', 'descripcionIngles' => 'Fee', 'conceptoPresupuesto' => 'OTRO'];
     }
 
     private function request(array $data): Request

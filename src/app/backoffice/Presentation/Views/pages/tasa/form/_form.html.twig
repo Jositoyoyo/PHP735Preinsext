@@ -11,15 +11,15 @@
         <h3 class="h6 text-muted mb-3">
             {{ isEdit ? 'backoffice.tasas.actions.edit'|trans : 'backoffice.tasas.actions.create'|trans }}
         </h3>
-        {% if form.cursoCodigo.vars.disabled %}
+        {% if isImported|default(false) %}
             <p class="text-muted">{{ 'backoffice.tasas.messages.origin_read_only'|trans }}</p>
         {% endif %}
         <div class="row g-3 mb-4">
-            <div class="col-12 col-md-4">
+            {% if form.cursoCodigo is defined %}<div class="col-12 col-md-4">
                 {{ form_label(form.cursoCodigo, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.cursoCodigo) }}
                 {{ form_errors(form.cursoCodigo) }}
-            </div>
+            </div>{% endif %}
             <div class="col-12 col-md-2">
                 {{ form_label(form.anyoAcademico, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.anyoAcademico) }}

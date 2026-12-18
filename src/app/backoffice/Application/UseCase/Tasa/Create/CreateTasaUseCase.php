@@ -25,6 +25,7 @@ class CreateTasaUseCase
 
     public function execute(CreateTasaCommand $command): Result
     {
+        $command->cursoCodigo = 'MNA';
         $command->ambitoPresupuesto = 'GENERAL';
         $command->normalize();
 

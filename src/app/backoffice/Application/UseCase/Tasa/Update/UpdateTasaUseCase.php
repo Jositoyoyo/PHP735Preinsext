@@ -30,6 +30,7 @@ class UpdateTasaUseCase
         }
 
         $command->anyoAcademico = $tasa->getAnyoAcademico();
+        $command->cursoCodigo = $tasa->getCursoCodigo();
         $command->ambitoPresupuesto = 'GENERAL';
         $command->normalize();
         $violations = $this->validator->validate($command);

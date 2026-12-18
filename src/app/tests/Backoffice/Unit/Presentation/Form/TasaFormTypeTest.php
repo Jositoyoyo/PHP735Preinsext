@@ -23,10 +23,9 @@ class TasaFormTypeTest extends TestCase
         $type->createForm(new CreateTasaCommand(), ['data_class' => CreateTasaCommand::class, 'csrf_protection' => false]);
         $form = $type->getForm();
         $view = $form->createView();
-        self::assertSame(['6662', '6663'], array_map(static function ($choice) { return $choice->value; }, $view['cursoCodigo']->vars['choices']));
-        self::assertSame('6662 — Curso de español', $view['cursoCodigo']->vars['choices'][0]->label);
+        self::assertFalse($form->has('cursoCodigo'));
         self::assertSame(['2026-27', '2025-26'], array_map(static function ($choice) { return $choice->value; }, $view['anyoAcademico']->vars['choices']));
-        foreach (['cursoCodigo', 'descripcion', 'descripcionIngles', 'importe', 'conceptoPresupuesto'] as $field) {
+        foreach (['descripcion', 'descripcionIngles', 'importe', 'conceptoPresupuesto'] as $field) {
             self::assertTrue($form->get($field)->isRequired());
         }
         self::assertTrue($form->get('anyoAcademico')->isDisabled());

@@ -21,6 +21,7 @@ class TasaEditFormController extends BaseController
     private $get;
     /** @var TasaFormType */ 
     private $formType;
+    private $isImported = false;
 
     public function __construct(UpdateTasaUseCase $update, GetTasaUseCase $get, TasaFormType $formType)
     {
@@ -55,6 +56,7 @@ class TasaEditFormController extends BaseController
         }
 
         $tasa = $result->getData();
+        $this->isImported = $tasa->getOrigen() === TasaOrigin::UXXI;
         $command = new UpdateTasaCommand(
             $tasa->getCursoCodigo(),
             $tasa->getAnyoAcademico(),
@@ -67,7 +69,7 @@ class TasaEditFormController extends BaseController
         $this->formType->createForm($command, [
             'data_class' => UpdateTasaCommand::class,
             'preserve_existing' => true,
-            'identity_locked' => $tasa->getOrigen() === TasaOrigin::UXXI,
+            'identity_locked' => true,
         ]);
         return $request->isMethod('POST') ? $this->handleActionRequest($request, $command) : $this->renderView();
     }
@@ -105,6 +107,7 @@ class TasaEditFormController extends BaseController
         return $this->render('@backoffice/pages/tasa/form/index.html.twig', [
             'form'   => $this->formType->getForm()->createView(), 
             'isEdit' => true, 
+            'isImported' => $this->isImported,
             'errors' => $errors
         ]);
     }

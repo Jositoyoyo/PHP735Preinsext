@@ -17,6 +17,7 @@ class TasaFormFactory extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        if ($options['data_class'] !== CreateTasaCommand::class) {
         $builder->add('cursoCodigo', ChoiceType::class, [
             'label' => 'backoffice.tasas.form.curso_codigo',
             'required' => true,
@@ -25,6 +26,7 @@ class TasaFormFactory extends AbstractType
             'attr' => ['class' => 'form-select'],
             'placeholder' => '', 'choices' => $options['course_codes'], 'choice_translation_domain' => false,
         ]);
+        }
 
         $builder->add('anyoAcademico', ChoiceType::class, [
             'label' => 'backoffice.tasas.form.anyo_academico',

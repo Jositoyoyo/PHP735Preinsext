@@ -23,8 +23,10 @@ class TasaListController extends BaseController
         
         $defaultYear = $this->getSessionService()->getSelectedPeriodoAnyoAcademico();
 
+        $query = $request->query->all();
+        unset($query['curso_codigo']);
         $criteria = TasaListCriteria::fromArray(
-            $request->query->all(),
+            $query,
             $defaultYear
         );
 

@@ -19,6 +19,8 @@ class TasaFormFactoryTest extends TestCase
         $form = $this->formFactory()->create(TasaFormFactory::class, $command, [
             'csrf_protection' => false,
             'data_class' => CreateTasaCommand::class,
+            'course_codes' => ['A001' => 'A001', 'B002' => 'B002'],
+            'academic_years' => ['2026-27' => '2026-27', '2027-28' => '2027-28'],
         ]);
 
         self::assertSame([
@@ -52,6 +54,8 @@ class TasaFormFactoryTest extends TestCase
         $form = $this->formFactory()->create(TasaFormFactory::class, $command, [
             'csrf_protection' => false,
             'data_class' => UpdateTasaCommand::class,
+            'course_codes' => ['A001' => 'A001', 'B002' => 'B002'],
+            'academic_years' => ['2026-27' => '2026-27', '2027-28' => '2027-28'],
         ]);
 
         $form->submit([

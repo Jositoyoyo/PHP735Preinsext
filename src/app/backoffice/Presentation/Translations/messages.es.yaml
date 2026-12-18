@@ -760,7 +760,7 @@ backoffice:
       curso_codigo_invalid: "El código de curso es obligatorio y admite como máximo cuatro caracteres."
       anyo_academico_invalid: "El año académico debe tener el formato 2026-27."
       descripcion_invalid: "La descripción es obligatoria y admite como máximo 75 caracteres."
-      descripcion_ingles_invalid: "La descripción en inglés admite como máximo 75 caracteres."
+      descripcion_ingles_invalid: "La descripción en inglés es obligatoria y admite como máximo 75 caracteres."
       importe_invalid: "El importe debe ser positivo o cero y tener como máximo dos decimales."
       origin_invalid: "El origen de la tasa no es válido."
       origin_read_only: "Los identificadores de una tasa UXXI no se pueden modificar manualmente."

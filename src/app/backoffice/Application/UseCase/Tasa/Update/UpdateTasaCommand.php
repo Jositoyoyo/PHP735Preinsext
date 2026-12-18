@@ -41,6 +41,7 @@ class UpdateTasaCommand
     /**
      * @var string|null
      *
+     * @Assert\NotBlank(message="backoffice.tasas.messages.descripcion_ingles_invalid")
      * @Assert\Length(max=75, maxMessage="backoffice.tasas.messages.descripcion_ingles_invalid")
      */
     public $descripcionIngles;
@@ -48,6 +49,7 @@ class UpdateTasaCommand
     /**
      * @var string|null
      *
+     * @Assert\NotBlank(message="backoffice.tasas.messages.import_concept_required")
      * @Assert\Choice(
      *     choices={"MATRICULA","ALOJAMIENTO","DIA_EXTRA","OTRO"},
      *     message="backoffice.tasas.messages.budget_metadata_invalid"
@@ -58,6 +60,7 @@ class UpdateTasaCommand
     /**
      * @var string|null
      *
+     * @Assert\NotBlank(message="backoffice.tasas.messages.import_scope_required")
      * @Assert\Choice(
      *     choices={"CEFE","CUCE","GENERAL"},
      *     message="backoffice.tasas.messages.budget_metadata_invalid"

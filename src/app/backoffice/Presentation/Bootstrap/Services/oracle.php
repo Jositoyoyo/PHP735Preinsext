@@ -19,6 +19,7 @@ use Backoffice\Application\Abstractions\Persistence\Tasa\SelectablePresupuestoTa
 use Backoffice\Application\Abstractions\Persistence\Tasa\TasaDetailRepositoryInterface;
 use Backoffice\Application\Abstractions\Persistence\Tasa\TasaListRepositoryInterface;
 use Backoffice\Application\Abstractions\Persistence\Tasa\UxxiTasaQueryRepositoryInterface;
+use Backoffice\Application\Abstractions\Persistence\Tasa\TasaFormChoicesRepositoryInterface;
 use Backoffice\Application\Abstractions\Persistence\TipoCurso\TipoCursoDetailRepositoryInterface;
 use Backoffice\Application\Abstractions\Persistence\TipoCurso\TipoCursoListRepositoryInterface;
 use Backoffice\Application\Abstractions\Persistence\Presupuesto\PresupuestoDocumentRepositoryInterface;
@@ -55,6 +56,7 @@ use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextUimp;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextSolicitudesHistorial;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextSolicitudesPreferencias;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextTasas;
+use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextTasaFormChoices;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextUxxiTasas;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextPresupuestos;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextPresupuestoDocuments;
@@ -89,6 +91,7 @@ use Backoffice\Infrastructure\Persistence\Oracle\Repository\Tasa\OracleTasaRepos
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\Tasa\OracleTasaListRepository;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\Tasa\OracleTasaDetailRepository;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\Tasa\OracleUxxiTasaQueryRepository;
+use Backoffice\Infrastructure\Persistence\Oracle\Repository\Tasa\OracleTasaFormChoicesRepository;
 use Backoffice\Infrastructure\Persistence\Oracle\Transaction\OracleTransactionManager;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\Presupuesto\OraclePresupuestoRepository;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\Presupuesto\OraclePresupuestoDocumentRepository;
@@ -129,6 +132,7 @@ return function (ContainerConfigurator $configurator) {
     $services->set(PrextSolicitudesHistorial::class);
     $services->set(PrextSolicitudesPreferencias::class);
     $services->set(PrextTasas::class);
+    $services->set(PrextTasaFormChoices::class);
     $services->set(PrextUxxiTasas::class);
     $services->set(PrextPresupuestos::class);
     $services->set(PrextPresupuestoDocuments::class);
@@ -201,6 +205,7 @@ return function (ContainerConfigurator $configurator) {
         ->arg('$preferencias', service(PrextSolicitudesPreferencias::class));
 
     $services->set(OracleTasaRepository::class);
+    $services->set(OracleTasaFormChoicesRepository::class);
     $services->set(OracleTasaListRepository::class);
     $services->set(OracleTasaDetailRepository::class);
     $services->set(OracleUxxiTasaQueryRepository::class);
@@ -237,6 +242,7 @@ return function (ContainerConfigurator $configurator) {
     $services->alias(TasaListRepositoryInterface::class, OracleTasaListRepository::class);
     $services->alias(TasaDetailRepositoryInterface::class, OracleTasaDetailRepository::class);
     $services->alias(UxxiTasaQueryRepositoryInterface::class, OracleUxxiTasaQueryRepository::class);
+    $services->alias(TasaFormChoicesRepositoryInterface::class, OracleTasaFormChoicesRepository::class);
     $services->alias(TransactionManagerInterface::class, OracleTransactionManager::class);
     $services->alias(ReciboMatriculaRepositoryInterface::class, OracleReciboMatriculaRepository::class);
     $services->alias(PresupuestoRepositoryInterface::class, OraclePresupuestoRepository::class);

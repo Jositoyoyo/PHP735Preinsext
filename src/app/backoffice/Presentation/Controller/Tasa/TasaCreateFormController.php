@@ -8,6 +8,7 @@ use Backoffice\Presentation\Controller\BaseController;
 use Backoffice\Presentation\Form\Tasa\TasaFormType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Form\FormError;
 
 class TasaCreateFormController extends BaseController
 {
@@ -32,15 +33,19 @@ class TasaCreateFormController extends BaseController
             return $this->redirect('backoffice/panel');
         }
         
-        return $request->isMethod('POST')
-            ? $this->handleActionRequest($request)
-            : $this->renderView();
+        $command = new CreateTasaCommand();
+        $this->formType->createForm($command, ['data_class' => CreateTasaCommand::class]);
+        return $request->isMethod('POST') ? $this->handleActionRequest($request, $command) : $this->renderView();
 
     }
 
-    private function handleActionRequest(Request $request): Response
+    private function handleActionRequest(Request $request, CreateTasaCommand $command): Response
     {
-        $command = CreateTasaCommand::fromArray($request->request->all('form'));
+        $form = $this->formType->getForm();
+        $form->submit($request->request->all('form'));
+        if (!$form->isValid()) {
+            return $this->renderView();
+        }
         $result  = $this->create->execute($command);
         
         if ($result->isSuccess()) 
@@ -49,16 +54,17 @@ class TasaCreateFormController extends BaseController
             return $this->redirect('backoffice/tasas');
         }
 
-        return $this->renderView(
-            $command,
-            $result->getData()
-        );
+        $errors = $result->getData();
+        if (!is_array($errors)) {
+            $form->addError(new FormError($this->translator($result->getMessage())));
+            $errors = [];
+        }
+        return $this->renderView($errors);
 
     }
 
-    private function renderView(?CreateTasaCommand $command = null, array $errors = []): Response
+    private function renderView(array $errors = []): Response
     {
-        $this->formType->createForm($command, ['data_class' => CreateTasaCommand::class]);
         $this->formType->setErrorsList($errors);
 
         return $this->render('@backoffice/pages/tasa/form/index.html.twig', [

@@ -722,7 +722,7 @@ backoffice:
       curso_codigo_invalid: "The course code is required and may contain at most four characters."
       anyo_academico_invalid: "The academic year must use the 2026-27 format."
       descripcion_invalid: "The description is required and may contain at most 75 characters."
-      descripcion_ingles_invalid: "The English description may contain at most 75 characters."
+      descripcion_ingles_invalid: "The English description is required and may contain at most 75 characters."
       importe_invalid: "The amount must be zero or positive and contain at most two decimals."
       origin_invalid: "The fee origin is invalid."
       origin_read_only: "UXXI fee identifiers cannot be changed manually."

@@ -7,9 +7,13 @@
 <div class="card">
     <div class="card-body">
         {{ form_start(form, {'method': 'POST'}) }}
+        {{ form_errors(form) }}
         <h3 class="h6 text-muted mb-3">
             {{ isEdit ? 'backoffice.tasas.actions.edit'|trans : 'backoffice.tasas.actions.create'|trans }}
         </h3>
+        {% if form.cursoCodigo.vars.disabled %}
+            <p class="text-muted">{{ 'backoffice.tasas.messages.origin_read_only'|trans }}</p>
+        {% endif %}
         <div class="row g-3 mb-4">
             <div class="col-12 col-md-4">
                 {{ form_label(form.cursoCodigo, null, {'label_attr': {'class': 'form-label'}}) }}

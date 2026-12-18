@@ -15,16 +15,20 @@ class TasaFormFactory extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder->add('cursoCodigo', TextType::class, [
+        $builder->add('cursoCodigo', ChoiceType::class, [
             'label' => 'backoffice.tasas.form.curso_codigo',
             'required' => true,
-            'attr' => ['class' => 'form-control', 'maxlength' => 4]
+            'disabled' => $options['identity_locked'],
+            'attr' => ['class' => 'form-select'],
+            'placeholder' => '', 'choices' => $options['course_codes'], 'choice_translation_domain' => false,
         ]);
 
-        $builder->add('anyoAcademico', TextType::class, [
+        $builder->add('anyoAcademico', ChoiceType::class, [
             'label' => 'backoffice.tasas.form.anyo_academico',
             'required' => true,
-            'attr' => ['class' => 'form-control', 'maxlength' => 7, 'placeholder' => 'Año académico']
+            'disabled' => $options['identity_locked'],
+            'attr' => ['class' => 'form-select'],
+            'placeholder' => '', 'choices' => $options['academic_years'], 'choice_translation_domain' => false,
         ]);
 
         $builder->add('descripcion', TextType::class, [
@@ -35,7 +39,7 @@ class TasaFormFactory extends AbstractType
 
         $builder->add('descripcionIngles', TextType::class, [
             'label' => 'backoffice.tasas.form.descripcion_ingles',
-            'required' => false,
+            'required' => true,
             'attr' => ['class' => 'form-control', 'maxlength' => 75]
         ]);
 
@@ -45,13 +49,13 @@ class TasaFormFactory extends AbstractType
             'attr' => [
                 'class' => 'form-control',
                 'inputmode' => 'decimal',
-                'pattern' => '[0-9]+([.,][0-9]{1,2})?'
+                'pattern' => '[0-9]{1,10}([.,][0-9]{1,2})?'
             ]
         ]);
 
         $builder->add('conceptoPresupuesto', ChoiceType::class, [
             'label' => 'backoffice.tasas.form.concepto_presupuesto',
-            'required' => false,
+            'required' => true,
             'placeholder' => 'backoffice.tasas.form.sin_clasificar',
             'choices' => [
                 'backoffice.tasas.conceptos.matricula'   => 'MATRICULA',
@@ -62,7 +66,7 @@ class TasaFormFactory extends AbstractType
         ]);
         $builder->add('ambitoPresupuesto', ChoiceType::class, [
             'label' => 'backoffice.tasas.form.ambito_presupuesto',
-            'required' => false,
+            'required' => true,
             'placeholder' => 'backoffice.tasas.form.sin_clasificar',
             'choices' => [
                 'backoffice.tasas.ambitos.cefe'    => 'CEFE',
@@ -78,6 +82,9 @@ class TasaFormFactory extends AbstractType
             'data_class' => null,
             'csrf_protection' => true,
             'method' => 'POST',
+            'course_codes' => [],
+            'academic_years' => [],
+            'identity_locked' => false,
             'translation_domain' => 'messages'
         ]);
         $resolver->setAllowedValues('data_class', [

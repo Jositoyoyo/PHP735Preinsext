@@ -9,6 +9,8 @@ use Backoffice\Presentation\Controller\BaseController;
 use Backoffice\Presentation\Form\Tasa\TasaFormType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Form\FormError;
+use Backoffice\Domain\Entity\Tasa\TasaOrigin;
 
 class TasaEditFormController extends BaseController
 {
@@ -36,9 +38,7 @@ class TasaEditFormController extends BaseController
             return $this->redirect('backoffice/panel');
         }
         
-        return $request->isMethod('POST')
-            ? $this->handleActionRequest($request)
-            : $this->handleViewRequest($request);
+        return $this->handleViewRequest($request);
 
     }
 
@@ -64,14 +64,23 @@ class TasaEditFormController extends BaseController
             $tasa->getConceptoPresupuesto(),
             $tasa->getAmbitoPresupuesto()
         );
-        return $this->renderView($command);
+        $this->formType->createForm($command, [
+            'data_class' => UpdateTasaCommand::class,
+            'preserve_existing' => true,
+            'identity_locked' => $tasa->getOrigen() === TasaOrigin::UXXI,
+        ]);
+        return $request->isMethod('POST') ? $this->handleActionRequest($request, $command) : $this->renderView();
     }
 
-    private function handleActionRequest(Request $request): Response
+    private function handleActionRequest(Request $request, UpdateTasaCommand $command): Response
     {
 
         $id      = trim((string) $request->attributes->get('id', ''));
-        $command = UpdateTasaCommand::fromArray($request->request->all('form'));
+        $form = $this->formType->getForm();
+        $form->submit($request->request->all('form'));
+        if (!$form->isValid()) {
+            return $this->renderView();
+        }
         $result  = $this->update->execute($id, $command);
 
         if ($result->isSuccess()) 
@@ -80,13 +89,17 @@ class TasaEditFormController extends BaseController
             return $this->redirect('backoffice/tasas');
         }
 
-        return $this->renderView($command, $result->getData());
+        $errors = $result->getData();
+        if (!is_array($errors)) {
+            $form->addError(new FormError($this->translator($result->getMessage())));
+            $errors = [];
+        }
+        return $this->renderView($errors);
 
     }
 
-    private function renderView(?UpdateTasaCommand $command = null, array $errors = []): Response
+    private function renderView(array $errors = []): Response
     {
-        $this->formType->createForm($command, ['data_class' => UpdateTasaCommand::class]);
         $this->formType->setErrorsList($errors);
 
         return $this->render('@backoffice/pages/tasa/form/index.html.twig', [

@@ -5,7 +5,7 @@
     </a>
 
     <form method="post" action="{{ path('backoffice/usuarios/credenciales', {'id': user.id}) }}" class="d-inline">
-        <button type="submit" class="btn btn-outline-primary btn-sm">
+        <button type="submit" class="btn btn-outline-primary btn-sm" onclick="return confirm('{{ 'backoffice.users.messages.send_credentials_confirm'|trans|e('js') }}');">
             <i class="bi bi-envelope me-1" aria-hidden="true"></i>
             {{ 'backoffice.users.actions.send_credentials'|trans }}
         </button>

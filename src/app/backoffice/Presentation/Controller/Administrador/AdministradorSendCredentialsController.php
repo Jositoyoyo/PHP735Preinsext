@@ -37,6 +37,8 @@ class AdministradorSendCredentialsController extends BaseController
             ])
         );
 
+        $this->flashBag('success', 'backoffice.users.messages.credentials_sent');
         return $this->redirect('backoffice/usuarios');
+
     }
 }

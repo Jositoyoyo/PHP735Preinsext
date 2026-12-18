@@ -478,6 +478,7 @@ backoffice:
       deleted: "Usuario eliminado correctamente."
       credentials_sent: "Credenciales enviadas por correo electrónico."
       email_send_failed: "No se pudieron enviar las credenciales por correo."
+      send_credentials_confirm: "¿Enviar credenciales de acceso a este usuario por correo electrónico?"
 
   periodos:
     subtitle: "Gestiona los periodos académicos del backoffice."

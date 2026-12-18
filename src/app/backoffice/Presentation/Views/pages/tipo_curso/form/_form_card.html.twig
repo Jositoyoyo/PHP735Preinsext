@@ -13,17 +13,21 @@
         </a>
     </div>
 
-    {{ form_start(form, {'method': 'POST'}) }}
+    {{ form_start(form, {'method': 'POST', 'attr': {'data-tipo-curso-form': '1'}}) }}
         {{ form_errors(form) }}
         <div class="row g-3">
             <div class="col-12 col-md-6">
                 {{ form_label(form.codalf, null, {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.codalf) }}
+                {% if not isEdit and form.tipo_codalf.vars.value is empty %}
+                    {{ form_widget(form.codalf, {'attr': {'disabled': 'disabled', 'maxlength': 4, 'data-tipo-curso-codigo': '1'}}) }}
+                {% else %}
+                    {{ form_widget(form.codalf, {'attr': {'maxlength': 4, 'data-tipo-curso-codigo': '1'}}) }}
+                {% endif %}
                 {{ form_errors(form.codalf) }}
             </div>
             <div class="col-12 col-md-6">
                 {{ form_label(form.tipo_codalf, null, {'label_attr': {'class': 'form-label'}}) }}
-                {{ form_widget(form.tipo_codalf) }}
+                {{ form_widget(form.tipo_codalf, {'attr': {'data-tipo-curso-tipo': '1'}}) }}
                 {{ form_errors(form.tipo_codalf) }}
             </div>
             <div class="col-12 col-md-6">
@@ -63,3 +67,4 @@
         </div>
     {{ form_end(form, {'render_rest': false}) }}
 </section>
+<script src="{{ asset('js/components/tipoCursoCodigo.js') }}"></script>

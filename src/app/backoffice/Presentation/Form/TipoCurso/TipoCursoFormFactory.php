@@ -31,7 +31,7 @@ class TipoCursoFormFactory extends AbstractType
                 'label' => 'backoffice.tipos_curso.form.nomen',
                 'translation_domain' => 'messages',
                 'attr' => ['class' => 'form-control'],
-                'required' => false,
+                'required' => true,
             ])
             ->add('tipo_codalf', ChoiceType::class, [
                 'label' => 'backoffice.tipos_curso.form.tipo_codalf',
@@ -41,19 +41,19 @@ class TipoCursoFormFactory extends AbstractType
                 'choice_label' => static function ($value) use ($options) { return $options['tipos'][$value]; },
                 'choice_translation_domain' => false,
                 'placeholder' => '',
-                'required' => false,
+                'required' => true,
             ])
             ->add('desces', TextareaType::class, [
                 'label' => 'backoffice.tipos_curso.form.desces',
                 'translation_domain' => 'messages',
                 'attr' => ['class' => 'form-control', 'rows' => 4],
-                'required' => false,
+                'required' => true,
             ])
             ->add('descen', TextareaType::class, [
                 'label' => 'backoffice.tipos_curso.form.descen',
                 'translation_domain' => 'messages',
                 'attr' => ['class' => 'form-control', 'rows' => 4],
-                'required' => false,
+                'required' => true,
             ])
             ->add('activo', CheckboxType::class, [
                 'label' => 'backoffice.tipos_curso.form.activo',

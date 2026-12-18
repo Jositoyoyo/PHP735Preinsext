@@ -38,7 +38,7 @@ class UpdateTipoCursoUseCaseTest extends TestCase
         $validator->expects(self::once())->method('validate')->willReturn(new ConstraintViolationList());
 
         $result = (new UpdateTipoCursoUseCase($repository, $validator))->execute('10', UpdateTipoCursoCommand::fromArray([
-            'codalf' => 'CEFE', 'nomes' => 'Fines especificos',
+            'codalf' => 'CEFE', 'nomes' => 'Fines especificos', 'tipo_codalf' => '51',
         ]));
 
         self::assertTrue($result->isSuccess());

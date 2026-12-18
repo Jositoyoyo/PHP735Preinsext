@@ -3,6 +3,7 @@
 namespace Backoffice\Application\UseCase\TipoCurso\Create;
 
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 /** @phpstan-consistent-constructor */
 class CreateTipoCursoCommand
@@ -21,19 +22,19 @@ class CreateTipoCursoCommand
      */
     public $nomes;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.tipos_curso.messages.nomen_required") */
     public $nomen;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.tipos_curso.messages.desces_required") */
     public $desces;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.tipos_curso.messages.descen_required") */
     public $descen;
 
     /** @var bool */
     public $activo = false;
 
-    /** @var string|null */
+    /** @var string|null @Assert\NotBlank(message="backoffice.tipos_curso.messages.tipo_required") */
     public $tipoCodalf;
 
     public function __construct(
@@ -75,6 +76,18 @@ class CreateTipoCursoCommand
         $this->desces = self::trimOrNull($this->desces);
         $this->descen = self::trimOrNull($this->descen);
         $this->tipoCodalf = self::trimOrNull($this->tipoCodalf);
+    }
+
+    /** @Assert\Callback */
+    public function validateByteLengths(ExecutionContextInterface $context): void
+    {
+        foreach (['codalf' => 4, 'nomes' => 40, 'nomen' => 40, 'desces' => 100, 'descen' => 100] as $field => $limit) {
+            if ($this->{$field} !== null && strlen($this->{$field}) > $limit) {
+                $context->buildViolation('backoffice.tipos_curso.messages.' . $field . '_too_long')
+                    ->atPath($field)
+                    ->addViolation();
+            }
+        }
     }
 
     protected static function stringOrNull(array $data, string $key): ?string

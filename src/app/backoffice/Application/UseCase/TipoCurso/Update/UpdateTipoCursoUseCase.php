@@ -4,8 +4,9 @@ namespace Backoffice\Application\UseCase\TipoCurso\Update;
 
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
+use Backoffice\Application\UseCase\TipoCurso\TipoCursoValidation;
 use Base\Shared\Application\Result\Result;
-use Base\Shared\Application\Validation\ValidationErrorFormatter;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class UpdateTipoCursoUseCase
@@ -33,7 +34,16 @@ class UpdateTipoCursoUseCase
         $violations = $this->validator->validate($command);
 
         if (count($violations) > 0) {
-            return Result::badRequest(ValidationErrorFormatter::toString($violations));
+            return TipoCursoValidation::invalid($violations);
+        }
+
+        $sameType = $this->tiposCurso->findOneByTipoCodalf($command->tipoCodalf);
+        if ($sameType !== null && $sameType->getCodnum() !== $codnum) {
+            return TipoCursoValidation::duplicate('tipo_codalf');
+        }
+        $sameCode = $this->tiposCurso->findOneByCodalf($command->codalf);
+        if ($sameCode !== null && $sameCode->getCodnum() !== $codnum) {
+            return TipoCursoValidation::duplicate('codalf');
         }
 
         $tipoCurso = TipoCurso::create(
@@ -47,7 +57,11 @@ class UpdateTipoCursoUseCase
             $command->tipoCodalf
         );
 
-        $this->tiposCurso->update($tipoCurso);
+        try {
+            $this->tiposCurso->update($tipoCurso);
+        } catch (DuplicateTipoCursoException $exception) {
+            return TipoCursoValidation::duplicate($exception->getField());
+        }
 
         return Result::ok($tipoCurso);
     }

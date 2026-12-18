@@ -25,6 +25,20 @@ class PrextTipocurso extends OracleDatabase
         return $this->query->execute()->fetchObject();
     }
 
+    public function findOneByCodalf(string $codalf): ?object
+    {
+        $this->query->prepare('SELECT * FROM uimpadm.vprext_tipocurso WHERE codalf = :codalf');
+        $this->query->bindParam(':codalf', $codalf);
+        return $this->query->execute()->fetchObject() ?: null;
+    }
+
+    public function findOneByTipoCodalf(string $tipoCodalf): ?object
+    {
+        $this->query->prepare('SELECT * FROM uimpadm.vprext_tipocurso WHERE tipo_codalf = :tipo_codalf');
+        $this->query->bindParam(':tipo_codalf', $tipoCodalf);
+        return $this->query->execute()->fetchObject() ?: null;
+    }
+
     public function insert(array $data): void
     {
         $sql = 'BEGIN uimpadm.pkg_preinsext.crear_tipo_curso(

@@ -4,8 +4,9 @@ namespace Backoffice\Application\UseCase\TipoCurso\Create;
 
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
+use Backoffice\Application\UseCase\TipoCurso\TipoCursoValidation;
 use Base\Shared\Application\Result\Result;
-use Base\Shared\Application\Validation\ValidationErrorFormatter;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class CreateTipoCursoUseCase
@@ -28,7 +29,14 @@ class CreateTipoCursoUseCase
         $violations = $this->validator->validate($command);
 
         if (count($violations) > 0) {
-            return Result::badRequest(ValidationErrorFormatter::toString($violations));
+            return TipoCursoValidation::invalid($violations);
+        }
+
+        if ($this->tiposCurso->findOneByTipoCodalf($command->tipoCodalf) !== null) {
+            return TipoCursoValidation::duplicate('tipo_codalf');
+        }
+        if ($this->tiposCurso->findOneByCodalf($command->codalf) !== null) {
+            return TipoCursoValidation::duplicate('codalf');
         }
 
         $tipoCurso = TipoCurso::create(
@@ -42,7 +50,11 @@ class CreateTipoCursoUseCase
             $command->tipoCodalf
         );
 
-        $this->tiposCurso->insert($tipoCurso);
+        try {
+            $this->tiposCurso->insert($tipoCurso);
+        } catch (DuplicateTipoCursoException $exception) {
+            return TipoCursoValidation::duplicate($exception->getField());
+        }
 
         return Result::ok($tipoCurso);
     }

@@ -48,7 +48,20 @@ class TipoCursoFormControllerTest extends TestCase
             return $command->tipoCodalf === '48' && $command->activo && $command->codalf === 'CEFE';
         }))->willReturn(Result::ok());
         $controller = $this->controller($create, $this->createMock(GetTipoCursoUseCase::class), $this->createMock(UpdateTipoCursoUseCase::class));
-        self::assertTrue($controller($this->request(['codalf' => 'CEFE', 'nomes' => 'Curso', 'tipo_codalf' => '48', 'activo' => '1']))->isRedirect('/tipos'));
+        self::assertTrue($controller($this->request(['codalf' => 'CEFE', 'nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48', 'activo' => '1']))->isRedirect('/tipos'));
+    }
+
+    public function testDuplicateErrorIsShownOnTypeAndPreservesCode(): void
+    {
+        $create = $this->createMock(CreateTipoCursoUseCase::class);
+        $message = 'backoffice.tipos_curso.messages.tipo_exists';
+        $create->method('execute')->willReturn(Result::badRequest($message, null, ['errors' => ['tipo_codalf' => $message]]));
+        $controller = $this->controller($create, $this->createMock(GetTipoCursoUseCase::class), $this->createMock(UpdateTipoCursoUseCase::class));
+        $response = $controller($this->request(['codalf' => 'AU', 'nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48']));
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('AU', $controller->renderData['form']['codalf']->vars['value']);
+        self::assertCount(1, $controller->renderData['form']['tipo_codalf']->vars['errors']);
+        self::assertSame($message, $controller->renderData['form']['tipo_codalf']->vars['errors'][0]->getMessage());
     }
 
     public function testEditKeepsHistoricalType(): void
@@ -60,7 +73,7 @@ class TipoCursoFormControllerTest extends TestCase
             return $command->tipoCodalf === '99' && !$command->activo;
         }))->willReturn(Result::ok());
         $controller = $this->controller($this->createMock(CreateTipoCursoUseCase::class), $get, $update);
-        $request = $this->request(['codalf' => 'CEFE', 'nomes' => 'Curso', 'tipo_codalf' => '99']);
+        $request = $this->request(['codalf' => 'CEFE', 'nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '99']);
         $request->attributes->set('codnum', '2');
         self::assertTrue($controller($request)->isRedirect('/tipos'));
     }

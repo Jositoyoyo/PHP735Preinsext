@@ -4,6 +4,7 @@ namespace Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso;
 
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextTipocurso;
 use Backoffice\Infrastructure\Persistence\Mapper\TipoCurso\TipoCursoMapper;
 
@@ -26,14 +27,32 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
         return TipoCursoMapper::mapRowToEntity($this->tiposCurso->findOneByCodNum($codnum));
     }
 
+    public function findOneByCodalf(string $codalf): ?TipoCurso
+    {
+        return TipoCursoMapper::mapRowToEntity($this->tiposCurso->findOneByCodalf($codalf));
+    }
+
+    public function findOneByTipoCodalf(string $tipoCodalf): ?TipoCurso
+    {
+        return TipoCursoMapper::mapRowToEntity($this->tiposCurso->findOneByTipoCodalf($tipoCodalf));
+    }
+
     public function insert(TipoCurso $tipoCurso): void
     {
-        $this->tiposCurso->insert($this->toArray($tipoCurso));
+        try {
+            $this->tiposCurso->insert($this->toArray($tipoCurso));
+        } catch (\Throwable $exception) {
+            $this->rethrowDuplicate($exception);
+        }
     }
 
     public function update(TipoCurso $tipoCurso): void
     {
-        $this->tiposCurso->update((string) $tipoCurso->getCodnum(), $this->toArray($tipoCurso));
+        try {
+            $this->tiposCurso->update((string) $tipoCurso->getCodnum(), $this->toArray($tipoCurso));
+        } catch (\Throwable $exception) {
+            $this->rethrowDuplicate($exception);
+        }
     }
 
     public function open(TipoCurso $tipoCurso): void
@@ -44,6 +63,20 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
     public function close(TipoCurso $tipoCurso): void
     {
         $this->tiposCurso->setActive((string) $tipoCurso->getCodnum(), 'N');
+    }
+
+    private function rethrowDuplicate(\Throwable $exception): void
+    {
+        $message = $exception->getMessage();
+        if (stripos($message, 'ORA-00001') !== false) {
+            if (stripos($message, 'PREXT_TIPOSCURSO_PK') !== false) {
+                throw new DuplicateTipoCursoException('tipo_codalf', $exception);
+            }
+            if (stripos($message, 'PREXT_TIPOSCURSO_UK1') !== false) {
+                throw new DuplicateTipoCursoException('codalf', $exception);
+            }
+        }
+        throw $exception;
     }
 
     private function toArray(TipoCurso $tipoCurso): array

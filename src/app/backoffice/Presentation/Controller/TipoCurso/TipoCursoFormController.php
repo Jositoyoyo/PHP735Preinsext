@@ -88,10 +88,8 @@ class TipoCursoFormController extends BaseController
                 : $this->createTipoCursoUseCase->execute(CreateTipoCursoCommand::fromArray($data));
 
             if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
-                $this->tipoCursoFormType->setErrorsList([
-                    'codalf' => $result->getMessage(),
-                    'nomes' => $result->getMessage(),
-                ]);
+                $errors = $result->getMeta()['errors'] ?? ['codalf' => $result->getMessage()];
+                $this->tipoCursoFormType->setErrorsList($errors);
             } else {
                 $this->flashBag('success', $context['isEdit'] ? 'backoffice.tipos_curso.messages.saved' : 'backoffice.tipos_curso.messages.created');
                 return $this->redirect('backoffice/tipos_curso');

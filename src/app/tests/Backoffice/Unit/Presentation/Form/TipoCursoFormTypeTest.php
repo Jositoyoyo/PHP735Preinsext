@@ -50,14 +50,15 @@ class TipoCursoFormTypeTest extends TestCase
         self::assertFalse($form->getData()['activo']);
     }
 
-    public function testAllowsOmittedOptionalType(): void
+    public function testMarksDataFieldsRequiredButAllowsInactive(): void
     {
         $type = $this->formType();
         $type->createForm();
         $form = $type->getForm();
-        $form->submit(['codalf' => 'CEFE', 'nomes' => 'Curso', 'tipo_codalf' => '']);
-        self::assertTrue($form->isValid());
-        self::assertNull($form->getData()['tipo_codalf']);
+        foreach (['codalf', 'tipo_codalf', 'nomes', 'nomen', 'desces', 'descen'] as $field) {
+            self::assertTrue($form->get($field)->isRequired());
+        }
+        self::assertFalse($form->get('activo')->isRequired());
     }
 
     private function formType(): TipoCursoFormType

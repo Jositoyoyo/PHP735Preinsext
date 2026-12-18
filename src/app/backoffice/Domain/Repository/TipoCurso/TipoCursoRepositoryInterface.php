@@ -10,6 +10,10 @@ interface TipoCursoRepositoryInterface
 
     public function findOneByCodNum(string $codnum): ?TipoCurso;
 
+    public function findOneByCodalf(string $codalf): ?TipoCurso;
+
+    public function findOneByTipoCodalf(string $tipoCodalf): ?TipoCurso;
+
     public function insert(TipoCurso $tipoCurso): void;
 
     public function update(TipoCurso $tipoCurso): void;

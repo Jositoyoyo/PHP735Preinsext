@@ -81,14 +81,11 @@ class PrextTasas extends OracleDatabase
         $this->query->prepare(
             'SELECT ' . self::SELECT_BUDGET_COLUMNS . '
             FROM uimpadm.vprext_tasas t
-            WHERE t.origen = :origen
-              AND t.concepto_presupuesto IS NOT NULL
+            WHERE t.concepto_presupuesto IS NOT NULL
               AND t.ambito_presupuesto IS NOT NULL
               AND t.codnum IN (' . implode(', ', $placeholders) . ')
             ORDER BY t.concepto_presupuesto, t.descripcion, t.codnum'
         );
-        $origin = 'UXXI';
-        $this->query->bindParam(':origen', $origin);
         foreach (array_values($ids) as $index => $id) {
             $value = $id;
             $this->query->bindParam(':id_' . $index, $value);

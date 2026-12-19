@@ -4,6 +4,7 @@ namespace Backoffice\Presentation\Controller\Presupuesto;
 
 use Backoffice\Application\UseCase\Presupuesto\UpdateDraft\UpdateDraftCommand;
 use Backoffice\Application\UseCase\Presupuesto\UpdateDraft\UpdateDraftPresupuestoUseCase;
+use Backoffice\Domain\Exception\InvalidPresupuestoException;
 use Backoffice\Presentation\Controller\BaseController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -31,14 +32,19 @@ class PresupuestoUpdateController extends BaseController
             return $this->redirect('backoffice/presupuestos/ver', ['id' => $id]);
         }
 
-        $result = $this->update->execute(
-            new UpdateDraftCommand(
-                $id,
-                $request->request->get('rowVersion', ''),
-                $request->request->all('lineas'),
-                $idAdmin
-            )
-        );
+        try {
+            $result = $this->update->execute(
+                new UpdateDraftCommand(
+                    $id,
+                    $request->request->get('rowVersion', ''),
+                    $request->request->all('lineas'),
+                    $idAdmin
+                )
+            );
+        } catch (InvalidPresupuestoException $exception) {
+            $this->flashBag('danger', $exception->getMessage());
+            return $this->redirect('backoffice/presupuestos/ver', ['id' => $id]);
+        }
 
         if(!$result->isSuccess()) 
         {

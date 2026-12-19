@@ -37,10 +37,14 @@ class PrextTasasTest extends TestCase
         $query = $this->createMock(OracleQueryInterface::class);
         $query->expects(self::once())->method('prepare')->with(
             self::callback(function (string $sql): bool {
-                return strpos($sql, 't.codnum IN (:id_0, :id_1)') !== false;
+                self::assertStringContainsString('t.codnum IN (:id_0, :id_1)', $sql);
+                self::assertStringContainsString('t.concepto_presupuesto IS NOT NULL', $sql);
+                self::assertStringContainsString('t.ambito_presupuesto IS NOT NULL', $sql);
+                self::assertStringNotContainsString('t.origen', $sql);
+                return true;
             })
         )->willReturnSelf();
-        $query->expects(self::exactly(3))->method('bindParam')->willReturnSelf();
+        $query->expects(self::exactly(2))->method('bindParam')->willReturnSelf();
         $query->method('execute')->willReturnSelf();
         $query->method('fetchObjectAll')->willReturn([]);
 

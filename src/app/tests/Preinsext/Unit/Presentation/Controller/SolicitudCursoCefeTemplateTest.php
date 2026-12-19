@@ -25,6 +25,7 @@ class SolicitudCursoCefeTemplateTest extends TestCase
         $twig = new Environment($loader, ['strict_variables' => true]);
         $twig->addFilter(new TwigFilter('trans', static function ($value) { return $value; }));
         $twig->addFunction(new TwigFunction('path', static function ($route) { return '/' . $route; }));
+        $twig->addFunction(new TwigFunction('cardColumnClass', static function () { return 'col'; }));
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026-27', 'es');
         $html = $twig->render('_formulario.html.twig', ['solicitud' => $solicitud, 'tiposCursos' => []]);
         self::assertStringContainsString('app.solicitud.tipo_curso.sin_tipos_disponibles', $html);

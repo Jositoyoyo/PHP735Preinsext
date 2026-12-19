@@ -17,6 +17,23 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class SolicitudCursoCuceActionUseCaseTest extends TestCase
 {
+    /** @dataProvider invalidCuceTypes */
+    public function testRejectsUnavailableOrWrongType(string $active, string $code, string $year): void
+    {
+        $solicitudes = $this->createMock(SolicitudRepositoryInterface::class);
+        $solicitudes->method('findOneByCodnum')->willReturn($this->solicitud());
+        $solicitudes->expects(self::never())->method('actualizarSolicitud');
+        $courses = $this->createMock(CursoRepositoryInterface::class);
+        $courses->expects(self::never())->method('findByAnyAnyacaTipoCodalf');
+        $types = $this->createMock(TipoCursoRepositoryInterface::class);
+        $types->method('findOneByCodNum')->willReturn(TipoCursoReadModel::create('T1', 'Tipo', null, $active, $code, $year));
+        $result = (new SolicitudCursoCuceActionUseCase($solicitudes, $courses, $this->createMock(ValidatorInterface::class), $types))
+            ->handle($this->command('S1', 'C1', '', '', ''));
+        self::assertSame('common.tipo_curso_no_encontrado', $result->getMessage());
+    }
+
+    public function invalidCuceTypes(): array { return [['N', '51', '2026'], ['S', '48', '2026'], ['S', '51', '2025']]; }
+
     public function testRejectsMissingSolicitudAndEmptySelectionWithoutValidationOrPersistence(): void
     {
         $repository = $this->createMock(SolicitudRepositoryInterface::class);

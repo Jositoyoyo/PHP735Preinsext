@@ -3,6 +3,7 @@
 namespace Tests\Backoffice\Unit\Application\UseCase\TipoCurso\Create;
 
 use Backoffice\Application\UseCase\TipoCurso\Create\CreateTipoCursoCommand;
+use Backoffice\Application\UseCase\TipoCurso\Update\UpdateTipoCursoCommand;
 use Base\Shared\Application\Validation\ValidatorFactory;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\ConstraintViolationInterface;
@@ -35,17 +36,29 @@ class CreateTipoCursoCommandValidationTest extends TestCase
         self::assertContains('backoffice.tipos_curso.messages.tipo_required', $this->messagesFor($invalid));
     }
 
-    public function testRejectsValuesExceedingOracleByteLimits(): void
+    /** @dataProvider commandClasses */
+    public function testByteLimitsMatchOracleColumns(string $commandClass): void
     {
-        $command = CreateTipoCursoCommand::fromArray([
-            'codalf' => 'ABCDEFGHIJK', 'nomes' => str_repeat('á', 21), 'nomen' => str_repeat('x', 41),
-            'desces' => str_repeat('á', 51), 'descen' => str_repeat('x', 101), 'tipo_codalf' => '51',
+        $command = $commandClass::fromArray([
+            'nomes' => str_repeat('á', 50), 'nomen' => str_repeat('x', 100),
+            'desces' => str_repeat('á', 100), 'descen' => str_repeat('x', 200), 'tipo_codalf' => '51',
         ]);
         $command->normalize();
+        self::assertSame([], $this->messagesFor($command));
+
+        $command->nomes .= 'x';
+        $command->nomen .= 'x';
+        $command->desces .= 'x';
+        $command->descen .= 'x';
         $messages = $this->messagesFor($command);
         foreach (['nomes', 'nomen', 'desces', 'descen'] as $field) {
             self::assertContains('backoffice.tipos_curso.messages.' . $field . '_too_long', $messages);
         }
+    }
+
+    public function commandClasses(): array
+    {
+        return [[CreateTipoCursoCommand::class], [UpdateTipoCursoCommand::class]];
     }
 
     private function messagesFor($request): array

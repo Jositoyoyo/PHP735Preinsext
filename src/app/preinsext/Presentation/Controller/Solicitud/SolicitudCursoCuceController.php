@@ -55,6 +55,12 @@ class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\Ba
         if ($wizardState->getStepRoute(SolicitudWizardState::STEP_CURSO) !== SolicitudWizardService::ROUTE_CURSO_CUCE) {
             return $this->redirect($wizardState->getStepRoute(SolicitudWizardState::STEP_CURSO) ?? 'preinsext.home');
         }
+        $tipo = $this->view->getTipoCurso((string) $solicitud->getTipoCodnum());
+        if ($tipo === null || !$tipo->isActivo() || $tipo->getTipoCodalf() !== '51' || !$solicitud->getAnyAnyaca()
+            || $tipo->getAnyAnyaca() !== $solicitud->getAnyAnyaca()) {
+            $this->flashBag('danger', 'common.tipo_curso_no_encontrado');
+            return $this->redirect('preinsext.solicitud.tipo-curso');
+        }
         $cursos = $this->view->getCursosCuce((string) $solicitud->getAnyAnyaca());
         $cursosPorMes = $this->view->getCursosPorMes($cursos);
         $total = count($cursos);

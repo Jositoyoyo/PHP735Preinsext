@@ -73,7 +73,7 @@ class CreateTipoCursoCommand
     /** @Assert\Callback */
     public function validateByteLengths(ExecutionContextInterface $context): void
     {
-        foreach (['nomes' => 40, 'nomen' => 40, 'desces' => 100, 'descen' => 100] as $field => $limit) {
+        foreach (['nomes' => 100, 'nomen' => 100, 'desces' => 200, 'descen' => 200] as $field => $limit) {
             if ($this->{$field} !== null && strlen($this->{$field}) > $limit) {
                 $context->buildViolation('backoffice.tipos_curso.messages.' . $field . '_too_long')
                     ->atPath($field)

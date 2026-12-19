@@ -19,6 +19,17 @@ use Twig\TwigFunction;
 
 class SolicitudCursoCefeTemplateTest extends TestCase
 {
+    public function testCourseTypeFormShowsEmptyMessage(): void
+    {
+        $loader = new FilesystemLoader(dirname(__DIR__, 5) . '/preinsext/Presentation/Views/pages/solicitud/tipo_curso');
+        $twig = new Environment($loader, ['strict_variables' => true]);
+        $twig->addFilter(new TwigFilter('trans', static function ($value) { return $value; }));
+        $twig->addFunction(new TwigFunction('path', static function ($route) { return '/' . $route; }));
+        $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026-27', 'es');
+        $html = $twig->render('_formulario.html.twig', ['solicitud' => $solicitud, 'tiposCursos' => []]);
+        self::assertStringContainsString('app.solicitud.tipo_curso.sin_tipos_disponibles', $html);
+    }
+
     public function testRendersCoursesAndEmptyMessage(): void
     {
         $loader = new FilesystemLoader(dirname(__DIR__, 5) . '/preinsext/Presentation/Views/pages/solicitud/curso_cefe');
@@ -92,8 +103,8 @@ class SolicitudCursoCefeTemplateTest extends TestCase
     {
         $types = $this->createMock(\Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface::class);
         $types->method('findOneByCodNum')->willReturnCallback(static function ($id) {
-            if ($id === '1') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create('1', 'CUCE', 'CUCE', null, 'S', '51'); }
-            if ($id === '2' || $id === '3') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create($id, 'CEFE', 'Tipo', null, 'S', '48'); }
+            if ($id === '1') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create('1', 'CUCE', null, 'S', '51', '2026'); }
+            if ($id === '2' || $id === '3') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create($id, 'Tipo', null, 'S', '48', '2026'); }
             return null;
         });
         return new SolicitudWizardService($types);

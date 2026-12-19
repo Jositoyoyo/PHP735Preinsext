@@ -150,6 +150,7 @@ app:
   solicitud:
     tipo_curso:
       titulo: "Select the course type"
+      sin_tipos_disponibles: "There are no course types available for the application's academic year."
       descripcion: "Select the type of Spanish Course to continue with the registration process."
     curso_cefe:
       titulo: "Spanish for Specific Purposes"

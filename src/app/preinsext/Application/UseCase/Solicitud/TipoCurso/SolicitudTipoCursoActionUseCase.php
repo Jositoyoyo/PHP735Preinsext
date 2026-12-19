@@ -28,7 +28,8 @@ class SolicitudTipoCursoActionUseCase
            return Result::invalid("common.solicitud_no_encontrada");
         }
 
-        if (!$this->tipoCursoRepository->findOneByCodNum($command->getTipoCodnum())) 
+        $tipo = $this->tipoCursoRepository->findOneByCodNum($command->getTipoCodnum());
+        if (!$tipo || !$tipo->isActivo() || !$solicitud->getAnyAnyaca() || $tipo->getAnyAnyaca() !== $solicitud->getAnyAnyaca())
         {
             return Result::invalid('common.tipo_curso_no_encontrado');
         }

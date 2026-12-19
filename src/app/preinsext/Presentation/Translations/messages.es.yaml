@@ -150,6 +150,7 @@ app:
   solicitud:
     tipo_curso:
       titulo: "Seleccione el tipo de curso"
+      sin_tipos_disponibles: "No hay tipos de curso disponibles para el año académico de la solicitud."
       descripcion: "Seleccione el tipo de Curso de Español para continuar con el proceso de inscripción."
     curso_cefe:
       titulo: "Español con fines específicos"

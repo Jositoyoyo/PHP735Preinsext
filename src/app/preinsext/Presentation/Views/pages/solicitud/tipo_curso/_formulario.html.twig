@@ -57,6 +57,8 @@
 
                 {% endfor %}
 
+            {% else %}
+                <div class="col-12"><div class="alert alert-info">{{ 'app.solicitud.tipo_curso.sin_tipos_disponibles'|trans }}</div></div>
             {% endif %}
 
         </div>

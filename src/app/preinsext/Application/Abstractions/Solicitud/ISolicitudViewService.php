@@ -16,7 +16,7 @@ interface ISolicitudViewService
 
     public function getTipoDoc(string $codnum, string $tipeDoc): ?Documentacion;
 
-    public function getTipoCursos(): array;
+    public function getTipoCursos(string $anyAnyaca): array;
 
     public function getCursosCuce(string $anyAnyaca): array;
 }

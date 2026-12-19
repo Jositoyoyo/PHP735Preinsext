@@ -24,7 +24,7 @@ class SolicitudCursoCefeActionUseCaseTest extends TestCase
         $repository->expects(self::never())->method('actualizarSolicitud');
         $courses = $this->createMock(CursoRepositoryInterface::class);
         $types = $this->createMock(TipoCursoRepositoryInterface::class);
-        $types->method('findOneByCodNum')->willReturn(TipoCursoReadModel::create('T1', 'CEFE', 'Tipo', '', 'S', '48'));
+        $types->method('findOneByCodNum')->willReturn(TipoCursoReadModel::create('T1', 'Tipo', '', 'S', '48', '2026'));
         $courses->expects(self::once())->method('findByAnyAnyacaTipoCodalf')->willReturn([]);
         $useCase = new SolicitudCursoCefeActionUseCase($repository, $courses, $types);
 
@@ -57,7 +57,7 @@ class SolicitudCursoCefeActionUseCaseTest extends TestCase
             ->with($solicitud->getAnyAnyaca(), '48')
             ->willReturn([CursoReadModel::create('C1', 'CEFE1', 'Curso CEFE', null, null, $solicitud->getAnyAnyaca(), '48', null, null, null, null, null, null, null)]);
         $types = $this->createMock(TipoCursoRepositoryInterface::class);
-        $types->method('findOneByCodNum')->with('T1')->willReturn(TipoCursoReadModel::create('T1', 'CEFE', 'Tipo', '', 'S', '48'));
+        $types->method('findOneByCodNum')->with('T1')->willReturn(TipoCursoReadModel::create('T1', 'Tipo', '', 'S', '48', '2026'));
 
         $result = (new SolicitudCursoCefeActionUseCase($repository, $courses, $types))->handle(
             new SolicitudCursoCefeCommand('S1', 'C1')
@@ -80,7 +80,7 @@ class SolicitudCursoCefeActionUseCaseTest extends TestCase
         $repository->method('findOneByCodnum')->willReturn($solicitud);
         $repository->expects(self::never())->method('actualizarSolicitud');
         $types = $this->createMock(TipoCursoRepositoryInterface::class);
-        $types->method('findOneByCodNum')->willReturn(TipoCursoReadModel::create('2', 'CEFE', 'Tipo', '', 'S', '48'));
+        $types->method('findOneByCodNum')->willReturn(TipoCursoReadModel::create('2', 'Tipo', '', 'S', '48', '2026-27'));
         $courses = $this->createMock(CursoRepositoryInterface::class);
         $courses->expects(self::once())->method('findByAnyAnyacaTipoCodalf')->with('2026-27', '48')->willReturn([]);
 

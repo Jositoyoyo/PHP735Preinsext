@@ -12,7 +12,7 @@ class SolicitudCursoCefeActionUseCaseIntegrationTest extends OracleSolicitudInte
     {
         $course = $this->activeCourse('52');
         $draft = $this->createDraft($course->getAnyAnyaca());
-        $tipoCodnum = $this->activeTipoFor($course->getTipoCodalf());
+        $tipoCodnum = $this->activeTipoFor($course->getTipoCodalf(), $course->getAnyAnyaca());
         if ($tipoCodnum === null) {
             self::markTestSkipped('No active course type exists for the selected CEFE course.');
         }

@@ -19,6 +19,15 @@ use Preinsext\Domain\Repository\SolicitudesDocumentacionRepositoryInterface;
 
 class SolicitudViewServiceTest extends TestCase
 {
+    public function testTypesAreLoadedForTheSolicitudYear(): void
+    {
+        $types = $this->createMock(TipoCursoRepositoryInterface::class);
+        $types->expects(self::once())->method('findActive')->with('2026-27')->willReturn([]);
+        $service = $this->service(null, null, null, $types);
+        self::assertSame([], $service->getTipoCursos('2026-27'));
+        self::assertSame([], $service->getTipoCursos(''));
+    }
+
     public function testReadsDraftAndDetailThroughCurrentRepositories(): void
     {
         $draft = $this->createMock(Solicitud::class);
@@ -54,7 +63,7 @@ class SolicitudViewServiceTest extends TestCase
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026-27', 'es');
         $solicitud->setTipoCodnum('2');
         $types = $this->createMock(TipoCursoRepositoryInterface::class);
-        $types->expects(self::once())->method('findOneByCodNum')->with('2')->willReturn(TipoCursoReadModel::create('2', 'CEFE', 'Tipo', '', 'S', '48'));
+        $types->expects(self::once())->method('findOneByCodNum')->with('2')->willReturn(TipoCursoReadModel::create('2', 'Tipo', '', 'S', '48', '2026-27'));
         $courses = $this->createMock(CursoRepositoryInterface::class);
         $courses->expects(self::once())->method('findByAnyAnyacaTipoCodalf')->with('2026-27', '48')->willReturn([]);
         $service = $this->service(null, null, $courses, $types);

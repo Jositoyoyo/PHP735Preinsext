@@ -7,6 +7,7 @@ use Base\Shared\Application\Validation\ValidationErrorFormatter;
 use Base\Shared\Application\Result\Result;
 use Preinsext\Application\Service\Curso\CursosCucePorMesGrouper;
 use Preinsext\Application\Abstractions\Repository\CursoRepositoryInterface;
+use Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface;
 use Preinsext\Domain\Repository\SolicitudRepositoryInterface;
 
 class SolicitudCursoCuceActionUseCase
@@ -18,12 +19,14 @@ class SolicitudCursoCuceActionUseCase
     private $cursoRepository;
     /** @var ValidatorInterface */
     private $validator; 
+    private $tipoCursoRepository;
 
-    public function __construct(SolicitudRepositoryInterface $solicitudRepository, CursoRepositoryInterface $cursoRepository, ValidatorInterface $validator)
+    public function __construct(SolicitudRepositoryInterface $solicitudRepository, CursoRepositoryInterface $cursoRepository, ValidatorInterface $validator, TipoCursoRepositoryInterface $tipoCursoRepository)
     {
         $this->solicitudRepository = $solicitudRepository;
         $this->cursoRepository = $cursoRepository;
         $this->validator = $validator;
+        $this->tipoCursoRepository = $tipoCursoRepository;
     }
 
     public function handle(SolicitudCursoCuceCommand $command): Result
@@ -36,13 +39,26 @@ class SolicitudCursoCuceActionUseCase
 
         if(!$command->getOtraFecha() && !$command->getCursoCodnum())
         {
-            return Result::badRequest("common.datos_no_validos");   
+            return Result::badRequest('common.datos_no_validos', ['solicitud' => $solicitud, 'errores' => []]);
+        }
+
+        $anyo = (string) $solicitud->getAnyAnyaca();
+        $tipo = $solicitud->getTipoCodnum() ? $this->tipoCursoRepository->findOneByCodNum($solicitud->getTipoCodnum()) : null;
+        if ($tipo === null || !$tipo->isActivo() || $tipo->getTipoCodalf() !== '51' || $anyo === '' || $tipo->getAnyAnyaca() !== $anyo) {
+            return Result::invalid('common.tipo_curso_no_encontrado');
         }
 
         if ($command->getOtraFecha() !== 'S') 
         {
 
-            if(!$curso = $this->cursoRepository->findOneByCodnum($command->getCursoCodnum()))
+            $curso = null;
+            foreach ($this->cursoRepository->findByAnyAnyacaTipoCodalf($anyo, '51') as $item) {
+                if ($item->getCodnum() === $command->getCursoCodnum()) {
+                    $curso = $item;
+                    break;
+                }
+            }
+            if (!$curso)
             {
                 return Result::invalid("common.curso_no_encontrado");
             }

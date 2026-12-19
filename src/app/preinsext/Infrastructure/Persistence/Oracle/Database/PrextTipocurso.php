@@ -20,7 +20,7 @@ class PrextTipocurso extends OracleDatabase
         $lang = $this->langProvider->currentLang();
 
         $sql = "SELECT
-                codalf,
+                any_anyaca,
                 activo,
                 tipo_codalf,
                 codnum,
@@ -32,18 +32,19 @@ class PrextTipocurso extends OracleDatabase
         return $this->query->execute()->fetchObjectAll();
     }
 
-    public function findActive(): array
+    public function findActive(string $anyAnyaca): array
     {
         $lang = $this->langProvider->currentLang();
 
         $sql = "SELECT
-                codalf,
+                any_anyaca,
                 activo,
                 tipo_codalf,
                 codnum,
                 nom{$lang} nombre,
-                desc{$lang} descripcion FROM uimpadm.vprext_tipocurso WHERE activo = 'S'";
+                desc{$lang} descripcion FROM uimpadm.vprext_tipocurso WHERE activo = 'S' AND any_anyaca = :any_anyaca";
         $this->query->prepare($sql);
+        $this->query->bindParam(':any_anyaca', $anyAnyaca);
         return $this->query->execute()->fetchObjectAll();
     }
 
@@ -52,7 +53,7 @@ class PrextTipocurso extends OracleDatabase
         $lang = $this->langProvider->currentLang();
 
         $sql = "SELECT
-                codalf,
+                any_anyaca,
                 activo,
                 tipo_codalf,
                 codnum,

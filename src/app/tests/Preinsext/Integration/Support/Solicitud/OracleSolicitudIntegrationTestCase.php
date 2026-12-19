@@ -147,9 +147,9 @@ abstract class OracleSolicitudIntegrationTestCase extends TestCase
         }
     }
 
-    protected function activeTipoFor(string $tipoCodalf): ?string
+    protected function activeTipoFor(string $tipoCodalf, string $academicYear): ?string
     {
-        foreach ($this->tiposCurso->findActive() as $tipo) {
+        foreach ($this->tiposCurso->findActive($academicYear) as $tipo) {
             if ($tipo->getTipoCodalf() === $tipoCodalf && $tipo->getCodnum() !== null) {
                 return $tipo->getCodnum();
             }

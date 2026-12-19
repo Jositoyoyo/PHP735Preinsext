@@ -9,9 +9,24 @@ use PHPUnit\Framework\TestCase;
 use Preinsext\Infrastructure\Persistence\Oracle\Database\PrextAlojamientos;
 use Preinsext\Infrastructure\Persistence\Oracle\Database\PrextInformacionAdicional;
 use Preinsext\Infrastructure\Persistence\Oracle\Database\PrextPeriodos;
+use Preinsext\Infrastructure\Persistence\Oracle\Database\PrextTipocurso;
 
 class PrextOracleDatabaseAdaptersTest extends TestCase
 {
+    public function testCourseTypeQueriesUseYearAndDoNotReadRemovedCode(): void
+    {
+        $query = $this->query();
+        $query->expects(self::exactly(3))->method('prepare')->with(self::callback(static function (string $sql): bool {
+            return preg_match('/(?<![a-z_])codalf\b/i', $sql) === 0 && strpos($sql, 'any_anyaca') !== false;
+        }))->willReturnSelf();
+        $query->expects(self::exactly(2))->method('bindParam')->withConsecutive([':any_anyaca', '2026-27'], ['codnum', '1'])->willReturnSelf();
+        $adapter = new PrextTipocurso($this->languageProvider('es'));
+        $this->attach($adapter, $query);
+        $adapter->findAll();
+        $adapter->findActive('2026-27');
+        $adapter->findOneByCodNum('1');
+    }
+
     public function testAccommodationAdapterUsesCurrentLanguageAndBindsLookupParameter(): void
     {
         $rows = [(object) ['tipo' => 'F', 'descripcion' => 'Familia']];

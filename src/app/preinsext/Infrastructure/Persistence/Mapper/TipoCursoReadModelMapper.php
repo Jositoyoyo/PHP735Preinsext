@@ -13,11 +13,11 @@ class TipoCursoReadModelMapper
         {
             return TipoCursoReadModel::create(
                 BaseMapper::value($row, 'codnum'),
-                BaseMapper::value($row, 'codalf'),
                 BaseMapper::value($row, 'nombre'),
                 BaseMapper::value($row, 'descripcion'),
                 BaseMapper::value($row, 'activo'),
-                BaseMapper::value($row, 'tipo_codalf')
+                BaseMapper::value($row, 'tipo_codalf'),
+                BaseMapper::value($row, 'any_anyaca')
             );
         }
         return null;

@@ -128,7 +128,7 @@ class SolicitudWizardService
         if ($tipo === null) {
             return null;
         }
-        return strtoupper(trim((string) $tipo->getCodalf())) === 'CUCE'
+        return trim((string) $tipo->getTipoCodalf()) === '51'
             ? self::ROUTE_CURSO_CUCE : self::ROUTE_CURSO_CEFE;
     }
 }

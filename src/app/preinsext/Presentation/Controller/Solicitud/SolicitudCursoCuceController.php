@@ -9,6 +9,7 @@ use Preinsext\Application\Service\Solicitud\SolicitudViewService;
 use Preinsext\Application\UseCase\Solicitud\Curso\SolicitudCursoCuceCommand;
 use Preinsext\Application\UseCase\Solicitud\Curso\SolicitudCursoCuceActionUseCase;
 use Preinsext\Presentation\Wizard\SolicitudWizardState;
+use Preinsext\Presentation\Wizard\SolicitudWizardService;
 use Preinsext\Domain\Entity\Solicitud;
 
 class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\BaseController
@@ -36,11 +37,6 @@ class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\Ba
     {
 
         $codnum       = $this->getSessionService()->getSolCodnum();
-        $anyAnyaca    = $this->getSessionService()->getAnyanyaca();
-        $cursos       = $this->view->getCursosCuce($anyAnyaca);
-        $cursosPorMes = $this->view->getCursosPorMes($cursos);
-        $total        = count($cursos);
-
         if (!$solicitud = $this->view->getSolicitud($codnum))
         {
             $this->flashBag('danger', 'common.solicitud_no_encontrada');
@@ -56,6 +52,12 @@ class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\Ba
         {
             return $this->redirect($wizardState->getNextRouteOrDefault('preinsext.home'));
         }
+        if ($wizardState->getStepRoute(SolicitudWizardState::STEP_CURSO) !== SolicitudWizardService::ROUTE_CURSO_CUCE) {
+            return $this->redirect($wizardState->getStepRoute(SolicitudWizardState::STEP_CURSO) ?? 'preinsext.home');
+        }
+        $cursos = $this->view->getCursosCuce((string) $solicitud->getAnyAnyaca());
+        $cursosPorMes = $this->view->getCursosPorMes($cursos);
+        $total = count($cursos);
 
         return $this->renderView(
             $solicitud,
@@ -69,7 +71,6 @@ class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\Ba
     {
 
         $codnum      = $this->getSessionService()->getSolCodnum();
-        $anyAnyaca   = $this->getSessionService()->getAnyanyaca();
         $cursoCodnum = $request->request->get('curso_codnum', '');
         $otraFecha   = $request->request->get('otra_fecha', '');
         $otraFini    = $request->request->get('otra_fini', '');
@@ -96,7 +97,7 @@ class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\Ba
             
             $solicitud    = $result->getData('solicitud');
             $errores      = $result->getData('errores');
-            $cursos       = $this->view->getCursosCuce($anyAnyaca);
+            $cursos       = $this->view->getCursosCuce((string) $solicitud->getAnyAnyaca());
             $cursosPorMes = $this->view->getCursosPorMes($cursos);
             $total        = count($cursos);
             

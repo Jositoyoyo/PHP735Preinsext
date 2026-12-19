@@ -35,13 +35,13 @@ class SolicitudTipoCursoController extends \Preinsext\Presentation\Controller\Ba
     {
         
         $codnum = $this->getSessionService()->getSolCodnum();
-        $tiposCursos = $this->view->getTipoCursos();
 
         if (!$solicitud = $this->view->getSolicitud($codnum))
         {
             $this->flashBag('danger', 'common.borrador_no_encontrado');
             return $this->redirect('preinsext.home');
         }
+        $tiposCursos = $this->view->getTipoCursos((string) $solicitud->getAnyAnyaca());
 
         $wizardState = $this->wizardServices->resolve(
             $solicitud, 
@@ -62,11 +62,11 @@ class SolicitudTipoCursoController extends \Preinsext\Presentation\Controller\Ba
 
     private function handleActionRequest(Request $request): Response
     {
-
+        $tipoCodnum = $request->request->get('tipo_codnum', '');
         $result = $this->handler->handle(
             new SolicitudTipoCursoCommand(
                 $this->getSessionService()->getSolCodnum(), 
-                $request->request->get('tipo_codnum', '')
+                is_string($tipoCodnum) ? $tipoCodnum : ''
             )
         );
 

@@ -12,6 +12,21 @@ use Preinsext\Domain\Repository\SolicitudRepositoryInterface;
 
 class SolicitudTipoCursoActionUseCaseTest extends TestCase
 {
+    /** @dataProvider invalidTypes */
+    public function testRejectsInactiveAndOtherYearType(string $active, string $year): void
+    {
+        $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026', 'es');
+        $repository = $this->createMock(SolicitudRepositoryInterface::class);
+        $repository->method('findOneByCodnum')->willReturn($solicitud);
+        $repository->expects(self::never())->method('actualizarSolicitud');
+        $types = $this->createMock(TipoCursoRepositoryInterface::class);
+        $types->method('findOneByCodNum')->willReturn(TipoCursoReadModel::create('T1', 'Tipo', null, $active, '51', $year));
+        $result = (new SolicitudTipoCursoActionUseCase($repository, $types))->handle(new SolicitudTipoCursoCommand('S1', 'T1'));
+        self::assertSame('common.tipo_curso_no_encontrado', $result->getMessage());
+    }
+
+    public function invalidTypes(): array { return [['N', '2026'], ['S', '2025']]; }
+
     public function testRejectsUnknownSolicitudAndTipoCurso(): void
     {
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026', 'es', 'REF-OLD');
@@ -41,7 +56,7 @@ class SolicitudTipoCursoActionUseCaseTest extends TestCase
         $tipos->expects(self::once())
             ->method('findOneByCodNum')
             ->with('T1')
-            ->willReturn(TipoCursoReadModel::create('T1', 'CUCE', 'Cursos', null, 'S', '51'));
+            ->willReturn(TipoCursoReadModel::create('T1', 'Cursos', null, 'S', '51', '2026'));
 
         $result = (new SolicitudTipoCursoActionUseCase($repository, $tipos))->handle(
             new SolicitudTipoCursoCommand('S1', 'T1')

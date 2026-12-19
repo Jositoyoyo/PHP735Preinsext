@@ -8,7 +8,7 @@ interface TipoCursoRepositoryInterface
 {
     public function findAll(): array;
 
-    public function findActive(): array;
+    public function findActive(string $anyAnyaca): array;
 
     public function findOneByCodNum(string $codnum): ?TipoCursoReadModel;
 }

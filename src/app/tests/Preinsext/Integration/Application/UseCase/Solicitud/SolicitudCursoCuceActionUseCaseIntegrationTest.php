@@ -11,9 +11,13 @@ class SolicitudCursoCuceActionUseCaseIntegrationTest extends OracleSolicitudInte
     public function testPersistsValidAlternativeCuceDates(): void
     {
         $draft = $this->createDraft();
+        $tipo = $this->activeTipoFor('51', $draft->getAnyAnyaca());
+        if ($tipo === null) { self::markTestSkipped('No active CUCE type for the test academic year.'); }
+        $draft->setTipoCodnum($tipo);
+        $this->solicitudes->actualizarSolicitud($draft);
         $start = new \DateTimeImmutable('+10 days');
         $end = new \DateTimeImmutable('+17 days');
-        $result = (new SolicitudCursoCuceActionUseCase($this->solicitudes, $this->cursos, $this->validator()))->handle(
+        $result = (new SolicitudCursoCuceActionUseCase($this->solicitudes, $this->cursos, $this->validator(), $this->tiposCurso))->handle(
             new SolicitudCursoCuceCommand(
                 $draft->getCodnum(),
                 '',
@@ -33,7 +37,7 @@ class SolicitudCursoCuceActionUseCaseIntegrationTest extends OracleSolicitudInte
     public function testRejectsEmptyCourseSelection(): void
     {
         $draft = $this->createDraft();
-        $result = (new SolicitudCursoCuceActionUseCase($this->solicitudes, $this->cursos, $this->validator()))->handle(
+        $result = (new SolicitudCursoCuceActionUseCase($this->solicitudes, $this->cursos, $this->validator(), $this->tiposCurso))->handle(
             new SolicitudCursoCuceCommand($draft->getCodnum(), '', '', '', '')
         );
 
@@ -45,7 +49,11 @@ class SolicitudCursoCuceActionUseCaseIntegrationTest extends OracleSolicitudInte
     public function testRejectsCourseThatDoesNotExistInOracle(): void
     {
         $draft = $this->createDraft();
-        $result = (new SolicitudCursoCuceActionUseCase($this->solicitudes, $this->cursos, $this->validator()))->handle(
+        $tipo = $this->activeTipoFor('51', $draft->getAnyAnyaca());
+        if ($tipo === null) { self::markTestSkipped('No active CUCE type for the test academic year.'); }
+        $draft->setTipoCodnum($tipo);
+        $this->solicitudes->actualizarSolicitud($draft);
+        $result = (new SolicitudCursoCuceActionUseCase($this->solicitudes, $this->cursos, $this->validator(), $this->tiposCurso))->handle(
             new SolicitudCursoCuceCommand($draft->getCodnum(), '999999999999', '', '', '')
         );
 

@@ -11,7 +11,7 @@ class SolicitudTipoCursoActionUseCaseIntegrationTest extends OracleSolicitudInte
     public function testSelectsAndPersistsActiveCourseType(): void
     {
         $draft = $this->createDraft();
-        $tipoCodnum = $this->activeTipoFor('51');
+        $tipoCodnum = $this->activeTipoFor('51', $draft->getAnyAnyaca());
         if ($tipoCodnum === null) {
             self::markTestSkipped('No active CUCE course type is available in Oracle.');
         }

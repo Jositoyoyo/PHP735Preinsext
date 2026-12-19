@@ -25,10 +25,10 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
         );
     }
 
-    public function findActive(): array
+    public function findActive(string $anyAnyaca): array
     {
         return TipoCursoReadModelMapper::mapRowsToEntity(
-            $this->vprext_tipocurso->findActive()
+            $this->vprext_tipocurso->findActive($anyAnyaca)
         );
     }
 

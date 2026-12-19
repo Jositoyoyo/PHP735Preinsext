@@ -87,9 +87,9 @@ class SolicitudViewService implements ISolicitudViewService
         return $this->solicitudDocumentacionRepository->findOneDocumentacionByCodnumAndSolCodnum($tipeDoc, $codnum);
     }
 
-    public function getTipoCursos(): array
+    public function getTipoCursos(string $anyAnyaca): array
     {
-        return $this->tipoCursoRepository->findActive();
+        return $anyAnyaca !== '' ? $this->tipoCursoRepository->findActive($anyAnyaca) : [];
     }
 
     public function getTipoCurso(string $codnum)
@@ -106,7 +106,7 @@ class SolicitudViewService implements ISolicitudViewService
     {
         $tipo = $this->tipoCursoRepository->findOneByCodNum((string) $solicitud->getTipoCodnum());
         $anyo = (string) $solicitud->getAnyAnyaca();
-        if ($tipo === null || !$tipo->isActivo() || !$tipo->getTipoCodalf() || $anyo === '') {
+        if ($tipo === null || !$tipo->isActivo() || !$tipo->getTipoCodalf() || $anyo === '' || $tipo->getAnyAnyaca() !== $anyo) {
             return [];
         }
 

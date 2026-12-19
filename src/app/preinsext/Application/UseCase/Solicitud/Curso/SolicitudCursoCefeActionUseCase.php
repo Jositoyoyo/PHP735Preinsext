@@ -40,7 +40,7 @@ class SolicitudCursoCefeActionUseCase
         $tipo = $this->tipoCursoRepository->findOneByCodNum($solicitud->getTipoCodnum());
         $anyo = (string) $solicitud->getAnyAnyaca();
         $cursoSeleccionado = null;
-        if ($tipo !== null && $tipo->isActivo() && $tipo->getTipoCodalf() && $anyo !== '') {
+        if ($tipo !== null && $tipo->isActivo() && $tipo->getTipoCodalf() && $tipo->getTipoCodalf() !== '51' && $anyo !== '' && $tipo->getAnyAnyaca() === $anyo) {
             foreach ($this->cursoRepository->findByAnyAnyacaTipoCodalf($anyo, $tipo->getTipoCodalf()) as $curso) {
                 if ($curso->getCodnum() === $command->getCursoCodnum()) {
                     $cursoSeleccionado = $curso;

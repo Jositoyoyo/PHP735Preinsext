@@ -91,8 +91,8 @@ class SolicitudCursoCefeControllerTest extends TestCase
     {
         $types = $this->createMock(\Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface::class);
         $types->method('findOneByCodNum')->willReturnCallback(static function ($id) {
-            if ($id === '1') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create('1', 'CUCE', 'CUCE', null, 'S', '51'); }
-            if ($id === '2' || $id === '3') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create($id, 'CEFE', 'Tipo', null, 'S', '48'); }
+            if ($id === '1') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create('1', 'CUCE', null, 'S', '51', '2026'); }
+            if ($id === '2' || $id === '3') { return \Preinsext\Application\ReadModel\TipoCursoReadModel::create($id, 'Tipo', null, 'S', '48', '2026'); }
             return null;
         });
         return new SolicitudWizardService($types);

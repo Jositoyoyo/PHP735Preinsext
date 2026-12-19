@@ -7,7 +7,7 @@ class TipoCursoReadModel
     /** @var string|null */
     private $codnum;
     /** @var string|null */
-    private $codalf;
+    private $anyAnyaca;
     /** @var string|null */
     private $nombre;
     /** @var string|null */
@@ -17,10 +17,10 @@ class TipoCursoReadModel
     /** @var string|null */
     private $tipoCodalf;
 
-    private function __construct(?string $codnum, ?string $codalf, ?string $nombre, ?string $descripcion, ?string $activo, ?string $tipoCodalf)
+    private function __construct(?string $codnum, ?string $nombre, ?string $descripcion, ?string $activo, ?string $tipoCodalf, ?string $anyAnyaca)
     {
         $this->codnum = $codnum;
-        $this->codalf = $codalf;
+        $this->anyAnyaca = $anyAnyaca;
         $this->nombre = $nombre;
         $this->descripcion = $descripcion;
         $this->activo = $activo;
@@ -29,13 +29,13 @@ class TipoCursoReadModel
 
     public static function create(
         ?string $codnum,
-        ?string $codalf,
         ?string $nombre,
         ?string $descripcion,
         ?string $activo,
-        ?string $tipoCodalf
+        ?string $tipoCodalf,
+        ?string $anyAnyaca
     ): self {
-        return new self($codnum, $codalf, $nombre, $descripcion, $activo, $tipoCodalf);
+        return new self($codnum, $nombre, $descripcion, $activo, $tipoCodalf, $anyAnyaca);
     }
 
     public function isActivo(): bool
@@ -48,9 +48,9 @@ class TipoCursoReadModel
         return $this->codnum;
     }
 
-    public function getCodalf(): ?string
+    public function getAnyAnyaca(): ?string
     {
-        return $this->codalf;
+        return $this->anyAnyaca;
     }
 
     public function getNombre(): ?string

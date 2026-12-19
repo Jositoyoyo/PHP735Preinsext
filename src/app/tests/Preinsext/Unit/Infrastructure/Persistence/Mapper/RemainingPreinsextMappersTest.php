@@ -30,11 +30,11 @@ class RemainingPreinsextMappersTest extends TestCase
         self::assertSame(0, CursoReadModelMapper::mapRowToEntity((object) ['num_semanas' => 'no-number'])->getNumSemanas());
 
         $tipo = TipoCursoReadModelMapper::mapRowToEntity((object) [
-            'codnum' => 'T1', 'codalf' => 'TC', 'nombre' => 'CEFE', 'descripcion' => 'General',
+            'codnum' => 'T1', 'any_anyaca' => '2026-27', 'nombre' => 'CEFE', 'descripcion' => 'General',
             'activo' => 'S', 'tipo_codalf' => '51',
         ]);
         self::assertSame('T1', $tipo->getCodnum());
-        self::assertSame('TC', $tipo->getCodalf());
+        self::assertSame('2026-27', $tipo->getAnyAnyaca());
         self::assertSame('CEFE', $tipo->getNombre());
         self::assertSame('General', $tipo->getDescripcion());
         self::assertSame('51', $tipo->getTipoCodalf());

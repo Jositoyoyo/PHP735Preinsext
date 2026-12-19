@@ -165,13 +165,18 @@ class ImportPlanesPreinsUseCase
                         continue;
                     }
 
+                    $descripciones = $this->planPeriodoFormatter->descripcionesCurso($rango->fecha_inicio, $rango->fecha_fin, $meses);
+                    if ($descripciones === null) {
+                        throw new \RuntimeException('Unable to generate course descriptions.');
+                    }
+
                     $curso = Curso::create(
                         null,
                         $plan->getCodalf(),
                         $rango->nomes,
                         $rango->nomen,
-                        '',
-                        '',
+                        $descripciones['desces'],
+                        $descripciones['descen'],
                         $plan->getCentro(),
                         $plan->getAnyAnyaca(),
                         $plan->getTipoCodalf(),

@@ -9,8 +9,6 @@ use Backoffice\Application\UseCase\Curso\Update\UpdateCursoCommand;
 use Backoffice\Application\UseCase\Curso\Update\UpdateCursoUseCase;
 use Backoffice\Presentation\Controller\BaseController;
 use Backoffice\Presentation\Form\Curso\CursoFormType;
-use Backoffice\Application\Service\Plan\PlanPeriodoFormatter;
-use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
 use Base\Shared\Application\Result\ResultCode;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,25 +27,17 @@ class CursoFormController extends BaseController
 
     /** @var CursoFormType */
     private $cursoFormType;
-    /** @var PlanPeriodoFormatter */
-    private $formatter;
-    /** @var UimpRepositoryInterface */
-    private $uimp;
 
     public function __construct(
         CreateCursoUseCase $createCursoUseCase,
         GetCursoUseCase $getCursoUseCase,
         UpdateCursoUseCase $updateCursoUseCase,
-        CursoFormType $cursoFormType,
-        PlanPeriodoFormatter $formatter,
-        UimpRepositoryInterface $uimp
+        CursoFormType $cursoFormType
     ) {
         $this->createCursoUseCase = $createCursoUseCase;
         $this->getCursoUseCase = $getCursoUseCase;
         $this->updateCursoUseCase = $updateCursoUseCase;
         $this->cursoFormType = $cursoFormType;
-        $this->formatter = $formatter;
-        $this->uimp = $uimp;
     }
 
     public function __invoke(Request $request): Response
@@ -151,8 +141,8 @@ class CursoFormController extends BaseController
                 'codalf' => $curso->getCodalf(),
                 'nomes' => $curso->getNomes(),
                 'nomen' => $curso->getNomen(),
-                'desces' => $curso->getDesces(),
-                'descen' => $curso->getDescen(),
+                'desc1' => $curso->getDesces(),
+                'desc3' => $curso->getDescen(),
                 'centro' => $curso->getCentro(),
                 'any_anyaca' => $curso->getAnyAnyaca(),
                 'tipo_codalf' => $curso->getTipoCodalf(),
@@ -163,13 +153,6 @@ class CursoFormController extends BaseController
                 'mes' => $curso->getMes() !== null ? (string) $curso->getMes() : null,
                 'anio' => $curso->getAnio(),
             ];
-            if ($curso->getTipoCodalf() !== '51') {
-                $descripciones = $this->formatter->descripcionesCurso($curso->getFechaInicio(), $curso->getFechaFin(), $this->uimp->findAllMeses());
-                if ($descripciones !== null) {
-                    $initialData['desces'] = $descripciones['desces'];
-                    $initialData['descen'] = $descripciones['descen'];
-                }
-            }
         }
 
         return [

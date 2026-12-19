@@ -100,7 +100,9 @@ class PrextCursos extends OracleDatabase
             :p_num_semanas,
             :p_mes,
             :p_anio,
-            :p_codnum
+            :p_codnum,
+            :p_desc1,
+            :p_desc3
         ); END;';
 
         $inputParams = [
@@ -111,12 +113,14 @@ class PrextCursos extends OracleDatabase
             [':p_centro', $data['centro'], 255],
             [':p_any_anyaca', $data['any_anyaca'], 10],
             [':p_tipo_codalf', $data['tipo_codalf'], 50],
-            [':p_fecha_inicio', $data['fecha_inicio'], 10],
-            [':p_fecha_fin', $data['fecha_fin'], 10],
+            [':p_fecha_inicio', $this->dateToIso($data['fecha_inicio']), 10],
+            [':p_fecha_fin', $this->dateToIso($data['fecha_fin']), 10],
             [':p_numhor', $data['numhor'], 50],
             [':p_num_semanas', $data['num_semanas'], 50],
             [':p_mes', $data['mes'], 50],
             [':p_anio', $data['anio'], 50],
+            [':p_desc1', $data['desc1'], 4000],
+            [':p_desc3', $data['desc3'], 4000],
         ];
         $this->query->callProcedure($sql, $inputParams, [[':p_codnum', 50]]);
     }
@@ -138,7 +142,9 @@ class PrextCursos extends OracleDatabase
             :p_numhor,
             :p_num_semanas,
             :p_mes,
-            :p_anio
+            :p_anio,
+            :p_desc1,
+            :p_desc3
         ); END;';
 
         $inputParams = [
@@ -150,12 +156,14 @@ class PrextCursos extends OracleDatabase
             [':p_centro', $data['centro'], 255],
             [':p_any_anyaca', $data['any_anyaca'], 10],
             [':p_tipo_codalf', $data['tipo_codalf'], 50],
-            [':p_fecha_inicio', $data['fecha_inicio'], 10],
-            [':p_fecha_fin', $data['fecha_fin'], 10],
+            [':p_fecha_inicio', $this->dateToIso($data['fecha_inicio']), 10],
+            [':p_fecha_fin', $this->dateToIso($data['fecha_fin']), 10],
             [':p_numhor', $data['numhor'], 50],
             [':p_num_semanas', $data['num_semanas'], 50],
             [':p_mes', $data['mes'], 50],
             [':p_anio', $data['anio'], 50],
+            [':p_desc1', $data['desc1'], 4000],
+            [':p_desc3', $data['desc3'], 4000],
         ];
 
         $this->query->callProcedure($sql, $inputParams);
@@ -169,6 +177,18 @@ class PrextCursos extends OracleDatabase
         ];
 
         $this->query->callProcedure($sql, $inputParams);
+    }
+
+    private function dateToIso(?string $value): string
+    {
+        foreach (['Y-m-d', 'd/m/y', 'd/m/Y'] as $format) {
+            $date = \DateTimeImmutable::createFromFormat('!' . $format, (string) $value);
+            if ($date !== false && $date->format($format) === $value) {
+                return $date->format('Y-m-d');
+            }
+        }
+
+        throw new \InvalidArgumentException('Invalid course date.');
     }
 
     public function activate(string $codnum, string $activo): void

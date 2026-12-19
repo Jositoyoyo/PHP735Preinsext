@@ -91,7 +91,8 @@ class CursoWeeksValidationTest extends TestCase
         $repository->expects(self::once())->method('update')->with(self::callback(static function (Curso $curso): bool {
             return $curso->getCodnum() === '9' && $curso->getActivo() === 'N'
                 && $curso->getCodalf() === 'new' && $curso->getNomes() === 'Nuevo'
-                && $curso->getNumSemanas() === '1' && $curso->getTipoCursoCodnum() === '42';
+                && $curso->getNumSemanas() === '1' && $curso->getTipoCursoCodnum() === '42'
+                && $curso->getDesces() === 'Descripcion' && $curso->getDescen() === 'Description';
         }));
         $uimp = $this->createMock(UimpRepositoryInterface::class);
         $uimp->method('findSemanaByNumeroIncludingInactive')->with('1')->willReturn((object) ['numero' => 1]);

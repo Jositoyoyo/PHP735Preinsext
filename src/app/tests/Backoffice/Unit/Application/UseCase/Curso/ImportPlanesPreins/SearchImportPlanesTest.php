@@ -29,7 +29,7 @@ class SearchImportPlanesTest extends TestCase
         $courses = $this->createMock(CursoRepositoryInterface::class);
         $courses->method('existsByImportKey')->willReturn(false);
         $courses->expects(self::exactly(2))->method('insert')->withConsecutive(
-            [self::callback(static function ($course): bool { return $course->getCodalf() === '6662' && $course->getTipoCursoCodnum() === '1' && $course->getNomes() === 'CURSO Nombre' && $course->getNomen() === 'COURSE Name'; })],
+            [self::callback(static function ($course): bool { return $course->getCodalf() === '6662' && $course->getTipoCursoCodnum() === '1' && $course->getNomes() === 'CURSO Nombre' && $course->getNomen() === 'COURSE Name' && $course->getDesces() === 'CURSO del 15 al 26 de junio de 2026' && $course->getDescen() === 'COURSE from June 15 to 26, 2026'; })],
             [self::callback(static function ($course): bool { return $course->getCodalf() === '6663' && $course->getTipoCursoCodnum() === '1' && $course->getNomes() === 'CURSO Segundo' && $course->getNomen() === 'COURSE Second'; })]
         );
         $types = $this->types();
@@ -141,7 +141,10 @@ class SearchImportPlanesTest extends TestCase
         $types->method('findAll')->willReturn([TipoCurso::create('1', 'Tipo', null, null, null, 'S', '51', '2026-27')]);
         $courses = $this->createMock(CursoRepositoryInterface::class);
         $courses->expects(self::exactly(2))->method('existsByImportKey')->willReturnOnConsecutiveCalls(true, false);
-        $courses->expects(self::once())->method('insert');
+        $courses->expects(self::once())->method('insert')->with(self::callback(static function ($course): bool {
+            return $course->getDesces() === 'CURSO del 15 al 26 de junio de 2026'
+                && $course->getDescen() === 'COURSE from June 15 to 26, 2026';
+        }));
         $uimp = $this->createMock(UimpRepositoryInterface::class);
         $uimp->method('findAllMeses')->willReturn([(object) ['mes' => '6', 'desces' => 'junio', 'descen' => 'June']]);
         $uimp->method('findAllSemanas')->willReturn([
@@ -240,6 +243,14 @@ class SearchImportPlanesTest extends TestCase
         $range = (new PlanPeriodoFormatter())->descripcionesCurso('2026-12-29', '2027-01-05', $months);
         self::assertStringContainsString('29 de diciembre de 2026 al 5 de enero de 2027', $range['desces']);
         self::assertStringContainsString('December 29, 2026 to January 5, 2027', $range['descen']);
+    }
+
+    public function testDescriptionsAcrossMonths(): void
+    {
+        $months = [(object) ['mes' => '3', 'desces' => 'marzo', 'descen' => 'March'], (object) ['mes' => '4', 'desces' => 'abril', 'descen' => 'April']];
+        $descriptions = (new PlanPeriodoFormatter())->descripcionesCurso('2027-03-08', '2027-04-02', $months);
+        self::assertSame('CURSO del 8 de marzo al 2 de abril de 2027', $descriptions['desces']);
+        self::assertSame('COURSE from March 8 to April 2, 2027', $descriptions['descen']);
     }
 
     public function testCuceKeepsWeeklyNamesAndDates(): void

@@ -6,9 +6,13 @@ class ImportPlanesPreinsCommand
 {
     /** @var int */
     private $periodoCodnum;
+    /** @var string */
     private $courseCode;
+    /** @var array */
     private $selected;
+    /** @var string */
     private $expectedYear;
+    /** @var string */
     private $courseType;
 
     public function __construct(string $periodoCodnum, string $courseCode = '', array $selected = [], string $expectedYear = '', string $courseType = '')

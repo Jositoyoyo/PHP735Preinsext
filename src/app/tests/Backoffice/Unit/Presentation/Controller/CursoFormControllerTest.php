@@ -101,6 +101,7 @@ class CursoFormControllerTest extends TestCase
         $type->expects(self::once())->method('createForm')->with(['centro' => '2', 'anio' => (int) date('Y'), 'any_anyaca' => '2026-27']);
         $type->method('getForm')->willReturn($form);
         $controller = new class($create, $this->createMock(GetCursoUseCase::class), $this->createMock(UpdateCursoUseCase::class), $type, new PlanPeriodoFormatter(), $this->createMock(UimpRepositoryInterface::class)) extends CursoFormController {
+            /** @var array */
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {

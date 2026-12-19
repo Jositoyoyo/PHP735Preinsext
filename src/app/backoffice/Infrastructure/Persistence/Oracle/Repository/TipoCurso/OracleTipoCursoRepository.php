@@ -11,6 +11,7 @@ use Backoffice\Infrastructure\Persistence\Mapper\TipoCurso\TipoCursoMapper;
 
 class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
 {
+    /** @var PrextTipocurso */
     private $tiposCurso;
 
     public function __construct(PrextTipocurso $tiposCurso)

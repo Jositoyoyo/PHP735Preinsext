@@ -10,8 +10,11 @@ use Symfony\Component\Mime\Email;
 
 class SymfonyCartaConfirmacionMatriculaMailer implements CartaConfirmacionMatriculaMailerInterface
 {
+    /** @var MailerInterface */
     private $mailer;
+    /** @var LoggerInterface */
     private $logger;
+    /** @var Address */
     private $sender;
 
     public function __construct(MailerInterface $mailer, LoggerInterface $logger, string $senderEmail, string $senderName = '')

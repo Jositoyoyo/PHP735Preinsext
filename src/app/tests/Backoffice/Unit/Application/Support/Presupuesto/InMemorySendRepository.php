@@ -6,6 +6,7 @@ use Backoffice\Application\Abstractions\Persistence\Presupuesto\PresupuestoEnvio
 
 class InMemorySendRepository implements PresupuestoEnvioRepositoryInterface
 {
+    /** @var array */
     private $attempts = [];
 
     public function findByKey(string $key): ?array

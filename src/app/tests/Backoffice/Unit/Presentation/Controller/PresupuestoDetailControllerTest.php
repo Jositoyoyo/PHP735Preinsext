@@ -26,6 +26,7 @@ class PresupuestoDetailControllerTest extends TestCase
         $detail->method('getTasas')->willReturn([$rate]);
         $detail->method('getRateById')->willReturn(['7' => $rate]);
         $controller = new class($get) extends PresupuestoDetailController {
+            /** @var array */
             public $renderData = [];
             public function render(
                 string $template,

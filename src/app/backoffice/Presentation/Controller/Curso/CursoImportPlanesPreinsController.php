@@ -18,7 +18,9 @@ class CursoImportPlanesPreinsController extends BaseController
     
     /** @var ImportPlanesPreinsUseCase */
     private $importarPlanesPreinsUseCase;
+    /** @var SearchPlanesUseCase */
     private $search;
+    /** @var LoggerInterface */
     private $logger;
 
     public function __construct(ImportPlanesPreinsUseCase $importarPlanesPreinsUseCase, SearchPlanesUseCase $search, LoggerInterface $logger)

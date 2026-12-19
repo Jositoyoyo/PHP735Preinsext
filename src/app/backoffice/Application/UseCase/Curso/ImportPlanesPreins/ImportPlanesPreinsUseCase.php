@@ -30,6 +30,7 @@ class ImportPlanesPreinsUseCase
 
     /** @var PlanPeriodoFormatter */
     private $planPeriodoFormatter;
+    /** @var SearchPlanesUseCase */
     private $search;
 
     public function __construct(

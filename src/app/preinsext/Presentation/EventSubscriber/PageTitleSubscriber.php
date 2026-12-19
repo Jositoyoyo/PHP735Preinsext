@@ -14,6 +14,7 @@ class PageTitleSubscriber implements EventSubscriberInterface
     private $translator;
     /** @var Environment */
     private $twig;
+    /** @var string */
     private $defaultMessage = 'page.default_title';
 
     public function __construct(TranslatorInterface $translator, Environment $twig)

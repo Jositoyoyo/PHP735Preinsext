@@ -12,6 +12,7 @@ use Preinsext\Domain\Repository\SolicitudRepositoryInterface;
 
 class SolicitudRegistroEnviarEmailCommand extends BaseCommand
 {
+    /** @var string */
     protected static $defaultName = 'preinsext:solicitud-registro-email';
 
     /** @var SolicitudRepositoryInterface */

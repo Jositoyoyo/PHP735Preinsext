@@ -101,6 +101,7 @@ class PeriodoFormControllerTest extends TestCase
         $type = new PeriodoFormType($factory);
         $type->setTranslator($translator);
         $controller = new class($create, $this->createMock(GetPeriodoUseCase::class), $this->createMock(UpdatePeriodoUseCase::class), $type) extends PeriodoFormController {
+            /** @var array */
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {
@@ -136,6 +137,7 @@ class PeriodoFormControllerTest extends TestCase
         $type = new PeriodoFormType($factory);
         $type->setTranslator($translator);
         $controller = new class($create, $this->createMock(GetPeriodoUseCase::class), $this->createMock(UpdatePeriodoUseCase::class), $type) extends PeriodoFormController {
+            /** @var array */
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {

@@ -6,6 +6,7 @@ class TipoCursoListCriteria
 {
     /** @var bool */
     private $onlyActive;
+    /** @var string|null */
     private $anyAnyaca;
 
     public function __construct(bool $onlyActive = false, ?string $anyAnyaca = null)

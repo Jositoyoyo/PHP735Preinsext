@@ -39,7 +39,9 @@ class HomeControllerTest extends TestCase
 
 class HomeControllerForTest extends HomeController
 {
+    /** @var array|null */
     public $renderedData;
+    /** @var PreinsextSessionService */
     private $sessionForTest;
 
     public function __construct($courses, $solicitudes, PreinsextSessionService $session)

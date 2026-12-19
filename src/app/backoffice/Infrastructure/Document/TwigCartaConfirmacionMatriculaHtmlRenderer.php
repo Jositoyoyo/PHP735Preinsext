@@ -8,10 +8,15 @@ use Twig\Environment;
 
 class TwigCartaConfirmacionMatriculaHtmlRenderer implements CartaConfirmacionMatriculaHtmlRendererInterface
 {
+    /** @var Environment */
     private $twig;
+    /** @var string */
     private $wordmarkPath;
+    /** @var string */
     private $symbolPath;
+    /** @var string */
     private $campusPath;
+    /** @var string */
     private $residencePath;
 
     public function __construct(

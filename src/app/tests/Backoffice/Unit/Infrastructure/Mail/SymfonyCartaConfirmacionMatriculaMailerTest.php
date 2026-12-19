@@ -9,6 +9,7 @@ use Symfony\Component\Mailer\MailerInterface;
 
 class SymfonyCartaConfirmacionMatriculaMailerTest extends TestCase
 {
+    /** @var string|false */
     private $attachmentPath;
 
     protected function setUp(): void

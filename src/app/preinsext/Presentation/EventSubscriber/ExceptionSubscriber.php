@@ -11,7 +11,9 @@ use Twig\Environment as TwigEnvironment;
 
 class ExceptionSubscriber implements EventSubscriberInterface
 {
+    /** @var LoggerInterface */
     private $logger;
+    /** @var TwigEnvironment */
     private $twig;
 
     public function __construct(LoggerInterface $logger, TwigEnvironment $twig)

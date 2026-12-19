@@ -68,6 +68,7 @@ class SolicitudCursoCefeControllerTest extends TestCase
     private function controller(SolicitudViewService $view, SolicitudCursoCefeActionUseCase $handler): SolicitudCursoCefeController
     {
         $controller = new class($view, $handler) extends SolicitudCursoCefeController {
+            /** @var array|null */
             public $renderData;
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {

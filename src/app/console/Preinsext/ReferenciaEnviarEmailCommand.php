@@ -12,6 +12,7 @@ use Preinsext\Domain\Repository\SolicitudRepositoryInterface;
 
 class ReferenciaEnviarEmailCommand extends BaseCommand
 {
+    /** @var string */
     protected static $defaultName = 'preinsext:referencia-enviar-email';
 
     /** @var SolicitudRepositoryInterface */

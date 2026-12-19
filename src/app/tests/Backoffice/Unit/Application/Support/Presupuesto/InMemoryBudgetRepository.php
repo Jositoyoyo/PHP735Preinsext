@@ -7,8 +7,11 @@ use Backoffice\Domain\Repository\Presupuesto\PresupuestoRepositoryInterface;
 
 class InMemoryBudgetRepository implements PresupuestoRepositoryInterface
 {
+    /** @var Presupuesto|null */
     private $budget;
+    /** @var \Throwable|null */
     private $saveException;
+    /** @var int */
     public $saveCalls = 0;
 
     public function __construct(?Presupuesto $budget = null, ?\Throwable $saveException = null)

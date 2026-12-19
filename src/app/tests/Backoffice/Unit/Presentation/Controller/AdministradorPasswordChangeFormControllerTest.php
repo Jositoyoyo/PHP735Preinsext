@@ -101,6 +101,7 @@ class AdministradorPasswordChangeFormControllerTest extends TestCase
         $formType = new PasswordChangeFormType($factory);
         $formType->setTranslator($translator);
         $controller = new class($useCase, $formType) extends AdministradorPasswordChangeFormController {
+            /** @var array */
             public $renderData = [];
 
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response

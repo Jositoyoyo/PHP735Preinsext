@@ -130,6 +130,7 @@ class CursoImportPlanesPreinsControllerTest extends TestCase
     private function controller(SearchPlanesUseCase $search, ImportPlanesPreinsUseCase $import, bool $superUser, ?Session $session = null): CursoImportPlanesPreinsController
     {
         $controller = new class($import, $search, $this->createMock(LoggerInterface::class)) extends CursoImportPlanesPreinsController {
+            /** @var array */
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {

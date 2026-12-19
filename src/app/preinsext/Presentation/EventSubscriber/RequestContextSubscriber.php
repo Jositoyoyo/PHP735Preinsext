@@ -9,6 +9,7 @@ use Symfony\Component\Routing\RequestContext;
 
 class RequestContextSubscriber implements EventSubscriberInterface
 {
+    /** @var RequestContext */
     private $requestContext;
 
     public function __construct(RequestContext $requestContext)

@@ -9,6 +9,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class PruebaSumaCommand extends Command
 {
+    /** @var string */
     protected static $defaultName = 'common:prueba-suma';
 
     protected function configure(): void

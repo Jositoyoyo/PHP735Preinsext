@@ -6,9 +6,11 @@ use Base\Shared\Presentation\Bootstrap\HostnameEnvironmentResolver as Environmen
 
 final class HostnameEnvironmentResolver extends EnvironmentResolver
 {
+    /** @var string */
     protected $defaultEnvioremt = 'local';
 
-    protected $hostname = 
+    /** @var array<string, string> */
+    protected $hostname =
     [
         'suimpappmad23 ' => 'development',
         'suimpappmad03'  => 'production',

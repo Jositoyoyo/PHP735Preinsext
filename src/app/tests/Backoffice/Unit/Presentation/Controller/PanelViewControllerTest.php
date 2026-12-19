@@ -31,6 +31,7 @@ class PanelViewControllerTest extends TestCase
         ]);
         $formType->method('getForm')->willReturn($form);
         $controller = new class($useCase, $formType) extends PanelViewController {
+            /** @var array|null */
             public $data;
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {

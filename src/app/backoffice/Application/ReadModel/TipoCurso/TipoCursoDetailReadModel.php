@@ -18,6 +18,7 @@ class TipoCursoDetailReadModel
     private $activo;
     /** @var string|null */
     private $tipoCodalf;
+    /** @var string|null */
     private $anyAnyaca;
 
     public function __construct(

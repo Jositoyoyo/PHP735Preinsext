@@ -10,7 +10,9 @@ use Base\Shared\Presentation\Form\MyFormType;
 class SolicitudDetallesFormType extends MyFormType
 {
 
+    /** @var FormFactoryInterface */
     private $formFactory;
+    /** @var OracleUimpRepository */
     private $uimpRepository;
 
     public function __construct(FormFactoryInterface $formFactory, OracleUimpRepository $uimpRepository)

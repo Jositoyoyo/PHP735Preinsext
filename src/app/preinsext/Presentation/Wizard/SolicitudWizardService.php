@@ -7,6 +7,7 @@ use Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface;
 
 class SolicitudWizardService
 {
+    /** @var TipoCursoRepositoryInterface */
     private $tiposCurso;
 
     public function __construct(TipoCursoRepositoryInterface $tiposCurso)

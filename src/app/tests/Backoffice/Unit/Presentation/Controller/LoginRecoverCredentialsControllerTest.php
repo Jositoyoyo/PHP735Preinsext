@@ -24,7 +24,7 @@ class LoginRecoverCredentialsControllerTest extends TestCase
                 return $command->toArray() === [
                     'php',
                     'console-app.php',
-                    'backoffice:security-recover-credentials',
+                    'backoffice:login-recover-credentials',
                     '--email=admin@uimp.es',
                 ];
             }));

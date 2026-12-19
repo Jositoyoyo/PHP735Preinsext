@@ -21,6 +21,7 @@ class TasaEditFormController extends BaseController
     private $get;
     /** @var TasaFormType */ 
     private $formType;
+    /** @var bool */
     private $isImported = false;
 
     public function __construct(UpdateTasaUseCase $update, GetTasaUseCase $get, TasaFormType $formType)

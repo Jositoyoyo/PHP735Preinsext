@@ -117,6 +117,7 @@ class TasaFormControllerTest extends TestCase
     private function createController(CreateTasaUseCase $create): TasaCreateFormController
     {
         $controller = new class($create, $this->formType()) extends TasaCreateFormController {
+            /** @var array */
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response { $this->renderData = $data; return new Response('', $status, $headers); }
         };

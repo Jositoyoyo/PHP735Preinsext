@@ -18,6 +18,7 @@ class UpdateCursoUseCase
 
     /** @var ValidatorInterface */
     private $validator;
+    /** @var UimpRepositoryInterface */
     private $uimp;
 
     public function __construct(CursoRepositoryInterface $cursos, ValidatorInterface $validator, UimpRepositoryInterface $uimp)

@@ -14,6 +14,7 @@ class ImportTasasFromUxxiCommand
     private $conceptoPresupuesto;
     /** @var string */
     private $ambitoPresupuesto;
+    /** @var TasaImportPage */
     private $pagination;
     
     public function __construct(

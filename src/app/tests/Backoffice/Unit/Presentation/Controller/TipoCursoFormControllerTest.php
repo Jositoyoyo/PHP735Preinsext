@@ -110,6 +110,7 @@ class TipoCursoFormControllerTest extends TestCase
         $translator->method('trans')->willReturnArgument(0);
         $type->setTranslator($translator);
         $controller = new class($create, $get, $update, $type) extends TipoCursoFormController {
+            /** @var array */
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {

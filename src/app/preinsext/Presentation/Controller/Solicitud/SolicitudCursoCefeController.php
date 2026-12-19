@@ -55,19 +55,19 @@ class SolicitudCursoCefeController extends BaseController
         return $this->render('@preinsext/pages/solicitud/curso_cefe/index.html.twig', [
             'solicitud' => $solicitud,
             'tipoCurso' => $this->view->getTipoCurso((string) $solicitud->getTipoCodnum()),
-            'cursos' => $this->view->getCursosCefe($solicitud),
-            'errores' => $errores,
+            'cursos'    => $this->view->getCursosCefe($solicitud),
+            'errores'   => $errores,
         ]);
     }
 
     private function handleActionRequest(Solicitud $solicitud, Request $request, string $codnum): Response
     {
         $cursoCodnum = $request->request->get('curso_codnum', '');
-            $result = $this->handler->handle(new SolicitudCursoCefeCommand($codnum, is_string($cursoCodnum) ? $cursoCodnum : ''));
-            if ($result->isSuccess()) {
-                $wizard = $this->wizardServices->resolve($result->getData(), SolicitudWizardState::STEP_CURSO);
-                return $this->redirect($wizard->getNextRouteOrDefault('preinsext.home'));
-            }
-            return $this->handleViewRequest($solicitud, [$result->getMessage()]);
+        $result = $this->handler->handle(new SolicitudCursoCefeCommand($codnum, is_string($cursoCodnum) ? $cursoCodnum : ''));
+        if ($result->isSuccess()) {
+            $wizard = $this->wizardServices->resolve($result->getData(), SolicitudWizardState::STEP_CURSO);
+            return $this->redirect($wizard->getNextRouteOrDefault('preinsext.home'));
+        }
+        return $this->handleViewRequest($solicitud, [$result->getMessage()]);
     }
 }

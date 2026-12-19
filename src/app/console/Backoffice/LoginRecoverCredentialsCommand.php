@@ -15,6 +15,7 @@ use Base\Shared\Contract\Email\MailerInterface;
 class LoginRecoverCredentialsCommand extends BaseCommand
 {
     
+    /** @var string */
     protected static $defaultName = 'backoffice:login-recover-credentials';
 
     /** @var AdministradorRepositoryInterface */

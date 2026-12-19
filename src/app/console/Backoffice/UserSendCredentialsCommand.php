@@ -14,6 +14,7 @@ use Base\Shared\Contract\Email\MailerInterface;
 
 class UserSendCredentialsCommand extends BaseCommand
 {
+    /** @var string */
     protected static $defaultName = 'backoffice:user-send-credentials';
 
     /** @var AdministradorRepositoryInterface */

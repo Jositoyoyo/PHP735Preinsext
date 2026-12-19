@@ -57,6 +57,7 @@ abstract class ConsoleCommandIntegrationTestCase extends \PHPUnit\Framework\Test
     protected function recordingMailer(): MailerInterface
     {
         return new class implements MailerInterface {
+            /** @var array */
             public $messages = [];
 
             public function sendHtml($to, string $subject, string $htmlBody): bool
@@ -75,7 +76,9 @@ abstract class ConsoleCommandIntegrationTestCase extends \PHPUnit\Framework\Test
     protected function solicitudRepository(Solicitud $solicitud, string $codnum): SolicitudRepositoryInterface
     {
         return new class($solicitud, $codnum) implements SolicitudRepositoryInterface {
+            /** @var Solicitud */
             private $solicitud;
+            /** @var string */
             private $codnum;
 
             public function __construct(Solicitud $solicitud, string $codnum)
@@ -102,8 +105,11 @@ abstract class ConsoleCommandIntegrationTestCase extends \PHPUnit\Framework\Test
     protected function administradorRepository(Administrador $administrador, string $id): AdministradorRepositoryInterface
     {
         return new class($administrador, $id) implements AdministradorRepositoryInterface {
+            /** @var Administrador */
             private $administrador;
+            /** @var string */
             private $id;
+            /** @var array */
             public $updated = [];
 
             public function __construct(Administrador $administrador, string $id)

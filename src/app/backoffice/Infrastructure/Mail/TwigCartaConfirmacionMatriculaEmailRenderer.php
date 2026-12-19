@@ -9,7 +9,9 @@ use Twig\Environment;
 
 class TwigCartaConfirmacionMatriculaEmailRenderer implements CartaConfirmacionMatriculaEmailRendererInterface
 {
+    /** @var Environment */
     private $twig;
+    /** @var TranslatorInterface */
     private $translator;
 
     public function __construct(Environment $twig, TranslatorInterface $translator)

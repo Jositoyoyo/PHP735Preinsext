@@ -10,8 +10,12 @@ use Base\Shared\Application\Result\Result;
 
 class SearchPlanesUseCase
 {
+    
+    /** @var PeriodoRepositoryInterface */
     private $periodos;
+    /** @var UxxiRepositoryInterface */
     private $planes;
+    /** @var TipoCursoRepositoryInterface */
     private $tipos;
 
     public function __construct(PeriodoRepositoryInterface $periodos, UxxiRepositoryInterface $planes, TipoCursoRepositoryInterface $tipos)

@@ -6,8 +6,11 @@ use Backoffice\Application\Abstractions\Persistence\Transaction\TransactionManag
 
 class ImmediateTransactionManager implements TransactionManagerInterface
 {
+    /** @var int */
     public $calls = 0;
+    /** @var int */
     public $rollbacks = 0;
+    /** @var \Throwable|null */
     private $failure;
 
     public function __construct(?\Throwable $failure = null)

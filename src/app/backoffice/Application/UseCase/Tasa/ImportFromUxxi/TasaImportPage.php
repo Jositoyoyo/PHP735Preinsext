@@ -4,9 +4,13 @@ namespace Backoffice\Application\UseCase\Tasa\ImportFromUxxi;
 
 class TasaImportPage
 {
+    /** @var int */
     public $page;
+    /** @var int */
     public $limit;
+    /** @var string */
     public $sort;
+    /** @var string */
     public $direction;
 
     public function __construct(int $page = 1, int $limit = 100, string $sort = 'curso', string $direction = 'ASC')

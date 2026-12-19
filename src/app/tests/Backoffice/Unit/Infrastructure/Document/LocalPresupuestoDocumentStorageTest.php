@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class LocalPresupuestoDocumentStorageTest extends TestCase
 {
+    /** @var string */
     private $directory;
 
     protected function setUp(): void

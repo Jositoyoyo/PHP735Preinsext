@@ -18,6 +18,7 @@ class CreateTipoCursoUseCase
 
     /** @var ValidatorInterface */
     private $validator;
+    /** @var PeriodoRepositoryInterface */
     private $periodos;
     public function __construct(TipoCursoRepositoryInterface $tiposCurso, ValidatorInterface $validator, PeriodoRepositoryInterface $periodos)
     {

@@ -19,6 +19,7 @@ class SolicitudCursoCuceActionUseCase
     private $cursoRepository;
     /** @var ValidatorInterface */
     private $validator; 
+    /** @var TipoCursoRepositoryInterface */
     private $tipoCursoRepository;
 
     public function __construct(SolicitudRepositoryInterface $solicitudRepository, CursoRepositoryInterface $cursoRepository, ValidatorInterface $validator, TipoCursoRepositoryInterface $tipoCursoRepository)

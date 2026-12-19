@@ -7,6 +7,7 @@ use Preinsext\Infrastructure\Persistence\Oracle\Database\PrextAlojamientos;
 
 class OracleAlojamientoRepository implements AlojamientoRepositoryInterface
 {
+    /** @var PrextAlojamientos */
     private $repository;
     
     public function __construct(PrextAlojamientos $repository)

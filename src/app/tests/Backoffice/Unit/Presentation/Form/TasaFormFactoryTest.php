@@ -7,15 +7,18 @@ use Backoffice\Application\UseCase\Tasa\Update\UpdateTasaCommand;
 use Backoffice\Presentation\Form\Tasa\TasaFormFactory;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Form\Extension\Csrf\CsrfExtension;
+use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\Forms;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\Security\Csrf\CsrfTokenManager;
+use Symfony\Component\Validator\Validation;
 
 class TasaFormFactoryTest extends TestCase
 {
     public function testMapsFinalFieldsToCreateCommand(): void
     {
-        $command = new CreateTasaCommand('A001', '2026-27', 'Matrícula', '100.00');
+        $command = new CreateTasaCommand('MNA', '2026-27', 'Matrícula', '100.00');
+        $command->ambitoPresupuesto = 'GENERAL';
         $form = $this->formFactory()->create(TasaFormFactory::class, $command, [
             'csrf_protection' => false,
             'data_class' => CreateTasaCommand::class,
@@ -24,26 +27,26 @@ class TasaFormFactoryTest extends TestCase
         ]);
 
         self::assertSame([
-            'cursoCodigo',
             'anyoAcademico',
+            'conceptoPresupuesto',
             'descripcion',
             'descripcionIngles',
             'importe',
-            'conceptoPresupuesto',
-            'ambitoPresupuesto',
         ], array_keys($form->all()));
 
         $form->submit([
-            'cursoCodigo' => 'B002',
             'anyoAcademico' => '2027-28',
             'descripcion' => 'Curso intensivo',
             'descripcionIngles' => 'Intensive course',
             'importe' => '125,50',
             'conceptoPresupuesto' => 'MATRICULA',
-            'ambitoPresupuesto' => 'CEFE',
         ]);
 
-        self::assertSame('B002', $command->cursoCodigo);
+        self::assertTrue($form->isValid(), (string) $form->getErrors(true));
+        self::assertTrue($form->get('anyoAcademico')->isDisabled());
+        self::assertSame('2026-27', $command->anyoAcademico);
+        self::assertSame('MNA', $command->cursoCodigo);
+        self::assertSame('GENERAL', $command->ambitoPresupuesto);
         self::assertSame('Intensive course', $command->descripcionIngles);
         self::assertSame('MATRICULA', $command->conceptoPresupuesto);
     }
@@ -62,15 +65,32 @@ class TasaFormFactoryTest extends TestCase
             'cursoCodigo' => 'B002',
             'anyoAcademico' => '2027-28',
             'descripcion' => 'Curso actualizado',
-            'descripcionIngles' => '',
+            'descripcionIngles' => 'Updated course',
             'importe' => '150.00',
-            'conceptoPresupuesto' => '',
-            'ambitoPresupuesto' => '',
+            'conceptoPresupuesto' => 'MATRICULA',
         ]);
 
+        self::assertTrue($form->isValid(), (string) $form->getErrors(true));
+        self::assertSame('B002', $command->cursoCodigo);
+        self::assertSame('2026-27', $command->anyoAcademico);
         self::assertSame('Curso actualizado', $command->descripcion);
-        self::assertNull($command->descripcionIngles);
+        self::assertSame('Updated course', $command->descripcionIngles);
         self::assertSame('150.00', $command->importe);
+    }
+
+    public function testRequiredFieldsAreValidated(): void
+    {
+        $command = new CreateTasaCommand('MNA', '2026-27');
+        $form = $this->formFactory()->create(TasaFormFactory::class, $command, [
+            'csrf_protection' => false,
+            'data_class' => CreateTasaCommand::class,
+            'academic_years' => ['2026-27' => '2026-27'],
+        ]);
+        $form->submit(['descripcion' => '', 'descripcionIngles' => '', 'importe' => '', 'conceptoPresupuesto' => '']);
+        self::assertFalse($form->isValid());
+        foreach (['descripcion', 'descripcionIngles', 'importe', 'conceptoPresupuesto'] as $field) {
+            self::assertGreaterThan(0, count($form->get($field)->getErrors()), $field);
+        }
     }
 
     public function testRejectsUnsupportedDataClass(): void
@@ -87,6 +107,7 @@ class TasaFormFactoryTest extends TestCase
     {
         return Forms::createFormFactoryBuilder()
             ->addExtension(new CsrfExtension(new CsrfTokenManager()))
+            ->addExtension(new ValidatorExtension(Validation::createValidator()))
             ->addType(new TasaFormFactory())
             ->getFormFactory();
     }

@@ -9,7 +9,6 @@
 
         <div class="col-12 col-lg-4">
             {% if hasPeriodos %}
-                {% if not periodo %}<div class="alert alert-info">{{ 'app.panel.period_selector.required'|trans }}</div>{% endif %}
                 {% include '@backoffice/pages/panel/_form.html.twig' with {'form': periodForm} %}
             {% else %}
                 <aside class="backoffice-card">

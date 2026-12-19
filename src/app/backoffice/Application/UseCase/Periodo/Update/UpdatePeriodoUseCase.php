@@ -29,16 +29,12 @@ class UpdatePeriodoUseCase
             return Result::badRequest('backoffice.periodos.messages.not_found');
         }
 
+        $command->anyoAcademico = $current->getAnyoAcademico();
         $command->normalize();
         $violations = $this->validator->validate($command);
 
         if (count($violations) > 0) {
             return PeriodoValidation::invalid($violations);
-        }
-
-        $existing = $this->periodos->findByAnyoAcademico($command->anyoAcademico);
-        if ($existing !== null && $existing->getCodnum() !== $codnum) {
-            return Result::badRequest('backoffice.periodos.messages.anyo_exists');
         }
 
         try {

@@ -77,6 +77,9 @@ class PeriodoFormController extends BaseController
         $form = $this->periodoFormType->getForm();
 
         $data = $request->request->all('periodo_form');
+        if ($context['isEdit']) {
+            $data['anyo_academico'] = $context['periodo']->getAnyoAcademico();
+        }
         $form->submit($data);
         $result = $context['isEdit']
             ? $this->updatePeriodoUseCase->execute((string) $context['codnum'], UpdatePeriodoCommand::fromArray($data))

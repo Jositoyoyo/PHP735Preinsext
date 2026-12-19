@@ -29,8 +29,8 @@ class SearchImportPlanesTest extends TestCase
         $courses = $this->createMock(CursoRepositoryInterface::class);
         $courses->method('existsByImportKey')->willReturn(false);
         $courses->expects(self::exactly(2))->method('insert')->withConsecutive(
-            [self::callback(static function ($course): bool { return $course->getCodalf() === '6662' && $course->getNomes() === 'CURSO Nombre' && $course->getNomen() === 'COURSE Name'; })],
-            [self::callback(static function ($course): bool { return $course->getCodalf() === '6663' && $course->getNomes() === 'CURSO Segundo' && $course->getNomen() === 'COURSE Second'; })]
+            [self::callback(static function ($course): bool { return $course->getCodalf() === '6662' && $course->getTipoCursoCodnum() === '1' && $course->getNomes() === 'CURSO Nombre' && $course->getNomen() === 'COURSE Name'; })],
+            [self::callback(static function ($course): bool { return $course->getCodalf() === '6663' && $course->getTipoCursoCodnum() === '1' && $course->getNomes() === 'CURSO Segundo' && $course->getNomen() === 'COURSE Second'; })]
         );
         $types = $this->types();
         $uimp = $this->createMock(UimpRepositoryInterface::class);

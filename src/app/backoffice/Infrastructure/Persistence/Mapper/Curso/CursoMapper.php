@@ -33,7 +33,8 @@ class CursoMapper
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'semana_desces')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'semana_descen')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'mes_desces')),
-            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'mes_descen'))
+            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'mes_descen')),
+            BaseMapper::nullableString(BaseMapper::optionalValue($row, 'tipocurso_codnum', null))
         );
     }
 

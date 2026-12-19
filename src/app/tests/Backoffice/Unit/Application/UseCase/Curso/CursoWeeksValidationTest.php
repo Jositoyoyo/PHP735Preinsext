@@ -10,6 +10,8 @@ use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
 use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Base\Shared\Application\Validation\ValidatorFactory;
 use PHPUnit\Framework\TestCase;
 
@@ -19,7 +21,9 @@ class CursoWeeksValidationTest extends TestCase
     public function testExistingWeekIncludingInactiveIsAccepted(string $operation): void
     {
         $repository = $this->repository($operation);
-        $repository->expects(self::once())->method($operation === 'create' ? 'insert' : 'update');
+        $repository->expects(self::once())->method($operation === 'create' ? 'insert' : 'update')->with(self::callback(static function (Curso $curso): bool {
+            return $curso->getTipoCursoCodnum() === '42' && $curso->getTipoCodalf() === '48' && $curso->getCodalf() === '1';
+        }));
         $uimp = $this->createMock(UimpRepositoryInterface::class);
         $uimp->expects(self::once())->method('findSemanaByNumeroIncludingInactive')->with('1')->willReturn((object) ['numero' => 1, 'activo' => 'N']);
         self::assertTrue($this->execute($operation, $repository, $uimp, '1')->isSuccess());
@@ -50,6 +54,35 @@ class CursoWeeksValidationTest extends TestCase
 
     public function operations(): array { return [['create'], ['update']]; }
 
+    /** @dataProvider invalidTypes */
+    public function testMissingOrInvalidTypeDoesNotSave(?TipoCurso $tipo): void
+    {
+        $repository = $this->createMock(CursoRepositoryInterface::class);
+        $repository->expects(self::never())->method('insert');
+        $uimp = $this->createMock(UimpRepositoryInterface::class);
+        $uimp->method('findSemanaByNumeroIncludingInactive')->willReturn((object) ['numero' => 1]);
+        $tipos = $this->createMock(TipoCursoRepositoryInterface::class);
+        $tipos->method('findByTipoAndAnyo')->with('51', '2026-27')->willReturn($tipo);
+        $data = ['codalf' => '1', 'nomes' => 'Nombre', 'nomen' => 'Name', 'desces' => 'Descripcion', 'descen' => 'Description', 'centro' => '2', 'any_anyaca' => '2026-27', 'tipo_codalf' => '51', 'fecha_inicio' => '15/06/26', 'fecha_fin' => '26/06/26', 'numhor' => '50', 'num_semanas' => '1', 'mes' => '6', 'anio' => '2026'];
+        $result = (new CreateCursoUseCase($repository, ValidatorFactory::create(), $uimp, $tipos))->execute(CreateCursoCommand::fromArray($data));
+        self::assertSame('backoffice.cursos.messages.invalid_type_year', $result->getMeta()['errors']['tipo_codalf']);
+    }
+
+    public function invalidTypes(): array
+    {
+        return [[null], [TipoCurso::create(null, 'Tipo', null, null, null, 'S', '51', '2026-27')], [TipoCurso::create('abc', 'Tipo', null, null, null, 'S', '51', '2026-27')]];
+    }
+
+    public function testEditingCoursePreservesIdentifierAndActiveStatus(): void
+    {
+        $curso = Curso::create('9', '1', 'Nombre', 'Name', 'Descripcion', 'Description', '2', '2026-27', '48', '15/06/26', '26/06/26', '50', '2', '6', '2026', 'N');
+        $updated = $curso->actualizar('1', 'Nuevo', 'New', 'Descripcion', 'Description', '2', '2026-27', '51', '15/06/26', '26/06/26', '50', '2', '6', '2026', '42');
+        self::assertSame('9', $updated->getCodnum());
+        self::assertSame('N', $updated->getActivo());
+        self::assertSame('42', $updated->getTipoCursoCodnum());
+        self::assertSame('51', $updated->getTipoCodalf());
+    }
+
     private function repository(string $operation): CursoRepositoryInterface
     {
         $repository = $this->createMock(CursoRepositoryInterface::class);
@@ -63,8 +96,10 @@ class CursoWeeksValidationTest extends TestCase
     {
         $data = ['codalf' => '1', 'nomes' => 'Nombre', 'nomen' => 'Name', 'desces' => 'Descripción', 'descen' => 'Description', 'centro' => '2', 'any_anyaca' => '2026-27', 'tipo_codalf' => '48', 'fecha_inicio' => '15/06/26', 'fecha_fin' => '26/06/26', 'numhor' => '50', 'num_semanas' => $weeks, 'mes' => '6', 'anio' => '2026'];
         $validator = ValidatorFactory::create();
+        $tipos = $this->createMock(TipoCursoRepositoryInterface::class);
+        $tipos->method('findByTipoAndAnyo')->with('48', '2026-27')->willReturn(TipoCurso::create('42', 'Tipo', null, null, null, 'S', '48', '2026-27'));
         return $operation === 'create'
-            ? (new CreateCursoUseCase($repository, $validator, $uimp))->execute(CreateCursoCommand::fromArray($data))
-            : (new UpdateCursoUseCase($repository, $validator, $uimp))->execute('1', UpdateCursoCommand::fromArray($data));
+            ? (new CreateCursoUseCase($repository, $validator, $uimp, $tipos))->execute(CreateCursoCommand::fromArray($data))
+            : (new UpdateCursoUseCase($repository, $validator, $uimp, $tipos))->execute('1', UpdateCursoCommand::fromArray($data));
     }
 }

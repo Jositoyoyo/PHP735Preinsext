@@ -14,13 +14,22 @@ use PHPUnit\Framework\TestCase;
 
 class OracleCursoPersistenceTest extends TestCase
 {
+    /** @dataProvider writeMethods */
+    public function testRepositoryForwardsTypeIdentifier(string $method): void
+    {
+        $database = $this->createMock(PrextCursos::class);
+        $check = self::callback(static function (array $data): bool { return $data['tipocurso_codnum'] === '42' && $data['tipo_codalf'] === '51'; });
+        if ($method === 'insert') {
+            $database->expects(self::once())->method('insert')->with($check);
+        } else {
+            $database->expects(self::once())->method('update')->with('3', $check);
+        }
+        $curso = Curso::create('3', '1', 'Nombre', 'Name', 'Descripcion', 'Description', '2', '2026-27', '51', '15/06/26', '26/06/26', '50', '2', '6', '2026', 'N', null, null, null, null, '42');
+        (new OracleCursoRepository($database))->$method($curso);
+    }
     public function testProcedureReceivesIsoDatesAndCurrentUpdateArguments(): void
     {
         $query = $this->createMock(OracleQueryInterface::class);
-        $query->expects(self::exactly(2))->method('prepare')->with(self::stringContains('any_anyaca = :any_anyaca AND tipo_codalf = :tipo_codalf'))->willReturnSelf();
-        $query->expects(self::exactly(4))->method('bindParam')->willReturnSelf();
-        $query->expects(self::exactly(2))->method('execute')->with(true)->willReturnSelf();
-        $query->expects(self::exactly(2))->method('fetchObjectAll')->willReturn([(object) ['CODNUM' => '42']]);
         $query->expects(self::exactly(2))->method('callProcedure')->willReturnCallback(
             function (string $sql, array $params): array {
                 $values = [];
@@ -46,33 +55,21 @@ class OracleCursoPersistenceTest extends TestCase
         $connection->method('createQuery')->willReturn($query);
         $database = new PrextCursos();
         $database->setConnection($connection);
-        $data = ['codalf' => '1', 'nomes' => 'Nombre', 'nomen' => 'Name', 'centro' => '2',
+        $data = ['tipocurso_codnum' => '42', 'codalf' => '1', 'nomes' => 'Nombre', 'nomen' => 'Name', 'centro' => '2',
             'any_anyaca' => '2026-27', 'tipo_codalf' => '48', 'fecha_inicio' => '15/06/26',
             'fecha_fin' => '2026-06-26', 'numhor' => '50', 'num_semanas' => '2', 'mes' => '6', 'anio' => '2026'];
         $database->insert($data);
         $database->update('1', $data);
     }
 
-    /** @dataProvider invalidTypeRows */
-    public function testCreateRejectsMissingOrAmbiguousType(array $rows): void
+    /** @dataProvider writeMethods */
+    public function testTypeForeignKeyIsMappedForBothWrites(string $method): void
     {
-        $query = $this->createMock(OracleQueryInterface::class);
-        $query->method('prepare')->willReturnSelf();
-        $query->method('bindParam')->willReturnSelf();
-        $query->method('execute')->willReturnSelf();
-        $query->method('fetchObjectAll')->willReturn($rows);
-        $query->expects(self::never())->method('callProcedure');
-        $connection = $this->createMock(OracleConnectionInterface::class);
-        $connection->method('createQuery')->willReturn($query);
-        $database = new PrextCursos();
-        $database->setConnection($connection);
+        $database = $this->createMock(PrextCursos::class);
+        $database->method($method)->willThrowException(new \RuntimeException('ORA-02291 UIMPADM.PREXT_CURSOS_FK1'));
+        $curso = Curso::create('3', '1', 'Nombre', 'Name', 'Descripcion', 'Description', '2', '2026-27', '48', '15/06/26', '26/06/26', '50', '2', '6', '2026');
         $this->expectException(CursoTipoInvalidoException::class);
-        $database->insert(['any_anyaca' => '2026-27', 'tipo_codalf' => '48']);
-    }
-
-    public function invalidTypeRows(): array
-    {
-        return [[[]], [[(object) ['CODNUM' => '1'], (object) ['CODNUM' => '2']]]];
+        (new OracleCursoRepository($database))->$method($curso);
     }
 
     public function testMissingActiveStatusHasSpecificException(): void

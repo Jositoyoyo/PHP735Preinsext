@@ -6,6 +6,7 @@ use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Backoffice\Domain\Repository\Curso\CursoActivoConfigurationException;
 use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
+use Backoffice\Domain\Repository\Curso\CursoTipoInvalidoException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextCursos;
 use Backoffice\Infrastructure\Persistence\Mapper\Curso\CursoMapper;
 
@@ -64,7 +65,9 @@ class OracleCursoRepository implements CursoRepositoryInterface
 
     public function insert(Curso $curso): void
     {
+        try {
         $this->cursos->insert([
+            'tipocurso_codnum' => $curso->getTipoCursoCodnum(),
             'codalf' => $curso->getCodalf(),
             'nomes' => $curso->getNomes(),
             'nomen' => $curso->getNomen(),
@@ -78,12 +81,17 @@ class OracleCursoRepository implements CursoRepositoryInterface
             'mes' => $curso->getMes(),
             'anio' => $curso->getAnio(),
         ]);
+        } catch (\Throwable $exception) {
+            $this->rethrowPersistenceError($exception);
+        }
     }
 
     public function update(Curso $curso): void
     {
 
+        try {
         $this->cursos->update((string) $curso->getCodnum(), [
+            'tipocurso_codnum' => $curso->getTipoCursoCodnum(),
             'codalf' => $curso->getCodalf(),
             'nomes' => $curso->getNomes(),
             'nomen' => $curso->getNomen(),
@@ -99,6 +107,24 @@ class OracleCursoRepository implements CursoRepositoryInterface
             'mes' => $curso->getMes(),
             'anio' => $curso->getAnio(),
         ]);
+        } catch (\Throwable $exception) {
+            $this->rethrowPersistenceError($exception);
+        }
+    }
+
+    private function rethrowPersistenceError(\Throwable $exception): void
+    {
+        $message = strtoupper($exception->getMessage());
+        if (strpos($message, 'ORA-02291') !== false && preg_match('/\bPREXT_CURSOS_FK3\b/', $message)) {
+            throw new CursoSemanaInvalidaException('Invalid course weeks.', 0, $exception);
+        }
+        if (strpos($message, 'ORA-02291') !== false && preg_match('/\b(?:PREXT_CURSOS_FK1|PREXT_CURSOS_TIPO_FK2)\b/', $message)) {
+            throw new CursoTipoInvalidoException('Invalid course type.', 0, $exception);
+        }
+        if (strpos($message, 'ORA-01400') !== false && strpos($message, 'PREXT_CURSOS') !== false && strpos($message, 'ACTIVO') !== false) {
+            throw new CursoActivoConfigurationException('Course active status is missing in the database.', 0, $exception);
+        }
+        throw $exception;
     }
 
     public function delete(Curso $curso): void

@@ -8,6 +8,7 @@ use Backoffice\Domain\Repository\Curso\CursoActivoConfigurationException;
 use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
 use Backoffice\Domain\Repository\Curso\CursoTipoInvalidoException;
 use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
 use Base\Shared\Application\Result\Result;
 use Backoffice\Application\UseCase\Curso\CursoValidation;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -21,12 +22,15 @@ class CreateCursoUseCase
     private $validator;
     /** @var UimpRepositoryInterface */
     private $uimp;
+    /** @var TipoCursoRepositoryInterface */
+    private $tipoCursos;
 
-    public function __construct(CursoRepositoryInterface $cursos, ValidatorInterface $validator, UimpRepositoryInterface $uimp)
+    public function __construct(CursoRepositoryInterface $cursos, ValidatorInterface $validator, UimpRepositoryInterface $uimp, TipoCursoRepositoryInterface $tipoCursos)
     {
         $this->cursos = $cursos;
         $this->validator = $validator;
         $this->uimp = $uimp;
+        $this->tipoCursos = $tipoCursos;
     }
 
     public function execute(CreateCursoCommand $command): Result
@@ -41,8 +45,8 @@ class CreateCursoUseCase
             return CursoValidation::invalidWeeks();
         }
 
-        
-        if (!$tipo_curso = ) {
+        $tipoCurso = $this->tipoCursos->findByTipoAndAnyo($command->tipoCodalf, $command->anyAnyaca);
+        if ($tipoCurso === null || !ctype_digit((string) $tipoCurso->getCodnum())) {
             return CursoValidation::invalidType();
         }
 
@@ -60,7 +64,8 @@ class CreateCursoUseCase
             $command->numhor,
             $command->numSemanas,
             $command->mes,
-            $command->anio
+            $command->anio,
+            $tipoCurso->getCodnum()
         );
 
         try {

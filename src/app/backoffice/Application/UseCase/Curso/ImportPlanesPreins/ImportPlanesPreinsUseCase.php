@@ -113,12 +113,17 @@ class ImportPlanesPreinsUseCase
         {
             $tipoCodalf = $plan->getTipoCodalf();
 
-            if ($tipoCodalf && isset($tiposCursoDisponibles[$tipoCodalf]) && $tiposCursoDisponibles[$tipoCodalf] > 1) {
+            if ($tipoCodalf && isset($tiposCursoDisponibles[$tipoCodalf]) && count($tiposCursoDisponibles[$tipoCodalf]) > 1) {
                 $failures[] = $this->failure($plan->getCodalf(), new \RuntimeException('Ambiguous course type.'));
                 continue;
             }
             if (!$tipoCodalf || !isset($tiposCursoDisponibles[$tipoCodalf])) {
                 $failures[] = $this->failure($plan->getCodalf(), new \RuntimeException('Missing course type.'));
+                continue;
+            }
+            $tipoCursoCodnum = (string) $tiposCursoDisponibles[$tipoCodalf][0]->getCodnum();
+            if (!ctype_digit($tipoCursoCodnum)) {
+                $failures[] = $this->failure($plan->getCodalf(), new \RuntimeException('Invalid course type identifier.'));
                 continue;
             }
 
@@ -136,7 +141,7 @@ class ImportPlanesPreinsUseCase
                 $failures[] = $this->failure($plan->getCodalf(), $exception);
                 continue;
             }
-            $prepared[] = ['plan' => $plan, 'tipo' => $tipoCodalf, 'rangos' => $rangos];
+            $prepared[] = ['plan' => $plan, 'tipo' => $tipoCodalf, 'tipo_codnum' => $tipoCursoCodnum, 'rangos' => $rangos];
         }
 
         foreach ($prepared as $item) {
@@ -175,7 +180,8 @@ class ImportPlanesPreinsUseCase
                         $plan->getNumhor(),
                         $numSemanas,
                         $mes,
-                        $anio
+                        $anio,
+                        null, null, null, null, null, $item['tipo_codnum']
                     );
 
                     $this->cursos->insert($curso);
@@ -213,7 +219,7 @@ class ImportPlanesPreinsUseCase
             $tipoCodalf = $tipoCurso->getTipoCodalf();
 
             if ($tipoCodalf) {
-                $tiposCursoActivos[$tipoCodalf] = ($tiposCursoActivos[$tipoCodalf] ?? 0) + 1;
+                $tiposCursoActivos[$tipoCodalf][] = $tipoCurso;
             }
         }
 

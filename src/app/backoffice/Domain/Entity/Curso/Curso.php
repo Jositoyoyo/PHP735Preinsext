@@ -8,6 +8,8 @@ class Curso
      /** @var string|null */
     private $codnum;
     /** @var string|null */
+    private $tipoCursoCodnum;
+    /** @var string|null */
     private $codalf;
     /** @var string|null */
     private $nomes;
@@ -68,10 +70,12 @@ class Curso
         ?string $semanaDesces = null,
         ?string $semanaDescen = null,
         ?string $mesDesces = null,
-        ?string $mesDescen = null
+        ?string $mesDescen = null,
+        ?string $tipoCursoCodnum = null
     ): self {
         $self = new self();
         $self->codnum = $codnum;
+        $self->tipoCursoCodnum = $tipoCursoCodnum;
         $self->codalf = $codalf;
         $self->nomes = $nomes;
         $self->nomen = $nomen;
@@ -108,7 +112,8 @@ class Curso
         ?string $numhor,
         ?string $numSemanas,
         ?string $mes,
-        ?string $anio
+        ?string $anio,
+        ?string $tipoCursoCodnum = null
     ): self {
         return self::create(
             null,
@@ -126,11 +131,17 @@ class Curso
             $numSemanas,
             $mes,
             $anio,
-            'S'
+            'S', null, null, null, null, $tipoCursoCodnum
         );
     }
 
+    public function actualizar(?string $codalf, ?string $nomes, ?string $nomen, ?string $desces, ?string $descen, ?string $centro, ?string $anyAnyaca, ?string $tipoCodalf, ?string $fechaInicio, ?string $fechaFin, ?string $numhor, ?string $numSemanas, ?string $mes, ?string $anio, ?string $tipoCursoCodnum): self
+    {
+        return self::create($this->codnum, $codalf, $nomes, $nomen, $desces, $descen, $centro, $anyAnyaca, $tipoCodalf, $fechaInicio, $fechaFin, $numhor, $numSemanas, $mes, $anio, $this->activo, $this->semana_desces, $this->semana_descen, $this->mes_desces, $this->mes_descen, $tipoCursoCodnum);
+    }
+
     public function getCodnum(): ?string { return $this->codnum; }
+    public function getTipoCursoCodnum(): ?string { return $this->tipoCursoCodnum; }
     public function getCodalf(): ?string { return $this->codalf; }
     public function getNomes(): ?string { return $this->nomes; }
     public function getNomen(): ?string { return $this->nomen; }

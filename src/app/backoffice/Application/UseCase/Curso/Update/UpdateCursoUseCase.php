@@ -7,6 +7,7 @@ use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
 use Backoffice\Domain\Repository\Curso\CursoTipoInvalidoException;
 use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
 use Base\Shared\Application\Result\Result;
 use Backoffice\Application\UseCase\Curso\CursoValidation;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -20,12 +21,15 @@ class UpdateCursoUseCase
     private $validator;
     /** @var UimpRepositoryInterface */
     private $uimp;
+    /** @var TipoCursoRepositoryInterface */
+    private $tipoCursos;
 
-    public function __construct(CursoRepositoryInterface $cursos, ValidatorInterface $validator, UimpRepositoryInterface $uimp)
+    public function __construct(CursoRepositoryInterface $cursos, ValidatorInterface $validator, UimpRepositoryInterface $uimp, TipoCursoRepositoryInterface $tipoCursos)
     {
         $this->cursos = $cursos;
         $this->validator = $validator;
         $this->uimp = $uimp;
+        $this->tipoCursos = $tipoCursos;
     }
 
     public function execute(string $codnum, UpdateCursoCommand $command): Result
@@ -45,7 +49,12 @@ class UpdateCursoUseCase
             return CursoValidation::invalidWeeks();
         }
 
-        $curso::update( // TODO => Implementar el método update en la entidad de dominio Curso
+        $tipoCurso = $this->tipoCursos->findByTipoAndAnyo($command->tipoCodalf, $command->anyAnyaca);
+        if ($tipoCurso === null || !ctype_digit((string) $tipoCurso->getCodnum())) {
+            return CursoValidation::invalidType();
+        }
+
+        $curso->actualizar(
             $command->codalf,
             $command->nomes,
             $command->nomen,
@@ -59,8 +68,9 @@ class UpdateCursoUseCase
             $command->numhor,
             $command->numSemanas,
             $command->mes,
-            $command->anio
-        );  
+            $command->anio,
+            $tipoCurso->getCodnum()
+        );
 
         try {
             $this->cursos->update($curso);

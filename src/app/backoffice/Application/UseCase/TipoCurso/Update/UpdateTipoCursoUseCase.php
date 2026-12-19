@@ -39,7 +39,7 @@ class UpdateTipoCursoUseCase
         }
 
         $year = trim((string) $current->getAnyAnyaca());
-        if ($year === '') {
+        if ($current->getAnyAnyaca() === '') {
             return Result::badRequest('app.panel.period_selector.required');
         }
         $existing = $this->tiposCurso->findByTipoAndAnyo($command->tipoCodalf, $year);

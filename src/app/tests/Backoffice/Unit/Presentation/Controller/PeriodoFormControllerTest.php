@@ -23,9 +23,42 @@ use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Backoffice\Presentation\Session\AdminSessionData;
+use Backoffice\Domain\Entity\Periodo\Periodo;
+use Backoffice\Application\UseCase\Periodo\Update\UpdatePeriodoCommand;
+use Symfony\Component\Form\FormView;
 
 class PeriodoFormControllerTest extends TestCase
 {
+    public function testEditKeepsOriginalYearWhenSubmittedValueIsChanged(): void
+    {
+        $period = new Periodo('1', 'Periodo', new \DateTime('2026-01-01'), new \DateTime('2026-12-31'), '2026-27', false);
+        $get = $this->createMock(GetPeriodoUseCase::class);
+        $get->method('execute')->willReturn(Result::ok($period));
+        $update = $this->createMock(UpdatePeriodoUseCase::class);
+        $update->expects(self::once())->method('execute')->with('1', self::callback(static function (UpdatePeriodoCommand $command): bool {
+            return $command->anyoAcademico === '2026-27';
+        }))->willReturn(Result::badRequest('error'));
+        $form = $this->createMock(FormInterface::class);
+        $form->expects(self::once())->method('submit')->with(self::callback(static function (array $data): bool {
+            return $data['anyo_academico'] === '2026-27';
+        }));
+        $form->method('createView')->willReturn(new FormView());
+        $type = $this->createMock(PeriodoFormType::class);
+        $type->method('getForm')->willReturn($form);
+        $controller = new class($this->createMock(CreatePeriodoUseCase::class), $get, $update, $type) extends PeriodoFormController {
+            public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
+            {
+                return new Response();
+            }
+        };
+        $translator = $this->createMock(TranslatorInterface::class);
+        $translator->method('trans')->willReturnArgument(0);
+        $controller->setTranslator($translator);
+        $request = Request::create('/periodos/1/editar', 'POST', ['periodo_form' => ['anyo_academico' => '2028-29']]);
+        $request->attributes->set('codnum', '1');
+        self::assertSame(200, $controller($request)->getStatusCode());
+    }
+
     /** @dataProvider createdPeriodRedirects */
     public function testCreatedPeriodRedirectsAccordingToSelection(?string $id, ?string $year, string $expected): void
     {

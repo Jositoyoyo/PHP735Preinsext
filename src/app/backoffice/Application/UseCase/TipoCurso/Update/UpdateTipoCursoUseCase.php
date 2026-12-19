@@ -4,6 +4,7 @@ namespace Backoffice\Application\UseCase\TipoCurso\Update;
 
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
 use Backoffice\Application\UseCase\TipoCurso\TipoCursoValidation;
 use Base\Shared\Application\Result\Result;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -36,6 +37,15 @@ class UpdateTipoCursoUseCase
             return TipoCursoValidation::invalid($violations);
         }
 
+        $year = trim((string) $current->getAnyAnyaca());
+        if ($year === '') {
+            return Result::badRequest('app.panel.period_selector.required');
+        }
+        $existing = $this->tiposCurso->findByTipoAndAnyo($command->tipoCodalf, $year);
+        if ($existing !== null && (string) $existing->getCodnum() !== $codnum) {
+            return TipoCursoValidation::duplicate();
+        }
+
         $tipoCurso = TipoCurso::create(
             $codnum,
             $command->nomes,
@@ -47,7 +57,11 @@ class UpdateTipoCursoUseCase
             $current->getAnyAnyaca()
         );
 
-        $this->tiposCurso->update($tipoCurso);
+        try {
+            $this->tiposCurso->update($tipoCurso);
+        } catch (DuplicateTipoCursoException $exception) {
+            return TipoCursoValidation::duplicate();
+        }
 
         return Result::ok($tipoCurso);
     }

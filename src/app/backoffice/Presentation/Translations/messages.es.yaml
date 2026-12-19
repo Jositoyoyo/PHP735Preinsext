@@ -685,7 +685,7 @@ backoffice:
       desces_required: "La descripción en español es obligatoria."
       descen_required: "La descripción en inglés es obligatoria."
       tipo_required: "El tipo es obligatorio."
-      tipo_exists: "Ya existe un tipo de curso asociado a este tipo UXXI."
+      tipo_exists: "Ya existe un tipo de curso para este tipo UXXI y año académico."
       codalf_exists: "Ya existe un tipo de curso con este código."
       codalf_too_long: "El código no puede superar 10 bytes."
       code_generation_failed: "No se pudo generar un código único. Vuelva a intentarlo."

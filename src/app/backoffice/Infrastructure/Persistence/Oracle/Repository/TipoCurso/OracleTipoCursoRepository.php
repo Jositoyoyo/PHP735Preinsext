@@ -4,6 +4,7 @@ namespace Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso;
 
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextTipocurso;
 use Backoffice\Infrastructure\Persistence\Mapper\TipoCurso\TipoCursoMapper;
 
@@ -36,14 +37,36 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
         return TipoCursoMapper::mapRowToEntity($this->tiposCurso->findOneByTipoCodalf($tipoCodalf));
     }
 
+    public function findByTipoAndAnyo(string $tipoCodalf, string $anyAnyaca): ?TipoCurso
+    {
+        return TipoCursoMapper::mapRowToEntity($this->tiposCurso->findByTipoAndAnyo($tipoCodalf, $anyAnyaca));
+    }
+
     public function insert(TipoCurso $tipoCurso): void
     {
-        $this->tiposCurso->insert($this->toArray($tipoCurso));
+        try {
+            $this->tiposCurso->insert($this->toArray($tipoCurso));
+        } catch (\Throwable $exception) {
+            $this->rethrowDuplicate($exception);
+        }
     }
 
     public function update(TipoCurso $tipoCurso): void
     {
-        $this->tiposCurso->update((string) $tipoCurso->getCodnum(), $this->toArray($tipoCurso));
+        try {
+            $this->tiposCurso->update((string) $tipoCurso->getCodnum(), $this->toArray($tipoCurso));
+        } catch (\Throwable $exception) {
+            $this->rethrowDuplicate($exception);
+        }
+    }
+
+    private function rethrowDuplicate(\Throwable $exception): void
+    {
+        $message = $exception->getMessage();
+        if (stripos($message, 'ORA-00001') !== false && preg_match('/\bPREXT_TIPOSCURSO_UK1\b/i', $message)) {
+            throw new DuplicateTipoCursoException('Duplicate course type for academic year.', 0, $exception);
+        }
+        throw $exception;
     }
 
     public function open(TipoCurso $tipoCurso): void

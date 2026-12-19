@@ -647,7 +647,7 @@ backoffice:
       desces_required: "Spanish description is required."
       descen_required: "English description is required."
       tipo_required: "Type is required."
-      tipo_exists: "A course type already uses this UXXI type."
+      tipo_exists: "A course type already exists for this UXXI type and academic year."
       codalf_exists: "A course type already uses this code."
       codalf_too_long: "The code cannot exceed 10 bytes."
       code_generation_failed: "A unique code could not be generated. Please try again."

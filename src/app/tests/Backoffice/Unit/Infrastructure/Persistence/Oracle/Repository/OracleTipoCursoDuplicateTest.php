@@ -3,6 +3,7 @@
 namespace Tests\Backoffice\Unit\Infrastructure\Persistence\Oracle\Repository;
 
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
+use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextTipocurso;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso\OracleTipoCursoRepository;
 use Base\Shared\Contract\Persistence\Oracle\OracleConnectionInterface;
@@ -11,6 +12,31 @@ use PHPUnit\Framework\TestCase;
 
 class OracleTipoCursoDuplicateTest extends TestCase
 {
+    public function testDuplicateLookupUsesTypeAndYearParameters(): void
+    {
+        $query = $this->createMock(OracleQueryInterface::class);
+        $query->expects(self::once())->method('prepare')->with(self::stringContains('tipo_codalf = :tipo_codalf AND any_anyaca = :any_anyaca'))->willReturnSelf();
+        $query->expects(self::exactly(2))->method('bindParam')->withConsecutive([':tipo_codalf', '51'], [':any_anyaca', '2026-27'])->willReturnSelf();
+        $query->method('execute')->willReturnSelf();
+        $query->method('fetchObject')->willReturn(null);
+        $connection = $this->createMock(OracleConnectionInterface::class);
+        $connection->method('createQuery')->willReturn($query);
+        $database = new PrextTipocurso();
+        $database->setConnection($connection);
+        self::assertNull($database->findByTipoAndAnyo('51', '2026-27'));
+    }
+
+    /** @dataProvider writeMethods */
+    public function testUniqueConstraintIsMappedOnWrite(string $method): void
+    {
+        $database = $this->createMock(PrextTipocurso::class);
+        $database->method($method)->willThrowException(new \ErrorException('ORA-20112: error (ORA-00001: UIMPADM.PREXT_TIPOSCURSO_UK1)'));
+        $this->expectException(DuplicateTipoCursoException::class);
+        (new OracleTipoCursoRepository($database))->$method($this->entity());
+    }
+
+    public function writeMethods(): array { return [['insert'], ['update']]; }
+
     public function testCreateUsesPackageParameterOrderAndAcademicYear(): void
     {
         $query = $this->createMock(OracleQueryInterface::class);

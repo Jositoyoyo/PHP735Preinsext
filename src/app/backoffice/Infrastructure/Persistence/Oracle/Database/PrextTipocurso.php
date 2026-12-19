@@ -46,6 +46,14 @@ class PrextTipocurso extends OracleDatabase
         return $this->query->execute()->fetchObject() ?: null;
     }
 
+    public function findByTipoAndAnyo(string $tipoCodalf, string $anyAnyaca): ?object
+    {
+        $this->query->prepare('SELECT * FROM uimpadm.vprext_tipocurso WHERE tipo_codalf = :tipo_codalf AND any_anyaca = :any_anyaca');
+        $this->query->bindParam(':tipo_codalf', $tipoCodalf);
+        $this->query->bindParam(':any_anyaca', $anyAnyaca);
+        return $this->query->execute()->fetchObject() ?: null;
+    }
+
     public function insert(array $data): void
     {
         $sql = 'BEGIN uimpadm.pkg_preinsext.crear_tipo_curso(

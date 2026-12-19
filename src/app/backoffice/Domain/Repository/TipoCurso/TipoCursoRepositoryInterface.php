@@ -13,6 +13,8 @@ interface TipoCursoRepositoryInterface
 
     public function findOneByTipoCodalf(string $tipoCodalf): ?TipoCurso;
 
+    public function findByTipoAndAnyo(string $tipoCodalf, string $anyAnyaca): ?TipoCurso;
+
     public function insert(TipoCurso $tipoCurso): void;
 
     public function update(TipoCurso $tipoCurso): void;

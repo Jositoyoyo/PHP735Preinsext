@@ -7,6 +7,12 @@ use Symfony\Component\Validator\ConstraintViolationListInterface;
 
 class TipoCursoValidation
 {
+    public static function duplicate(): Result
+    {
+        $message = 'backoffice.tipos_curso.messages.tipo_exists';
+        return Result::badRequest($message, null, ['errors' => ['tipo_codalf' => $message]]);
+    }
+
     public static function invalid(ConstraintViolationListInterface $violations): Result
     {
         $errors = [];

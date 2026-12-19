@@ -35,14 +35,16 @@ class CreateTipoCursoUseCaseTest extends TestCase
     {
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->expects(self::once())->method('insert')->with(self::callback(function (TipoCurso $tipoCurso): bool {
-            return preg_match('/^[A-Z0-9]{10}$/D', $tipoCurso->getCodalf()) === 1 && $tipoCurso->getNomes() === 'Curso' && $tipoCurso->isActivo();
+            return $tipoCurso->getCodalf() === 'CUCE' && $tipoCurso->getAnyAnyaca() === '2026-27' && $tipoCurso->getNomes() === 'Curso' && $tipoCurso->isActivo();
         }));
         $validator = $this->createMock(ValidatorInterface::class);
         $validator->expects(self::once())->method('validate')->willReturn(new ConstraintViolationList());
 
-        $result = (new CreateTipoCursoUseCase($repository, $validator, new TipoCursoCodeGenerator()))->execute(CreateTipoCursoCommand::fromArray([
+        $command = CreateTipoCursoCommand::fromArray([
             'codalf' => ' CUCE ', 'nomes' => ' Curso ', 'activo' => '1', 'tipo_codalf' => '51',
-        ]));
+        ]);
+        $command->anyAnyaca = '2026-27';
+        $result = (new CreateTipoCursoUseCase($repository, $validator, new TipoCursoCodeGenerator()))->execute($command);
 
         self::assertTrue($result->isSuccess());
         self::assertInstanceOf(TipoCurso::class, $result->getData());

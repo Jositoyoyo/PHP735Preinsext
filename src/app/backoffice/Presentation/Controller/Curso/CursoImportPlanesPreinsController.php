@@ -53,7 +53,7 @@ class CursoImportPlanesPreinsController extends BaseController
             $courseType = trim((string) $request->query->get('tipo_curso', ''));
             $searched = $request->query->has('curso_codigo');
             try {
-                $types = $this->search->getCourseTypes();
+                $types = $this->search->getCourseTypes($year);
                 $result = $searched ? $this->search->execute($periodoCodnum, $code, $courseType) : null;
             } catch (\Throwable $exception) {
                 $types = [];

@@ -38,10 +38,6 @@ class UpdateTipoCursoUseCase
             return TipoCursoValidation::invalid($violations);
         }
 
-        $sameType = $this->tiposCurso->findOneByTipoCodalf($command->tipoCodalf);
-        if ($sameType !== null && $sameType->getCodnum() !== $codnum) {
-            return TipoCursoValidation::duplicate('tipo_codalf');
-        }
         $tipoCurso = TipoCurso::create(
             $codnum,
             $command->codalf,
@@ -50,7 +46,8 @@ class UpdateTipoCursoUseCase
             $command->desces,
             $command->descen,
             $command->activo ? 'S' : 'N',
-            $command->tipoCodalf
+            $command->tipoCodalf,
+            $current->getAnyAnyaca()
         );
 
         try {

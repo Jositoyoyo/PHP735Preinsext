@@ -55,14 +55,15 @@ class DuplicateTipoCursoTest extends TestCase
         self::assertArrayHasKey('tipo_codalf', $result->getMeta()['errors']);
     }
 
-    public function testExistingTypeIsRejectedBeforeGeneratingCode(): void
+    public function testExistingTypeDoesNotPreventCreation(): void
     {
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->method('findOneByTipoCodalf')->willReturn($this->entity('2'));
         $generator = $this->createMock(TipoCursoCodeGenerator::class);
-        $generator->expects(self::never())->method('generate');
+        $generator->expects(self::once())->method('generate')->willReturn('AAAAAAAAAA');
+        $repository->expects(self::once())->method('insert');
         $result = (new CreateTipoCursoUseCase($repository, $this->validator(), $generator))->execute($this->command(false));
-        self::assertArrayHasKey('tipo_codalf', $result->getMeta()['errors']);
+        self::assertTrue($result->isSuccess());
     }
 
     public function testUpdatePreservesCodeEvenWhenCommandIsManipulated(): void

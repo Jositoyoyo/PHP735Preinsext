@@ -36,6 +36,9 @@ class CreateTipoCursoCommand
     /** @var string|null @Assert\NotBlank(message="backoffice.tipos_curso.messages.tipo_required") */
     public $tipoCodalf;
 
+    /** @var string|null */
+    public $anyAnyaca;
+
     public function __construct(
         ?string $codalf,
         ?string $nomes,

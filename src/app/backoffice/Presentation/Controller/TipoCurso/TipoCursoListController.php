@@ -3,6 +3,7 @@
 namespace Backoffice\Presentation\Controller\TipoCurso;
 
 use Backoffice\Application\UseCase\TipoCurso\Listing\ListTipoCursosUseCase;
+use Backoffice\Application\UseCase\TipoCurso\Listing\TipoCursoListCriteria;
 use Backoffice\Presentation\Controller\BaseController;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -18,7 +19,7 @@ class TipoCursoListController extends BaseController
 
     public function __invoke(): Response
     {
-        $result = $this->listTiposCursoUseCase->execute();
+        $result = $this->listTiposCursoUseCase->execute(new TipoCursoListCriteria(false, (string) $this->getSessionService()->getSelectedPeriodoAnyoAcademico()));
 
         return $this->render('@backoffice/pages/tipo_curso/list/index.html.twig', [
             'tiposCurso' => $result->getData()->getItems(),

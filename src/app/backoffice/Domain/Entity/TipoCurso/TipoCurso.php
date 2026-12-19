@@ -20,6 +20,7 @@ class TipoCurso
     private $activo;
     /** @var string|null */
     private $tipoCodalf;
+    private $anyAnyaca;
 
     private function __construct(
         ?string $codnum,
@@ -29,7 +30,8 @@ class TipoCurso
         ?string $desces,
         ?string $descen,
         ?string $activo,
-        ?string $tipoCodalf
+        ?string $tipoCodalf,
+        ?string $anyAnyaca = null
     ) {
         $this->codnum = $codnum;
         $this->codalf = $codalf;
@@ -39,6 +41,7 @@ class TipoCurso
         $this->descen = $descen;
         $this->activo = $activo;
         $this->tipoCodalf = $tipoCodalf;
+        $this->anyAnyaca = $anyAnyaca;
     }
 
     public static function create(
@@ -49,9 +52,10 @@ class TipoCurso
         ?string $desces,
         ?string $descen,
         ?string $activo,
-        ?string $tipoCodalf
+        ?string $tipoCodalf,
+        ?string $anyAnyaca = null
     ): self {
-        return new self($codnum, $codalf, $nomes, $nomen, $desces, $descen, $activo, $tipoCodalf);
+        return new self($codnum, $codalf, $nomes, $nomen, $desces, $descen, $activo, $tipoCodalf, $anyAnyaca);
     }
 
     public function isActivo(): bool
@@ -108,4 +112,6 @@ class TipoCurso
     {
         return $this->tipoCodalf;
     }
+
+    public function getAnyAnyaca(): ?string { return $this->anyAnyaca; }
 }

@@ -6,15 +6,29 @@ use Base\Shared\Infrastructure\Persistence\Oracle\OracleDatabase;
 
 class PrextTipocurso extends OracleDatabase
 {
-    public function findAll(): array
+    public function findAll(?string $anyAnyaca = null): array
     {
-        $this->query->prepare("SELECT * FROM uimpadm.vprext_tipocurso ORDER BY codalf ASC, codnum DESC");
+        $sql = 'SELECT * FROM uimpadm.vprext_tipocurso';
+        if ($anyAnyaca !== null) {
+            $sql .= ' WHERE any_anyaca = :any_anyaca';
+        }
+        $this->query->prepare($sql . ' ORDER BY codalf ASC, codnum DESC');
+        if ($anyAnyaca !== null) {
+            $this->query->bindParam(':any_anyaca', $anyAnyaca);
+        }
         return $this->query->execute()->fetchObjectAll();
     }
 
-    public function findActive(): array
+    public function findActive(?string $anyAnyaca = null): array
     {
-        $this->query->prepare("SELECT * FROM uimpadm.vprext_tipocurso WHERE activo = 'S' ORDER BY codalf ASC, codnum DESC");
+        $sql = "SELECT * FROM uimpadm.vprext_tipocurso WHERE activo = 'S'";
+        if ($anyAnyaca !== null) {
+            $sql .= ' AND any_anyaca = :any_anyaca';
+        }
+        $this->query->prepare($sql . ' ORDER BY codalf ASC, codnum DESC');
+        if ($anyAnyaca !== null) {
+            $this->query->bindParam(':any_anyaca', $anyAnyaca);
+        }
         return $this->query->execute()->fetchObjectAll();
     }
 
@@ -43,6 +57,7 @@ class PrextTipocurso extends OracleDatabase
     {
         $sql = 'BEGIN uimpadm.pkg_preinsext.crear_tipo_curso(
             :p_codalf,
+            :p_any_anyaca,
             :p_nomes,
             :p_nomen,
             :p_desces,
@@ -60,6 +75,7 @@ class PrextTipocurso extends OracleDatabase
             [':p_descen', $data['descen'], 4000],
             [':p_activo', $data['activo'], 1],
             [':p_tipo_codalf', $data['tipo_codalf'], 50],
+            [':p_any_anyaca', $data['any_anyaca'], 7],
         ];
         $outputParams = [
             [':p_codnum', 50],

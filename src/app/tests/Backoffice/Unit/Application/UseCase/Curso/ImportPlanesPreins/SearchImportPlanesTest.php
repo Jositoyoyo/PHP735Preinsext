@@ -19,6 +19,23 @@ use PHPUnit\Framework\TestCase;
 
 class SearchImportPlanesTest extends TestCase
 {
+    public function testSearchUsesOnlyTypesFromSelectedYearAndRejectsAmbiguousType(): void
+    {
+        $plans = $this->createMock(UxxiRepositoryInterface::class);
+        $plans->method('findByYearAndCode')->willReturn([$this->plan('6662')]);
+        $types = $this->createMock(TipoCursoRepositoryInterface::class);
+        $types->method('findAll')->willReturn([
+            TipoCurso::create('1', 'A', 'Tipo', null, null, null, 'S', '48', '2025-26'),
+            TipoCurso::create('2', 'B', 'Tipo', null, null, null, 'S', '48', '2026-27'),
+            TipoCurso::create('3', 'C', 'Tipo', null, null, null, 'S', '48', '2026-27'),
+        ]);
+        $search = new SearchPlanesUseCase($this->periods(), $plans, $types);
+        self::assertCount(2, $search->getCourseTypes('2026-27'));
+        $item = $search->execute('1', '')->getData()['items'][0];
+        self::assertFalse($item['selectable']);
+        self::assertSame('backoffice.cursos.import.ambiguous_type', $item['reason']);
+    }
+
     public function testSearchUsesYearAndOptionalCodeAndRejectsDuplicateRows(): void
     {
         $periods = $this->periods();
@@ -38,7 +55,7 @@ class SearchImportPlanesTest extends TestCase
         $plans = $this->createMock(UxxiRepositoryInterface::class);
         $plans->method('findByYearAndCode')->willReturn([$plan]);
         $types = $this->createMock(TipoCursoRepositoryInterface::class);
-        $types->method('findAll')->willReturn([TipoCurso::create('1', 'A', 'Tipo', null, null, null, 'N', '48'), TipoCurso::create('2', 'B', 'Otro', null, null, null, 'S', '77')]);
+        $types->method('findAll')->willReturn([TipoCurso::create('1', 'A', 'Tipo', null, null, null, 'N', '48', '2026-27'), TipoCurso::create('2', 'B', 'Otro', null, null, null, 'S', '77', '2026-27')]);
         $types->expects(self::never())->method('open');
         $courses = $this->createMock(CursoRepositoryInterface::class);
         $courses->method('existsByImportKey')->willReturn(false);
@@ -99,7 +116,7 @@ class SearchImportPlanesTest extends TestCase
         $plans->method('findByYearAndCode')->with('2026-27', '6662')->willReturn([$plan]);
         $types = $this->createMock(TipoCursoRepositoryInterface::class);
         $types->method('findActive')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '51')]);
-        $types->method('findAll')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '51')]);
+        $types->method('findAll')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '51', '2026-27')]);
         $courses = $this->createMock(CursoRepositoryInterface::class);
         $courses->expects(self::exactly(2))->method('existsByImportKey')->willReturnOnConsecutiveCalls(true, false);
         $courses->expects(self::once())->method('insert');
@@ -207,7 +224,7 @@ class SearchImportPlanesTest extends TestCase
     {
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->method('findActive')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '48')]);
-        $repository->method('findAll')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '48')]);
+        $repository->method('findAll')->willReturn([TipoCurso::create('1', 'AU', 'Tipo', null, null, null, 'S', '48', '2026-27')]);
         return $repository;
     }
 

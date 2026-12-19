@@ -79,9 +79,6 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
     {
         $message = $exception->getMessage();
         if (stripos($message, 'ORA-00001') !== false) {
-            if (stripos($message, 'PREXT_TIPOSCURSO_PK') !== false) {
-                throw new DuplicateTipoCursoException('tipo_codalf', $exception);
-            }
             if (stripos($message, 'PREXT_TIPOSCURSO_UK1') !== false) {
                 throw new DuplicateTipoCursoException('codalf', $exception);
             }
@@ -99,6 +96,7 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
             'descen' => $tipoCurso->getDescen(),
             'activo' => $tipoCurso->getActivo(),
             'tipo_codalf' => $tipoCurso->getTipoCodalf(),
+            'any_anyaca' => $tipoCurso->getAnyAnyaca(),
         ];
     }
 }

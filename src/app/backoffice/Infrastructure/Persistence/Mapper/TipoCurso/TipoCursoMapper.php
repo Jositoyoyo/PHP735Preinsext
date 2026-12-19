@@ -21,7 +21,8 @@ class TipoCursoMapper
             BaseMapper::nullableString(BaseMapper::value($row, 'desces')),
             BaseMapper::nullableString(BaseMapper::value($row, 'descen')),
             BaseMapper::nullableString(BaseMapper::value($row, 'activo')),
-            BaseMapper::nullableString(BaseMapper::value($row, 'tipo_codalf'))
+            BaseMapper::nullableString(BaseMapper::value($row, 'tipo_codalf')),
+            BaseMapper::nullableString(BaseMapper::value($row, 'any_anyaca'))
         );
     }
 

@@ -92,7 +92,7 @@ class ImportPlanesPreinsUseCase
             $planes[] = $available[$id];
         }
 
-        $tipoCursos = $this->tiposCurso->findAll();
+        $tipoCursos = $this->search->getCourseTypes($periodo->getAnyoAcademico());
 
         if (!$tipoCursos) {
             return Result::badRequest('backoffice.cursos.import.no_types');
@@ -111,6 +111,9 @@ class ImportPlanesPreinsUseCase
         {
             $tipoCodalf = $plan->getTipoCodalf();
 
+            if ($tipoCodalf && isset($tiposCursoDisponibles[$tipoCodalf]) && $tiposCursoDisponibles[$tipoCodalf] > 1) {
+                return Result::badRequest('backoffice.cursos.import.ambiguous_type');
+            }
             if (!$tipoCodalf || !isset($tiposCursoDisponibles[$tipoCodalf])) {
                 $skipped++;
                 continue;
@@ -188,7 +191,7 @@ class ImportPlanesPreinsUseCase
             $tipoCodalf = $tipoCurso->getTipoCodalf();
 
             if ($tipoCodalf) {
-                $tiposCursoActivos[$tipoCodalf] = true;
+                $tiposCursoActivos[$tipoCodalf] = ($tiposCursoActivos[$tipoCodalf] ?? 0) + 1;
             }
         }
 

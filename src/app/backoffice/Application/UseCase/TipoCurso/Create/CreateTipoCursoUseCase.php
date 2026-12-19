@@ -36,17 +36,14 @@ class CreateTipoCursoUseCase
             return TipoCursoValidation::invalid($violations);
         }
 
-        if ($this->tiposCurso->findOneByTipoCodalf($command->tipoCodalf) !== null) {
-            return TipoCursoValidation::duplicate('tipo_codalf');
-        }
         for ($attempt = 0; $attempt < 10; $attempt++) {
-            $code = $this->codeGenerator->generate();
-            if ($this->tiposCurso->findOneByCodalf($code) !== null) {
+            $code = $command->tipoCodalf === '51' ? 'CUCE' : $this->codeGenerator->generate();
+            if ($code !== 'CUCE' && $this->tiposCurso->findOneByCodalf($code) !== null) {
                 continue;
             }
             $tipoCurso = TipoCurso::create(
                 null, $code, $command->nomes, $command->nomen, $command->desces,
-                $command->descen, $command->activo ? 'S' : 'N', $command->tipoCodalf
+                $command->descen, $command->activo ? 'S' : 'N', $command->tipoCodalf, $command->anyAnyaca
             );
             try {
                 $this->tiposCurso->insert($tipoCurso);

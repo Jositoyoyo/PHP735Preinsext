@@ -68,6 +68,7 @@ class TipoCursoFormController extends BaseController
             'form' => $form->createView(),
             'isEdit' => $context['isEdit'],
             'tipoCurso' => $context['tipoCurso'],
+            'anyoAcademico' => $context['anyoAcademico'],
         ]);
     }
 
@@ -84,9 +85,11 @@ class TipoCursoFormController extends BaseController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $data = $form->getData();
+            $command = $context['isEdit'] ? UpdateTipoCursoCommand::fromArray($data) : CreateTipoCursoCommand::fromArray($data);
+            $command->anyAnyaca = $context['anyoAcademico'];
             $result = $context['isEdit']
-                ? $this->updateTipoCursoUseCase->execute((string) $context['codnum'], UpdateTipoCursoCommand::fromArray($data))
-                : $this->createTipoCursoUseCase->execute(CreateTipoCursoCommand::fromArray($data));
+                ? $this->updateTipoCursoUseCase->execute((string) $context['codnum'], $command)
+                : $this->createTipoCursoUseCase->execute($command);
 
             if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
                 $errors = $result->getMeta()['errors'] ?? [];
@@ -110,6 +113,7 @@ class TipoCursoFormController extends BaseController
             'form' => $form->createView(),
             'isEdit' => $context['isEdit'],
             'tipoCurso' => $context['tipoCurso'],
+            'anyoAcademico' => $context['anyoAcademico'],
         ]);
     }
 
@@ -153,6 +157,7 @@ class TipoCursoFormController extends BaseController
             'isEdit' => $isEdit,
             'tipoCurso' => $tipoCurso,
             'initialData' => $initialData,
+            'anyoAcademico' => $isEdit ? $tipoCurso->getAnyAnyaca() : $this->getSessionService()->getSelectedPeriodoAnyoAcademico(),
         ];
     }
 }

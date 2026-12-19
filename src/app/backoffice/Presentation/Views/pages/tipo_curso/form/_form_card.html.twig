@@ -17,6 +17,10 @@
         {{ form_errors(form) }}
         <div class="row g-3">
             <div class="col-12 col-md-6">
+                <label for="tipo-curso-anyo" class="form-label">{{ 'backoffice.tasas.form.anyo_academico'|trans }}</label>
+                <input id="tipo-curso-anyo" class="form-control" value="{{ anyoAcademico }}" readonly>
+            </div>
+            <div class="col-12 col-md-6">
                 {{ form_label(form.tipo_codalf, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.tipo_codalf) }}
                 {{ form_errors(form.tipo_codalf) }}

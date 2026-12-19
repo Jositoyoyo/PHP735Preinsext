@@ -20,6 +20,7 @@ class TipoCursoDetailReadModel
     private $activo;
     /** @var string|null */
     private $tipoCodalf;
+    private $anyAnyaca;
 
     public function __construct(
         ?string $codnum,
@@ -29,7 +30,8 @@ class TipoCursoDetailReadModel
         ?string $desces,
         ?string $descen,
         bool $activo,
-        ?string $tipoCodalf
+        ?string $tipoCodalf,
+        ?string $anyAnyaca = null
     ) {
         $this->codnum = $codnum;
         $this->codalf = $codalf;
@@ -39,6 +41,7 @@ class TipoCursoDetailReadModel
         $this->descen = $descen;
         $this->activo = $activo;
         $this->tipoCodalf = $tipoCodalf;
+        $this->anyAnyaca = $anyAnyaca;
     }
 
     public function getCodnum(): ?string { return $this->codnum; }
@@ -49,4 +52,5 @@ class TipoCursoDetailReadModel
     public function getDescen(): ?string { return $this->descen; }
     public function isActivo(): bool { return $this->activo; }
     public function getTipoCodalf(): ?string { return $this->tipoCodalf; }
+    public function getAnyAnyaca(): ?string { return $this->anyAnyaca; }
 }

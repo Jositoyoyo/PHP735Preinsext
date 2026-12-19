@@ -518,6 +518,7 @@ backoffice:
       inactive: "Inactive"
       inactive_type: "Inactive type; import is available."
       missing_type: "The type does not exist in the application."
+      ambiguous_type: "There are multiple course types for the same UXXI type in this academic year."
       invalid_type: "The selected type no longer exists. Search again."
       search_failed: "The courses could not be searched. Try again or contact the administrator."
       import_failure: "The import could not be prepared. No courses were imported. Contact the administrator."

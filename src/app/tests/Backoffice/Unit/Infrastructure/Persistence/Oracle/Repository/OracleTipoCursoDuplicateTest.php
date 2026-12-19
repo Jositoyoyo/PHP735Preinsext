@@ -12,6 +12,43 @@ use PHPUnit\Framework\TestCase;
 
 class OracleTipoCursoDuplicateTest extends TestCase
 {
+    public function testCreateUsesPackageParameterOrderAndAcademicYear(): void
+    {
+        $query = $this->createMock(OracleQueryInterface::class);
+        $query->expects(self::once())->method('callProcedure')->with(
+            self::callback(static function (string $sql): bool {
+                return preg_match('/:p_codalf,\s*:p_any_anyaca,\s*:p_nomes/', $sql) === 1;
+            }),
+            self::callback(static function (array $params): bool {
+                return in_array([':p_any_anyaca', '2026-27', 7], $params, true);
+            }),
+            [[':p_codnum', 50]]
+        )->willReturn([]);
+        $connection = $this->createMock(OracleConnectionInterface::class);
+        $connection->method('createQuery')->willReturn($query);
+        $database = new PrextTipocurso();
+        $database->setConnection($connection);
+        $database->insert([
+            'codalf' => 'CUCE', 'any_anyaca' => '2026-27', 'nomes' => 'Curso',
+            'nomen' => 'Course', 'desces' => 'Curso', 'descen' => 'Course',
+            'activo' => 'S', 'tipo_codalf' => '51',
+        ]);
+    }
+
+    public function testListFiltersByAcademicYearWithBoundParameter(): void
+    {
+        $query = $this->createMock(OracleQueryInterface::class);
+        $query->expects(self::once())->method('prepare')->with(self::stringContains('WHERE any_anyaca = :any_anyaca'))->willReturnSelf();
+        $query->expects(self::once())->method('bindParam')->with(':any_anyaca', '2026-27')->willReturnSelf();
+        $query->method('execute')->willReturnSelf();
+        $query->method('fetchObjectAll')->willReturn([]);
+        $connection = $this->createMock(OracleConnectionInterface::class);
+        $connection->method('createQuery')->willReturn($query);
+        $database = new PrextTipocurso();
+        $database->setConnection($connection);
+        self::assertSame([], $database->findAll('2026-27'));
+    }
+
     /** @dataProvider lookupQueries */
     public function testDuplicateLookupsUseBoundParameters(string $method, string $column, string $parameter): void
     {
@@ -61,7 +98,7 @@ class OracleTipoCursoDuplicateTest extends TestCase
 
     public function constraints(): array
     {
-        return ['primary' => ['PREXT_TIPOSCURSO_PK', 'tipo_codalf'], 'unique' => ['PREXT_TIPOSCURSO_UK1', 'codalf']];
+        return ['unique' => ['PREXT_TIPOSCURSO_UK1', 'codalf']];
     }
 
     private function entity(): TipoCurso

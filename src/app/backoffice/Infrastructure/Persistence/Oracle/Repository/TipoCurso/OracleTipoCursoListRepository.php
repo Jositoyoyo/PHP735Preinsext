@@ -20,8 +20,8 @@ class OracleTipoCursoListRepository implements TipoCursoListRepositoryInterface
     public function findAll(TipoCursoListCriteria $criteria): array
     {
         $rows = $criteria->onlyActive()
-            ? $this->tiposCurso->findActive()
-            : $this->tiposCurso->findAll();
+            ? $this->tiposCurso->findActive($criteria->getAnyAnyaca())
+            : $this->tiposCurso->findAll($criteria->getAnyAnyaca());
 
         return TipoCursoListItemMapper::mapRows($rows);
     }

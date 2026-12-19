@@ -5,6 +5,7 @@ namespace Backoffice\Application\UseCase\TipoCurso\Update;
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
 use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
+use Backoffice\Domain\Repository\TipoCurso\InvalidTipoCursoReferenceException;
 use Backoffice\Application\UseCase\TipoCurso\TipoCursoValidation;
 use Base\Shared\Application\Result\Result;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -61,6 +62,8 @@ class UpdateTipoCursoUseCase
             $this->tiposCurso->update($tipoCurso);
         } catch (DuplicateTipoCursoException $exception) {
             return TipoCursoValidation::duplicate();
+        } catch (InvalidTipoCursoReferenceException $exception) {
+            return Result::badRequest('backoffice.tipos_curso.messages.reference_invalid');
         }
 
         return Result::ok($tipoCurso);

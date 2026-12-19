@@ -686,6 +686,8 @@ backoffice:
       descen_required: "La descripción en inglés es obligatoria."
       tipo_required: "El tipo es obligatorio."
       tipo_exists: "Ya existe un tipo de curso para este tipo UXXI y año académico."
+      period_not_available: "El periodo académico seleccionado ya no está disponible. Selecciona de nuevo un periodo en el panel."
+      reference_invalid: "No se puede guardar el tipo de curso porque falta una referencia necesaria. Comprueba el periodo seleccionado y, si el problema continúa, contacta con soporte."
       codalf_exists: "Ya existe un tipo de curso con este código."
       codalf_too_long: "El código no puede superar 10 bytes."
       code_generation_failed: "No se pudo generar un código único. Vuelva a intentarlo."

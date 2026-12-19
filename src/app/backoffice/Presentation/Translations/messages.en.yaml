@@ -648,6 +648,8 @@ backoffice:
       descen_required: "English description is required."
       tipo_required: "Type is required."
       tipo_exists: "A course type already exists for this UXXI type and academic year."
+      period_not_available: "The selected academic period is no longer available. Select a period again from the dashboard."
+      reference_invalid: "The course type cannot be saved because a required reference is missing. Check the selected period and contact support if the problem persists."
       codalf_exists: "A course type already uses this code."
       codalf_too_long: "The code cannot exceed 10 bytes."
       code_generation_failed: "A unique code could not be generated. Please try again."

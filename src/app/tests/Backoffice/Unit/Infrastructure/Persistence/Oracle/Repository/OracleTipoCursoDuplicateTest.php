@@ -4,6 +4,7 @@ namespace Tests\Backoffice\Unit\Infrastructure\Persistence\Oracle\Repository;
 
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
+use Backoffice\Domain\Repository\TipoCurso\InvalidTipoCursoReferenceException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextTipocurso;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso\OracleTipoCursoRepository;
 use Base\Shared\Contract\Persistence\Oracle\OracleConnectionInterface;
@@ -36,6 +37,15 @@ class OracleTipoCursoDuplicateTest extends TestCase
     }
 
     public function writeMethods(): array { return [['insert'], ['update']]; }
+
+    /** @dataProvider writeMethods */
+    public function testMissingReferenceIsMappedOnWrite(string $method): void
+    {
+        $database = $this->createMock(PrextTipocurso::class);
+        $database->method($method)->willThrowException(new \ErrorException('ORA-20112 (ORA-02291: UIMPADM.PREXT_TIPOSCURSO_FK1)'));
+        $this->expectException(InvalidTipoCursoReferenceException::class);
+        (new OracleTipoCursoRepository($database))->$method($this->entity());
+    }
 
     public function testCreateUsesPackageParameterOrderAndAcademicYear(): void
     {

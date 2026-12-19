@@ -5,6 +5,7 @@ namespace Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso;
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
 use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
+use Backoffice\Domain\Repository\TipoCurso\InvalidTipoCursoReferenceException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextTipocurso;
 use Backoffice\Infrastructure\Persistence\Mapper\TipoCurso\TipoCursoMapper;
 
@@ -65,6 +66,9 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
         $message = $exception->getMessage();
         if (stripos($message, 'ORA-00001') !== false && preg_match('/\bPREXT_TIPOSCURSO_UK1\b/i', $message)) {
             throw new DuplicateTipoCursoException('Duplicate course type for academic year.', 0, $exception);
+        }
+        if (stripos($message, 'ORA-02291') !== false && preg_match('/\bPREXT_TIPOSCURSO_FK1\b/i', $message)) {
+            throw new InvalidTipoCursoReferenceException('The course type references an unavailable record.', 0, $exception);
         }
         throw $exception;
     }

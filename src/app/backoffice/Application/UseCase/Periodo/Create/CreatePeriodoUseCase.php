@@ -48,8 +48,8 @@ class CreatePeriodoUseCase
 
         try {
             $periodo = $this->periodos->create($periodo);
-        } catch (DuplicatePeriodoException $exception) {
-            return Result::badRequest('backoffice.periodos.messages.anyo_exists');
+        } catch (\Throwable $exception) {
+            return Result::error('backoffice.periodos.messages.error');
         }
 
         return Result::ok($periodo);

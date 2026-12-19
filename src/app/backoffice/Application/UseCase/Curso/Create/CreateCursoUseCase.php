@@ -35,6 +35,7 @@ class CreateCursoUseCase
 
     public function execute(CreateCursoCommand $command): Result
     {
+        
         $command->normalize();
         $violations = $this->validator->validate($command);
 
@@ -45,8 +46,8 @@ class CreateCursoUseCase
             return CursoValidation::invalidWeeks();
         }
 
-        $tipoCurso = $this->tipoCursos->findByTipoAndAnyo($command->tipoCodalf, $command->anyAnyaca);
-        if ($tipoCurso === null || !ctype_digit((string) $tipoCurso->getCodnum())) {
+        if (!$tipoCurso = $this->tipoCursos->findByTipoAndAnyo($command->tipoCodalf, $command->anyAnyaca)) 
+        {
             return CursoValidation::invalidType();
         }
 
@@ -70,12 +71,8 @@ class CreateCursoUseCase
 
         try {
             $this->cursos->insert($curso);
-        } catch (CursoSemanaInvalidaException $exception) {
-            return CursoValidation::invalidWeeks();
-        } catch (CursoTipoInvalidoException $exception) {
-            return CursoValidation::invalidType();
-        } catch (CursoActivoConfigurationException $exception) {
-            return Result::error('backoffice.cursos.messages.active_configuration_error');
+        } catch (\Throwable $exception) {
+            return Result::error('backoffice.cursos.messages.error');
         }
 
         return Result::ok($curso);

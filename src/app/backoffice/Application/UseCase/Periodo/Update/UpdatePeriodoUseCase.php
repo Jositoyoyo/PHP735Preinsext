@@ -11,9 +11,9 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class UpdatePeriodoUseCase
 {
+
     /** @var PeriodoRepositoryInterface */
     private $periodos;
-
     /** @var ValidatorInterface */
     private $validator;
 

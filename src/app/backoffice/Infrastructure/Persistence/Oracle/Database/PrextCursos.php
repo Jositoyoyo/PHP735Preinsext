@@ -53,6 +53,7 @@ class PrextCursos extends OracleDatabase
         return $this->query->execute()->fetchObject();
     }
 
+    //revisar si es necesario este metodo, ya que no se usa en ningun lado
     public function existsAny(): bool
     {
         $sql = "SELECT c.codnum FROM uimpadm.vprext_cursos c WHERE ROWNUM <= 1";
@@ -60,6 +61,7 @@ class PrextCursos extends OracleDatabase
         return $this->query->execute()->fetchObject() !== null;
     }
 
+    //revisar si es necesario este metodo, ya que no se usa en ningun lado
     public function existsByImportKey(string $codalf, string $numSemanas, string $mes, string $anio, string $anyAnyaca, string $tipoCodalf): bool
     {
         $sql = "SELECT c.codnum FROM uimpadm.vprext_cursos c
@@ -109,8 +111,8 @@ class PrextCursos extends OracleDatabase
             [':p_centro', $data['centro'], 255],
             [':p_any_anyaca', $data['any_anyaca'], 10],
             [':p_tipo_codalf', $data['tipo_codalf'], 50],
-            [':p_fecha_inicio', self::procedureDate($data['fecha_inicio']), 10],
-            [':p_fecha_fin', self::procedureDate($data['fecha_fin']), 10],
+            [':p_fecha_inicio', $data['fecha_inicio'], 10],
+            [':p_fecha_fin', $data['fecha_fin'], 10],
             [':p_numhor', $data['numhor'], 50],
             [':p_num_semanas', $data['num_semanas'], 50],
             [':p_mes', $data['mes'], 50],
@@ -148,8 +150,8 @@ class PrextCursos extends OracleDatabase
             [':p_centro', $data['centro'], 255],
             [':p_any_anyaca', $data['any_anyaca'], 10],
             [':p_tipo_codalf', $data['tipo_codalf'], 50],
-            [':p_fecha_inicio', self::procedureDate($data['fecha_inicio']), 10],
-            [':p_fecha_fin', self::procedureDate($data['fecha_fin']), 10],
+            [':p_fecha_inicio', $data['fecha_inicio'], 10],
+            [':p_fecha_fin', $data['fecha_fin'], 10],
             [':p_numhor', $data['numhor'], 50],
             [':p_num_semanas', $data['num_semanas'], 50],
             [':p_mes', $data['mes'], 50],
@@ -167,20 +169,6 @@ class PrextCursos extends OracleDatabase
         ];
 
         $this->query->callProcedure($sql, $inputParams);
-    }
-
-    private static function procedureDate(?string $value): ?string
-    {
-        if ($value === null || $value === '') {
-            return $value;
-        }
-        foreach (['Y-m-d', 'd/m/y', 'd/m/Y'] as $format) {
-            $date = \DateTimeImmutable::createFromFormat('!' . $format, $value);
-            if ($date !== false && $date->format($format) === $value) {
-                return $date->format('Y-m-d');
-            }
-        }
-        throw new \InvalidArgumentException('Invalid course date.');
     }
 
     public function activate(string $codnum, string $activo): void

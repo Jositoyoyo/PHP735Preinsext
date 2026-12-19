@@ -75,7 +75,8 @@ class SecurityWorkflowSubscriber implements EventSubscriberInterface
             });
             return;
         }
-
+        
+        // si no hay periodo creados mostramos el panel
         $route = (string) $event->getRequest()->attributes->get('_route', '');
         $selectedId = trim((string) $sessionService->getSelectedPeriodoCodnum());
         if ($selectedId !== '' && trim((string) $sessionService->getSelectedPeriodoAnyoAcademico()) !== '') {

@@ -12,7 +12,6 @@ class PanelViewController extends BaseController
 
     /** @var PanelViewUseCase */
     private $panelViewUseCase;
-
     /** @var PanelFormType */
     private $panelFormType;
 
@@ -28,21 +27,25 @@ class PanelViewController extends BaseController
         $session = $this->getSessionService();
         $codnum  = $session->getSelectedPeriodoCodnum();
         $result  = $this->panelViewUseCase->execute($codnum);
-        $data = $result->getData();
+        $data    = $result->getData();
         $periodo = $data['periodo'];
-        $year = trim((string) $session->getSelectedPeriodoAnyoAcademico());
-        if ($periodo === null || $year === '' || $year !== trim((string) $periodo->getAnyoAcademico())) {
+        $year    = trim((string) $session->getSelectedPeriodoAnyoAcademico());
+
+        if ($periodo === null || $year === '' || $year !== trim((string) $periodo->getAnyoAcademico())) 
+        {
             $session->setSelectedPeriodoCodnum(null);
             $session->setSelectedPeriodoAnyoAcademico(null);
             $periodo = null;
         }
 
-        $this->panelFormType->createForm(['seleccionado' => $periodo ? $periodo->getCodnum() : null, 'periodos' => $data['periodos']]);
+        $this->panelFormType->createForm([
+            'seleccionado' => $periodo ? $periodo->getCodnum() : null, 
+            'periodos' => $data['periodos']]);
         
         return $this->render('@backoffice/pages/panel/index.html.twig', [
-            'periodo'    => $periodo,
+            'periodo'     => $periodo,
             'hasPeriodos' => count($data['periodos']) > 0,
-            'periodForm' => $this->panelFormType->getForm()->createView(),
+            'periodForm'  => $this->panelFormType->getForm()->createView(),
         ]);
         
     }

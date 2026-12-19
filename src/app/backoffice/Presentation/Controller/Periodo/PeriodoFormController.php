@@ -79,11 +79,14 @@ class PeriodoFormController extends BaseController
 
         $data = $request->request->all('periodo_form');
         $form->submit($data);
+
         $result = $context['isEdit']
             ? $this->updatePeriodoUseCase->execute((string) $context['codnum'], UpdatePeriodoCommand::fromArray($data))
             : $this->createPeriodoUseCase->execute(CreatePeriodoCommand::fromArray($data));
 
-        if ($result->getStatusCode() === ResultCode::BAD_REQUEST) {
+        if ($result->getStatusCode() === ResultCode::BAD_REQUEST) 
+        {
+            
             $errors = $result->getMeta()['errors'] ?? ($result->getMessage() === 'backoffice.periodos.messages.anyo_exists'
                 ? ['anyo_academico' => $result->getMessage()]
                 : []);

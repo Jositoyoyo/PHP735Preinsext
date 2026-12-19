@@ -20,6 +20,12 @@ class CursoValidation
         return Result::badRequest($message, null, ['errors' => ['num_semanas' => $message]]);
     }
 
+    public static function error(): Result
+    {
+        $message = 'backoffice.cursos.messages.error';
+        return Result::error($message);
+    }
+
     public static function invalid(ConstraintViolationListInterface $violations): Result
     {
         $aliases = ['anyAnyaca' => 'any_anyaca', 'tipoCodalf' => 'tipo_codalf', 'fechaInicio' => 'fecha_inicio', 'fechaFin' => 'fecha_fin', 'numSemanas' => 'num_semanas'];

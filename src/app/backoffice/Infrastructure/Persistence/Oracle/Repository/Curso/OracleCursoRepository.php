@@ -65,7 +65,6 @@ class OracleCursoRepository implements CursoRepositoryInterface
 
     public function insert(Curso $curso): void
     {
-        try {
         $this->cursos->insert([
             'tipocurso_codnum' => $curso->getTipoCursoCodnum(),
             'codalf' => $curso->getCodalf(),
@@ -81,15 +80,10 @@ class OracleCursoRepository implements CursoRepositoryInterface
             'mes' => $curso->getMes(),
             'anio' => $curso->getAnio(),
         ]);
-        } catch (\Throwable $exception) {
-            $this->rethrowPersistenceError($exception);
-        }
     }
 
     public function update(Curso $curso): void
     {
-
-        try {
         $this->cursos->update((string) $curso->getCodnum(), [
             'tipocurso_codnum' => $curso->getTipoCursoCodnum(),
             'codalf' => $curso->getCodalf(),
@@ -107,9 +101,6 @@ class OracleCursoRepository implements CursoRepositoryInterface
             'mes' => $curso->getMes(),
             'anio' => $curso->getAnio(),
         ]);
-        } catch (\Throwable $exception) {
-            $this->rethrowPersistenceError($exception);
-        }
     }
 
     private function rethrowPersistenceError(\Throwable $exception): void

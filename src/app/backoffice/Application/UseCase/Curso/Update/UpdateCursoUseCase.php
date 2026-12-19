@@ -2,7 +2,6 @@
 
 namespace Backoffice\Application\UseCase\Curso\Update;
 
-use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
 use Backoffice\Domain\Repository\Curso\CursoTipoInvalidoException;
@@ -14,9 +13,9 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class UpdateCursoUseCase
 {
+
     /** @var CursoRepositoryInterface */
     private $cursos;
-
     /** @var ValidatorInterface */
     private $validator;
     /** @var UimpRepositoryInterface */
@@ -34,6 +33,7 @@ class UpdateCursoUseCase
 
     public function execute(string $codnum, UpdateCursoCommand $command): Result
     {
+        
         $curso = $this->cursos->findOneByCodnum($codnum);
         if ($curso === null) {
             return Result::badRequest('backoffice.cursos.messages.not_found');
@@ -45,12 +45,12 @@ class UpdateCursoUseCase
         if (count($violations) > 0) {
             return CursoValidation::invalid($violations);
         }
+        
         if (!preg_match('/^[0-9]+$/D', $command->numSemanas) || $this->uimp->findSemanaByNumeroIncludingInactive($command->numSemanas) === null) {
             return CursoValidation::invalidWeeks();
         }
 
-        $tipoCurso = $this->tipoCursos->findByTipoAndAnyo($command->tipoCodalf, $command->anyAnyaca);
-        if ($tipoCurso === null || !ctype_digit((string) $tipoCurso->getCodnum())) {
+        if (!$tipoCurso = $this->tipoCursos->findByTipoAndAnyo($command->tipoCodalf, $command->anyAnyaca)) {
             return CursoValidation::invalidType();
         }
 
@@ -74,10 +74,8 @@ class UpdateCursoUseCase
 
         try {
             $this->cursos->update($curso);
-        } catch (CursoSemanaInvalidaException $exception) {
-            return CursoValidation::invalidWeeks();
-        } catch (CursoTipoInvalidoException $exception) {
-            return CursoValidation::invalidType();
+        } catch (\Throwable $exception) {
+             return Result::error('backoffice.cursos.messages.error');
         }
 
         return Result::ok($curso);

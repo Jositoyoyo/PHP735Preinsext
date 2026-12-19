@@ -92,23 +92,26 @@ class CursoFormController extends BaseController
         $form = $this->cursoFormType->getForm();
         $form->submit($request->request->all('curso_form'));
 
-        if ($form->isSubmitted() && $form->isValid()) {
+        if ($form->isSubmitted() && $form->isValid()) 
+        {
             $data = $form->getData();
             $result = $context['isEdit']
                 ? $this->updateCursoUseCase->execute((string) $context['codnum'], UpdateCursoCommand::fromArray($data))
                 : $this->createCursoUseCase->execute(CreateCursoCommand::fromArray($data));
 
-            if ($result->isFailure()) {
+            if ($result->isFailure()) 
+            {
                 $errors = $result->getMeta()['errors'] ?? [];
                 if ($errors === []) {
                     $form->addError(new FormError($this->translator($result->getMessage())));
                 } else {
                     $this->cursoFormType->setErrorsList($errors);
                 }
-            } else {
-                $this->flashBag('success', $context['isEdit'] ? 'backoffice.cursos.messages.saved' : 'backoffice.cursos.messages.created');
-                return $this->redirect('backoffice/cursos');
-            }
+            } 
+
+            $this->flashBag('success', $context['isEdit'] ? 'backoffice.cursos.messages.saved' : 'backoffice.cursos.messages.created');
+            return $this->redirect('backoffice/cursos');
+            
         }
 
         return $this->render('@backoffice/pages/curso/form/index.html.twig', [

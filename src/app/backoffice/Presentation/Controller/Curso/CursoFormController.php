@@ -16,15 +16,13 @@ use Symfony\Component\Form\FormError;
 
 class CursoFormController extends BaseController
 {
+
     /** @var CreateCursoUseCase */
     private $createCursoUseCase;
-
     /** @var GetCursoUseCase */
     private $getCursoUseCase;
-
     /** @var UpdateCursoUseCase */
     private $updateCursoUseCase;
-
     /** @var CursoFormType */
     private $cursoFormType;
 

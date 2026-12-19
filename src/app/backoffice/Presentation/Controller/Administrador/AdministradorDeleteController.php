@@ -4,19 +4,19 @@ namespace Backoffice\Presentation\Controller\Administrador;
 
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Backoffice\Application\UseCase\Administrador\Close\CloseAdministradorCommand;
-use Backoffice\Application\UseCase\Administrador\Close\CloseAdministradorUseCase;
+use Backoffice\Application\UseCase\Administrador\Delete\DeleteAdministradorCommand;
+use Backoffice\Application\UseCase\Administrador\Delete\DeleteAdministradorUseCase;
 use Backoffice\Presentation\Controller\BaseController;
 use Base\Shared\Application\Result\ResultCode;
 
 class AdministradorDeleteController extends BaseController
 {
-    /** @var CloseAdministradorUseCase */
-    private $closeAdministradorUseCase;
+    /** @var DeleteAdministradorUseCase */
+    private $deleteAdministradorUseCase;
 
-    public function __construct(CloseAdministradorUseCase $closeAdministradorUseCase)
+    public function __construct(DeleteAdministradorUseCase $deleteAdministradorUseCase)
     {
-        $this->closeAdministradorUseCase = $closeAdministradorUseCase;
+        $this->deleteAdministradorUseCase = $deleteAdministradorUseCase;
     }
 
     public function __invoke(Request $request): Response
@@ -27,7 +27,7 @@ class AdministradorDeleteController extends BaseController
             return $this->redirect('backoffice/usuarios');
         }
 
-        $result = $this->closeAdministradorUseCase->execute(new CloseAdministradorCommand($id));
+        $result = $this->deleteAdministradorUseCase->execute(new DeleteAdministradorCommand($id));
 
         if ($result->getStatusCode() === ResultCode::OK) {
             $this->flashBag('success', 'backoffice.users.messages.deleted');

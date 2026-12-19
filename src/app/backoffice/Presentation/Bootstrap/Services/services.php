@@ -67,6 +67,7 @@ use Backoffice\Application\Abstractions\Security\PasswordGeneratorInterface;
 use Backoffice\Application\Abstractions\Security\PasswordHasherInterface;
 use Backoffice\Application\UseCase\Security\ChangePassword\AdministradorChangePasswordUseCase;
 use Backoffice\Application\UseCase\Administrador\Close\CloseAdministradorUseCase;
+use Backoffice\Application\UseCase\Administrador\Delete\DeleteAdministradorUseCase;
 use Backoffice\Application\UseCase\Administrador\Create\CreateAdministradorUseCase;
 use Backoffice\Application\UseCase\Administrador\Get\GetAdministradorUseCase;
 use Backoffice\Application\UseCase\Administrador\Listing\ListAdministradoresUseCase;
@@ -147,6 +148,7 @@ return function (ContainerConfigurator $configurator) {
     // Use cases
     $services->set(AdministradorChangePasswordUseCase::class);
     $services->set(CloseAdministradorUseCase::class);
+    $services->set(DeleteAdministradorUseCase::class);
     $services->set(CreateAdministradorUseCase::class);
     $services->set(GetAdministradorUseCase::class);
     $services->set(ListAdministradoresUseCase::class);

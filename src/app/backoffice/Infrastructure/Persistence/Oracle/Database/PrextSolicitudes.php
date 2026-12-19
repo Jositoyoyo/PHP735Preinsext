@@ -6,6 +6,13 @@ use Base\Shared\Infrastructure\Persistence\Oracle\OracleDatabase;
 
 class PrextSolicitudes extends OracleDatabase
 {
+    public function existsByCursoCodnum(string $cursoCodnum): bool
+    {
+        $sql = 'SELECT 1 FROM uimpadm.vprext_solicitudes WHERE curso_codnum = :curso_codnum AND ROWNUM = 1';
+        $this->query->prepare($sql);
+        $this->query->bindParam(':curso_codnum', $cursoCodnum);
+        return $this->query->execute()->fetchObject() !== null;
+    }
 
     public function findByCodnum(string $codnum): ?object
     {

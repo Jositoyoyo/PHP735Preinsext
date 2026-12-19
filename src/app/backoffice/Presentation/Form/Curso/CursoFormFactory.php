@@ -28,8 +28,8 @@ class CursoFormFactory extends AbstractType
                 'label' => 'backoffice.cursos.form.' . $field,
                 'translation_domain' => 'messages',
                 'attr' => $attr,
-                'required' => true,
-                'constraints' => [new NotBlank(['message' => 'backoffice.cursos.messages.required'])],
+                'required' => $type !== TextareaType::class,
+                'constraints' => $type === TextareaType::class ? [] : [new NotBlank(['message' => 'backoffice.cursos.messages.required'])],
             ]);
         }
 

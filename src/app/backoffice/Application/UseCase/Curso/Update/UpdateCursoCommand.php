@@ -19,10 +19,10 @@ class UpdateCursoCommand
     /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $nomen;
 
-    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
+    /** @var string|null */
     public $desces;
 
-    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
+    /** @var string|null */
     public $descen;
 
     /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */

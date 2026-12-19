@@ -23,6 +23,11 @@ class OracleSolicitudRepository implements SolicitudRepositoryInterface
         return SolicitudMapper::mapRowToEntity($this->solicitudes->findByCodnum($codnum));
     }
 
+    public function existsByCursoCodnum(string $cursoCodnum): bool
+    {
+        return $this->solicitudes->existsByCursoCodnum($cursoCodnum);
+    }
+
     public function assignCurso(string $codnum, string $cursoCodalf): void
     {
         $this->solicitudes->assignCurso($codnum, $cursoCodalf);

@@ -150,6 +150,15 @@ class BackofficeMappersTest extends TestCase
         self::assertTrue($detail->isActivo());
     }
 
+    public function testCursoMappersReadDatabaseDescriptionColumns(): void
+    {
+        $row = (object) ['DESC1' => 'Texto español', 'DESC3' => 'English text'];
+        foreach ([CursoMapper::mapRowToEntity($row), CursoDetailMapper::mapRow($row)] as $curso) {
+            self::assertSame('Texto español', $curso->getDesces());
+            self::assertSame('English text', $curso->getDescen());
+        }
+    }
+
     public function testSolicitudListItemMapperMapsCurrentProjection(): void
     {
         $item = SolicitudListItemMapper::mapRowToEntity((object) [

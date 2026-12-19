@@ -6,6 +6,7 @@ use Backoffice\Application\UseCase\Curso\Create\CreateCursoCommand;
 use Backoffice\Application\UseCase\Curso\Create\CreateCursoUseCase;
 use Backoffice\Application\UseCase\Curso\Get\GetCursoUseCase;
 use Backoffice\Application\UseCase\Curso\Update\UpdateCursoUseCase;
+use Backoffice\Application\ReadModel\Curso\CursoDetailReadModel;
 use Backoffice\Presentation\Controller\Curso\CursoFormController;
 use Backoffice\Presentation\Form\Curso\CursoFormType;
 use Backoffice\Presentation\Session\AdminSessionData;
@@ -22,6 +23,38 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class CursoFormControllerTest extends TestCase
 {
+    public function testEditLoadsSavedDescriptionsIntoFormFields(): void
+    {
+        $curso = $this->createMock(CursoDetailReadModel::class);
+        $curso->method('getDesces')->willReturn('Descripción guardada');
+        $curso->method('getDescen')->willReturn('Saved description');
+        $get = $this->createMock(GetCursoUseCase::class);
+        $get->method('execute')->with('4')->willReturn(Result::ok($curso));
+        $form = $this->createMock(FormInterface::class);
+        $form->method('createView')->willReturn(new FormView());
+        $type = $this->createMock(CursoFormType::class);
+        $type->expects(self::once())->method('createForm')->with(self::callback(static function (array $data): bool {
+            return $data['desces'] === 'Descripción guardada' && $data['descen'] === 'Saved description';
+        }));
+        $type->method('getForm')->willReturn($form);
+        $controller = new class($this->createMock(CreateCursoUseCase::class), $get, $this->createMock(UpdateCursoUseCase::class), $type) extends CursoFormController {
+            public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
+            {
+                return new Response('', $status, $headers);
+            }
+        };
+        $session = new Session(new MockArraySessionStorage());
+        $admin = AdminSessionData::empty();
+        $admin->setSuperUser(true);
+        $admin->setSelectedPeriodoAnyoAcademico('2026-27');
+        $session->set('backoffice_session', $admin);
+        $controller->setSession($session);
+        $request = Request::create('/cursos/4/editar');
+        $request->attributes->set('codnum', '4');
+
+        self::assertSame(200, $controller($request)->getStatusCode());
+    }
+
     public function testInvalidFormDoesNotCallUseCase(): void
     {
         $create = $this->createMock(CreateCursoUseCase::class);

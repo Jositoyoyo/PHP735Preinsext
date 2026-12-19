@@ -3,6 +3,7 @@
 namespace Backoffice\Application\UseCase\Curso\Delete;
 
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
+use Backoffice\Domain\Repository\Solicitud\SolicitudRepositoryInterface;
 use Base\Shared\Application\Result\Result;
 use Psr\Log\LoggerInterface;
 
@@ -10,12 +11,15 @@ class DeleteCursoUseCase
 {
     /** @var CursoRepositoryInterface */
     private $cursos;
+    /** @var SolicitudRepositoryInterface */
+    private $solicitudes;
     /** @var LoggerInterface */
     private $logger;
 
-    public function __construct(CursoRepositoryInterface $cursos, LoggerInterface $logger)
+    public function __construct(CursoRepositoryInterface $cursos, SolicitudRepositoryInterface $solicitudes, LoggerInterface $logger)
     {
         $this->cursos = $cursos;
+        $this->solicitudes = $solicitudes;
         $this->logger = $logger;
     }
 
@@ -27,6 +31,9 @@ class DeleteCursoUseCase
         }
 
         try {
+            if ($this->solicitudes->existsByCursoCodnum($command->getCodnum())) {
+                return Result::badRequest('backoffice.cursos.messages.has_solicitudes');
+            }
             $this->cursos->delete($curso);
             if ($this->cursos->findOneByCodnum($command->getCodnum()) !== null) {
                 $this->logger->error('Course deletion did not remove the record.');

@@ -102,9 +102,11 @@ class CursoFormTypeTest extends TestCase
         $type = $this->formType();
         $type->createForm(['centro' => '2', 'any_anyaca' => '2026-27']);
         $form = $type->getForm();
-        foreach (['codalf', 'nomes', 'nomen', 'desces', 'descen', 'tipo_codalf', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
+        foreach (['codalf', 'nomes', 'nomen', 'tipo_codalf', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
             self::assertTrue($form->get($field)->isRequired(), $field);
         }
+        self::assertFalse($form->get('desces')->isRequired());
+        self::assertFalse($form->get('descen')->isRequired());
         self::assertTrue($form->get('any_anyaca')->isDisabled());
         $token = $form->createView()['_token']->vars['value'];
         $form->submit([
@@ -112,9 +114,11 @@ class CursoFormTypeTest extends TestCase
             'tipo_codalf' => '51', 'centro' => '2', 'fecha_inicio' => '2026-06-15',
             'fecha_fin' => '2026-06-26', 'numhor' => '50', 'num_semanas' => '2', 'mes' => '6',
             'anio' => '2026',
-            'nomes' => 'Nombre', 'nomen' => 'Name', 'desces' => 'Descripción', 'descen' => 'Description',
+            'nomes' => 'Nombre', 'nomen' => 'Name', 'desces' => '', 'descen' => '',
         ]);
         self::assertTrue($form->isValid(), (string) $form->getErrors(true));
+        self::assertNull($form->getData()['desces']);
+        self::assertNull($form->getData()['descen']);
         self::assertSame('15/06/26', $form->getData()['fecha_inicio']);
         self::assertSame('26/06/26', $form->getData()['fecha_fin']);
         self::assertSame(50, $form->getData()['numhor']);
@@ -145,7 +149,7 @@ class CursoFormTypeTest extends TestCase
         ]);
 
         self::assertFalse($form->isValid());
-        foreach (['codalf', 'nomes', 'nomen', 'desces', 'descen', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
+        foreach (['codalf', 'nomes', 'nomen', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
             self::assertGreaterThan(0, count($form->get($field)->getErrors()), $field);
         }
         self::assertGreaterThan(0, count($form->get('tipo_codalf')->getErrors()));

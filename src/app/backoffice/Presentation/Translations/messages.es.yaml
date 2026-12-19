@@ -58,6 +58,7 @@ app:
     current_period: "Periodo seleccionado"
     select_period: "Seleccionar periodo"
     no_periods: "No hay periodos académicos disponibles para seleccionar."
+    period_not_found: "No se ha encontrado el periodo académico. Selecciona o crea uno para continuar."
 
     period_selector:
       title: "Periodo académico"

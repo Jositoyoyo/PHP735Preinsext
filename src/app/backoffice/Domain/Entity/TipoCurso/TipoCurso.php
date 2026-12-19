@@ -18,6 +18,7 @@ class TipoCurso
     private $activo;
     /** @var string|null */
     private $tipoCodalf;
+    /** @var string|null */
     private $anyAnyaca;
 
     private function __construct(

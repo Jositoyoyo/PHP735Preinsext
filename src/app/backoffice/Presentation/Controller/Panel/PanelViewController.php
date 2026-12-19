@@ -32,7 +32,7 @@ class PanelViewController extends BaseController
 
         if(!$periodo) 
         {
-            $this->flashBag('danger', $result->getMessage());
+            $this->flashBag('danger', 'app.panel.period_not_found');
             return $this->redirect('backoffice/periodos');
         }
 

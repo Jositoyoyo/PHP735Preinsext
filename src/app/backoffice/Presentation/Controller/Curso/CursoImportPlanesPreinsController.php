@@ -107,6 +107,21 @@ class CursoImportPlanesPreinsController extends BaseController
         }
 
         $data = (array) $result->getData();
+        $failures = $data['failures'] ?? [];
+        if ($failures !== []) {
+            foreach ($failures as $failure) {
+                $this->logger->warning('Course import item failed', ['course_code' => $failure['code'], 'oracle_codes' => $failure['oracle_codes']]);
+            }
+            $codes = array_values(array_unique(array_column($failures, 'code')));
+            $message = $this->translator('backoffice.cursos.import.import_results_with_errors', [
+                '%created%' => (string) ($data['created'] ?? 0),
+                '%skipped%' => (string) ($data['skipped'] ?? 0),
+                '%failed%' => (string) count($failures),
+                '%codes%' => implode(', ', $codes),
+            ]);
+            $this->flashBag('warning', $message);
+            return $this->redirect('backoffice/cursos/importar_planes_preins', ['periodoCodnum' => $periodoCodnum, 'curso_codigo' => $code, 'tipo_curso' => $courseType]);
+        }
         $message = $this->translator('backoffice.periodos.messages.imported', [
             '%created%' => (string) ($data['created'] ?? 0),
             '%skipped%' => (string) ($data['skipped'] ?? 0),

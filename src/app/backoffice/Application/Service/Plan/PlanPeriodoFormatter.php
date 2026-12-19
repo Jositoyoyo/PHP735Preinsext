@@ -51,7 +51,7 @@ class PlanPeriodoFormatter
         }
 
         return [
-            $this->buildRangeSimple($fechaInicio, $fechaFin, $meses),
+            $this->buildRangeSimple($plan, $fechaInicio, $fechaFin, $meses),
         ];
     }
 
@@ -82,6 +82,7 @@ class PlanPeriodoFormatter
     }
 
     private function buildRangeSimple(
+        PlanReadModel $plan,
         DateTimeImmutable $fechaInicio,
         DateTimeImmutable $fechaFin,
         array $meses
@@ -96,10 +97,43 @@ class PlanPeriodoFormatter
         $item->fecha_fin = $fechaFin->format('d/m/y');
         $item->mes = (string) $mesEncontrado->mes;
         $item->anio = $anio;
-        $item->nomes = 'CURSO ' . $this->formatDateRangeEs($fechaInicio, $fechaFin, $meses);
-        $item->nomen = 'COURSE ' . $this->formatDateRangeEn($fechaInicio, $fechaFin, $meses);
+        $nombreEs = trim((string) $plan->getNomid1());
+        $nombreEn = trim((string) $plan->getNomid3());
+        if ($nombreEs === '') {
+            throw new InvalidArgumentException('Missing plan name.');
+        }
+        $item->nomes = 'CURSO ' . $nombreEs;
+        $item->nomen = 'COURSE ' . ($nombreEn !== '' ? $nombreEn : $nombreEs);
 
         return $item;
+    }
+
+    public function descripcionesCurso(?string $inicio, ?string $fin, array $meses): ?array
+    {
+        $desde = $this->parseDate($inicio);
+        $hasta = $this->parseDate($fin);
+        if ($desde === null || $hasta === null || $desde > $hasta) {
+            return null;
+        }
+        try {
+            return [
+                'desces' => 'CURSO ' . $this->formatDateRangeEs($desde, $hasta, $meses),
+                'descen' => 'COURSE ' . $this->formatDateRangeEn($desde, $hasta, $meses),
+            ];
+        } catch (InvalidArgumentException $exception) {
+            return null;
+        }
+    }
+
+    private function parseDate(?string $value): ?DateTimeImmutable
+    {
+        foreach (['Y-m-d', 'd/m/y', 'd/m/Y'] as $format) {
+            $date = DateTimeImmutable::createFromFormat('!' . $format, (string) $value);
+            if ($date !== false && $date->format($format) === $value) {
+                return $date;
+            }
+        }
+        return null;
     }
 
     private function formatDateRangeEs(DateTimeImmutable $inicio, DateTimeImmutable $fin, array $meses): string

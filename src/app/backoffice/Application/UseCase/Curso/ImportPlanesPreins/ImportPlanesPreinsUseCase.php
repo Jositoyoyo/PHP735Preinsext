@@ -105,6 +105,7 @@ class ImportPlanesPreinsUseCase
 
         $created = 0;
         $skipped = 0;
+        $failures = [];
         $prepared = [];
 
         foreach ($planes as $plan) 
@@ -112,27 +113,36 @@ class ImportPlanesPreinsUseCase
             $tipoCodalf = $plan->getTipoCodalf();
 
             if ($tipoCodalf && isset($tiposCursoDisponibles[$tipoCodalf]) && $tiposCursoDisponibles[$tipoCodalf] > 1) {
-                return Result::badRequest('backoffice.cursos.import.ambiguous_type');
+                $failures[] = $this->failure($plan->getCodalf(), new \RuntimeException('Ambiguous course type.'));
+                continue;
             }
             if (!$tipoCodalf || !isset($tiposCursoDisponibles[$tipoCodalf])) {
-                $skipped++;
+                $failures[] = $this->failure($plan->getCodalf(), new \RuntimeException('Missing course type.'));
                 continue;
             }
 
             if (!$this->planHasValidDates($plan)) {
-                $skipped++;
+                $failures[] = $this->failure($plan->getCodalf(), new \RuntimeException('Invalid course dates.'));
                 continue;
             }
 
-            $rangos = $this->buildRangos($plan, $tipoCodalf, $semanas, $meses);
+            try {
+                $rangos = $this->buildRangos($plan, $tipoCodalf, $semanas, $meses);
+                if ($rangos === []) {
+                    throw new \RuntimeException('No importable course ranges.');
+                }
+            } catch (\Throwable $exception) {
+                $failures[] = $this->failure($plan->getCodalf(), $exception);
+                continue;
+            }
             $prepared[] = ['plan' => $plan, 'tipo' => $tipoCodalf, 'rangos' => $rangos];
         }
 
-        try {
-            foreach ($prepared as $item) {
-                $plan = $item['plan'];
-                $tipoCodalf = $item['tipo'];
-                foreach ($item['rangos'] as $rango) {
+        foreach ($prepared as $item) {
+            $plan = $item['plan'];
+            $tipoCodalf = $item['tipo'];
+            foreach ($item['rangos'] as $rango) {
+                try {
                     $numSemanas = (string) $rango->num_semanas;
                     $mes = (string) $rango->mes;
                     $anio = (string) $rango->anio;
@@ -169,18 +179,29 @@ class ImportPlanesPreinsUseCase
 
                     $this->cursos->insert($curso);
                     $created++;
+                } catch (\Throwable $exception) {
+                    $failures[] = $this->failure($plan->getCodalf(), $exception);
                 }
             }
-        } catch (\Throwable $exception) {
-            throw new ImportPlanesPersistenceException('Course import persistence failed.', 0, $exception);
         }
 
         return Result::ok([
             'created' => $created,
             'skipped' => $skipped,
+            'failures' => $failures,
             'periodo' => $periodoCodnum,
             'any_anyaca' => $periodo->getAnyoAcademico(),
         ]);
+    }
+
+    private function failure(?string $code, \Throwable $exception): array
+    {
+        $oracleCodes = [];
+        for ($cause = $exception; $cause !== null; $cause = $cause->getPrevious()) {
+            preg_match_all('/\bORA-\d{5}\b/', $cause->getMessage(), $matches);
+            $oracleCodes = array_merge($oracleCodes, $matches[0]);
+        }
+        return ['code' => (string) $code, 'oracle_codes' => array_values(array_unique($oracleCodes))];
     }
 
     private function buildTiposCursoMap(array $tipoCursos): array

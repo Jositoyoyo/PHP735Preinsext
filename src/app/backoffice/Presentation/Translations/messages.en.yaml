@@ -524,6 +524,7 @@ backoffice:
       search_failed: "The courses could not be searched. Try again or contact the administrator."
       import_failure: "The import could not be prepared. No courses were imported. Contact the administrator."
       import_partial_failure: "The import could not be completed. Some courses may already have been imported; review them before retrying."
+      import_results_with_errors: "Import finished. Created: %created%. Already existing: %skipped%. Failed: %failed%. Affected codes: %codes%."
       selection_invalid: "The selection is no longer valid. Search again."
       period_changed: "The selected period has changed. Search again."
     subtitle: "Manage the courses available for applications."

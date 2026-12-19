@@ -36,7 +36,7 @@ class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\Ba
     private function handleViewRequest(): Response
     {
 
-        $codnum       = $this->getSessionService()->getSolCodnum();
+        $codnum = $this->getSessionService()->getSolCodnum();
         if (!$solicitud = $this->view->getSolicitud($codnum))
         {
             $this->flashBag('danger', 'common.solicitud_no_encontrada');

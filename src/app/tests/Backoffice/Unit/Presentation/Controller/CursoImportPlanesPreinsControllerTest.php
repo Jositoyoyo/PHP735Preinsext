@@ -22,6 +22,23 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class CursoImportPlanesPreinsControllerTest extends TestCase
 {
+    public function testPartialImportShowsWarningRatherThanSuccess(): void
+    {
+        $search = $this->createMock(SearchPlanesUseCase::class);
+        $import = $this->createMock(ImportPlanesPreinsUseCase::class);
+        $import->method('execute')->willReturn(Result::ok([
+            'created' => 2, 'skipped' => 0,
+            'failures' => [['code' => '6663', 'oracle_codes' => ['ORA-02291']]],
+        ]));
+        $session = new Session(new MockArraySessionStorage());
+        $controller = $this->controller($search, $import, true, $session);
+        $request = Request::create('/cursos/importar', 'POST', ['_token' => 'valid', 'anyo_academico' => '2026-27', 'curso_codigo' => '', 'selected' => [str_repeat('a', 64)]]);
+        $request->attributes->set('periodoCodnum', '1');
+        self::assertTrue($controller($request)->isRedirect());
+        self::assertSame(['backoffice.cursos.import.import_results_with_errors'], $session->getFlashBag()->get('warning'));
+        self::assertSame([], $session->getFlashBag()->get('success'));
+    }
+
     public function testGetSearchUsesSelectedPeriodAndCode(): void
     {
         $search = $this->createMock(SearchPlanesUseCase::class);

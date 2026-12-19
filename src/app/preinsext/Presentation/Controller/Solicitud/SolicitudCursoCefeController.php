@@ -14,7 +14,10 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SolicitudCursoCefeController extends BaseController
 {
+
+    /** @var SolicitudViewService */
     private $view;
+    /** @var SolicitudCursoCefeActionUseCase */
     private $handler;
 
     public function __construct(SolicitudViewService $view, SolicitudCursoCefeActionUseCase $handler)
@@ -41,19 +44,13 @@ class SolicitudCursoCefeController extends BaseController
         }
 
         if ($request->isMethod('POST')) {
-            $cursoCodnum = $request->request->get('curso_codnum', '');
-            $result = $this->handler->handle(new SolicitudCursoCefeCommand($codnum, is_string($cursoCodnum) ? $cursoCodnum : ''));
-            if ($result->isSuccess()) {
-                $wizard = $this->wizardServices->resolve($result->getData(), SolicitudWizardState::STEP_CURSO);
-                return $this->redirect($wizard->getNextRouteOrDefault('preinsext.home'));
-            }
-            return $this->renderView($solicitud, [$result->getMessage()]);
+            return $this->handleActionRequest($solicitud, $request, $codnum);
         }
 
-        return $this->renderView($solicitud);
+        return $this->handleViewRequest($solicitud);
     }
 
-    private function renderView(Solicitud $solicitud, array $errores = []): Response
+    private function handleViewRequest(Solicitud $solicitud, array $errores = []): Response
     {
         return $this->render('@preinsext/pages/solicitud/curso_cefe/index.html.twig', [
             'solicitud' => $solicitud,
@@ -61,5 +58,16 @@ class SolicitudCursoCefeController extends BaseController
             'cursos' => $this->view->getCursosCefe($solicitud),
             'errores' => $errores,
         ]);
+    }
+
+    private function handleActionRequest(Solicitud $solicitud, Request $request, string $codnum): Response
+    {
+        $cursoCodnum = $request->request->get('curso_codnum', '');
+            $result = $this->handler->handle(new SolicitudCursoCefeCommand($codnum, is_string($cursoCodnum) ? $cursoCodnum : ''));
+            if ($result->isSuccess()) {
+                $wizard = $this->wizardServices->resolve($result->getData(), SolicitudWizardState::STEP_CURSO);
+                return $this->redirect($wizard->getNextRouteOrDefault('preinsext.home'));
+            }
+            return $this->handleViewRequest($solicitud, [$result->getMessage()]);
     }
 }

@@ -10,9 +10,9 @@ use Preinsext\Presentation\Pdf\createPDFName;
 
 class SolicitudResguardoController extends \Preinsext\Presentation\Controller\BaseController
 {
+    
     /** @var SolicitudViewService */
     private $view;
-
     /** @var DompdfWrapper */
     private $pdf;
 

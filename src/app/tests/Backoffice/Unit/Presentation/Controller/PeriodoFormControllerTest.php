@@ -18,9 +18,43 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Csrf\CsrfTokenManager;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Backoffice\Presentation\Session\AdminSessionData;
 
 class PeriodoFormControllerTest extends TestCase
 {
+    /** @dataProvider createdPeriodRedirects */
+    public function testCreatedPeriodRedirectsAccordingToSelection(?string $id, ?string $year, string $expected): void
+    {
+        $create = $this->createMock(CreatePeriodoUseCase::class);
+        $create->method('execute')->willReturn(Result::ok());
+        $form = $this->createMock(FormInterface::class);
+        $type = $this->createMock(PeriodoFormType::class);
+        $type->method('getForm')->willReturn($form);
+        $controller = new PeriodoFormController($create, $this->createMock(GetPeriodoUseCase::class), $this->createMock(UpdatePeriodoUseCase::class), $type);
+        $session = new Session(new MockArraySessionStorage());
+        $admin = AdminSessionData::empty();
+        $admin->setSelectedPeriodoCodnum($id);
+        $admin->setSelectedPeriodoAnyoAcademico($year);
+        $session->set('backoffice_session', $admin);
+        $controller->setSession($session);
+        $translator = $this->createMock(TranslatorInterface::class);
+        $translator->method('trans')->willReturnArgument(0);
+        $controller->setTranslator($translator);
+        $urls = $this->createMock(UrlGeneratorInterface::class);
+        $urls->method('generate')->willReturnCallback(static function (string $route): string { return $route === 'backoffice/panel' ? '/panel' : '/periodos'; });
+        $controller->setUrlGenerator($urls);
+        self::assertTrue($controller(Request::create('/periodos/crear', 'POST'))->isRedirect($expected));
+    }
+
+    public function createdPeriodRedirects(): array
+    {
+        return [[null, null, '/panel'], ['1', '', '/panel'], ['1', '2026-27', '/periodos']];
+    }
+
     public function testInvalidFieldsAreShownSeparatelyAndInputIsPreserved(): void
     {
         $repository = $this->createMock(PeriodoRepositoryInterface::class);

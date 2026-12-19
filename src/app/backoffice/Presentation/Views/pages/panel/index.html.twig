@@ -8,7 +8,15 @@
         </div>
 
         <div class="col-12 col-lg-4">
-            {% include '@backoffice/pages/panel/_form.html.twig' with {'form': periodForm} %}
+            {% if hasPeriodos %}
+                {% if not periodo %}<div class="alert alert-info">{{ 'app.panel.period_selector.required'|trans }}</div>{% endif %}
+                {% include '@backoffice/pages/panel/_form.html.twig' with {'form': periodForm} %}
+            {% else %}
+                <aside class="backoffice-card">
+                    <p>{{ 'app.panel.no_periods'|trans }}</p>
+                    <a class="btn btn-primary" href="{{ path('backoffice/periodos/crear') }}">{{ 'backoffice.periodos.actions.create'|trans }}</a>
+                </aside>
+            {% endif %}
         </div>
     </div>
 

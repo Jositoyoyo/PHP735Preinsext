@@ -68,6 +68,18 @@ class SecurityWorkflowSubscriber implements EventSubscriberInterface
             {
                 return new RedirectResponse($baseUrl . '/logout');
             });
+            return;
+        }
+
+        $route = (string) $event->getRequest()->attributes->get('_route', '');
+        $allowed = ['backoffice/panel', 'backoffice/panel/periodo-seleccionar', 'backoffice/periodos/crear', 'backoffice/perfil'];
+        if (!in_array($route, $allowed, true)
+            && (trim((string) $sessionService->getSelectedPeriodoCodnum()) === ''
+                || trim((string) $sessionService->getSelectedPeriodoAnyoAcademico()) === '')) {
+            $baseUrl = $this->requestContext->getBaseUrl();
+            $event->setController(function () use ($baseUrl) {
+                return new RedirectResponse($baseUrl . '/panel');
+            });
         }
         
     }

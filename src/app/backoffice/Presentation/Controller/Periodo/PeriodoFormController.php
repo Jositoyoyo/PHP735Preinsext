@@ -93,7 +93,10 @@ class PeriodoFormController extends BaseController
             }
         } else {
             $this->flashBag('success', $context['isEdit'] ? 'backoffice.periodos.messages.saved' : 'backoffice.periodos.messages.created');
-            return $this->redirect('backoffice/periodos');
+            $session = $this->getSessionService();
+            $noSelection = trim((string) $session->getSelectedPeriodoCodnum()) === ''
+                || trim((string) $session->getSelectedPeriodoAnyoAcademico()) === '';
+            return $this->redirect(!$context['isEdit'] && $noSelection ? 'backoffice/panel' : 'backoffice/periodos');
         }
 
         return $this->render('@backoffice/pages/periodo/form/index.html.twig', [

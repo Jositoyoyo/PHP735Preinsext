@@ -25,10 +25,10 @@ class PanelFormType extends MyFormType
     public function createForm($data = null): void
     {
         $this->form = $this->formFactory->create(PanelFormFactory::class, [
-            'periodo_codnum' => $data,
+            'periodo_codnum' => $data['seleccionado'] ?? null,
         ], [
             'periodos' => FormOptionsMapper::map(
-                $this->periodos->findAll(),
+                $data['periodos'] ?? $this->periodos->findAll(),
                 static function (Periodo $periodo): int {
                     return $periodo->getCodnum();
                 },

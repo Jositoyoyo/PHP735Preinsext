@@ -17,6 +17,6 @@ Urgentes
 - cambiar tipo curso longitudes, validaciones
 
 
-
+lanzar test unitarios
 revisar en db relaciones, eliminar, vistas, procedimiento etc
 reviar en codigo esto mismo

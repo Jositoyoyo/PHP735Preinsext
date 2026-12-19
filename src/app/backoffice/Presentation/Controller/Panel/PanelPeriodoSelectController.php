@@ -24,6 +24,10 @@ class PanelPeriodoSelectController extends BaseController
         $session = $this->getSessionService();
         $data   = $request->request->all('panel_form');
         $codnum = $data['periodo_codnum'] ?? null;
+        if (!is_string($codnum) || trim($codnum) === '') {
+            $this->flashBag('danger', 'app.panel.period_selector.required');
+            return $this->redirect('backoffice/panel');
+        }
         $result = $this->PeriodoSelectUseCase->execute($codnum);
 
         if ($result->isFailure()) 
@@ -35,6 +39,11 @@ class PanelPeriodoSelectController extends BaseController
         $periodo = $result->getData();
         $codnum  = $periodo->getCodnum();
         $anyaca  = $periodo->getAnyoAcademico();
+
+        if (trim((string) $anyaca) === '') {
+            $this->flashBag('danger', 'app.panel.period_not_found');
+            return $this->redirect('backoffice/panel');
+        }
 
         $session->setSelectedPeriodoCodnum($codnum);
         $session->setSelectedPeriodoAnyoAcademico($anyaca);

@@ -18,8 +18,15 @@ class PanelViewUseCase
 
     public function execute(?string $codnum): Result
     {
-        $periodo = !$codnum ? $this->periodos->findLatest() : $this->periodos->findById($codnum);
-        return Result::ok($periodo);   
+        $periodos = $this->periodos->findAll();
+        $periodo = null;
+        foreach ($periodos as $item) {
+            if ($codnum !== null && (string) $item->getCodnum() === (string) $codnum) {
+                $periodo = $item;
+                break;
+            }
+        }
+        return Result::ok(['periodo' => $periodo, 'periodos' => $periodos]);
     }
 
 }

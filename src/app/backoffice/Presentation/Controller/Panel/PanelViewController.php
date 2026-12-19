@@ -28,24 +28,20 @@ class PanelViewController extends BaseController
         $session = $this->getSessionService();
         $codnum  = $session->getSelectedPeriodoCodnum();
         $result  = $this->panelViewUseCase->execute($codnum);
-        $periodo = $result->getData();
-
-        if(!$periodo) 
-        {
-            $this->flashBag('danger', 'app.panel.period_not_found');
-            return $this->redirect('backoffice/periodos');
+        $data = $result->getData();
+        $periodo = $data['periodo'];
+        $year = trim((string) $session->getSelectedPeriodoAnyoAcademico());
+        if ($periodo === null || $year === '' || $year !== trim((string) $periodo->getAnyoAcademico())) {
+            $session->setSelectedPeriodoCodnum(null);
+            $session->setSelectedPeriodoAnyoAcademico(null);
+            $periodo = null;
         }
 
-        $codnum = $periodo->getCodnum();
-        $anyaca = $periodo->getAnyoAcademico();
-
-        $session->setSelectedPeriodoCodnum($codnum);
-        $session->setSelectedPeriodoAnyoAcademico($anyaca);
-
-        $this->panelFormType->createForm($codnum);
+        $this->panelFormType->createForm(['seleccionado' => $periodo ? $periodo->getCodnum() : null, 'periodos' => $data['periodos']]);
         
         return $this->render('@backoffice/pages/panel/index.html.twig', [
             'periodo'    => $periodo,
+            'hasPeriodos' => count($data['periodos']) > 0,
             'periodForm' => $this->panelFormType->getForm()->createView(),
         ]);
         

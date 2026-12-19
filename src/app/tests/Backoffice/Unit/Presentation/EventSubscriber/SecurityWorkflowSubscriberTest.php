@@ -4,6 +4,7 @@ namespace Tests\Backoffice\Unit\Presentation\EventSubscriber;
 
 use Backoffice\Presentation\Controller\Panel\PanelViewController;
 use Backoffice\Presentation\Controller\Security\AdministradorLoginFormController;
+use Backoffice\Presentation\Controller\Security\AdministradorLogoutController;
 use Backoffice\Presentation\EventSubscriber\SecurityWorkflowSubscriber;
 use Backoffice\Presentation\Session\AdminSessionData;
 use PHPUnit\Framework\TestCase;
@@ -17,6 +18,59 @@ use Symfony\Component\Routing\RequestContext;
 
 class SecurityWorkflowSubscriberTest extends TestCase
 {
+    /** @dataProvider restrictedRequests */
+    public function testMissingPeriodRedirectsRestrictedRoutes(string $route, string $method, ?string $id, ?string $year): void
+    {
+        $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true, $route, $id, $year, $method);
+        $context = new RequestContext();
+        $context->setBaseUrl('/backoffice.php');
+        (new SecurityWorkflowSubscriber($context))->onController($event);
+        self::assertSame('/backoffice.php/panel', call_user_func($event->getController())->getTargetUrl());
+    }
+
+    public function restrictedRequests(): array
+    {
+        return [['backoffice/cursos', 'GET', null, null], ['backoffice/tipos_curso/crear', 'POST', '1', ''], ['backoffice/periodos/editar', 'GET', '', '2026-27']];
+    }
+
+    /** @dataProvider allowedRoutes */
+    public function testRoutesAvailableWithoutPeriod(string $route): void
+    {
+        $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true, $route);
+        $original = $event->getController();
+        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        self::assertSame($original, $event->getController());
+    }
+
+    public function allowedRoutes(): array
+    {
+        return [['backoffice/panel'], ['backoffice/panel/periodo-seleccionar'], ['backoffice/periodos/crear'], ['backoffice/perfil']];
+    }
+
+    public function testRestrictedRouteAllowedWithSelectedPeriod(): void
+    {
+        $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true, 'backoffice/cursos', '1', '2026-27');
+        $original = $event->getController();
+        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        self::assertSame($original, $event->getController());
+    }
+
+    public function testPasswordChangeTakesPrecedenceOverPeriodSelection(): void
+    {
+        $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true, 'backoffice/cursos');
+        $event->getRequest()->getSession()->get('backoffice_session')->setPasswordChangeRequired(true);
+        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        self::assertSame('/password/nuevo', call_user_func($event->getController())->getTargetUrl());
+    }
+
+    public function testLogoutRemainsAvailableWithoutPeriod(): void
+    {
+        $event = $this->controllerEvent($this->controllerWithoutConstructor(AdministradorLogoutController::class), true, 'backoffice/salir');
+        $original = $event->getController();
+        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        self::assertSame($original, $event->getController());
+    }
+
     public function testPublicLoginControllerIsNotRedirectedWithoutAuthentication(): void
     {
         $event = $this->controllerEvent($this->controllerWithoutConstructor(AdministradorLoginFormController::class), false);
@@ -51,10 +105,11 @@ class SecurityWorkflowSubscriberTest extends TestCase
         self::assertSame($originalController, $event->getController());
     }
 
-    private function controllerEvent(object $controller, bool $authenticated): ControllerEvent
+    private function controllerEvent(object $controller, bool $authenticated, string $route = 'backoffice/panel', ?string $id = null, ?string $year = null, string $method = 'GET'): ControllerEvent
     {
-        $request = Request::create('/panel');
-        $request->setSession($this->session($authenticated));
+        $request = Request::create('/panel', $method);
+        $request->attributes->set('_route', $route);
+        $request->setSession($this->session($authenticated, $id, $year));
 
         return new ControllerEvent(
             $this->createMock(HttpKernelInterface::class),
@@ -64,11 +119,13 @@ class SecurityWorkflowSubscriberTest extends TestCase
         );
     }
 
-    private function session(bool $authenticated): Session
+    private function session(bool $authenticated, ?string $id, ?string $year): Session
     {
         $session = new Session(new MockArraySessionStorage());
         $data = AdminSessionData::empty();
         $data->setAuthenticated($authenticated);
+        $data->setSelectedPeriodoCodnum($id);
+        $data->setSelectedPeriodoAnyoAcademico($year);
         $session->set('backoffice_session', $data);
 
         return $session;

@@ -24,9 +24,9 @@ class PanelFormTypeTest extends TestCase
         );
 
         $periodos = $this->createMock(PeriodoRepositoryInterface::class);
-        $periodos->expects(self::once())
+        $periodos->expects(self::never())
             ->method('findAll')
-            ->willReturn([$periodo]);
+            ;
 
         $form = $this->createMock(FormInterface::class);
         $formFactory = $this->createMock(FormFactoryInterface::class);
@@ -40,6 +40,6 @@ class PanelFormTypeTest extends TestCase
             ->willReturn($form);
 
         $formType = new PanelFormType($formFactory, $periodos);
-        $formType->createForm(123);
+        $formType->createForm(['seleccionado' => 123, 'periodos' => [$periodo]]);
     }
 }

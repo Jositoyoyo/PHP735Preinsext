@@ -18,9 +18,9 @@ interface PeriodoRepositoryInterface
 
     public function findOpen(): array;
 
-    public function create(Periodo $periodo): void;
+    public function create(Periodo $periodo): Periodo;
 
-    public function update(string $codnum, string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico): void;
+    public function update(Periodo $periodo): Periodo;
 
     public function open(string $codnum): void;
 

@@ -99,12 +99,12 @@ abstract class OraclePeriodoIntegrationTestCase extends TestCase
     protected function createTestPeriodo(string $label): Periodo
     {
         $data = $this->uniquePeriodoData($label);
-        $periodo = $this->repository->create(
+        $periodo = $this->repository->create(Periodo::add(
             $data['descripcion'],
             $data['fechaDesde'],
             $data['fechaHasta'],
             $data['anyoAcademico']
-        );
+        ));
 
         self::assertInstanceOf(Periodo::class, $periodo, 'Oracle must return the newly created periodo.');
 

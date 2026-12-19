@@ -41,6 +41,11 @@ class CreateCursoUseCase
             return CursoValidation::invalidWeeks();
         }
 
+        
+        if (!$tipo_curso = ) {
+            return CursoValidation::invalidType();
+        }
+
         $curso = Curso::add(
             $command->codalf,
             $command->nomes,

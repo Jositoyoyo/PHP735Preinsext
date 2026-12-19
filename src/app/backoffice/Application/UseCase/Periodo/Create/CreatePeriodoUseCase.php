@@ -39,16 +39,15 @@ class CreatePeriodoUseCase
             return Result::badRequest('backoffice.periodos.messages.anyo_exists');
         }
 
-        $periodo = Periodo::create(
+        $periodo = Periodo::add(
             $command->descripcion,
             $command->fechaDesde,
             $command->fechaHasta,
-            $command->anyoAcademico,
-            false
+            $command->anyoAcademico
         );
 
         try {
-            $this->periodos->create($periodo); // terminar de implementar el repositorio para persistir la entidad de dominios
+            $periodo = $this->periodos->create($periodo);
         } catch (DuplicatePeriodoException $exception) {
             return Result::badRequest('backoffice.periodos.messages.anyo_exists');
         }

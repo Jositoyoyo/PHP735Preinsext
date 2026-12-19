@@ -37,10 +37,14 @@ class UpdatePeriodoUseCase
             return PeriodoValidation::invalid($violations);
         }
 
-        if ($command->anyoAcademico !== $current->getAnyoAcademico()) {
-            if ($this->periodos->hasTiposCurso($current->getAnyoAcademico())) {
-                return $this->yearHasTypes();
-            }
+        $changed = $command->anyoAcademico !== $current->getAnyoAcademico();
+        $hasTypes = $changed && $this->periodos->hasTiposCurso($current->getAnyoAcademico());
+        try {
+            $updated = $current->actualizar($command->descripcion, $command->fechaDesde, $command->fechaHasta, $command->anyoAcademico, $hasTypes);
+        } catch (PeriodoTieneTiposCursoException $exception) {
+            return $this->yearHasTypes();
+        }
+        if ($changed) {
             $existing = $this->periodos->findByAnyoAcademico($command->anyoAcademico);
             if ($existing !== null && (string) $existing->getCodnum() !== $codnum) {
                 return Result::badRequest('backoffice.periodos.messages.anyo_exists');
@@ -48,20 +52,14 @@ class UpdatePeriodoUseCase
         }
 
         try {
-            $this->periodos->update(
-                $codnum,
-                $command->descripcion,
-                $command->fechaDesde,
-                $command->fechaHasta,
-                $command->anyoAcademico
-            );
+            $updated = $this->periodos->update($updated);
         } catch (DuplicatePeriodoException $exception) {
             return Result::badRequest('backoffice.periodos.messages.anyo_exists');
         } catch (PeriodoTieneTiposCursoException $exception) {
             return $this->yearHasTypes();
         }
 
-        return Result::ok($this->periodos->findById($codnum));
+        return Result::ok($updated);
     }
 
     public function canChangeYear(string $year): bool

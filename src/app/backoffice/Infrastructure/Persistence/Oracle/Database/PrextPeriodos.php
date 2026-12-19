@@ -85,10 +85,10 @@ class PrextPeriodos extends OracleDatabase
         ); END;';
 
         $inputParams = [
-            [':p_descperiodo', $descripcion, 255],
-            [':p_datdesde', $fechaDesde, 10],
-            [':p_dathasta', $fechaHasta, 10],
-            [':p_any_anyaca', $anyoAcademico, 10],
+            [':p_descperiodo', $periodoData['descripcion'], 255],
+            [':p_datdesde', $periodoData['fecha_desde'], 10],
+            [':p_dathasta', $periodoData['fecha_hasta'], 10],
+            [':p_any_anyaca', $periodoData['anyo_academico'], 10],
         ];
         $outputParams = [
             [':p_codnum', 50],
@@ -97,7 +97,7 @@ class PrextPeriodos extends OracleDatabase
         $result = $this->query->callProcedure($sql, $inputParams, $outputParams);
         $nextId = (int) ($result[':p_codnum'] ?? 0);
 
-        return $this->findById($nextId);
+        return $this->findById((string) $nextId);
     }
 
     public function update(array $periodoData): void
@@ -111,11 +111,11 @@ class PrextPeriodos extends OracleDatabase
         ); END;';
 
         $inputParams = [
-            [':p_codnum', $codnum, 50],
-            [':p_descperiodo', $descripcion, 255],
-            [':p_datdesde', $fechaDesde, 10],
-            [':p_dathasta', $fechaHasta, 10],
-            [':p_any_anyaca', $anyoAcademico, 10],
+            [':p_codnum', $periodoData['codnum'], 50],
+            [':p_descperiodo', $periodoData['descripcion'], 255],
+            [':p_datdesde', $periodoData['fecha_desde'], 10],
+            [':p_dathasta', $periodoData['fecha_hasta'], 10],
+            [':p_any_anyaca', $periodoData['anyo_academico'], 10],
         ];
 
         $this->query->callProcedure($sql, $inputParams);

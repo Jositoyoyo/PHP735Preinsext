@@ -27,8 +27,13 @@ class CreatePeriodoUseCaseTest extends TestCase
     {
         $repository = $this->createMock(PeriodoRepositoryInterface::class);
         $repository->method('findByAnyoAcademico')->willReturn(null);
-        $repository->expects(self::once())->method('create')->with('Periodo', '2026-01-01', '2026-12-31', '2026-27')->willReturn($this->periodo());
-        self::assertTrue((new CreatePeriodoUseCase($repository, $this->validator()))->execute($this->command())->isSuccess());
+        $repository->expects(self::once())->method('create')->with(self::callback(static function (Periodo $periodo): bool {
+            return $periodo->getCodnum() === null && $periodo->getDescripcion() === 'Periodo'
+                && $periodo->getFechaDesde()->format('Y-m-d') === '2026-01-01' && $periodo->getAnyoAcademico() === '2026-27';
+        }))->willReturn($this->periodo());
+        $result = (new CreatePeriodoUseCase($repository, $this->validator()))->execute($this->command());
+        self::assertTrue($result->isSuccess());
+        self::assertSame('1', $result->getData()->getCodnum());
     }
 
     public function testReportsConcurrentDuplicate(): void

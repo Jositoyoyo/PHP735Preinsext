@@ -30,8 +30,8 @@ class UpdateCursoUseCase
 
     public function execute(string $codnum, UpdateCursoCommand $command): Result
     {
-        $current = $this->cursos->findOneByCodnum($codnum);
-        if ($current === null) {
+        $curso = $this->cursos->findOneByCodnum($codnum);
+        if ($curso === null) {
             return Result::badRequest('backoffice.cursos.messages.not_found');
         }
 
@@ -45,8 +45,7 @@ class UpdateCursoUseCase
             return CursoValidation::invalidWeeks();
         }
 
-        $curso = Curso::create(
-            $codnum,
+        $curso::update( // TODO => Implementar el método update en la entidad de dominio Curso
             $command->codalf,
             $command->nomes,
             $command->nomen,
@@ -61,7 +60,7 @@ class UpdateCursoUseCase
             $command->numSemanas,
             $command->mes,
             $command->anio
-        );
+        );  
 
         try {
             $this->cursos->update($curso);

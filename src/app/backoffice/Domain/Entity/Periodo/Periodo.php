@@ -2,10 +2,11 @@
 
 namespace Backoffice\Domain\Entity\Periodo;
 
+use Backoffice\Domain\Repository\Periodo\PeriodoTieneTiposCursoException;
+
 class Periodo
 {
-
-    /** @var string */
+    /** @var string|null */
     private $codnum;
     /** @var string */
     private $descripcion;
@@ -15,55 +16,51 @@ class Periodo
     private $fechaHasta;
     /** @var string */
     private $anyoAcademico;
-    /** @var bool */
+    /** @var bool|null */
     private $abierto;
 
-    private function __construct() {}
-
-    public static function create(
-        string $descripcion,
-        string $fechaDesde,
-        string $fechaHasta,
-        string $anyoAcademico,
-        bool $abierto
-    ) : self {
-        $periodo = new self();
-        $periodo->descripcion   = $descripcion;
-        $periodo->fechaDesde    = $fechaDesde;
-        $periodo->fechaHasta    = $fechaHasta;
-        $periodo->anyoAcademico = $anyoAcademico;
-        $periodo->abierto       = $abierto;
-
-        return $periodo;
-    }
-
-    public function getCodnum(): string
+    public function __construct(?string $codnum, string $descripcion, \DateTimeInterface $fechaDesde, \DateTimeInterface $fechaHasta, string $anyoAcademico, ?bool $abierto)
     {
-        return $this->codnum;
+        $this->codnum = $codnum;
+        $this->descripcion = $descripcion;
+        $this->fechaDesde = clone $fechaDesde;
+        $this->fechaHasta = clone $fechaHasta;
+        $this->anyoAcademico = $anyoAcademico;
+        $this->abierto = $abierto;
     }
 
-    public function getDescripcion(): string
+    public static function add(string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico): self
     {
-        return $this->descripcion;
+        list($desde, $hasta) = self::validate($descripcion, $fechaDesde, $fechaHasta, $anyoAcademico);
+        return new self(null, $descripcion, $desde, $hasta, $anyoAcademico, null);
     }
 
-    public function getFechaDesde(): \DateTimeInterface
+    public function actualizar(string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico, bool $tieneTiposCurso): self
     {
-        return $this->fechaDesde;
+        if ($anyoAcademico !== $this->anyoAcademico && $tieneTiposCurso) {
+            throw new PeriodoTieneTiposCursoException('Academic year has course types.');
+        }
+        list($desde, $hasta) = self::validate($descripcion, $fechaDesde, $fechaHasta, $anyoAcademico);
+        return new self($this->codnum, $descripcion, $desde, $hasta, $anyoAcademico, $this->abierto);
     }
 
-    public function getFechaHasta(): \DateTimeInterface
+    private static function validate(string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico): array
     {
-        return $this->fechaHasta;
+        if (trim($descripcion) === '' || !preg_match('/^\d{4}-\d{2}$/D', $anyoAcademico)) {
+            throw new \InvalidArgumentException('Invalid period description or academic year.');
+        }
+        $desde = \DateTimeImmutable::createFromFormat('!Y-m-d', $fechaDesde);
+        $hasta = \DateTimeImmutable::createFromFormat('!Y-m-d', $fechaHasta);
+        if (!$desde || !$hasta || $desde->format('Y-m-d') !== $fechaDesde || $hasta->format('Y-m-d') !== $fechaHasta || $desde > $hasta) {
+            throw new \InvalidArgumentException('Invalid period dates.');
+        }
+        return [$desde, $hasta];
     }
 
-    public function getAnyoAcademico(): string
-    {
-        return $this->anyoAcademico;
-    }
-
-    public function isAbierto(): bool
-    {
-        return $this->abierto;
-    }
+    public function getCodnum(): ?string { return $this->codnum; }
+    public function getDescripcion(): string { return $this->descripcion; }
+    public function getFechaDesde(): \DateTimeInterface { return $this->fechaDesde; }
+    public function getFechaHasta(): \DateTimeInterface { return $this->fechaHasta; }
+    public function getAnyoAcademico(): string { return $this->anyoAcademico; }
+    public function isAbierto(): ?bool { return $this->abierto; }
 }

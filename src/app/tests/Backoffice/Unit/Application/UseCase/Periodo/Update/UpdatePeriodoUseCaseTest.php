@@ -18,7 +18,9 @@ class UpdatePeriodoUseCaseTest extends TestCase
         $period = new Periodo('1', 'Periodo', new \DateTime('2026-01-01'), new \DateTime('2026-12-31'), '2026-27', false);
         $repository = $this->createMock(PeriodoRepositoryInterface::class);
         $repository->method('findById')->willReturn($period);
-        $repository->expects(self::once())->method('update')->with('1', 'Actualizado', '2026-01-01', '2026-12-31', $submitted);
+        $repository->expects(self::once())->method('update')->with(self::callback(static function (Periodo $updated) use ($submitted): bool {
+            return $updated->getCodnum() === '1' && $updated->getDescripcion() === 'Actualizado' && $updated->getAnyoAcademico() === $submitted;
+        }))->willReturn($period);
         $command = new UpdatePeriodoCommand('Actualizado', $submitted, '2026-01-01', '2026-12-31');
         $result = (new UpdatePeriodoUseCase($repository, ValidatorFactory::create()))->execute('1', $command);
         self::assertTrue($result->isSuccess());
@@ -54,7 +56,9 @@ class UpdatePeriodoUseCaseTest extends TestCase
         $repository = $this->createMock(PeriodoRepositoryInterface::class);
         $repository->method('findById')->willReturn($period);
         $repository->expects(self::never())->method('hasTiposCurso');
-        $repository->expects(self::once())->method('update')->with('1', 'Nuevo', '2026-01-01', '2026-12-31', '2026-27');
+        $repository->expects(self::once())->method('update')->with(self::callback(static function (Periodo $updated): bool {
+            return $updated->getCodnum() === '1' && $updated->getDescripcion() === 'Nuevo' && $updated->getAnyoAcademico() === '2026-27';
+        }))->willReturn($period);
         $result = (new UpdatePeriodoUseCase($repository, ValidatorFactory::create()))->execute('1', new UpdatePeriodoCommand('Nuevo', '2026-27', '2026-01-01', '2026-12-31'));
         self::assertTrue($result->isSuccess());
     }

@@ -23,7 +23,6 @@ class CreateTipoCursoCommandValidationTest extends TestCase
         $valid = CreateTipoCursoCommand::fromArray(['codalf' => ' CUCE ', 'nomes' => ' Curso ', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '51', 'activo' => '1']);
         $valid->normalize();
         self::assertSame([], $this->messagesFor($valid));
-        self::assertSame('CUCE', $valid->codalf);
         self::assertSame('Curso', $valid->nomes);
         self::assertTrue($valid->activo);
 
@@ -44,7 +43,7 @@ class CreateTipoCursoCommandValidationTest extends TestCase
         ]);
         $command->normalize();
         $messages = $this->messagesFor($command);
-        foreach (['codalf', 'nomes', 'nomen', 'desces', 'descen'] as $field) {
+        foreach (['nomes', 'nomen', 'desces', 'descen'] as $field) {
             self::assertContains('backoffice.tipos_curso.messages.' . $field . '_too_long', $messages);
         }
     }

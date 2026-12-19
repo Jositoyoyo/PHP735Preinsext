@@ -45,7 +45,7 @@ class TipoCursoFormControllerTest extends TestCase
     {
         $create = $this->createMock(CreateTipoCursoUseCase::class);
         $create->expects(self::once())->method('execute')->with(self::callback(static function (CreateTipoCursoCommand $command): bool {
-            return $command->tipoCodalf === '48' && $command->activo && $command->codalf === null;
+            return $command->tipoCodalf === '48' && $command->activo;
         }))->willReturn(Result::ok());
         $controller = $this->controller($create, $this->createMock(GetTipoCursoUseCase::class), $this->createMock(UpdateTipoCursoUseCase::class));
         self::assertTrue($controller($this->request(['nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Descripcion', 'descen' => 'Description', 'tipo_codalf' => '48', 'activo' => '1']))->isRedirect('/tipos'));
@@ -81,7 +81,7 @@ class TipoCursoFormControllerTest extends TestCase
     public function testEditKeepsHistoricalType(): void
     {
         $get = $this->createMock(GetTipoCursoUseCase::class);
-        $get->method('execute')->with('2')->willReturn(Result::ok(TipoCurso::create('2', 'CEFE', 'Curso', null, null, null, 'S', '99')));
+        $get->method('execute')->with('2')->willReturn(Result::ok(TipoCurso::create('2', 'Curso', null, null, null, 'S', '99')));
         $update = $this->createMock(UpdateTipoCursoUseCase::class);
         $update->expects(self::once())->method('execute')->with('2', self::callback(static function (UpdateTipoCursoCommand $command): bool {
             return $command->tipoCodalf === '99' && !$command->activo;

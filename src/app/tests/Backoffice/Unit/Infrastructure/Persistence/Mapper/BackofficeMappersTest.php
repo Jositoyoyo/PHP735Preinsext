@@ -44,7 +44,6 @@ class BackofficeMappersTest extends TestCase
     {
         $row = (object) [
             'CODNUM' => '10',
-            'CODALF' => 'CUCE',
             'NOMES' => 'Curso ES',
             'NOMEN' => 'Course EN',
             'DESCES' => 'Descripcion ES',
@@ -60,7 +59,7 @@ class BackofficeMappersTest extends TestCase
         self::assertInstanceOf(TipoCurso::class, $entity);
         self::assertInstanceOf(TipoCursoListItemReadModel::class, $item);
         self::assertInstanceOf(TipoCursoDetailReadModel::class, $detail);
-        self::assertSame('CUCE', $entity->getCodalf());
+        self::assertSame('51', $entity->getTipoCodalf());
         self::assertSame('10', $item->getCodnum());
         self::assertSame('51', $detail->getTipoCodalf());
     }

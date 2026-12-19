@@ -6,6 +6,7 @@ use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Backoffice\Domain\Repository\Curso\CursoActivoConfigurationException;
 use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
+use Backoffice\Domain\Repository\Curso\CursoTipoInvalidoException;
 use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
 use Base\Shared\Application\Result\Result;
 use Backoffice\Application\UseCase\Curso\CursoValidation;
@@ -60,6 +61,8 @@ class CreateCursoUseCase
             $this->cursos->insert($curso);
         } catch (CursoSemanaInvalidaException $exception) {
             return CursoValidation::invalidWeeks();
+        } catch (CursoTipoInvalidoException $exception) {
+            return CursoValidation::invalidType();
         } catch (CursoActivoConfigurationException $exception) {
             return Result::error('backoffice.cursos.messages.active_configuration_error');
         }

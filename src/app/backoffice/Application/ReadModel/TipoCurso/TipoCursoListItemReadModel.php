@@ -7,8 +7,6 @@ class TipoCursoListItemReadModel
     /** @var string|null */
     private $codnum;
     /** @var string|null */
-    private $codalf;
-    /** @var string|null */
     private $nomes;
     /** @var string|null */
     private $nomen;
@@ -23,7 +21,6 @@ class TipoCursoListItemReadModel
 
     public function __construct(
         ?string $codnum,
-        ?string $codalf,
         ?string $nomes,
         ?string $nomen,
         ?string $desces,
@@ -32,7 +29,6 @@ class TipoCursoListItemReadModel
         ?string $tipoCodalf
     ) {
         $this->codnum = $codnum;
-        $this->codalf = $codalf;
         $this->nomes = $nomes;
         $this->nomen = $nomen;
         $this->desces = $desces;
@@ -42,7 +38,6 @@ class TipoCursoListItemReadModel
     }
 
     public function getCodnum(): ?string { return $this->codnum; }
-    public function getCodalf(): ?string { return $this->codalf; }
     public function getNombre(): ?string { return $this->nomes; }
     public function getDescripcion(): ?string { return $this->desces; }
     public function getNomes(): ?string { return $this->nomes; }

@@ -12,7 +12,7 @@ class PrextTipocurso extends OracleDatabase
         if ($anyAnyaca !== null) {
             $sql .= ' WHERE any_anyaca = :any_anyaca';
         }
-        $this->query->prepare($sql . ' ORDER BY codalf ASC, codnum DESC');
+        $this->query->prepare($sql . ' ORDER BY nomes ASC, codnum DESC');
         if ($anyAnyaca !== null) {
             $this->query->bindParam(':any_anyaca', $anyAnyaca);
         }
@@ -25,7 +25,7 @@ class PrextTipocurso extends OracleDatabase
         if ($anyAnyaca !== null) {
             $sql .= ' AND any_anyaca = :any_anyaca';
         }
-        $this->query->prepare($sql . ' ORDER BY codalf ASC, codnum DESC');
+        $this->query->prepare($sql . ' ORDER BY nomes ASC, codnum DESC');
         if ($anyAnyaca !== null) {
             $this->query->bindParam(':any_anyaca', $anyAnyaca);
         }
@@ -39,13 +39,6 @@ class PrextTipocurso extends OracleDatabase
         return $this->query->execute()->fetchObject();
     }
 
-    public function findOneByCodalf(string $codalf): ?object
-    {
-        $this->query->prepare('SELECT * FROM uimpadm.vprext_tipocurso WHERE codalf = :codalf');
-        $this->query->bindParam(':codalf', $codalf);
-        return $this->query->execute()->fetchObject() ?: null;
-    }
-
     public function findOneByTipoCodalf(string $tipoCodalf): ?object
     {
         $this->query->prepare('SELECT * FROM uimpadm.vprext_tipocurso WHERE tipo_codalf = :tipo_codalf');
@@ -56,7 +49,6 @@ class PrextTipocurso extends OracleDatabase
     public function insert(array $data): void
     {
         $sql = 'BEGIN uimpadm.pkg_preinsext.crear_tipo_curso(
-            :p_codalf,
             :p_any_anyaca,
             :p_nomes,
             :p_nomen,
@@ -68,7 +60,6 @@ class PrextTipocurso extends OracleDatabase
         ); END;';
 
         $inputParams = [
-            [':p_codalf', $data['codalf'], 50],
             [':p_nomes', $data['nomes'], 255],
             [':p_nomen', $data['nomen'], 255],
             [':p_desces', $data['desces'], 4000],
@@ -88,7 +79,6 @@ class PrextTipocurso extends OracleDatabase
     {
         $sql = 'BEGIN uimpadm.pkg_preinsext.actualizar_tipo_curso(
             :p_codnum,
-            :p_codalf,
             :p_nomes,
             :p_nomen,
             :p_desces,
@@ -99,7 +89,6 @@ class PrextTipocurso extends OracleDatabase
 
         $inputParams = [
             [':p_codnum', $codnum, 50],
-            [':p_codalf', $data['codalf'], 50],
             [':p_nomes', $data['nomes'], 255],
             [':p_nomen', $data['nomen'], 255],
             [':p_desces', $data['desces'], 4000],

@@ -11,7 +11,7 @@ class GetTipoCursoUseCaseTest extends TestCase
 {
     public function testGetTipoCursoReturnsDetailOrNotFound(): void
     {
-        $detail = new TipoCursoDetailReadModel('10', 'CUCE', 'Curso', 'Course', null, null, true, '51');
+        $detail = new TipoCursoDetailReadModel('10', 'Curso', 'Course', null, null, true, '51');
         $repository = $this->createMock(TipoCursoDetailRepositoryInterface::class);
         $repository->expects(self::exactly(2))->method('findByCodnum')
             ->withConsecutive(['10'], ['99'])->willReturnOnConsecutiveCalls($detail, null);

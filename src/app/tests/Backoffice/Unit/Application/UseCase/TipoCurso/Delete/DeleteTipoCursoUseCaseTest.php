@@ -12,7 +12,7 @@ class DeleteTipoCursoUseCaseTest extends TestCase
 {
     public function testDeletesExistingTypeAndChecksItDisappeared(): void
     {
-        $tipo = TipoCurso::create('3', 'CDFD', 'Curso', null, null, null, 'N', '54');
+        $tipo = TipoCurso::create('3', 'Curso', null, null, null, 'N', '54');
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->expects(self::exactly(2))->method('findOneByCodNum')->with('3')->willReturnOnConsecutiveCalls($tipo, null);
         $repository->expects(self::once())->method('delete')->with($tipo);
@@ -23,7 +23,7 @@ class DeleteTipoCursoUseCaseTest extends TestCase
 
     public function testReportsFailureIfTypeRemains(): void
     {
-        $tipo = TipoCurso::create('3', 'CDFD', 'Curso', null, null, null, 'N', '54');
+        $tipo = TipoCurso::create('3', 'Curso', null, null, null, 'N', '54');
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->method('findOneByCodNum')->willReturn($tipo);
         $result = (new DeleteTipoCursoUseCase($repository))->execute(new DeleteTipoCursoCommand('3'));
@@ -33,7 +33,7 @@ class DeleteTipoCursoUseCaseTest extends TestCase
 
     public function testReportsFailureWhenDatabaseRejectsDeletion(): void
     {
-        $tipo = TipoCurso::create('3', 'CDFD', 'Curso', null, null, null, 'N', '54');
+        $tipo = TipoCurso::create('3', 'Curso', null, null, null, 'N', '54');
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->method('findOneByCodNum')->willReturn($tipo);
         $repository->method('delete')->willThrowException(new \RuntimeException('ORA-02292'));

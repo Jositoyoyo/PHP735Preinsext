@@ -13,7 +13,7 @@ class OracleTipoCursoDeleteTest extends TestCase
     {
         $database = $this->createMock(PrextTipocurso::class);
         $database->expects(self::once())->method('delete')->with('3');
-        $tipo = TipoCurso::create('3', 'CDFD', 'Curso', null, null, null, 'N', '54');
+        $tipo = TipoCurso::create('3', 'Curso', null, null, null, 'N', '54');
         (new OracleTipoCursoRepository($database))->delete($tipo);
     }
 }

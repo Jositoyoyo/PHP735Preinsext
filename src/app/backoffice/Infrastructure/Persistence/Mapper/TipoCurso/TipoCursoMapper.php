@@ -15,7 +15,6 @@ class TipoCursoMapper
 
         return TipoCurso::create(
             BaseMapper::nullableString(BaseMapper::value($row, 'codnum')),
-            BaseMapper::nullableString(BaseMapper::value($row, 'codalf')),
             BaseMapper::nullableString(BaseMapper::value($row, 'nomes')),
             BaseMapper::nullableString(BaseMapper::value($row, 'nomen')),
             BaseMapper::nullableString(BaseMapper::value($row, 'desces')),

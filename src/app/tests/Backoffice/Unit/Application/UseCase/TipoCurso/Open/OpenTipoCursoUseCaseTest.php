@@ -12,7 +12,7 @@ class OpenTipoCursoUseCaseTest extends TestCase
 {
     public function testOpenTipoCursoDelegatesToRepository(): void
     {
-        $tipoCurso = TipoCurso::create('10', 'CUCE', 'Curso', null, null, null, 'N', '51');
+        $tipoCurso = TipoCurso::create('10', 'Curso', null, null, null, 'N', '51');
         $repository = $this->createMock(TipoCursoRepositoryInterface::class);
         $repository->method('findOneByCodNum')->with('10')->willReturn($tipoCurso);
         $repository->expects(self::once())->method('open')->with($tipoCurso);

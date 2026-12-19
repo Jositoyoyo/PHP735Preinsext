@@ -3,7 +3,6 @@
 namespace Tests\Backoffice\Unit\Infrastructure\Persistence\Oracle\Repository;
 
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
-use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextTipocurso;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\TipoCurso\OracleTipoCursoRepository;
 use Base\Shared\Contract\Persistence\Oracle\OracleConnectionInterface;
@@ -17,7 +16,7 @@ class OracleTipoCursoDuplicateTest extends TestCase
         $query = $this->createMock(OracleQueryInterface::class);
         $query->expects(self::once())->method('callProcedure')->with(
             self::callback(static function (string $sql): bool {
-                return preg_match('/:p_codalf,\s*:p_any_anyaca,\s*:p_nomes/', $sql) === 1;
+                return preg_match('/:p_any_anyaca,\s*:p_nomes/', $sql) === 1 && strpos($sql, ':p_codalf') === false;
             }),
             self::callback(static function (array $params): bool {
                 return in_array([':p_any_anyaca', '2026-27', 7], $params, true);
@@ -49,6 +48,24 @@ class OracleTipoCursoDuplicateTest extends TestCase
         self::assertSame([], $database->findAll('2026-27'));
     }
 
+    public function testUpdateUsesPackageSignatureWithoutCode(): void
+    {
+        $query = $this->createMock(OracleQueryInterface::class);
+        $query->expects(self::once())->method('callProcedure')->with(
+            self::callback(static function (string $sql): bool {
+                return preg_match('/:p_codnum,\s*:p_nomes,\s*:p_nomen/', $sql) === 1 && strpos($sql, ':p_codalf') === false;
+            }),
+            self::callback(static function (array $params): bool {
+                return in_array([':p_tipo_codalf', '51', 50], $params, true);
+            })
+        )->willReturn([]);
+        $connection = $this->createMock(OracleConnectionInterface::class);
+        $connection->method('createQuery')->willReturn($query);
+        $database = new PrextTipocurso();
+        $database->setConnection($connection);
+        $database->update('42', ['nomes' => 'Curso', 'nomen' => 'Course', 'desces' => 'Curso', 'descen' => 'Course', 'activo' => 'S', 'tipo_codalf' => '51']);
+    }
+
     /** @dataProvider lookupQueries */
     public function testDuplicateLookupsUseBoundParameters(string $method, string $column, string $parameter): void
     {
@@ -69,22 +86,8 @@ class OracleTipoCursoDuplicateTest extends TestCase
     public function lookupQueries(): array
     {
         return [
-            ['findOneByCodalf', 'codalf', ':codalf'],
             ['findOneByTipoCodalf', 'tipo_codalf', ':tipo_codalf'],
         ];
-    }
-
-    /** @dataProvider constraints */
-    public function testMapsExpectedOracleConstraint(string $constraint, string $field): void
-    {
-        $database = $this->createMock(PrextTipocurso::class);
-        $database->method('insert')->willThrowException(new \ErrorException('ORA-20112 ORA-00001: ' . $constraint));
-        try {
-            (new OracleTipoCursoRepository($database))->insert($this->entity());
-            self::fail('Expected duplicate exception');
-        } catch (DuplicateTipoCursoException $exception) {
-            self::assertSame($field, $exception->getField());
-        }
     }
 
     public function testRethrowsOtherFailures(): void
@@ -96,13 +99,8 @@ class OracleTipoCursoDuplicateTest extends TestCase
         (new OracleTipoCursoRepository($database))->update($this->entity());
     }
 
-    public function constraints(): array
-    {
-        return ['unique' => ['PREXT_TIPOSCURSO_UK1', 'codalf']];
-    }
-
     private function entity(): TipoCurso
     {
-        return TipoCurso::create('1', 'AU', 'Curso', 'Course', 'Descripcion', 'Description', 'N', '48');
+        return TipoCurso::create('1', 'Curso', 'Course', 'Descripcion', 'Description', 'N', '48');
     }
 }

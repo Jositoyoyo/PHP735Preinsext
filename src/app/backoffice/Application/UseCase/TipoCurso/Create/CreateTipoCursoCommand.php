@@ -11,12 +11,6 @@ class CreateTipoCursoCommand
     /**
      * @var string|null
      *
-     */
-    public $codalf;
-
-    /**
-     * @var string|null
-     *
      * @Assert\NotBlank(message="backoffice.tipos_curso.messages.nomes_required")
      */
     public $nomes;
@@ -40,7 +34,6 @@ class CreateTipoCursoCommand
     public $anyAnyaca;
 
     public function __construct(
-        ?string $codalf,
         ?string $nomes,
         ?string $nomen,
         ?string $desces,
@@ -48,7 +41,6 @@ class CreateTipoCursoCommand
         bool $activo,
         ?string $tipoCodalf
     ) {
-        $this->codalf = $codalf;
         $this->nomes = $nomes;
         $this->nomen = $nomen;
         $this->desces = $desces;
@@ -60,7 +52,6 @@ class CreateTipoCursoCommand
     public static function fromArray(array $data): self
     {
         return new static(
-            self::stringOrNull($data, 'codalf'),
             self::stringOrNull($data, 'nomes'),
             self::stringOrNull($data, 'nomen'),
             self::stringOrNull($data, 'desces'),
@@ -72,7 +63,6 @@ class CreateTipoCursoCommand
 
     public function normalize(): void
     {
-        $this->codalf = self::trimOrNull($this->codalf);
         $this->nomes = self::trimOrNull($this->nomes);
         $this->nomen = self::trimOrNull($this->nomen);
         $this->desces = self::trimOrNull($this->desces);
@@ -83,7 +73,7 @@ class CreateTipoCursoCommand
     /** @Assert\Callback */
     public function validateByteLengths(ExecutionContextInterface $context): void
     {
-        foreach (['codalf' => 10, 'nomes' => 40, 'nomen' => 40, 'desces' => 100, 'descen' => 100] as $field => $limit) {
+        foreach (['nomes' => 40, 'nomen' => 40, 'desces' => 100, 'descen' => 100] as $field => $limit) {
             if ($this->{$field} !== null && strlen($this->{$field}) > $limit) {
                 $context->buildViolation('backoffice.tipos_curso.messages.' . $field . '_too_long')
                     ->atPath($field)

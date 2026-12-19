@@ -4,7 +4,6 @@ namespace Backoffice\Application\UseCase\TipoCurso\Update;
 
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
-use Backoffice\Domain\Repository\TipoCurso\DuplicateTipoCursoException;
 use Backoffice\Application\UseCase\TipoCurso\TipoCursoValidation;
 use Base\Shared\Application\Result\Result;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -30,7 +29,6 @@ class UpdateTipoCursoUseCase
             return Result::badRequest('backoffice.tipos_curso.messages.not_found');
         }
 
-        $command->codalf = $current->getCodalf();
         $command->normalize();
         $violations = $this->validator->validate($command);
 
@@ -40,7 +38,6 @@ class UpdateTipoCursoUseCase
 
         $tipoCurso = TipoCurso::create(
             $codnum,
-            $command->codalf,
             $command->nomes,
             $command->nomen,
             $command->desces,
@@ -50,11 +47,7 @@ class UpdateTipoCursoUseCase
             $current->getAnyAnyaca()
         );
 
-        try {
-            $this->tiposCurso->update($tipoCurso);
-        } catch (DuplicateTipoCursoException $exception) {
-            return TipoCursoValidation::duplicate($exception->getField());
-        }
+        $this->tiposCurso->update($tipoCurso);
 
         return Result::ok($tipoCurso);
     }

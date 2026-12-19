@@ -13,7 +13,7 @@ class ListTipoCursosUseCaseTest extends TestCase
 {
     public function testListTipoCursosReturnsReadModelResult(): void
     {
-        $item = new TipoCursoListItemReadModel('10', 'CUCE', 'Curso', 'Course', null, null, true, '51');
+        $item = new TipoCursoListItemReadModel('10', 'Curso', 'Course', null, null, true, '51');
         $repository = $this->createMock(TipoCursoListRepositoryInterface::class);
         $repository->expects(self::once())->method('findAll')->with(self::isInstanceOf(TipoCursoListCriteria::class))->willReturn([$item]);
 

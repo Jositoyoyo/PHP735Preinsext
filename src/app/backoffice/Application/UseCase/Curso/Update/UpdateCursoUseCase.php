@@ -5,6 +5,7 @@ namespace Backoffice\Application\UseCase\Curso\Update;
 use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
 use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
+use Backoffice\Domain\Repository\Curso\CursoTipoInvalidoException;
 use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
 use Base\Shared\Application\Result\Result;
 use Backoffice\Application\UseCase\Curso\CursoValidation;
@@ -65,6 +66,8 @@ class UpdateCursoUseCase
             $this->cursos->update($curso);
         } catch (CursoSemanaInvalidaException $exception) {
             return CursoValidation::invalidWeeks();
+        } catch (CursoTipoInvalidoException $exception) {
+            return CursoValidation::invalidType();
         }
 
         return Result::ok($curso);

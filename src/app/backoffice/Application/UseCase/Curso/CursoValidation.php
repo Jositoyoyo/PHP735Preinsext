@@ -8,6 +8,12 @@ use Symfony\Component\Validator\ConstraintViolationListInterface;
 
 class CursoValidation
 {
+    public static function invalidType(): Result
+    {
+        $message = 'backoffice.cursos.messages.invalid_type_year';
+        return Result::badRequest($message, null, ['errors' => ['tipo_codalf' => $message]]);
+    }
+
     public static function invalidWeeks(): Result
     {
         $message = 'backoffice.cursos.messages.invalid_weeks';

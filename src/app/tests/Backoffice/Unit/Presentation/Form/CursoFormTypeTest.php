@@ -37,10 +37,9 @@ class CursoFormTypeTest extends TestCase
         self::assertSame('2026-06-15', $view['fecha_inicio']->vars['value']);
         self::assertCount(2, $form->get('any_anyaca')->getConfig()->getOption('choices'));
         $choices = $view['tipo_codalf']->vars['choices'];
-        self::assertSame('Tipo', $choices[0]->label);
-        self::assertSame('51', $choices[0]->value);
-        self::assertSame('99', $choices[1]->label);
-        self::assertSame('99', $choices[1]->value);
+        self::assertCount(1, $choices);
+        self::assertSame('99', $choices[0]->label);
+        self::assertSame('99', $choices[0]->value);
     }
 
     public function testCentersUseNamesAndCodesIncludingRepeatedNames(): void
@@ -74,7 +73,7 @@ class CursoFormTypeTest extends TestCase
     public function testActiveSelectionDisplaysSpanishNameAndKeepsCode(): void
     {
         $type = $this->formType([
-            TipoCurso::create('2', 'CEFE', 'Español con fines específicos', null, null, null, 'S', '48'),
+            TipoCurso::create('2', 'Español con fines específicos', null, null, null, 'S', '48'),
         ]);
         $type->createForm(['tipo_codalf' => '48']);
         $view = $type->getForm()->createView()['tipo_codalf'];
@@ -87,9 +86,9 @@ class CursoFormTypeTest extends TestCase
     public function testDuplicateAndEmptyNamesKeepEachCode(): void
     {
         $type = $this->formType([
-            TipoCurso::create('1', 'A', 'Español', null, null, null, 'S', '48'),
-            TipoCurso::create('2', 'B', 'Español', null, null, null, 'S', '51'),
-            TipoCurso::create('3', 'C', '', null, null, null, 'S', '52'),
+            TipoCurso::create('1', 'Español', null, null, null, 'S', '48'),
+            TipoCurso::create('2', 'Español', null, null, null, 'S', '51'),
+            TipoCurso::create('3', '', null, null, null, 'S', '52'),
         ]);
         $type->createForm();
         $choices = $type->getForm()->createView()['tipo_codalf']->vars['choices'];
@@ -191,7 +190,7 @@ class CursoFormTypeTest extends TestCase
         $periodo = new Periodo('1', 'Periodo', new \DateTime('2026-01-01'), new \DateTime('2026-12-31'), '2026-27', true);
         $periodos->method('findAll')->willReturn([$periodo, $periodo]);
         $tipos = $this->createMock(TipoCursoRepositoryInterface::class);
-        $tipos->method('findActive')->willReturn($courseTypes ?? [TipoCurso::create('1', 'X', 'Tipo', null, null, null, 'S', '51')]);
+        $tipos->method('findActive')->willReturn($courseTypes ?? [TipoCurso::create('1', 'Tipo', null, null, null, 'S', '51', '2026-27')]);
         $centros = $this->createMock(CentroRepositoryInterface::class);
         $centros->method('findAll')->willReturn($centerList ?? [new Centro('2', 'Sede')]);
         return new CursoFormType($factory, $periodos, $tipos, $centros);

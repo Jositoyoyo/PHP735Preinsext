@@ -19,11 +19,4 @@ class TipoCursoValidation
         return Result::badRequest(reset($errors) ?: '', null, ['errors' => $errors]);
     }
 
-    public static function duplicate(string $field): Result
-    {
-        $message = $field === 'tipo_codalf'
-            ? 'backoffice.tipos_curso.messages.tipo_exists'
-            : 'backoffice.tipos_curso.messages.codalf_exists';
-        return Result::badRequest($message, null, ['errors' => [$field => $message]]);
-    }
 }

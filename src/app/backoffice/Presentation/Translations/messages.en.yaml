@@ -584,6 +584,7 @@ backoffice:
     messages:
       codalf_required: "Course code is required."
       invalid_weeks: "The number of weeks does not exist in the catalogue."
+      invalid_type_year: "The course type is missing or duplicated for this academic year."
       all_required: "All fields are required."
       required: "This field is required."
       active_configuration_error: "The course cannot be created because its active status is not configured in the database. Contact the administrator."

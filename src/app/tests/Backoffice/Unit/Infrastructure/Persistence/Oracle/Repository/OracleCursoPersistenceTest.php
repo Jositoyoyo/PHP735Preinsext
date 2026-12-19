@@ -5,6 +5,7 @@ namespace Tests\Backoffice\Unit\Infrastructure\Persistence\Oracle\Repository;
 use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoActivoConfigurationException;
 use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
+use Backoffice\Domain\Repository\Curso\CursoTipoInvalidoException;
 use Backoffice\Infrastructure\Persistence\Oracle\Database\PrextCursos;
 use Backoffice\Infrastructure\Persistence\Oracle\Repository\Curso\OracleCursoRepository;
 use Base\Shared\Contract\Persistence\Oracle\OracleConnectionInterface;
@@ -16,6 +17,10 @@ class OracleCursoPersistenceTest extends TestCase
     public function testProcedureReceivesIsoDatesAndCurrentUpdateArguments(): void
     {
         $query = $this->createMock(OracleQueryInterface::class);
+        $query->expects(self::exactly(2))->method('prepare')->with(self::stringContains('any_anyaca = :any_anyaca AND tipo_codalf = :tipo_codalf'))->willReturnSelf();
+        $query->expects(self::exactly(4))->method('bindParam')->willReturnSelf();
+        $query->expects(self::exactly(2))->method('execute')->with(true)->willReturnSelf();
+        $query->expects(self::exactly(2))->method('fetchObjectAll')->willReturn([(object) ['CODNUM' => '42']]);
         $query->expects(self::exactly(2))->method('callProcedure')->willReturnCallback(
             function (string $sql, array $params): array {
                 $values = [];
@@ -26,6 +31,14 @@ class OracleCursoPersistenceTest extends TestCase
                 self::assertSame('2026-06-26', $values[':p_fecha_fin']);
                 self::assertArrayNotHasKey(':p_desces', $values);
                 self::assertArrayNotHasKey(':p_descen', $values);
+                if (strpos($sql, 'crear_curso') !== false) {
+                    self::assertSame('42', $values[':p_ticurso_cod']);
+                    self::assertSame('48', $values[':p_tipo_codalf']);
+                    self::assertSame(1, preg_match('/:p_ticurso_cod,\s*:p_codalf,\s*:p_nomes/', $sql));
+                } else {
+                    self::assertSame('42', $values[':p_ticurso_cod']);
+                    self::assertSame(1, preg_match('/:p_codnum,\s*:p_ticurso_cod,\s*:p_codalf/', $sql));
+                }
                 return [];
             }
         );
@@ -38,6 +51,28 @@ class OracleCursoPersistenceTest extends TestCase
             'fecha_fin' => '2026-06-26', 'numhor' => '50', 'num_semanas' => '2', 'mes' => '6', 'anio' => '2026'];
         $database->insert($data);
         $database->update('1', $data);
+    }
+
+    /** @dataProvider invalidTypeRows */
+    public function testCreateRejectsMissingOrAmbiguousType(array $rows): void
+    {
+        $query = $this->createMock(OracleQueryInterface::class);
+        $query->method('prepare')->willReturnSelf();
+        $query->method('bindParam')->willReturnSelf();
+        $query->method('execute')->willReturnSelf();
+        $query->method('fetchObjectAll')->willReturn($rows);
+        $query->expects(self::never())->method('callProcedure');
+        $connection = $this->createMock(OracleConnectionInterface::class);
+        $connection->method('createQuery')->willReturn($query);
+        $database = new PrextCursos();
+        $database->setConnection($connection);
+        $this->expectException(CursoTipoInvalidoException::class);
+        $database->insert(['any_anyaca' => '2026-27', 'tipo_codalf' => '48']);
+    }
+
+    public function invalidTypeRows(): array
+    {
+        return [[[]], [[(object) ['CODNUM' => '1'], (object) ['CODNUM' => '2']]]];
     }
 
     public function testMissingActiveStatusHasSpecificException(): void

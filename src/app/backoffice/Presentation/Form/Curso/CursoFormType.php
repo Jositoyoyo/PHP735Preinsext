@@ -41,7 +41,11 @@ class CursoFormType extends MyFormType
             }
         }
         $tipos = [];
+        $anyoActual = trim((string) ($data['any_anyaca'] ?? ''));
         foreach ($this->tiposCurso->findActive() as $tipo) {
+            if ($anyoActual !== '' && $tipo->getAnyAnyaca() !== $anyoActual) {
+                continue;
+            }
             $codigo = trim((string) $tipo->getTipoCodalf());
             if ($codigo !== '') {
                 $nombre = trim((string) $tipo->getNomes());
@@ -57,7 +61,6 @@ class CursoFormType extends MyFormType
             }
         }
         // Only values loaded from the existing course can extend the choices.
-        $anyoActual = trim((string) ($data['any_anyaca'] ?? ''));
         if ($anyoActual !== '') {
             $anyos[$anyoActual] = $anyoActual;
         }

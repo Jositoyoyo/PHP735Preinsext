@@ -95,6 +95,24 @@ class CursoFormControllerTest extends TestCase
         self::assertTrue($controller(Request::create('/cursos/nuevo', 'POST'))->isRedirect('/cursos'));
     }
 
+    public function testUseCaseFailureRendersFormWithoutSuccessMessage(): void
+    {
+        $create = $this->createMock(CreateCursoUseCase::class);
+        $create->method('execute')->willReturn(Result::error('backoffice.cursos.messages.error'));
+        $form = $this->createMock(FormInterface::class);
+        $form->method('isSubmitted')->willReturn(true);
+        $form->method('isValid')->willReturn(true);
+        $form->method('getData')->willReturn([]);
+        $form->expects(self::once())->method('addError');
+        $form->method('createView')->willReturn(new FormView());
+        $controller = $this->controller($create, $form);
+
+        $response = $controller(Request::create('/cursos/nuevo', 'POST'));
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertArrayHasKey('form', $controller->renderData);
+    }
+
     private function controller(CreateCursoUseCase $create, FormInterface $form): CursoFormController
     {
         $type = $this->createMock(CursoFormType::class);

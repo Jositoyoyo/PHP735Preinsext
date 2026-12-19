@@ -83,6 +83,28 @@ class CursoWeeksValidationTest extends TestCase
         self::assertSame('51', $updated->getTipoCodalf());
     }
 
+    public function testUpdatePersistsAndReturnsChangedCourse(): void
+    {
+        $original = Curso::create('9', 'old', 'Anterior', 'Old', 'Descripcion', 'Description', '2', '2026-27', '48', '15/06/26', '26/06/26', '50', '2', '6', '2026', 'N');
+        $repository = $this->createMock(CursoRepositoryInterface::class);
+        $repository->method('findOneByCodnum')->with('9')->willReturn($original);
+        $repository->expects(self::once())->method('update')->with(self::callback(static function (Curso $curso): bool {
+            return $curso->getCodnum() === '9' && $curso->getActivo() === 'N'
+                && $curso->getCodalf() === 'new' && $curso->getNomes() === 'Nuevo'
+                && $curso->getNumSemanas() === '1' && $curso->getTipoCursoCodnum() === '42';
+        }));
+        $uimp = $this->createMock(UimpRepositoryInterface::class);
+        $uimp->method('findSemanaByNumeroIncludingInactive')->with('1')->willReturn((object) ['numero' => 1]);
+        $tipos = $this->createMock(TipoCursoRepositoryInterface::class);
+        $tipos->method('findByTipoAndAnyo')->with('48', '2026-27')->willReturn(TipoCurso::create('42', 'Tipo', null, null, null, 'S', '48', '2026-27'));
+        $data = ['codalf' => 'new', 'nomes' => 'Nuevo', 'nomen' => 'New', 'desces' => 'Descripcion', 'descen' => 'Description', 'centro' => '2', 'any_anyaca' => '2026-27', 'tipo_codalf' => '48', 'fecha_inicio' => '15/06/26', 'fecha_fin' => '26/06/26', 'numhor' => '50', 'num_semanas' => '1', 'mes' => '6', 'anio' => '2026'];
+
+        $result = (new UpdateCursoUseCase($repository, ValidatorFactory::create(), $uimp, $tipos))->execute('9', UpdateCursoCommand::fromArray($data));
+
+        self::assertTrue($result->isSuccess());
+        self::assertSame('Nuevo', $result->getData()->getNomes());
+    }
+
     private function repository(string $operation): CursoRepositoryInterface
     {
         $repository = $this->createMock(CursoRepositoryInterface::class);

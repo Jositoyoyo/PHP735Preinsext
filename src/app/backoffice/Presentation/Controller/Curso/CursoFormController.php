@@ -107,10 +107,10 @@ class CursoFormController extends BaseController
                 } else {
                     $this->cursoFormType->setErrorsList($errors);
                 }
-            } 
-
-            $this->flashBag('success', $context['isEdit'] ? 'backoffice.cursos.messages.saved' : 'backoffice.cursos.messages.created');
-            return $this->redirect('backoffice/cursos');
+            } else {
+                $this->flashBag('success', $context['isEdit'] ? 'backoffice.cursos.messages.saved' : 'backoffice.cursos.messages.created');
+                return $this->redirect('backoffice/cursos');
+            }
             
         }
 

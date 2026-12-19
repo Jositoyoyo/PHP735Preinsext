@@ -54,7 +54,7 @@ class UpdateCursoUseCase
             return CursoValidation::invalidType();
         }
 
-        $curso->actualizar(
+        $curso = $curso->actualizar(
             $command->codalf,
             $command->nomes,
             $command->nomen,

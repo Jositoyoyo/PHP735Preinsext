@@ -3,8 +3,11 @@
 Urgentes
 -----------------------------------
 
+- error al crear curso
+- Poder cambiar de año academico si no hay tipo de cursos vinculados
+- error en quality en deploy
+- com,probar eso de El número de semanas no existe en el catálogo.
 
-- subir composer.json + composer.lock y eejcutar install compose 
 
 - revisar el cdigo si da tiempo
 

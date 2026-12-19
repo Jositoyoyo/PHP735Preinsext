@@ -35,6 +35,13 @@ class PrextPeriodos extends OracleDatabase
         return $this->query->execute()->fetchObject() ?: null;
     }
 
+    public function hasTiposCurso(string $anyoAcademico): bool
+    {
+        $this->query->prepare('SELECT 1 FROM uimpadm.prext_tiposcurso WHERE any_anyaca = :anyo_academico AND ROWNUM = 1');
+        $this->query->bindParam(':anyo_academico', $anyoAcademico);
+        return (bool) $this->query->execute()->fetchObject();
+    }
+
     public function findLatest(): ?object
     {
         $sql = "SELECT * FROM uimpadm.vprext_periodos ORDER BY codnum DESC FETCH FIRST 1 ROWS ONLY";
@@ -67,7 +74,7 @@ class PrextPeriodos extends OracleDatabase
         return $result ?: null;
     }
 
-    public function create(string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico): ?object
+    public function create(array $periodoData): ?object
     {
         $sql = 'BEGIN uimpadm.pkg_preinsext.crear_periodo(
             :p_descperiodo,
@@ -93,7 +100,7 @@ class PrextPeriodos extends OracleDatabase
         return $this->findById($nextId);
     }
 
-    public function update(string $codnum, string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico): void
+    public function update(array $periodoData): void
     {
         $sql = 'BEGIN uimpadm.pkg_preinsext.actualizar_periodo(
             :p_codnum,

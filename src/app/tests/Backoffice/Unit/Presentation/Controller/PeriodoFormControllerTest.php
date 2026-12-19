@@ -29,18 +29,48 @@ use Symfony\Component\Form\FormView;
 
 class PeriodoFormControllerTest extends TestCase
 {
-    public function testEditKeepsOriginalYearWhenSubmittedValueIsChanged(): void
+    public function testEditingSelectedPeriodRefreshesSessionYear(): void
+    {
+        $old = new Periodo('1', 'Periodo', new \DateTime('2026-01-01'), new \DateTime('2026-12-31'), '2026-27', false);
+        $updated = new Periodo('1', 'Periodo', new \DateTime('2026-01-01'), new \DateTime('2026-12-31'), '2028-29', false);
+        $get = $this->createMock(GetPeriodoUseCase::class);
+        $get->method('execute')->willReturn(Result::ok($old));
+        $update = $this->createMock(UpdatePeriodoUseCase::class);
+        $update->method('execute')->willReturn(Result::ok($updated));
+        $form = $this->createMock(FormInterface::class);
+        $type = $this->createMock(PeriodoFormType::class);
+        $type->method('getForm')->willReturn($form);
+        $controller = new PeriodoFormController($this->createMock(CreatePeriodoUseCase::class), $get, $update, $type);
+        $session = new Session(new MockArraySessionStorage());
+        $admin = AdminSessionData::empty();
+        $admin->setSelectedPeriodoCodnum('1');
+        $admin->setSelectedPeriodoAnyoAcademico('2026-27');
+        $session->set('backoffice_session', $admin);
+        $controller->setSession($session);
+        $translator = $this->createMock(TranslatorInterface::class);
+        $translator->method('trans')->willReturnArgument(0);
+        $controller->setTranslator($translator);
+        $urls = $this->createMock(UrlGeneratorInterface::class);
+        $urls->method('generate')->willReturn('/periodos');
+        $controller->setUrlGenerator($urls);
+        $request = Request::create('/periodos/1/editar', 'POST', ['periodo_form' => ['anyo_academico' => '2028-29']]);
+        $request->attributes->set('codnum', '1');
+        self::assertTrue($controller($request)->isRedirect('/periodos'));
+        self::assertSame('2028-29', $session->get('backoffice_session')->getSelectedPeriodoAnyoAcademico());
+    }
+
+    public function testEditPassesSubmittedYearToValidation(): void
     {
         $period = new Periodo('1', 'Periodo', new \DateTime('2026-01-01'), new \DateTime('2026-12-31'), '2026-27', false);
         $get = $this->createMock(GetPeriodoUseCase::class);
         $get->method('execute')->willReturn(Result::ok($period));
         $update = $this->createMock(UpdatePeriodoUseCase::class);
         $update->expects(self::once())->method('execute')->with('1', self::callback(static function (UpdatePeriodoCommand $command): bool {
-            return $command->anyoAcademico === '2026-27';
+            return $command->anyoAcademico === '2028-29';
         }))->willReturn(Result::badRequest('error'));
         $form = $this->createMock(FormInterface::class);
         $form->expects(self::once())->method('submit')->with(self::callback(static function (array $data): bool {
-            return $data['anyo_academico'] === '2026-27';
+            return $data['anyo_academico'] === '2028-29';
         }));
         $form->method('createView')->willReturn(new FormView());
         $type = $this->createMock(PeriodoFormType::class);

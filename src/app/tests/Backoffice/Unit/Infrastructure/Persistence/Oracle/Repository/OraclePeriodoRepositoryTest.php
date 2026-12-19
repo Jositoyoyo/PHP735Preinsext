@@ -9,6 +9,13 @@ use PHPUnit\Framework\TestCase;
 
 class OraclePeriodoRepositoryTest extends TestCase
 {
+    public function testTypeReferenceConflictIsMappedOnUpdate(): void
+    {
+        $database = $this->createMock(\Backoffice\Infrastructure\Persistence\Oracle\Database\PrextPeriodos::class);
+        $database->method('update')->willThrowException(new \RuntimeException('ORA-02292: UIMPADM.PREXT_TIPOSCURSO_FK1'));
+        $this->expectException(\Backoffice\Domain\Repository\Periodo\PeriodoTieneTiposCursoException::class);
+        (new \Backoffice\Infrastructure\Persistence\Oracle\Repository\Periodo\OraclePeriodoRepository($database))->update('1', 'Periodo', '2026-01-01', '2026-12-31', '2028-29');
+    }
     public function testConvertsMatchingOracleUniqueConstraintException(): void
     {
         $database = $this->createMock(PrextPeriodos::class);

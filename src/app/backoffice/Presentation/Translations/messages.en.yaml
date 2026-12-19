@@ -485,6 +485,7 @@ backoffice:
       anyo_invalid: "The academic year must use the 2026-27 format."
       fecha_required: "The date is required."
       anyo_exists: "A period already exists for this academic year."
+      anyo_has_types: "The academic year cannot be changed because the period has associated course types."
       fecha_invalid: "Dates must be valid."
       date_range_invalid: "Start date cannot be after end date."
       not_found: "The selected period was not found."

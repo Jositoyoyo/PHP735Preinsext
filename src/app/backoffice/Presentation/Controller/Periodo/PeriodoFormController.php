@@ -63,6 +63,7 @@ class PeriodoFormController extends BaseController
             'form' => $form->createView(),
             'isEdit' => $context['isEdit'],
             'periodo' => $context['periodo'],
+            'canChangeYear' => $context['canChangeYear'],
         ]);
     }
 
@@ -77,9 +78,6 @@ class PeriodoFormController extends BaseController
         $form = $this->periodoFormType->getForm();
 
         $data = $request->request->all('periodo_form');
-        if ($context['isEdit']) {
-            $data['anyo_academico'] = $context['periodo']->getAnyoAcademico();
-        }
         $form->submit($data);
         $result = $context['isEdit']
             ? $this->updatePeriodoUseCase->execute((string) $context['codnum'], UpdatePeriodoCommand::fromArray($data))
@@ -97,6 +95,9 @@ class PeriodoFormController extends BaseController
         } else {
             $this->flashBag('success', $context['isEdit'] ? 'backoffice.periodos.messages.saved' : 'backoffice.periodos.messages.created');
             $session = $this->getSessionService();
+            if ($context['isEdit'] && (string) $session->getSelectedPeriodoCodnum() === (string) $context['codnum'] && $result->getData() !== null) {
+                $session->setSelectedPeriodoAnyoAcademico($result->getData()->getAnyoAcademico());
+            }
             $noSelection = trim((string) $session->getSelectedPeriodoCodnum()) === ''
                 || trim((string) $session->getSelectedPeriodoAnyoAcademico()) === '';
             return $this->redirect(!$context['isEdit'] && $noSelection ? 'backoffice/panel' : 'backoffice/periodos');
@@ -106,6 +107,7 @@ class PeriodoFormController extends BaseController
             'form' => $form->createView(),
             'isEdit' => $context['isEdit'],
             'periodo' => $context['periodo'],
+            'canChangeYear' => $context['canChangeYear'],
         ]);
     }
 
@@ -145,6 +147,7 @@ class PeriodoFormController extends BaseController
             'isEdit' => $isEdit,
             'periodo' => $periodo,
             'initialData' => $initialData,
+            'canChangeYear' => !$isEdit || $this->updatePeriodoUseCase->canChangeYear($periodo->getAnyoAcademico()),
         ];
     }
 }

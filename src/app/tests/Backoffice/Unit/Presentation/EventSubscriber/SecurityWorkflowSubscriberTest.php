@@ -7,6 +7,8 @@ use Backoffice\Presentation\Controller\Security\AdministradorLoginFormController
 use Backoffice\Presentation\Controller\Security\AdministradorLogoutController;
 use Backoffice\Presentation\EventSubscriber\SecurityWorkflowSubscriber;
 use Backoffice\Presentation\Session\AdminSessionData;
+use Backoffice\Domain\Entity\Periodo\Periodo;
+use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -24,7 +26,7 @@ class SecurityWorkflowSubscriberTest extends TestCase
         $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true, $route, $id, $year, $method);
         $context = new RequestContext();
         $context->setBaseUrl('/backoffice.php');
-        (new SecurityWorkflowSubscriber($context))->onController($event);
+        ($this->subscriber($context))->onController($event);
         self::assertSame('/backoffice.php/panel', call_user_func($event->getController())->getTargetUrl());
     }
 
@@ -38,7 +40,7 @@ class SecurityWorkflowSubscriberTest extends TestCase
     {
         $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true, $route);
         $original = $event->getController();
-        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        ($this->subscriber(new RequestContext()))->onController($event);
         self::assertSame($original, $event->getController());
     }
 
@@ -51,7 +53,7 @@ class SecurityWorkflowSubscriberTest extends TestCase
     {
         $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true, 'backoffice/cursos', '1', '2026-27');
         $original = $event->getController();
-        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        ($this->subscriber(new RequestContext()))->onController($event);
         self::assertSame($original, $event->getController());
     }
 
@@ -59,7 +61,7 @@ class SecurityWorkflowSubscriberTest extends TestCase
     {
         $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true, 'backoffice/cursos');
         $event->getRequest()->getSession()->get('backoffice_session')->setPasswordChangeRequired(true);
-        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        ($this->subscriber(new RequestContext()))->onController($event);
         self::assertSame('/password/nuevo', call_user_func($event->getController())->getTargetUrl());
     }
 
@@ -67,7 +69,7 @@ class SecurityWorkflowSubscriberTest extends TestCase
     {
         $event = $this->controllerEvent($this->controllerWithoutConstructor(AdministradorLogoutController::class), true, 'backoffice/salir');
         $original = $event->getController();
-        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        ($this->subscriber(new RequestContext()))->onController($event);
         self::assertSame($original, $event->getController());
     }
 
@@ -76,7 +78,7 @@ class SecurityWorkflowSubscriberTest extends TestCase
         $event = $this->controllerEvent($this->controllerWithoutConstructor(AdministradorLoginFormController::class), false);
         $originalController = $event->getController();
 
-        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        ($this->subscriber(new RequestContext()))->onController($event);
 
         self::assertSame($originalController, $event->getController());
     }
@@ -87,7 +89,7 @@ class SecurityWorkflowSubscriberTest extends TestCase
         $context->setBaseUrl('/backoffice/index.php');
         $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), false);
 
-        (new SecurityWorkflowSubscriber($context))->onController($event);
+        ($this->subscriber($context))->onController($event);
 
         $response = call_user_func($event->getController());
 
@@ -100,9 +102,23 @@ class SecurityWorkflowSubscriberTest extends TestCase
         $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true);
         $originalController = $event->getController();
 
-        (new SecurityWorkflowSubscriber(new RequestContext()))->onController($event);
+        ($this->subscriber(new RequestContext()))->onController($event);
 
         self::assertSame($originalController, $event->getController());
+    }
+
+    public function testSelectedYearIsRefreshedFromDatabase(): void
+    {
+        $event = $this->controllerEvent($this->controllerWithoutConstructor(PanelViewController::class), true, 'backoffice/cursos', '1', '2022-23');
+        $this->subscriber(new RequestContext())->onController($event);
+        self::assertSame('2026-27', $event->getRequest()->getSession()->get('backoffice_session')->getSelectedPeriodoAnyoAcademico());
+    }
+
+    private function subscriber(RequestContext $context): SecurityWorkflowSubscriber
+    {
+        $repository = $this->createMock(PeriodoRepositoryInterface::class);
+        $repository->method('findById')->willReturn(new Periodo('1', 'Periodo', new \DateTime('2026-01-01'), new \DateTime('2026-12-31'), '2026-27', false));
+        return new SecurityWorkflowSubscriber($context, $repository);
     }
 
     private function controllerEvent(object $controller, bool $authenticated, string $route = 'backoffice/panel', ?string $id = null, ?string $year = null, string $method = 'GET'): ControllerEvent

@@ -2,7 +2,6 @@
 
 namespace Backoffice\Infrastructure\Persistence\Oracle\Database;
 
-use Backoffice\Domain\Repository\Curso\CursoTipoInvalidoException;
 use Base\Shared\Infrastructure\Persistence\Oracle\OracleDatabase;
 
 class PrextCursos extends OracleDatabase
@@ -84,7 +83,7 @@ class PrextCursos extends OracleDatabase
 
     public function insert(array $data): void
     {
-        $tipoCodnum = $this->resolveTipoCodnum($data);
+        
         $sql = 'BEGIN uimpadm.pkg_preinsext.crear_curso(
             :p_ticurso_cod,
             :p_codalf,
@@ -103,8 +102,8 @@ class PrextCursos extends OracleDatabase
         ); END;';
 
         $inputParams = [
+            [':p_ticurso_cod', $data['tipocurso_codnum'], 50],
             [':p_codalf', $data['codalf'], 50],
-            [':p_ticurso_cod', $tipoCodnum, 50],
             [':p_nomes', $data['nomes'], 255],
             [':p_nomen', $data['nomen'], 255],
             [':p_centro', $data['centro'], 255],
@@ -120,25 +119,9 @@ class PrextCursos extends OracleDatabase
         $this->query->callProcedure($sql, $inputParams, [[':p_codnum', 50]]);
     }
 
-    private function resolveTipoCodnum(array $data): string
-    {
-        $this->query->prepare('SELECT codnum FROM uimpadm.vprext_tipocurso WHERE any_anyaca = :any_anyaca AND tipo_codalf = :tipo_codalf');
-        $this->query->bindParam(':any_anyaca', $data['any_anyaca']);
-        $this->query->bindParam(':tipo_codalf', $data['tipo_codalf']);
-        $tipos = $this->query->execute(true)->fetchObjectAll();
-        if (count($tipos) !== 1) {
-            throw new CursoTipoInvalidoException('The course type is missing or ambiguous for the academic year.');
-        }
-        $tipoCodnum = (string) ($tipos[0]->CODNUM ?? $tipos[0]->codnum ?? '');
-        if ($tipoCodnum === '' || !ctype_digit($tipoCodnum)) {
-            throw new CursoTipoInvalidoException('The course type identifier is invalid.');
-        }
-        return $tipoCodnum;
-    }
-
     public function update(string $codnum, array $data): void
     {
-        $tipoCodnum = $this->resolveTipoCodnum($data);
+        
         $sql = 'BEGIN uimpadm.pkg_preinsext.actualizar_curso(
             :p_codnum,
             :p_ticurso_cod,
@@ -158,7 +141,7 @@ class PrextCursos extends OracleDatabase
 
         $inputParams = [
             [':p_codnum', $codnum, 50],
-            [':p_ticurso_cod', $tipoCodnum, 50],
+            [':p_ticurso_cod', $data['tipocurso_codnum'], 50],
             [':p_codalf', $data['codalf'], 50],
             [':p_nomes', $data['nomes'], 255],
             [':p_nomen', $data['nomen'], 255],

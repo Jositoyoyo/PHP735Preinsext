@@ -2,6 +2,7 @@
 
 namespace Backoffice\Application\UseCase\Periodo\Create;
 
+use Backoffice\Domain\Entity\Periodo\Periodo;
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use Backoffice\Domain\Repository\Periodo\DuplicatePeriodoException;
 use Base\Shared\Application\Result\Result;
@@ -38,13 +39,16 @@ class CreatePeriodoUseCase
             return Result::badRequest('backoffice.periodos.messages.anyo_exists');
         }
 
+        $periodo = Periodo::create(
+            $command->descripcion,
+            $command->fechaDesde,
+            $command->fechaHasta,
+            $command->anyoAcademico,
+            false
+        );
+
         try {
-            $periodo = $this->periodos->create(
-                $command->descripcion,
-                $command->fechaDesde,
-                $command->fechaHasta,
-                $command->anyoAcademico
-            );
+            $this->periodos->create($periodo); // terminar de implementar el repositorio para persistir la entidad de dominios
         } catch (DuplicatePeriodoException $exception) {
             return Result::badRequest('backoffice.periodos.messages.anyo_exists');
         }

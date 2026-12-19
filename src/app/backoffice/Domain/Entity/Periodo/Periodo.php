@@ -4,38 +4,37 @@ namespace Backoffice\Domain\Entity\Periodo;
 
 class Periodo
 {
+
     /** @var string */
     private $codnum;
-
     /** @var string */
     private $descripcion;
-
     /** @var \DateTimeInterface */
     private $fechaDesde;
-
     /** @var \DateTimeInterface */
     private $fechaHasta;
-
     /** @var string */
     private $anyoAcademico;
-
     /** @var bool */
     private $abierto;
 
-    public function __construct(
-        string $codnum,
+    private function __construct() {}
+
+    public static function create(
         string $descripcion,
-        \DateTimeInterface $fechaDesde,
-        \DateTimeInterface $fechaHasta,
+        string $fechaDesde,
+        string $fechaHasta,
         string $anyoAcademico,
         bool $abierto
-    ) {
-        $this->codnum = $codnum;
-        $this->descripcion = $descripcion;
-        $this->fechaDesde = $fechaDesde;
-        $this->fechaHasta = $fechaHasta;
-        $this->anyoAcademico = $anyoAcademico;
-        $this->abierto = $abierto;
+    ) : self {
+        $periodo = new self();
+        $periodo->descripcion   = $descripcion;
+        $periodo->fechaDesde    = $fechaDesde;
+        $periodo->fechaHasta    = $fechaHasta;
+        $periodo->anyoAcademico = $anyoAcademico;
+        $periodo->abierto       = $abierto;
+
+        return $periodo;
     }
 
     public function getCodnum(): string

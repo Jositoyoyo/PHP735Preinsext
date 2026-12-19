@@ -25,8 +25,9 @@
             <div class="col-12 col-md-4">
                 {{ form_label(form.anyo_academico, null, {'label_attr': {'class': 'form-label'}}) }}
                 {% set anyoAttr = form.anyo_academico.vars.errors|length ? {'class': 'form-control is-invalid', 'aria-invalid': 'true'} : {} %}
-                {{ form_widget(form.anyo_academico, {'attr': isEdit ? anyoAttr|merge({'readonly': 'readonly'}) : anyoAttr}) }}
+                {{ form_widget(form.anyo_academico, {'attr': not canChangeYear ? anyoAttr|merge({'readonly': 'readonly'}) : anyoAttr}) }}
                 {{ form_errors(form.anyo_academico) }}
+                {% if not canChangeYear %}<small class="form-text text-muted">{{ 'backoffice.periodos.messages.anyo_has_types'|trans }}</small>{% endif %}
             </div>
 
             <div class="col-12 col-md-4">

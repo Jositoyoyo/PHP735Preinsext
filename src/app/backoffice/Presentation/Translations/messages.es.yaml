@@ -523,6 +523,7 @@ backoffice:
       anyo_invalid: "El año académico debe tener el formato 2026-27."
       fecha_required: "La fecha es obligatoria."
       anyo_exists: "Ya existe un periodo para este año académico."
+      anyo_has_types: "No se puede cambiar el año académico porque el periodo tiene tipos de curso asociados."
       fecha_invalid: "Las fechas deben ser válidas."
       date_range_invalid: "La fecha de inicio no puede ser mayor que la fecha fin."
       not_found: "No se ha encontrado el periodo indicado."

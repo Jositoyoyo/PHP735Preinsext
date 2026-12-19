@@ -8,6 +8,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\RequestContext;
 use Backoffice\Presentation\Session\BackofficeSessionService;
+use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 
 class SecurityWorkflowSubscriber implements EventSubscriberInterface
 {
@@ -15,9 +16,13 @@ class SecurityWorkflowSubscriber implements EventSubscriberInterface
     /** @var RequestContext */
     private $requestContext;
 
-    public function __construct(RequestContext $requestContext)
+    /** @var PeriodoRepositoryInterface */
+    private $periodos;
+
+    public function __construct(RequestContext $requestContext, PeriodoRepositoryInterface $periodos)
     {
         $this->requestContext = $requestContext;
+        $this->periodos = $periodos;
     }
 
     public static function getSubscribedEvents(): array
@@ -72,6 +77,16 @@ class SecurityWorkflowSubscriber implements EventSubscriberInterface
         }
 
         $route = (string) $event->getRequest()->attributes->get('_route', '');
+        $selectedId = trim((string) $sessionService->getSelectedPeriodoCodnum());
+        if ($selectedId !== '' && trim((string) $sessionService->getSelectedPeriodoAnyoAcademico()) !== '') {
+            $periodo = $this->periodos->findById($selectedId);
+            if ($periodo === null) {
+                $sessionService->setSelectedPeriodoCodnum(null);
+                $sessionService->setSelectedPeriodoAnyoAcademico(null);
+            } elseif ($periodo->getAnyoAcademico() !== $sessionService->getSelectedPeriodoAnyoAcademico()) {
+                $sessionService->setSelectedPeriodoAnyoAcademico($periodo->getAnyoAcademico());
+            }
+        }
         $allowed = ['backoffice/panel', 'backoffice/panel/periodo-seleccionar', 'backoffice/periodos/crear', 'backoffice/perfil'];
         if (!in_array($route, $allowed, true)
             && (trim((string) $sessionService->getSelectedPeriodoCodnum()) === ''

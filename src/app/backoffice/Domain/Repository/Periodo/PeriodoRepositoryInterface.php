@@ -12,11 +12,13 @@ interface PeriodoRepositoryInterface
 
     public function findByAnyoAcademico(string $anyoAcademico): ?Periodo;
 
+    public function hasTiposCurso(string $anyoAcademico): bool;
+
     public function findLatest(): ?Periodo;
 
     public function findOpen(): array;
 
-    public function create(string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico): ?Periodo;
+    public function create(Periodo $periodo): void;
 
     public function update(string $codnum, string $descripcion, string $fechaDesde, string $fechaHasta, string $anyoAcademico): void;
 

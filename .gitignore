@@ -18,7 +18,6 @@ Thumbs.db
 *.swp
 .idea/
 
-src/composer.lock
 src/app/preinsext/wwwroot/node_modules/*
 src/app/preinsext/wwwroot/package-lock.json
 src/app/backoffice/wwwroot/node_modules/*

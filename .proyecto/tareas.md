@@ -4,6 +4,7 @@ Urgentes
 -----------------------------------
 
 
+- subir composer.json + composer.lock y eejcutar install compose 
 
 - revisar el cdigo si da tiempo
 

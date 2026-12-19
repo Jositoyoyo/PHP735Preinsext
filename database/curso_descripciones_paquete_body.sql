@@ -14,9 +14,9 @@ PROCEDURE crear_curso (
     p_num_semanas IN NUMBER,
     p_mes IN NUMBER,
     p_anio IN NUMBER,
-    p_codnum OUT NUMBER,
     p_desc1 IN VARCHAR2,
-    p_desc3 IN VARCHAR2
+    p_desc3 IN VARCHAR2,
+    p_codnum OUT NUMBER
 ) AS
 BEGIN
     SELECT NVL(MAX(codnum), 0) + 1 INTO p_codnum FROM prext_cursos;

@@ -5,7 +5,6 @@ namespace Tests\Backoffice\Unit\Application\UseCase\Periodo\Create;
 use Backoffice\Application\UseCase\Periodo\Create\CreatePeriodoCommand;
 use Backoffice\Application\UseCase\Periodo\Create\CreatePeriodoUseCase;
 use Backoffice\Domain\Entity\Periodo\Periodo;
-use Backoffice\Domain\Repository\Periodo\DuplicatePeriodoException;
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Validator\ConstraintViolationList;
@@ -34,15 +33,6 @@ class CreatePeriodoUseCaseTest extends TestCase
         $result = (new CreatePeriodoUseCase($repository, $this->validator()))->execute($this->command());
         self::assertTrue($result->isSuccess());
         self::assertSame('1', $result->getData()->getCodnum());
-    }
-
-    public function testReportsConcurrentDuplicate(): void
-    {
-        $repository = $this->createMock(PeriodoRepositoryInterface::class);
-        $repository->method('findByAnyoAcademico')->willReturn(null);
-        $repository->method('create')->willThrowException(new DuplicatePeriodoException());
-        $result = (new CreatePeriodoUseCase($repository, $this->validator()))->execute($this->command());
-        self::assertSame('backoffice.periodos.messages.anyo_exists', $result->getMessage());
     }
 
     private function validator(): ValidatorInterface

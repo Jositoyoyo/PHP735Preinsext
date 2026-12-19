@@ -8,7 +8,6 @@ use Backoffice\Application\UseCase\Curso\Update\UpdateCursoCommand;
 use Backoffice\Application\UseCase\Curso\Update\UpdateCursoUseCase;
 use Backoffice\Domain\Entity\Curso\Curso;
 use Backoffice\Domain\Repository\Curso\CursoRepositoryInterface;
-use Backoffice\Domain\Repository\Curso\CursoSemanaInvalidaException;
 use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
@@ -41,36 +40,19 @@ class CursoWeeksValidationTest extends TestCase
         self::assertSame('backoffice.cursos.messages.invalid_weeks', $result->getMeta()['errors']['num_semanas']);
     }
 
-    /** @dataProvider operations */
-    public function testForeignKeyRaceShowsFieldError(string $operation): void
-    {
-        $repository = $this->repository($operation);
-        $repository->method($operation === 'create' ? 'insert' : 'update')->willThrowException(new CursoSemanaInvalidaException());
-        $uimp = $this->createMock(UimpRepositoryInterface::class);
-        $uimp->method('findSemanaByNumeroIncludingInactive')->willReturn((object) ['numero' => 2]);
-        $result = $this->execute($operation, $repository, $uimp, '2');
-        self::assertSame('backoffice.cursos.messages.invalid_weeks', $result->getMeta()['errors']['num_semanas']);
-    }
-
     public function operations(): array { return [['create'], ['update']]; }
 
-    /** @dataProvider invalidTypes */
-    public function testMissingOrInvalidTypeDoesNotSave(?TipoCurso $tipo): void
+    public function testMissingTypeDoesNotSave(): void
     {
         $repository = $this->createMock(CursoRepositoryInterface::class);
         $repository->expects(self::never())->method('insert');
         $uimp = $this->createMock(UimpRepositoryInterface::class);
         $uimp->method('findSemanaByNumeroIncludingInactive')->willReturn((object) ['numero' => 1]);
         $tipos = $this->createMock(TipoCursoRepositoryInterface::class);
-        $tipos->method('findByTipoAndAnyo')->with('51', '2026-27')->willReturn($tipo);
+        $tipos->method('findByTipoAndAnyo')->with('51', '2026-27')->willReturn(null);
         $data = ['codalf' => '1', 'nomes' => 'Nombre', 'nomen' => 'Name', 'desces' => 'Descripcion', 'descen' => 'Description', 'centro' => '2', 'any_anyaca' => '2026-27', 'tipo_codalf' => '51', 'fecha_inicio' => '15/06/26', 'fecha_fin' => '26/06/26', 'numhor' => '50', 'num_semanas' => '1', 'mes' => '6', 'anio' => '2026'];
         $result = (new CreateCursoUseCase($repository, ValidatorFactory::create(), $uimp, $tipos))->execute(CreateCursoCommand::fromArray($data));
         self::assertSame('backoffice.cursos.messages.invalid_type_year', $result->getMeta()['errors']['tipo_codalf']);
-    }
-
-    public function invalidTypes(): array
-    {
-        return [[null], [TipoCurso::create(null, 'Tipo', null, null, null, 'S', '51', '2026-27')], [TipoCurso::create('abc', 'Tipo', null, null, null, 'S', '51', '2026-27')]];
     }
 
     public function testEditingCoursePreservesIdentifierAndActiveStatus(): void

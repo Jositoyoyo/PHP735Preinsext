@@ -31,7 +31,7 @@
 
                 </div>
 
-                {% if sessionData().isSuperUser() %}
+                {% if sessionData().isSuperUser() and selectedPeriodoCodnum() is not null %}
                 
                 <div class="d-flex align-items-center gap-2 m-2">
                     <div class="dropdown">

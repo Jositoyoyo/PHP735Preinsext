@@ -52,24 +52,12 @@ class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\Ba
         {
             return $this->redirect($wizardState->getNextRouteOrDefault('preinsext.home'));
         }
+
         if ($wizardState->getStepRoute(SolicitudWizardState::STEP_CURSO) !== SolicitudWizardService::ROUTE_CURSO_CUCE) {
             return $this->redirect($wizardState->getStepRoute(SolicitudWizardState::STEP_CURSO) ?? 'preinsext.home');
-        }
-        $tipo = $this->view->getTipoCurso((string) $solicitud->getTipoCodnum());
-        if ($tipo === null || !$tipo->isActivo() || $tipo->getTipoCodalf() !== '51' || !$solicitud->getAnyAnyaca()
-            || $tipo->getAnyAnyaca() !== $solicitud->getAnyAnyaca()) {
-            $this->flashBag('danger', 'common.tipo_curso_no_encontrado');
-            return $this->redirect('preinsext.solicitud.tipo-curso');
-        }
-        $cursos = $this->view->getCursosCuce((string) $solicitud->getAnyAnyaca());
-        $cursosPorMes = $this->view->getCursosPorMes($cursos);
-        $total = count($cursos);
+        }      
 
-        return $this->renderView(
-            $solicitud,
-            $cursosPorMes,
-            $total
-        );
+        return $this->renderView($solicitud);
 
     }
 
@@ -101,18 +89,9 @@ class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\Ba
         if ($result->getStatusCode() === ResultCode::BAD_REQUEST)
         {
             
-            $solicitud    = $result->getData('solicitud');
-            $errores      = $result->getData('errores');
-            $cursos       = $this->view->getCursosCuce((string) $solicitud->getAnyAnyaca());
-            $cursosPorMes = $this->view->getCursosPorMes($cursos);
-            $total        = count($cursos);
-            
-            return $this->renderView(
-                $solicitud,
-                $cursosPorMes,
-                $total,
-                $errores
-            );
+            $solicitud = $result->getData('solicitud');
+            $errores   = $result->getData('errores');
+            return $this->renderView($solicitud, $errores);
             
         }
 
@@ -126,8 +105,12 @@ class SolicitudCursoCuceController extends \Preinsext\Presentation\Controller\Ba
         
     }
 
-    private function renderView(Solicitud $solicitud, array $cursosPorMes, int $total, array $errores = []): Response 
+    private function renderView(Solicitud $solicitud, array $errores = []): Response 
     {
+        $cursos = $this->view->getCursosCuce((string) $solicitud->getAnyAnyaca());
+        $cursosPorMes = $this->view->getCursosPorMes($cursos);
+        $total = count($cursos);
+
         return $this->render('@preinsext/pages/solicitud/curso_cuce/index.html.twig', [
             'errores'      => $errores,
             'solicitud'    => $solicitud,

@@ -5,9 +5,7 @@ namespace Preinsext\Application\UseCase\Solicitud\Curso;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Base\Shared\Application\Validation\ValidationErrorFormatter;
 use Base\Shared\Application\Result\Result;
-use Preinsext\Application\Service\Curso\CursosCucePorMesGrouper;
 use Preinsext\Application\Abstractions\Repository\CursoRepositoryInterface;
-use Preinsext\Application\Abstractions\Repository\TipoCursoRepositoryInterface;
 use Preinsext\Domain\Repository\SolicitudRepositoryInterface;
 
 class SolicitudCursoCuceActionUseCase
@@ -19,15 +17,12 @@ class SolicitudCursoCuceActionUseCase
     private $cursoRepository;
     /** @var ValidatorInterface */
     private $validator; 
-    /** @var TipoCursoRepositoryInterface */
-    private $tipoCursoRepository;
 
-    public function __construct(SolicitudRepositoryInterface $solicitudRepository, CursoRepositoryInterface $cursoRepository, ValidatorInterface $validator, TipoCursoRepositoryInterface $tipoCursoRepository)
+    public function __construct(SolicitudRepositoryInterface $solicitudRepository, CursoRepositoryInterface $cursoRepository, ValidatorInterface $validator)
     {
         $this->solicitudRepository = $solicitudRepository;
         $this->cursoRepository = $cursoRepository;
         $this->validator = $validator;
-        $this->tipoCursoRepository = $tipoCursoRepository;
     }
 
     public function handle(SolicitudCursoCuceCommand $command): Result
@@ -43,29 +38,14 @@ class SolicitudCursoCuceActionUseCase
             return Result::badRequest('common.datos_no_validos', ['solicitud' => $solicitud, 'errores' => []]);
         }
 
-        $anyo = (string) $solicitud->getAnyAnyaca();
-        $tipo = $solicitud->getTipoCodnum() ? $this->tipoCursoRepository->findOneByCodNum($solicitud->getTipoCodnum()) : null;
-        if ($tipo === null || !$tipo->isActivo() || $tipo->getTipoCodalf() !== '51' || $anyo === '' || $tipo->getAnyAnyaca() !== $anyo) {
-            return Result::invalid('common.tipo_curso_no_encontrado');
-        }
-
         if ($command->getOtraFecha() !== 'S') 
         {
-
-            $curso = null;
-            foreach ($this->cursoRepository->findByAnyAnyacaTipoCodalf($anyo, '51') as $item) {
-                if ($item->getCodnum() === $command->getCursoCodnum()) {
-                    $curso = $item;
-                    break;
-                }
-            }
-            if (!$curso)
+            if (!$this->cursoRepository->findOneByCodnum($command->getCursoCodnum()))
             {
                 return Result::invalid("common.curso_no_encontrado");
             }
 
-            $solicitud->setCursoCodnum($curso->getCodnum());
-            $solicitud->setCursoCodalf($curso->getCodalf());
+            $solicitud->setCursoCodnum($command->getCursoCodnum());
             $solicitud->resetOtraFecha();
             $solicitud->resetDatosAlojamiento();
 

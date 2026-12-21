@@ -569,7 +569,6 @@ class Solicitud
     public function resetCurso(): void
     {
         $this->curso_codnum = null;
-        $this->curso_codalf = null;
     }
 
     public function resetOtraFecha(): void

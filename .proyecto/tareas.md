@@ -15,3 +15,10 @@ preparar proyecto para explotacion y copias
 - crear cursos
 - documentar pasos
 - mergear ramas y copiar a mi pc ambos proyectos claro
+
+
+------------------------>
+DB PRE ACTUALIZAR LAS TABLAS MESES Y SEMANAS CON COMPROBACION y solicitudes
+
+cambiar solicitudes detalles VPREXT_SOLICITUDES_DETALLES y VPREXT_SOLICITUDES
+actualizar tambien procedmiento solicitud, quitar curso_codald

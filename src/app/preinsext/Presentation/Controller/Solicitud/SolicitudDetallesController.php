@@ -31,7 +31,7 @@ class SolicitudDetallesController extends \Base\Shared\Presentation\Controller\W
         }
 
         return $this->render('@preinsext/pages/solicitud/detalles/index.html.twig', [
-            'solicitud' => $solicitud,
+            'solicitud'  => $solicitud,
             'tipoDocDNI' => $tipoDocDNI,
             'tipoDocAut' => $tipoDocAut
         ]);

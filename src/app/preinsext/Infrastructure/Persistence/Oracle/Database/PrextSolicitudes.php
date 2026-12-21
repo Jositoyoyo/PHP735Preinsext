@@ -161,7 +161,6 @@ class PrextSolicitudes extends OracleDatabase
         $sql = 'BEGIN uimpadm.pkg_preinsext.actualizar_solicitud(
                 :p_codnum,
                 :p_tipo_codnum,
-                :p_curso_codnum,
                 :p_curso_codalf,
                 :p_any_anyaca,
                 :p_otra_fecha,
@@ -198,7 +197,6 @@ class PrextSolicitudes extends OracleDatabase
         $inputParams = [
             [':p_codnum', $solicitud->getCodnum(), 50],
             [':p_tipo_codnum', $solicitud->getTipoCodnum(), 10],
-            [':p_curso_codnum', $solicitud->getCursoCodnum(), 10],
             [':p_curso_codalf', $solicitud->getCursoCodalf(), 10],
             [':p_any_anyaca', $solicitud->getAnyAnyaca(), 10],
             [':p_otra_fecha', $solicitud->getOtraFecha(), 10],

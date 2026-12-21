@@ -64,11 +64,13 @@ class SolicitudTipoCursoController extends \Preinsext\Presentation\Controller\Ba
     private function handleActionRequest(Request $request): Response
     {
 
+        $codnum = $this->getSessionService()->getSolCodnum();
         $tipoCodnum = $request->request->get('tipo_codnum', '');
+        
         $result = $this->handler->handle(
             new SolicitudTipoCursoCommand(
-                $this->getSessionService()->getSolCodnum(), 
-                is_string($tipoCodnum) ? $tipoCodnum : ''
+                $codnum, 
+                $tipoCodnum
             )
         );
 

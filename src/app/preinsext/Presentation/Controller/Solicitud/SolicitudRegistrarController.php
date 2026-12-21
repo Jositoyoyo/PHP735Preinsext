@@ -41,16 +41,17 @@ class SolicitudRegistrarController extends \Preinsext\Presentation\Controller\Ba
     private function handleViewRequest(): Response
     {
 
-        $codnum     = $this->getSessionService()->getSolCodnum();
-        $solDetalle = $this->view->getSolicitudDetalle($codnum);
-        $tipoDocDNI = $this->view->getTipoDoc($codnum, 'doc_dni');
-        $tipoDocAut = $this->view->getTipoDoc($codnum, 'doc_autorizacion');
-
+        $codnum = $this->getSessionService()->getSolCodnum();
+        
         if (!$solicitud = $this->view->getSolicitud($codnum))
         {
             $this->flashBag('danger', 'common.solicitud_no_encontrada');
             return $this->redirect('preinsext.home');
         }
+
+        $solDetalle = $this->view->getSolicitudDetalle($codnum);
+        $tipoDocDNI = $this->view->getTipoDoc($codnum, 'doc_dni');
+        $tipoDocAut = $this->view->getTipoDoc($codnum, 'doc_autorizacion');
 
         $wizardState = $this->wizardServices->resolve(
             $solicitud, 

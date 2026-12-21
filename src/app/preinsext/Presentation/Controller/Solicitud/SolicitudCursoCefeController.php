@@ -29,8 +29,8 @@ class SolicitudCursoCefeController extends BaseController
     public function __invoke(Request $request): Response
     {
         $codnum = $this->getSessionService()->getSolCodnum();
-        $solicitud = $codnum !== null ? $this->view->getSolicitud($codnum) : null;
-        if ($solicitud === null) {
+        if (!$solicitud =$this->view->getSolicitud($codnum) ) 
+        {
             $this->flashBag('danger', 'common.solicitud_no_encontrada');
             return $this->redirect('preinsext.home');
         }
@@ -63,7 +63,9 @@ class SolicitudCursoCefeController extends BaseController
     private function handleActionRequest(Solicitud $solicitud, Request $request, string $codnum): Response
     {
         $cursoCodnum = $request->request->get('curso_codnum', '');
-        $result = $this->handler->handle(new SolicitudCursoCefeCommand($codnum, is_string($cursoCodnum) ? $cursoCodnum : ''));
+        $result = $this->handler->handle(
+            new SolicitudCursoCefeCommand($codnum, is_string($cursoCodnum) ? $cursoCodnum : '')
+        );
         if ($result->isSuccess()) {
             $wizard = $this->wizardServices->resolve($result->getData(), SolicitudWizardState::STEP_CURSO);
             return $this->redirect($wizard->getNextRouteOrDefault('preinsext.home'));

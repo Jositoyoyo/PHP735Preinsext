@@ -39,4 +39,12 @@ class OracleTipoCursoRepository implements TipoCursoRepositoryInterface
         );
     }
 
+    public function findActiveByAnyoAndTipo(string $anyAnyaca, string $tipoCodalf): ?TipoCursoReadModel
+    {
+        return TipoCursoReadModelMapper::mapRowToEntity(
+            $this->vprext_tipocurso->findActiveByAnyoAndTipo($anyAnyaca, $tipoCodalf)
+        );
+    }
+
+
 }

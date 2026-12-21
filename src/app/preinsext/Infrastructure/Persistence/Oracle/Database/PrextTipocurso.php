@@ -63,4 +63,20 @@ class PrextTipocurso extends OracleDatabase
         $this->query->bindParam('codnum', $codnum);
         return $this->query->execute()->fetchObject();
     }
+
+
+    public function findActiveByAnyoAndTipo(string $anyAnyaca, string $tipoCodalf): ?object
+    {
+        $lang = $this->langProvider->currentLang();
+        $sql = "SELECT any_anyaca, activo, tipo_codalf, codnum,
+                       nom{$lang} nombre, desc{$lang} descripcion
+                FROM uimpadm.vprext_tipocurso
+                WHERE any_anyaca = :any_anyaca AND tipo_codalf = :tipo_codalf AND activo = 'S'";
+        $this->query->prepare($sql);
+        $this->query->bindParam(':any_anyaca', $anyAnyaca);
+        $this->query->bindParam(':tipo_codalf', $tipoCodalf);
+        return $this->query->execute()->fetchObject();
+    }
+
+
 }

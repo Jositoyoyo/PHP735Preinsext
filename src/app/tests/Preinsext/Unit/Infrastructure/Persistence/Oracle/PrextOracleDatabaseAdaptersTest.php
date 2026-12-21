@@ -47,6 +47,30 @@ class PrextOracleDatabaseAdaptersTest extends TestCase
         self::assertSame($single, $adapter->findOneByTipo('F'));
     }
 
+    /** @dataProvider courseTypeLookups */
+    public function testFindsActiveCourseTypeByYearAndType(string $language, ?object $row): void
+    {
+        $query = $this->query([], $row);
+        $query->expects(self::once())->method('prepare')->with(self::callback(static function (string $sql) use ($language): bool {
+            return strpos($sql, 'nom' . $language . ' nombre') !== false
+                && strpos($sql, 'desc' . $language . ' descripcion') !== false
+                && strpos($sql, 'any_anyaca = :any_anyaca') !== false
+                && strpos($sql, 'tipo_codalf = :tipo_codalf') !== false
+                && strpos($sql, "activo = 'S'") !== false;
+        }))->willReturnSelf();
+        $query->expects(self::exactly(2))->method('bindParam')->withConsecutive(
+            [':any_anyaca', '2026-27'], [':tipo_codalf', '48']
+        )->willReturnSelf();
+        $adapter = new PrextTipocurso($this->languageProvider($language));
+        $this->attach($adapter, $query);
+        self::assertSame($row, $adapter->findActiveByAnyoAndTipo('2026-27', '48'));
+    }
+
+    public function courseTypeLookups(): array
+    {
+        return [['es', (object) ['codnum' => '1']], ['en', null]];
+    }
+
     public function testAdditionalInformationAdapterBindsCodeAndReturnsRows(): void
     {
         $rows = [(object) ['codalf' => 'PAI', 'activo' => 'S']];

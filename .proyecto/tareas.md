@@ -3,8 +3,8 @@
 Urgentes
 -----------------------------------
 
-
-- actualizar db de produccion curso, paquete, tabla semanas, vista vprext_cursos
+- añadir restricciones tablaq solicitudes
+- cuando haga deploy en prod actualiza tambien la version en desarrollo
 
 - revision de codigo, procedmientos almacenados, sobre todo los controladores, separar
 

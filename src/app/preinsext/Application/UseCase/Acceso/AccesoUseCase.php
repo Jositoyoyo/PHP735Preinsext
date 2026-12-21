@@ -37,7 +37,7 @@ class AccesoUseCase
             return Result::badRequest(ValidationErrorFormatter::toString($violations));
         }
 
-        $periodoAcademico = $this->periodoAcademicoRepository->findLatest();
+        $periodoAcademico = $this->periodoAcademicoRepository->findOpen();
         
         if ($solicitud = $this->solicitudRepository->findOneUltimaNoBorradorByTipoDocNumDoc($command->getTipoDocumento(), $command->getNumDocumento()))
         {

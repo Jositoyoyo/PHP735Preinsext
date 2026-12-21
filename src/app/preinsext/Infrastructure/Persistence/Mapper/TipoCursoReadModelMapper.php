@@ -25,9 +25,9 @@ class TipoCursoReadModelMapper
 
     public static function mapRowsToEntity(array $rows = []): array
     {
-        $usuarios = [];
-        foreach ($rows as $row) $usuarios[] = self::mapRowToEntity($row);
-        return $usuarios;
+        $tipoCursos = [];
+        foreach ($rows as $row) $tipoCursos[] = self::mapRowToEntity($row);
+        return $tipoCursos;
     }
 
 }

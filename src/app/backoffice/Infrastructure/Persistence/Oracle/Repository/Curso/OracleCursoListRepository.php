@@ -22,6 +22,6 @@ class OracleCursoListRepository implements CursoListRepositoryInterface
      */
     public function findByCriteria(CursoListCriteria $criteria): array
     {
-        return CursoListItemMapper::mapRows($this->cursos->findByAnyoAcademico($criteria->getAnyoAcademico()));
+        return CursoListItemMapper::mapRows($this->cursos->findByListCriteria($criteria));
     }
 }

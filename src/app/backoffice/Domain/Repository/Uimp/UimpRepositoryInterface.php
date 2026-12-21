@@ -44,6 +44,8 @@ interface UimpRepositoryInterface
 
     public function findAllSemanas(): array;
 
+    public function findAllSemanasIncludingInactive(): array;
+
     public function findSemanaByNumero(string $numero): ?object;
 
     public function findSemanaByNumeroIncludingInactive(string $numero): ?object;

@@ -1,6 +1,6 @@
 <section class="backoffice-card p-4">
     <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
+        <table id="cursos-table" class="table table-hover align-middle mb-0" data-search-label="{{ 'app.solicitudes.table.search'|trans }}">
             <thead>
                 <tr>
                     <th>{{ 'backoffice.cursos.table.codnum'|trans }}</th>
@@ -8,10 +8,11 @@
                     <th>{{ 'backoffice.cursos.table.resumen'|trans }}</th>
                     <th>{{ 'backoffice.cursos.table.num_semanas'|trans }}</th>
                     <th>{{ 'backoffice.cursos.table.mes'|trans }}</th>
-                    <th>{{ 'backoffice.cursos.table.fechas'|trans }}</th>
+                    <th>{{ 'backoffice.cursos.form.fecha_inicio'|trans }}</th>
+                    <th>{{ 'backoffice.cursos.form.fecha_fin'|trans }}</th>
                     <th>{{ 'backoffice.cursos.table.activo'|trans }}</th>
                     {% if isSuperUser() %}
-                        <th class="text-end">{{ 'app.solicitudes.table.acciones'|trans }}</th>
+                        <th class="text-end actions-column">{{ 'app.solicitudes.table.acciones'|trans }}</th>
                     {% endif %}
                 </tr>
             </thead>
@@ -21,15 +22,11 @@
                         <td>#{{ curso.codnum }}</td>
                         <td><strong>{{ curso.codalf }}</strong></td>
                         <td>{{ curso.nomes }}</td>
-                        <td>{{ curso.numSemanas }}</td>
-                        <td>{{ curso.mes }}</td>
-                        <td>
-                            {% if curso.fechaInicio or curso.fechaFin %}
-                                {{ curso.fechaInicio }} - {{ curso.fechaFin }}
-                            {% else %}
-                                <span class="text-muted">-</span>
-                            {% endif %}
-                        </td>
+                        {% set english = app.request.locale|slice(0, 2) == 'en' %}
+                        <td>{{ (english ? curso.semanaDescen : curso.semanaDesces) ?: (curso.numSemanas is not null ? curso.numSemanas : '-') }}</td>
+                        <td>{{ (english ? curso.mesDescen : curso.mesDesces) ?: (curso.mes is not null ? curso.mes : '-') }}</td>
+                        <td data-order="{{ curso.fechaInicioIso|default('') }}">{{ curso.fechaInicioIso ? curso.fechaInicioIso|date('d/m/Y') : (curso.fechaInicio ?: '-') }}</td>
+                        <td data-order="{{ curso.fechaFinIso|default('') }}">{{ curso.fechaFinIso ? curso.fechaFinIso|date('d/m/Y') : (curso.fechaFin ?: '-') }}</td>
                         <td>
                             {% if curso.isActivo() %}
                                 <span class="badge bg-success">{{ 'backoffice.cursos.status.active'|trans }}</span>
@@ -45,7 +42,7 @@
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="{{ isSuperUser() ? 10 : 9 }}" class="text-center text-muted py-5">
+                        <td colspan="{{ isSuperUser() ? 9 : 8 }}" class="text-center text-muted py-5">
                             {{ 'backoffice.cursos.empty'|trans }}
                         </td>
                     </tr>

@@ -19,6 +19,6 @@ class ListCursosUseCase
 
     public function execute(CursoListCriteria $criteria): Result
     {
-        return Result::ok(new CursoListResultReadModel($this->cursos->findByCriteria($criteria)));
+        return Result::ok(new CursoListResultReadModel($criteria->getErrors() ? [] : $this->cursos->findByCriteria($criteria)));
     }
 }

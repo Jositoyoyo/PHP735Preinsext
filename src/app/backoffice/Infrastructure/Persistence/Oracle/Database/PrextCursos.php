@@ -3,9 +3,42 @@
 namespace Backoffice\Infrastructure\Persistence\Oracle\Database;
 
 use Base\Shared\Infrastructure\Persistence\Oracle\OracleDatabase;
+use Backoffice\Application\UseCase\Curso\Listing\CursoListCriteria;
 
 class PrextCursos extends OracleDatabase
 {
+    public function findByListCriteria(CursoListCriteria $criteria): array
+    {
+        $conditions = ['c.any_anyaca = :any_anyaca'];
+        $params = [':any_anyaca' => $criteria->getAnyoAcademico()];
+        foreach (['codigo' => 'codalf', 'nombre' => 'nomes'] as $key => $column) {
+            if ($criteria->get($key) !== '') {
+                $conditions[] = "UPPER(c.$column) LIKE UPPER(:$key) ESCAPE '\\'";
+                $params[':' . $key] = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $criteria->get($key)) . '%';
+            }
+        }
+        foreach (['semanas' => 'num_semanas', 'mes' => 'mes', 'estado' => 'activo'] as $key => $column) {
+            if ($criteria->get($key) !== '') {
+                $conditions[] = "c.$column = :$key";
+                $params[':' . $key] = $criteria->get($key);
+            }
+        }
+        if ($criteria->get('fecha_inicio') !== '') {
+            $conditions[] = "c.fecha_inicio >= TO_DATE(:fecha_inicio, 'YYYY-MM-DD')";
+            $params[':fecha_inicio'] = $criteria->get('fecha_inicio');
+        }
+        if ($criteria->get('fecha_fin') !== '') {
+            $conditions[] = "c.fecha_fin < TO_DATE(:fecha_fin, 'YYYY-MM-DD') + 1";
+            $params[':fecha_fin'] = $criteria->get('fecha_fin');
+        }
+        $sql = "SELECT c.*, TO_CHAR(c.fecha_inicio, 'YYYY-MM-DD') AS fecha_inicio_iso, TO_CHAR(c.fecha_fin, 'YYYY-MM-DD') AS fecha_fin_iso FROM uimpadm.vprext_cursos c WHERE "
+            . implode(' AND ', $conditions) . ' ORDER BY c.codalf ASC, c.codnum DESC';
+        $this->query->prepare($sql);
+        foreach ($params as $key => $value) {
+            $this->query->bindParam($key, $value);
+        }
+        return $this->query->execute()->fetchObjectAll();
+    }
     
     public function findAll(): array
     {

@@ -159,6 +159,22 @@ class BackofficeMappersTest extends TestCase
         }
     }
 
+    public function testCursoListMapperReadsLabelsAndIsoDates(): void
+    {
+        $row = (object) [
+            'SEMANA_DESCES' => 'Semanal', 'SEMANA_DESCEN' => 'One week',
+            'MES_DESCES' => 'Junio', 'MES_DESCEN' => 'June',
+            'FECHA_INICIO_ISO' => '2026-06-15', 'FECHA_FIN_ISO' => '2026-06-19',
+        ];
+        $item = CursoListItemMapper::mapRow($row);
+        self::assertSame('Semanal', $item->getSemanaDesces());
+        self::assertSame('One week', $item->getSemanaDescen());
+        self::assertSame('Junio', $item->getMesDesces());
+        self::assertSame('June', $item->getMesDescen());
+        self::assertSame('2026-06-15', $item->getFechaInicioIso());
+        self::assertSame('2026-06-19', $item->getFechaFinIso());
+    }
+
     public function testSolicitudListItemMapperMapsCurrentProjection(): void
     {
         $item = SolicitudListItemMapper::mapRowToEntity((object) [

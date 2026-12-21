@@ -23,6 +23,18 @@ class CursoListItemReadModel
     private $fechaFin;
     /** @var string|null */
     private $activo;
+     /** @var string|null */
+    private $semanaDesces;
+     /** @var string|null */
+    private $semanaDescen;
+     /** @var string|null */
+    private $mesDesces;
+     /** @var string|null */
+    private $mesDescen;
+     /** @var string|null */
+    private $fechaInicioIso;
+     /** @var string|null */
+    private $fechaFinIso;
 
     public function __construct(
         ?string $codnum,
@@ -33,7 +45,13 @@ class CursoListItemReadModel
         ?string $mes,
         ?string $fechaInicio,
         ?string $fechaFin,
-        ?string $activo
+        ?string $activo,
+        ?string $semanaDesces = null,
+        ?string $semanaDescen = null,
+        ?string $mesDesces = null,
+        ?string $mesDescen = null,
+        ?string $fechaInicioIso = null,
+        ?string $fechaFinIso = null
     ) {
         $this->codnum = $codnum;
         $this->codalf = $codalf;
@@ -44,6 +62,12 @@ class CursoListItemReadModel
         $this->fechaInicio = $fechaInicio;
         $this->fechaFin = $fechaFin;
         $this->activo = $activo;
+        $this->semanaDesces = $semanaDesces;
+        $this->semanaDescen = $semanaDescen;
+        $this->mesDesces = $mesDesces;
+        $this->mesDescen = $mesDescen;
+        $this->fechaInicioIso = $fechaInicioIso;
+        $this->fechaFinIso = $fechaFinIso;
     }
 
     public function getCodnum(): ?string
@@ -95,4 +119,11 @@ class CursoListItemReadModel
     {
         return $this->activo === 'S';
     }
+
+    public function getSemanaDesces(): ?string { return $this->semanaDesces; }
+    public function getSemanaDescen(): ?string { return $this->semanaDescen; }
+    public function getMesDesces(): ?string { return $this->mesDesces; }
+    public function getMesDescen(): ?string { return $this->mesDescen; }
+    public function getFechaInicioIso(): ?string { return $this->fechaInicioIso; }
+    public function getFechaFinIso(): ?string { return $this->fechaFinIso; }
 }

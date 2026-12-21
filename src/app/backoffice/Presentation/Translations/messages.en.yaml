@@ -536,6 +536,12 @@ backoffice:
       period: "Showing courses for academic year %period%."
       latest: "No period is selected. Showing the latest 100 courses."
 
+    filters:
+      all: "All"
+      invalid: "The filter is invalid."
+      invalid_date: "Enter a valid date."
+      invalid_range: "The end date must be on or after the start date."
+
     table:
       codnum: "ID"
       codalf: "Code"

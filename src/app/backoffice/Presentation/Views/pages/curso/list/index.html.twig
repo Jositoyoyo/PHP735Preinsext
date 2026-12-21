@@ -3,6 +3,15 @@
 {% block content %}
 <div class="container">
     {% include '@backoffice/pages/curso/list/_header.html.twig' %}
+    {% include '@backoffice/pages/curso/list/_filters.html.twig' %}
     {% include '@backoffice/pages/curso/list/_table.html.twig' with {'cursos': cursos, 'isSuperUser()': isSuperUser()} %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ parent() }}
+    {% if cursos|length > 0 %}
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+        <script src="{{ asset('js/pages/cursos/list/table.js') }}"></script>
+    {% endif %}
 {% endblock %}

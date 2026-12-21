@@ -22,7 +22,13 @@ class CursoListItemMapper
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'mes')),
             BaseMapper::nullableString(BaseMapper::value($row, 'fecha_inicio')),
             BaseMapper::nullableString(BaseMapper::value($row, 'fecha_fin')),
-            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'activo'))
+            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'activo')),
+            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'semana_desces')),
+            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'semana_descen')),
+            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'mes_desces')),
+            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'mes_descen')),
+            BaseMapper::nullableString(BaseMapper::value($row, 'fecha_inicio_iso')),
+            BaseMapper::nullableString(BaseMapper::value($row, 'fecha_fin_iso'))
         );
     }
 

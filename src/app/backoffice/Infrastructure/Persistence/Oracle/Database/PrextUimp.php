@@ -137,6 +137,12 @@ class PrextUimp extends OracleDatabase
         return $this->query->execute()->fetchObjectAll();
     }
 
+    public function findAllSemanasIncludingInactive(): array
+    {
+        $this->query->prepare("SELECT numero, desces, descen FROM uimpadm.vprext_semanas ORDER BY numero");
+        return $this->query->execute()->fetchObjectAll();
+    }
+
     public function findSemanaByNumero(string $numero): ?object
     {
         $this->query->prepare("SELECT numero, desces, descen FROM uimpadm.vprext_semanas WHERE numero = :numero AND activo = 'S'");

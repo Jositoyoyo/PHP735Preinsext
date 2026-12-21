@@ -48,7 +48,6 @@ class SolicitudMapper
                 BaseMapper::value($row, 'consiento_imagen'),
                 BaseMapper::value($row, 'tipo_codnum'),
                 BaseMapper::value($row, 'curso_codnum'),
-                BaseMapper::value($row, 'curso_codalf'),
                 BaseMapper::value($row, 'any_anyaca'),
                 BaseMapper::value($row, 'otra_fecha'),
                 BaseMapper::value($row, 'otra_fini'),

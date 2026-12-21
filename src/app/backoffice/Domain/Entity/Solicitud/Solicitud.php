@@ -81,9 +81,6 @@ class Solicitud
     private $cursoCodnum;
 
     /** @var string|null */
-    private $cursoCodalf;
-
-    /** @var string|null */
     private $idEstado;
 
     /** @var string|null */
@@ -172,7 +169,6 @@ class Solicitud
         ?string $anyoAcademico,
         ?string $tipoCodnum,
         ?string $cursoCodnum,
-        ?string $cursoCodalf,
         ?string $idEstado,
         ?string $sexo = null,
         ?\DateTimeInterface $fechaNacimiento = null,
@@ -218,7 +214,6 @@ class Solicitud
         $this->anyoAcademico = $anyoAcademico;
         $this->tipoCodnum = $tipoCodnum;
         $this->cursoCodnum = $cursoCodnum;
-        $this->cursoCodalf = $cursoCodalf;
         $this->idEstado = $idEstado;
         $this->sexo = $sexo;
         $this->fechaNacimiento = $fechaNacimiento;
@@ -342,9 +337,6 @@ class Solicitud
 
     public function getCursoCodnum(): ?string { return $this->cursoCodnum; }
     public function setCursoCodnum(?string $cursoCodnum): void { $this->cursoCodnum = $cursoCodnum; }
-
-    public function getCursoCodalf(): ?string { return $this->cursoCodalf; }
-    public function setCursoCodalf(?string $cursoCodalf): void { $this->cursoCodalf = $cursoCodalf; }
 
     public function getIdEstado(): ?string { return $this->idEstado; }
     public function setIdEstado(?string $idEstado): void { $this->idEstado = $idEstado; }

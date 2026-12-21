@@ -104,8 +104,6 @@ class Solicitud
     /** @var object|null */
     private $curso;
     /** @var string|null */
-    private $curso_codalf;
-    /** @var string|null */
     private $curso_codnum;
     /** @var string|null */
     private $any_anyaca;
@@ -200,7 +198,6 @@ class Solicitud
         ?string $consiento_imagen,
         ?string $tipo_codnum,
         ?string $curso_codnum,
-        ?string $curso_codalf,
         ?string $any_anyaca,
         ?string $otra_fecha,
         ?string $otra_fini,
@@ -268,7 +265,6 @@ class Solicitud
         // Curso
         $self->tipo_codnum = $tipo_codnum;
         $self->curso_codnum = $curso_codnum;
-        $self->curso_codalf = $curso_codalf;
         $self->any_anyaca = $any_anyaca;
         $self->otra_fecha = $otra_fecha;
         $self->otra_fini = $otra_fini ? \DateTime::createFromFormat('d/m/y', $otra_fini) : null;
@@ -422,11 +418,6 @@ class Solicitud
         $this->curso_codnum = $curso_codnum;
     }
 
-    public function setCursoCodalf(?string $curso_codalf) : void
-    {
-        $this->curso_codalf = $curso_codalf;
-    }
-
     public function setAlojamientoData(?object $alojamiento): void
     {
         $this->alojamiento = $alojamiento;
@@ -453,7 +444,6 @@ class Solicitud
     public function getAlojFfin(): ?\DateTime { return $this->aloj_ffin; }
     public function getAlojNoCheck(): ?string { return $this->aloj_no_check; }
     public function getAlojamiento(): ?object { return $this->alojamiento; }
-    public function getCursoCodalf(): ?string { return $this->curso_codalf; }
     public function getTipoCodnum(): ?string { return $this->tipo_codnum; }
     public function getCursoCodnum(): ?string { return $this->curso_codnum; }
     public function getAnyAnyaca(): ?string { return $this->any_anyaca; }

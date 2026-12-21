@@ -26,7 +26,6 @@ class SolicitudMapper
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'any_anyaca')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'tipo_codnum')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'curso_codnum')),
-            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'curso_codalf')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'id_estado')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'sexo')),
             BaseMapper::nullableDate(BaseMapper::value($row, 'datnacto')),

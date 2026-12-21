@@ -64,7 +64,7 @@ class SolicitudCursoCefeController extends BaseController
     {
         $cursoCodnum = $request->request->get('curso_codnum', '');
         $result = $this->handler->handle(
-            new SolicitudCursoCefeCommand($codnum, is_string($cursoCodnum) ? $cursoCodnum : '')
+            new SolicitudCursoCefeCommand($codnum, $cursoCodnum)
         );
         if ($result->isSuccess()) {
             $wizard = $this->wizardServices->resolve($result->getData(), SolicitudWizardState::STEP_CURSO);

@@ -11,25 +11,32 @@ class PrextCursos extends OracleDatabase
     {
         $conditions = ['c.any_anyaca = :any_anyaca'];
         $params = [':any_anyaca' => $criteria->getAnyoAcademico()];
-        foreach (['codigo' => 'codalf', 'nombre' => 'nomes'] as $key => $column) {
-            if ($criteria->get($key) !== '') {
+        foreach (['codigo' => ['codalf', $criteria->getCodigo()], 'nombre' => ['nomes', $criteria->getNombre()]] as $key => $filter) {
+            list($column, $value) = $filter;
+            if ($value !== null) {
                 $conditions[] = "UPPER(c.$column) LIKE UPPER(:$key) ESCAPE '\\'";
-                $params[':' . $key] = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $criteria->get($key)) . '%';
+                $params[':' . $key] = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $value) . '%';
             }
         }
-        foreach (['tipo_curso' => 'tipocurso_codnum', 'semanas' => 'num_semanas', 'mes' => 'mes', 'estado' => 'activo'] as $key => $column) {
-            if ($criteria->get($key) !== '') {
+        foreach ([
+            'tipo_curso' => ['tipocurso_codnum', $criteria->getTipoCurso()],
+            'semanas' => ['num_semanas', $criteria->getSemanas()],
+            'mes' => ['mes', $criteria->getMes()],
+            'estado' => ['activo', $criteria->getEstado()],
+        ] as $key => $filter) {
+            list($column, $value) = $filter;
+            if ($value !== null) {
                 $conditions[] = "c.$column = :$key";
-                $params[':' . $key] = $criteria->get($key);
+                $params[':' . $key] = $value;
             }
         }
-        if ($criteria->get('fecha_inicio') !== '') {
+        if ($criteria->getFechaInicio() !== null) {
             $conditions[] = "c.fecha_inicio >= TO_DATE(:fecha_inicio, 'YYYY-MM-DD')";
-            $params[':fecha_inicio'] = $criteria->get('fecha_inicio');
+            $params[':fecha_inicio'] = $criteria->getFechaInicio();
         }
-        if ($criteria->get('fecha_fin') !== '') {
+        if ($criteria->getFechaFin() !== null) {
             $conditions[] = "c.fecha_fin < TO_DATE(:fecha_fin, 'YYYY-MM-DD') + 1";
-            $params[':fecha_fin'] = $criteria->get('fecha_fin');
+            $params[':fecha_fin'] = $criteria->getFechaFin();
         }
         $sql = "SELECT c.*, TO_CHAR(c.fecha_inicio, 'YYYY-MM-DD') AS fecha_inicio_iso, TO_CHAR(c.fecha_fin, 'YYYY-MM-DD') AS fecha_fin_iso FROM uimpadm.vprext_cursos c WHERE "
             . implode(' AND ', $conditions) . ' ORDER BY c.codalf ASC, c.codnum DESC';

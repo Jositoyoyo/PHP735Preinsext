@@ -1,59 +1,31 @@
 <section class="backoffice-card mb-4 p-4">
-    <form method="get" action="{{ path('backoffice/cursos') }}">
+    {{ form_start(form, {'action': path('backoffice/cursos'), 'method': 'GET'}) }}
         <div class="row g-3 align-items-end">
-        {% for field, label in {'codigo': 'codalf', 'nombre': 'resumen'} %}
-            <div class="col-12 {{ field == 'codigo' ? 'col-md-2' : 'col-md-3' }}">
-                <label for="filter-{{ field }}" class="form-label">{{ ('backoffice.cursos.table.' ~ label)|trans }}</label>
-                <input id="filter-{{ field }}" class="form-control" name="{{ field }}" value="{{ criteria.filters[field] }}">
-                {% if criteria.errors[field] is defined %}<div class="text-danger" role="alert">{{ criteria.errors[field]|trans }}</div>{% endif %}
-            </div>
-        {% endfor %}
-        <div class="col-12 col-md-3">
-            <label for="filter-tipo-curso" class="form-label">{{ 'backoffice.cursos.form.tipo_codalf'|trans }}</label>
-            <select id="filter-tipo-curso" name="tipo_curso" class="form-select">
-                <option value="">{{ 'backoffice.cursos.filters.all'|trans }}</option>
-                {% for value, label in courseTypes %}<option value="{{ value }}" {{ criteria.filters.tipo_curso is same as(value ~ '') ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
-            </select>
-            {% if criteria.errors.tipo_curso is defined %}<div class="text-danger" role="alert">{{ criteria.errors.tipo_curso|trans }}</div>{% endif %}
-        </div>
-        <div class="col-12 col-md-2">
-            <label for="filter-semanas" class="form-label">{{ 'backoffice.cursos.table.num_semanas'|trans }}</label>
-            <select id="filter-semanas" name="semanas" class="form-select">
-                <option value="">{{ 'backoffice.cursos.filters.all'|trans }}</option>
-                {% for value, label in weeks %}<option value="{{ value }}" {{ criteria.filters.semanas is same as(value ~ '') ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
-            </select>
-            {% if criteria.errors.semanas is defined %}<div class="text-danger" role="alert">{{ criteria.errors.semanas|trans }}</div>{% endif %}
-        </div>
-        <div class="col-12 col-md-2">
-            <label for="filter-mes" class="form-label">{{ 'backoffice.cursos.table.mes'|trans }}</label>
-            <select id="filter-mes" name="mes" class="form-select">
-                <option value="">{{ 'backoffice.cursos.filters.all'|trans }}</option>
-                {% for value, label in months %}<option value="{{ value }}" {{ criteria.filters.mes is same as(value ~ '') ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
-            </select>
-            {% if criteria.errors.mes is defined %}<div class="text-danger" role="alert">{{ criteria.errors.mes|trans }}</div>{% endif %}
-        </div>
+            {% for field, width in {'codigo': 2, 'nombre': 3, 'tipo_curso': 3, 'semanas': 2, 'mes': 2} %}
+                <div class="col-12 col-md-{{ width }}">
+                    {{ form_label(attribute(form, field), null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(attribute(form, field)) }}
+                    <div class="text-danger" role="alert">{{ form_errors(attribute(form, field)) }}</div>
+                </div>
+            {% endfor %}
         </div>
         <div class="row g-3 align-items-end mt-1">
-        {% for field in ['fecha_inicio', 'fecha_fin'] %}
-            <div class="col-12 col-md-3">
-                <label for="filter-{{ field }}" class="form-label">{{ ('backoffice.cursos.form.' ~ field)|trans }}</label>
-                <input type="date" id="filter-{{ field }}" name="{{ field }}" class="form-control" value="{{ criteria.filters[field] }}">
-                {% if criteria.errors[field] is defined %}<div class="text-danger" role="alert">{{ criteria.errors[field]|trans }}</div>{% endif %}
+            {% for field in ['fecha_inicio', 'fecha_fin'] %}
+                <div class="col-12 col-md-3">
+                    {{ form_label(attribute(form, field), null, {'label_attr': {'class': 'form-label'}}) }}
+                    {{ form_widget(attribute(form, field)) }}
+                    <div class="text-danger" role="alert">{{ form_errors(attribute(form, field)) }}</div>
+                </div>
+            {% endfor %}
+            <div class="col-12 col-md-2">
+                {{ form_label(form.estado, null, {'label_attr': {'class': 'form-label'}}) }}
+                {{ form_widget(form.estado) }}
+                <div class="text-danger" role="alert">{{ form_errors(form.estado) }}</div>
             </div>
-        {% endfor %}
-        <div class="col-12 col-md-2">
-            <label for="filter-estado" class="form-label">{{ 'backoffice.cursos.table.activo'|trans }}</label>
-            <select id="filter-estado" name="estado" class="form-select">
-                <option value="">{{ 'backoffice.cursos.filters.all'|trans }}</option>
-                <option value="S" {{ criteria.filters.estado == 'S' ? 'selected' : '' }}>{{ 'backoffice.cursos.status.active'|trans }}</option>
-                <option value="N" {{ criteria.filters.estado == 'N' ? 'selected' : '' }}>{{ 'backoffice.cursos.status.inactive'|trans }}</option>
-            </select>
-            {% if criteria.errors.estado is defined %}<div class="text-danger" role="alert">{{ criteria.errors.estado|trans }}</div>{% endif %}
+            <div class="col-12 col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1" aria-hidden="true"></i>{{ 'app.solicitudes.filters.submit'|trans }}</button>
+                <a href="{{ path('backoffice/cursos') }}" class="btn btn-outline-secondary">{{ 'app.solicitudes.filters.clear'|trans }}</a>
+            </div>
         </div>
-        <div class="col-12 col-md-4 d-flex gap-2">
-            <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1" aria-hidden="true"></i>{{ 'app.solicitudes.filters.submit'|trans }}</button>
-            <a href="{{ path('backoffice/cursos') }}" class="btn btn-outline-secondary">{{ 'app.solicitudes.filters.clear'|trans }}</a>
-        </div>
-        </div>
-    </form>
+    {{ form_end(form, {'render_rest': false}) }}
 </section>

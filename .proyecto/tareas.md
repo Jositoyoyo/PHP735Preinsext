@@ -7,6 +7,7 @@ Urgentes
 - dividir controladores como en SolicitudFormController
 
 - revision de codigo, procedmientos almacenados, sobre todo los controladores, separar
+- revisar las base de datos y comparar
 
 - correr los test, unitarios, integracion, calidad etc
 - probar de nuevo en prod

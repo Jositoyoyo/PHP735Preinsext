@@ -14,7 +14,7 @@ class ListCursosUseCaseTest extends TestCase
     public function testListCursosReturnsReadModelResult(): void
     {
         $item = new CursoListItemReadModel('10', 'ESP', 'Curso', '51', 2, 7, '01/07/2026', '15/07/2026', 'S');
-        $criteria = new CursoListCriteria('2026');
+        $criteria = CursoListCriteria::fromArray([], '2026');
         $repository = $this->createMock(CursoListRepositoryInterface::class);
         $repository->expects(self::once())->method('findByCriteria')->with($criteria)->willReturn([$item]);
 
@@ -28,7 +28,7 @@ class ListCursosUseCaseTest extends TestCase
     /** @dataProvider invalidFilters */
     public function testInvalidFiltersDoNotReachRepository(array $filters): void
     {
-        $criteria = new CursoListCriteria('2026-27', $filters);
+        $criteria = CursoListCriteria::fromArray($filters, '2026-27');
         self::assertNotEmpty($criteria->getErrors());
         $repository = $this->createMock(CursoListRepositoryInterface::class);
         $repository->expects(self::never())->method('findByCriteria');

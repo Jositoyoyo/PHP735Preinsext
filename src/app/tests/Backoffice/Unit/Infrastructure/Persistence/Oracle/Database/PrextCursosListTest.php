@@ -42,7 +42,7 @@ class PrextCursosListTest extends TestCase
         $connection->method('createQuery')->willReturn($query);
         $database = new PrextCursos();
         $database->setConnection($connection);
-        $criteria = new CursoListCriteria('2026-27', ['codigo' => 'A%_', 'nombre' => "X' OR 1=1", 'tipo_curso' => '48', 'semanas' => '0', 'mes' => '6', 'estado' => 'N', 'fecha_inicio' => '2026-06-01', 'fecha_fin' => '2026-06-30']);
+        $criteria = CursoListCriteria::fromArray(['codigo' => 'A%_', 'nombre' => "X' OR 1=1", 'tipo_curso' => '48', 'semanas' => '0', 'mes' => '6', 'estado' => 'N', 'fecha_inicio' => '2026-06-01', 'fecha_fin' => '2026-06-30'], '2026-27');
         self::assertSame([], $database->findByListCriteria($criteria));
         self::assertSame('2026-27', $params[':any_anyaca']);
         self::assertSame('%A\\%\\_%', $params[':codigo']);
@@ -55,7 +55,7 @@ class PrextCursosListTest extends TestCase
         self::assertStringContainsString("c.fecha_fin < TO_DATE(:fecha_fin, 'YYYY-MM-DD') + 1", $sql);
         self::assertStringNotContainsString("X' OR 1=1", $sql);
         $params = [];
-        $database->findByListCriteria(new CursoListCriteria('2026-27'));
+        $database->findByListCriteria(CursoListCriteria::fromArray([], '2026-27'));
         self::assertArrayNotHasKey(':tipo_curso', $params);
         self::assertStringNotContainsString('c.tipocurso_codnum = :tipo_curso', $sql);
     }

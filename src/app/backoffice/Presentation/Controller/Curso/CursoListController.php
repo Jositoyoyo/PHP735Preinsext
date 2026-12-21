@@ -5,73 +5,37 @@ namespace Backoffice\Presentation\Controller\Curso;
 use Backoffice\Application\UseCase\Curso\Listing\CursoListCriteria;
 use Backoffice\Application\UseCase\Curso\Listing\ListCursosUseCase;
 use Backoffice\Presentation\Controller\BaseController;
-use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
-use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Presentation\Form\Curso\CursoListFormType;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class CursoListController extends BaseController
 {
-
+    
     /** @var ListCursosUseCase */
     private $listCursosUseCase;
-    /** @var UimpRepositoryInterface */
-    private $uimp;
-    /** @var TipoCursoRepositoryInterface */
-    private $tiposCurso;
+    /** @var CursoListFormType */
+    private $filterFormType;
 
-    public function __construct(ListCursosUseCase $listCursosUseCase, UimpRepositoryInterface $uimp, TipoCursoRepositoryInterface $tiposCurso)
+    public function __construct(ListCursosUseCase $listCursosUseCase, CursoListFormType $filterFormType)
     {
         $this->listCursosUseCase = $listCursosUseCase;
-        $this->uimp = $uimp;
-        $this->tiposCurso = $tiposCurso;
+        $this->filterFormType = $filterFormType;
     }
 
     public function __invoke(Request $request): Response
     {
-        $anyaca  = $this->getSessionService()->getSelectedPeriodoAnyoAcademico();
-        $criteria = new CursoListCriteria((string) $anyaca, $request->query->all());
-        $result = $this->listCursosUseCase->execute($criteria);
-        $language = strpos($request->getLocale(), 'en') === 0 ? 'descen' : 'desces';
-        $courseTypes = [];
-        foreach ($this->tiposCurso->findAll() as $tipo) {
-            if ($tipo->getAnyAnyaca() !== (string) $anyaca) {
-                continue;
-            }
-            $code = trim((string) $tipo->getCodnum());
-            if ($code !== '') {
-                $name = $language === 'descen' ? $tipo->getNomen() : $tipo->getNomes();
-                $courseTypes[$code] = trim((string) $name) ?: $code;
-            }
-        }
-        $selectedType = $criteria->get('tipo_curso');
-        if ($selectedType !== '' && !isset($courseTypes[$selectedType]) && !isset($criteria->getErrors()['tipo_curso'])) {
-            $courseTypes[$selectedType] = $selectedType;
-        }
-        $weeks = [];
-        foreach ($this->uimp->findAllSemanasIncludingInactive() as $item) {
-            $weeks[(string) $item->numero] = trim((string) $item->$language) ?: (string) $item->numero;
-        }
-        $months = [];
-        foreach ($this->uimp->findAllMeses() as $item) {
-            $months[(string) $item->mes] = trim((string) $item->$language) ?: (string) $item->mes;
-        }
-        $selectedWeek = $criteria->get('semanas');
-        if ($selectedWeek !== '' && !isset($weeks[$selectedWeek]) && !isset($criteria->getErrors()['semanas'])) {
-            $weeks[$selectedWeek] = $selectedWeek;
-        }
-        $selectedMonth = $criteria->get('mes');
-        if ($selectedMonth !== '' && !isset($months[$selectedMonth]) && !isset($criteria->getErrors()['mes'])) {
-            $months[$selectedMonth] = $selectedMonth;
-        }
+        $anyaca = $this->getSessionService()->getSelectedPeriodoAnyoAcademico();
+        $filter = CursoListCriteria::fromArray($request->query->all(), $anyaca);
+        $result = $this->listCursosUseCase->execute($filter);
+
+        $viewData = $result->getData();
+        $this->filterFormType->createForm($filter);
 
         return $this->render('@backoffice/pages/curso/list/index.html.twig', [
-            'cursos' => $result->getData()->getItems(),
-            'criteria' => $criteria,
-            'weeks' => $weeks,
-            'months' => $months,
-            'courseTypes' => $courseTypes,
+            'viewData'   => $viewData,
+            'filter'     => $filter,
+            'filterForm' => $this->filterFormType->getForm()->createView(),
         ]);
-
     }
 }

@@ -6,50 +6,81 @@ class CursoListCriteria
 {
     /** @var string */
     private $anyoAcademico;
-    /** @var array */
-    private $filters;
-    /** @var array */
-    private $errors = [];
+    /** @var string */
+    private $codigo;
+    /** @var string */
+    private $nombre;
+    /** @var string */
+    private $tipoCurso;
+    /** @var string */
+    private $semanas;
+    /** @var string */
+    private $mes;
+    /** @var string */
+    private $fechaInicio;
+    /** @var string */
+    private $fechaFin;
+    /** @var string */
+    private $estado;
 
-    public function __construct(string $anyoAcademico, array $filters = [])
+    private function __construct(string $anyoAcademico, array $filters = [])
     {
         $this->anyoAcademico = $anyoAcademico;
-        $this->filters = [];
-        foreach (['codigo', 'nombre', 'tipo_curso', 'semanas', 'mes', 'fecha_inicio', 'fecha_fin', 'estado'] as $field) {
-            $value = $filters[$field] ?? '';
-            if (!is_string($value)) {
-                $this->errors[$field] = 'backoffice.cursos.filters.invalid';
-                $value = '';
-            }
-            $this->filters[$field] = trim($value);
-        }
-        foreach (['tipo_curso', 'semanas', 'mes'] as $field) {
-            if ($this->filters[$field] !== '' && !preg_match('/^[0-9]+$/D', $this->filters[$field])) {
-                $this->errors[$field] = 'backoffice.cursos.filters.invalid';
-            }
-        }
-        if ($this->filters['estado'] !== '' && !in_array($this->filters['estado'], ['S', 'N'], true)) {
-            $this->errors['estado'] = 'backoffice.cursos.filters.invalid';
-        }
-        foreach (['fecha_inicio', 'fecha_fin'] as $field) {
-            $value = $this->filters[$field];
-            if ($value !== '' && (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $value, $parts)
-                || !checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1]))) {
-                $this->errors[$field] = 'backoffice.cursos.filters.invalid_date';
-            }
-        }
-        if (!$this->errors && $this->filters['fecha_inicio'] !== '' && $this->filters['fecha_fin'] !== ''
-            && $this->filters['fecha_inicio'] > $this->filters['fecha_fin']) {
-            $this->errors['fecha_fin'] = 'backoffice.cursos.filters.invalid_range';
-        }
+        $this->codigo = $this->stringFromArray($filters, 'codigo');
+        $this->nombre = $this->stringFromArray($filters, 'nombre');
+        $this->tipoCurso = $this->stringFromArray($filters, 'tipo_curso');
+        $this->semanas = $this->stringFromArray($filters, 'semanas');
+        $this->mes = $this->stringFromArray($filters, 'mes');
+        $this->fechaInicio = $this->stringFromArray($filters, 'fecha_inicio');
+        $this->fechaFin = $this->stringFromArray($filters, 'fecha_fin');
+        $this->estado = $this->stringFromArray($filters, 'estado');
     }
 
-    public function getAnyoAcademico(): string
+    public static function fromArray(array $data, ?string $defaultAnyoAcademico): self
     {
-        return $this->anyoAcademico;
+        return new self((string) $defaultAnyoAcademico, $data);
     }
 
-    public function get(string $field): string { return $this->filters[$field] ?? ''; }
-    public function getFilters(): array { return $this->filters; }
-    public function getErrors(): array { return $this->errors; }
+    public function getAnyoAcademico(): string { return $this->anyoAcademico; }
+    public function getCodigo(): ?string { return self::nullableString($this->codigo); }
+    public function getNombre(): ?string { return self::nullableString($this->nombre); }
+    public function getTipoCurso(): ?string { return self::nullableString($this->tipoCurso); }
+    public function getSemanas(): ?string { return self::nullableString($this->semanas); }
+    public function getMes(): ?string { return self::nullableString($this->mes); }
+    public function getFechaInicio(): ?string { return self::nullableString($this->fechaInicio); }
+    public function getFechaFin(): ?string { return self::nullableString($this->fechaFin); }
+    public function getEstado(): ?string { return self::nullableString($this->estado); }
+
+    public function get(string $field): string
+    {
+        return $this->getFilters()[$field] ?? '';
+    }
+
+    public function getFilters(): array
+    {
+        return [
+            'codigo' => $this->codigo,
+            'nombre' => $this->nombre,
+            'tipo_curso' => $this->tipoCurso,
+            'semanas' => $this->semanas,
+            'mes' => $this->mes,
+            'fecha_inicio' => $this->fechaInicio,
+            'fecha_fin' => $this->fechaFin,
+            'estado' => $this->estado,
+        ];
+    }
+
+    private function stringFromArray(array $data, string $key): string
+    {
+        $value = $data[$key] ?? '';
+        if (!is_string($value)) {
+            return '';
+        }
+        return trim($value);
+    }
+
+    private static function nullableString(string $value): ?string
+    {
+        return $value === '' ? null : $value;
+    }
 }

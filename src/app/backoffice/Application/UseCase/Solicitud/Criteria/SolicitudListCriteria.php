@@ -38,7 +38,7 @@ class SolicitudListCriteria
     /** @var int */
     private $limit;
 
-    public function __construct(
+    private function __construct(
         ?string $anyoAcademico,
         ?string $idEstado,
         ?string $texto,
@@ -62,7 +62,7 @@ class SolicitudListCriteria
         $this->limit = self::normalizeLimit($limit);
     }
 
-    public static function fromArray(array $data, ?string $defaultAnyoAcademico = null): self
+    public static function fromArray(array $data, string $defaultAnyoAcademico): self
     {
         return new self(
             self::stringFromArray($data, 'any_anyaca', $defaultAnyoAcademico),

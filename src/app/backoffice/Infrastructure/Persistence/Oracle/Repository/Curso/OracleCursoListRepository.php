@@ -17,9 +17,6 @@ class OracleCursoListRepository implements CursoListRepositoryInterface
         $this->cursos = $cursos;
     }
 
-    /**
-     * @return \Backoffice\Application\ReadModel\Curso\CursoListItemReadModel[]
-     */
     public function findByCriteria(CursoListCriteria $criteria): array
     {
         return CursoListItemMapper::mapRows($this->cursos->findByListCriteria($criteria));

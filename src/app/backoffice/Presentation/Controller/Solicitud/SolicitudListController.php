@@ -14,7 +14,6 @@ class SolicitudListController extends BaseController
 
     /** @var SolicitudListUseCase */
     private $listSolicitudesUseCase;
-
     /** @var SolicitudListFormType */
     private $filterFormType;
 

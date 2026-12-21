@@ -6,6 +6,8 @@ use Backoffice\Presentation\Form\Administrador\AdministradorFormFactory;
 use Backoffice\Presentation\Form\Administrador\AdministradorFormType;
 use Backoffice\Presentation\Form\Curso\CursoFormFactory;
 use Backoffice\Presentation\Form\Curso\CursoFormType;
+use Backoffice\Presentation\Form\Curso\CursoListFormFactory;
+use Backoffice\Presentation\Form\Curso\CursoListFormType;
 use Backoffice\Presentation\Form\Panel\PanelFormFactory;
 use Backoffice\Presentation\Form\Panel\PanelFormType;
 use Backoffice\Presentation\Form\Security\LoginFormFactory;
@@ -41,6 +43,7 @@ return function (ContainerConfigurator $configurator) {
     $services->set(AdministradorProfileFormType::class);
     $services->set(AdministradorFormType::class);
     $services->set(CursoFormType::class);
+    $services->set(CursoListFormType::class);
     $services->set(PanelFormType::class);
     $services->set(LoginFormType::class);
     $services->set(PasswordChangeFormType::class);
@@ -54,6 +57,7 @@ return function (ContainerConfigurator $configurator) {
     $services->set(AdministradorProfileFormFactory::class);
     $services->set(AdministradorFormFactory::class);
     $services->set(CursoFormFactory::class);
+    $services->set(CursoListFormFactory::class);
     $services->set(PanelFormFactory::class);
     $services->set(LoginFormFactory::class);
     $services->set(PasswordChangeFormFactory::class);

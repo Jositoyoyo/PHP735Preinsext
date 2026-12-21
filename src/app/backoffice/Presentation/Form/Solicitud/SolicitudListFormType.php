@@ -11,12 +11,11 @@ use Backoffice\Application\UseCase\Solicitud\Criteria\SolicitudListCriteria;
 
 class SolicitudListFormType extends MyFormType
 {
+    
     /** @var FormFactoryInterface */
     private $formFactory;
-
     /** @var UimpRepositoryInterface */
     private $uimpRepository;
-
     /** @var CursoRepositoryInterface */
     private $cursoRepository;
 

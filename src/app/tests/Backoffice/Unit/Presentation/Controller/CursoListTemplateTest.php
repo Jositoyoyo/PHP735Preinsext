@@ -3,10 +3,17 @@
 namespace Tests\Backoffice\Unit\Presentation\Controller;
 
 use Backoffice\Application\ReadModel\Curso\CursoListItemReadModel;
-use Backoffice\Application\UseCase\Curso\Listing\CursoListCriteria;
+use Backoffice\Presentation\Form\Curso\CursoListFormFactory;
 use PHPUnit\Framework\TestCase;
+use Symfony\Bridge\Twig\Extension\FormExtension;
+use Symfony\Bridge\Twig\Form\TwigRendererEngine;
+use Symfony\Component\Form\Extension\Csrf\CsrfExtension;
+use Symfony\Component\Form\FormRenderer;
+use Symfony\Component\Form\Forms;
+use Symfony\Component\Security\Csrf\CsrfTokenManager;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
+use Twig\RuntimeLoader\FactoryRuntimeLoader;
 use Twig\TwigFilter;
 use Twig\TwigFunction;
 
@@ -19,14 +26,6 @@ class CursoListTemplateTest extends TestCase
         $twig->addFilter(new TwigFilter('trans', static function ($value) { return $value; }));
         $twig->addFunction(new TwigFunction('path', static function () { return '/courses'; }));
         $twig->addFunction(new TwigFunction('isSuperUser', static function () { return false; }));
-        $criteria = new CursoListCriteria('2026-27', ['semanas' => '0', 'mes' => '6', 'tipo_curso' => '48']);
-        $filter = $twig->render('_filters.html.twig', ['criteria' => $criteria, 'weeks' => [0 => 'Undefined'], 'months' => [6 => 'June'], 'courseTypes' => [48 => 'Language']]);
-        self::assertStringContainsString('value="0" selected', $filter);
-        self::assertStringContainsString('value="6" selected', $filter);
-        self::assertStringContainsString('value="48" selected', $filter);
-        $default = $twig->render('_filters.html.twig', ['criteria' => new CursoListCriteria('2026-27'), 'weeks' => [], 'months' => [], 'courseTypes' => [48 => 'Language']]);
-        self::assertStringContainsString('<option value="">backoffice.cursos.filters.all</option>', $default);
-        self::assertStringNotContainsString('value="48" selected', $default);
         $item = new CursoListItemReadModel('1', 'A', 'Course', null, '0', '6', null, null, 'S', 'Sin definir', 'Not defined', 'Junio', 'June', '2026-06-15', '2026-06-30');
         $html = $twig->render('_table.html.twig', ['cursos' => [$item], 'app' => ['request' => ['locale' => 'en']]]);
         self::assertStringContainsString('Not defined', $html);
@@ -37,5 +36,26 @@ class CursoListTemplateTest extends TestCase
         $empty = $twig->render('_table.html.twig', ['cursos' => [], 'app' => ['request' => ['locale' => 'en']]]);
         self::assertStringContainsString('colspan="8"', $empty);
         self::assertStringContainsString('backoffice.cursos.empty', $empty);
+    }
+
+    public function testRendersSymfonyGetFormWithSelectedChoices(): void
+    {
+        $loader = new FilesystemLoader(dirname(__DIR__, 5) . '/backoffice/Presentation/Views/pages/curso/list');
+        $loader->addPath(dirname((new \ReflectionClass(FormExtension::class))->getFileName()) . '/../Resources/views/Form');
+        $twig = new Environment($loader, ['strict_variables' => true]);
+        $twig->addFilter(new TwigFilter('trans', static function ($value) { return $value; }));
+        $twig->addFunction(new TwigFunction('path', static function () { return '/courses'; }));
+        $twig->addExtension(new FormExtension());
+        $engine = new TwigRendererEngine(['form_div_layout.html.twig'], $twig);
+        $twig->addRuntimeLoader(new FactoryRuntimeLoader([FormRenderer::class => static function () use ($engine) { return new FormRenderer($engine); }]));
+        $factory = Forms::createFormFactoryBuilder()->addExtension(new CsrfExtension(new CsrfTokenManager()))->addType(new CursoListFormFactory())->getFormFactory();
+        $form = $factory->create(CursoListFormFactory::class, ['tipo_curso' => '48', 'semanas' => '0', 'mes' => '6'], ['tipos' => [48 => 'Language'], 'semanas' => [0 => 'Undefined'], 'meses' => [6 => 'June']]);
+        $html = $twig->render('_filters.html.twig', ['form' => $form->createView()]);
+        self::assertStringContainsString('method="get"', $html);
+        self::assertStringContainsString('name="tipo_curso"', $html);
+        self::assertStringContainsString('value="0" selected="selected"', $html);
+        self::assertStringContainsString('value="6" selected="selected"', $html);
+        self::assertStringContainsString('value="48" selected="selected"', $html);
+        self::assertStringContainsString('href="/courses"', $html);
     }
 }

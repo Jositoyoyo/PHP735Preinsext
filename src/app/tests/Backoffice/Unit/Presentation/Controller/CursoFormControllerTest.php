@@ -5,7 +5,6 @@ namespace Tests\Backoffice\Unit\Presentation\Controller;
 use Backoffice\Application\UseCase\Curso\Create\CreateCursoCommand;
 use Backoffice\Application\UseCase\Curso\Create\CreateCursoUseCase;
 use Backoffice\Application\UseCase\Curso\Get\GetCursoUseCase;
-use Backoffice\Application\UseCase\Curso\Update\UpdateCursoUseCase;
 use Backoffice\Application\ReadModel\Curso\CursoDetailReadModel;
 use Backoffice\Presentation\Controller\Curso\CursoFormController;
 use Backoffice\Presentation\Form\Curso\CursoFormType;
@@ -38,7 +37,7 @@ class CursoFormControllerTest extends TestCase
             return $data['desces'] === 'Descripción guardada' && $data['descen'] === 'Saved description' && $data['tipo_codnum'] === '42';
         }));
         $type->method('getForm')->willReturn($form);
-        $controller = new class($this->createMock(CreateCursoUseCase::class), $get, $this->createMock(UpdateCursoUseCase::class), $type) extends CursoFormController {
+        $controller = new class($this->createMock(CreateCursoUseCase::class), $get, $type) extends CursoFormController {
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {
                 return new Response('', $status, $headers);
@@ -115,7 +114,7 @@ class CursoFormControllerTest extends TestCase
         $type = $this->createMock(CursoFormType::class);
         $type->expects(self::once())->method('createForm')->with(['centro' => '2', 'anio' => (int) date('Y'), 'any_anyaca' => '2026-27']);
         $type->method('getForm')->willReturn($form);
-        $controller = new class($create, $this->createMock(GetCursoUseCase::class), $this->createMock(UpdateCursoUseCase::class), $type) extends CursoFormController {
+        $controller = new class($create, $this->createMock(GetCursoUseCase::class), $type) extends CursoFormController {
             /** @var array */
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response

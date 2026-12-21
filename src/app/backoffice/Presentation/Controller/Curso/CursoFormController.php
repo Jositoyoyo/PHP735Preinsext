@@ -5,9 +5,8 @@ namespace Backoffice\Presentation\Controller\Curso;
 use Backoffice\Application\UseCase\Curso\Create\CreateCursoCommand;
 use Backoffice\Application\UseCase\Curso\Create\CreateCursoUseCase;
 use Backoffice\Application\UseCase\Curso\Get\GetCursoUseCase;
-use Backoffice\Application\UseCase\Curso\Update\UpdateCursoCommand;
-use Backoffice\Application\UseCase\Curso\Update\UpdateCursoUseCase;
 use Backoffice\Presentation\Controller\BaseController;
+use Backoffice\Presentation\Form\Curso\CursoFormData;
 use Backoffice\Presentation\Form\Curso\CursoFormType;
 use Base\Shared\Application\Result\ResultCode;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,20 +20,16 @@ class CursoFormController extends BaseController
     private $createCursoUseCase;
     /** @var GetCursoUseCase */
     private $getCursoUseCase;
-    /** @var UpdateCursoUseCase */
-    private $updateCursoUseCase;
     /** @var CursoFormType */
     private $cursoFormType;
 
     public function __construct(
         CreateCursoUseCase $createCursoUseCase,
         GetCursoUseCase $getCursoUseCase,
-        UpdateCursoUseCase $updateCursoUseCase,
         CursoFormType $cursoFormType
     ) {
         $this->createCursoUseCase = $createCursoUseCase;
         $this->getCursoUseCase = $getCursoUseCase;
-        $this->updateCursoUseCase = $updateCursoUseCase;
         $this->cursoFormType = $cursoFormType;
     }
 
@@ -83,9 +78,7 @@ class CursoFormController extends BaseController
         if ($form->isSubmitted() && $form->isValid()) 
         {
             $data = $form->getData();
-            $result = $context['isEdit']
-                ? $this->updateCursoUseCase->execute((string) $context['codnum'], UpdateCursoCommand::fromArray($data))
-                : $this->createCursoUseCase->execute(CreateCursoCommand::fromArray($data));
+            $result = $this->createCursoUseCase->execute(CreateCursoCommand::fromArray($data));
 
             if ($result->isFailure()) 
             {
@@ -96,7 +89,7 @@ class CursoFormController extends BaseController
                     $this->cursoFormType->setErrorsList($errors);
                 }
             } else {
-                $this->flashBag('success', $context['isEdit'] ? 'backoffice.cursos.messages.saved' : 'backoffice.cursos.messages.created');
+                $this->flashBag('success', 'backoffice.cursos.messages.created');
                 return $this->redirect('backoffice/cursos');
             }
             
@@ -135,22 +128,7 @@ class CursoFormController extends BaseController
             }
 
             $curso = $result->getData();
-            $initialData = [
-                'codalf' => $curso->getCodalf(),
-                'nomes' => $curso->getNomes(),
-                'nomen' => $curso->getNomen(),
-                'desces' => $curso->getDesces(),
-                'descen' => $curso->getDescen(),
-                'centro' => $curso->getCentro(),
-                'any_anyaca' => $curso->getAnyAnyaca(),
-                'tipo_codnum' => $curso->getTipoCursoCodnum(),
-                'fecha_inicio' => $curso->getFechaInicio(),
-                'fecha_fin' => $curso->getFechaFin(),
-                'numhor' => $curso->getNumhor(),
-                'num_semanas' => $curso->getNumSemanas() !== null ? (string) $curso->getNumSemanas() : null,
-                'mes' => $curso->getMes() !== null ? (string) $curso->getMes() : null,
-                'anio' => $curso->getAnio(),
-            ];
+            $initialData = CursoFormData::fromCurso($curso);
         }
 
         return [

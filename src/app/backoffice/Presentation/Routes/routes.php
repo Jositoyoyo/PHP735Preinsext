@@ -8,12 +8,14 @@ use Backoffice\Presentation\Controller\Panel\PanelPeriodoSelectController;
 
 use Backoffice\Presentation\Controller\Curso\CursoDeleteController;
 use Backoffice\Presentation\Controller\Curso\CursoFormController;
+use Backoffice\Presentation\Controller\Curso\CursoUpdateController;
 use Backoffice\Presentation\Controller\Curso\CursoImportPlanesPreinsController;
 use Backoffice\Presentation\Controller\Curso\CursoListController;
 use Backoffice\Presentation\Controller\Curso\CursoToggleActiveController;
 
 use Backoffice\Presentation\Controller\TipoCurso\TipoCursoDeleteController;
-use Backoffice\Presentation\Controller\TipoCurso\TipoCursoFormController;
+use Backoffice\Presentation\Controller\TipoCurso\TipoCreateFormController;
+use Backoffice\Presentation\Controller\TipoCurso\TipoEditFormController;
 use Backoffice\Presentation\Controller\TipoCurso\TipoCursoListController;
 use Backoffice\Presentation\Controller\TipoCurso\TipoCursoToggleActiveController;
 
@@ -232,9 +234,14 @@ $cursoCreateRoute->setMethods(['GET', 'POST']);
 $routes->add('backoffice/cursos/crear', $cursoCreateRoute);
 
 $cursoEditRoute = new Route('/cursos/{codnum}/editar', ['_controller' => CursoFormController::class]);
-$cursoEditRoute->setMethods(['GET', 'POST']);
+$cursoEditRoute->setMethods(['GET']);
 $cursoEditRoute->setRequirement('codnum', '\d+');
 $routes->add('backoffice/cursos/editar', $cursoEditRoute);
+
+$cursoUpdateRoute = new Route('/cursos/{codnum}/editar', ['_controller' => CursoUpdateController::class]);
+$cursoUpdateRoute->setMethods(['POST']);
+$cursoUpdateRoute->setRequirement('codnum', '\d+');
+$routes->add('backoffice/cursos/actualizar', $cursoUpdateRoute);
 
 $cursoDeleteRoute = new Route('/cursos/{codnum}/eliminar', ['_controller' => CursoDeleteController::class]);
 $cursoDeleteRoute->setMethods(['POST']);
@@ -293,11 +300,11 @@ $tipoCursoListRoute = new Route('/tipos-curso', ['_controller' => TipoCursoListC
 $tipoCursoListRoute->setMethods(['GET']);
 $routes->add('backoffice/tipos_curso', $tipoCursoListRoute);
 
-$tipoCursoCreateRoute = new Route('/tipos-curso/crear', ['_controller' => TipoCursoFormController::class]);
+$tipoCursoCreateRoute = new Route('/tipos-curso/crear', ['_controller' => TipoCreateFormController::class]);
 $tipoCursoCreateRoute->setMethods(['GET', 'POST']);
 $routes->add('backoffice/tipos_curso/crear', $tipoCursoCreateRoute);
 
-$tipoCursoEditRoute = new Route('/tipos-curso/{codnum}/editar', ['_controller' => TipoCursoFormController::class]);
+$tipoCursoEditRoute = new Route('/tipos-curso/{codnum}/editar', ['_controller' => TipoEditFormController::class]);
 $tipoCursoEditRoute->setMethods(['GET', 'POST']);
 $tipoCursoEditRoute->setRequirement('codnum', '\d+');
 $routes->add('backoffice/tipos_curso/editar', $tipoCursoEditRoute);

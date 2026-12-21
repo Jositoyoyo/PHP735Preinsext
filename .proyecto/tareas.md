@@ -4,14 +4,14 @@ Urgentes
 -----------------------------------
 
 
-- actualizar db de produccion curso
-- revision de codigo, procedmientos almacenados
-- coregir editar numero de semanas, esta en DB
+- actualizar db de produccion curso, paquete, tabla semanas, vista vprext_cursos
+
+- revision de codigo, procedmientos almacenados, sobre todo los controladores, separar
 
 - correr los test, unitarios, integracion, calidad etc
 - probar de nuevo en prod
-- actializar paquete en prod y revisar de nuevo las cosas
 
 preparar proyecto para explotacion y copias
+- crear cursos
 - documentar pasos
 - mergear ramas y copiar a mi pc ambos proyectos claro

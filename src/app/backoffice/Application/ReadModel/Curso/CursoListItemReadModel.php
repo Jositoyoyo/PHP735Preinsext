@@ -4,30 +4,23 @@ namespace Backoffice\Application\ReadModel\Curso;
 
 class CursoListItemReadModel
 {
+
     /** @var string|null */
     private $codnum;
-
     /** @var string|null */
     private $codalf;
-
     /** @var string|null */
     private $nomes;
-
     /** @var string|null */
     private $tipoCodalf;
-
     /** @var string|null */
     private $numSemanas;
-
     /** @var string|null */
     private $mes;
-
     /** @var string|null */
     private $fechaInicio;
-
     /** @var string|null */
     private $fechaFin;
-
     /** @var string|null */
     private $activo;
 

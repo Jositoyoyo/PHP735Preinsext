@@ -25,6 +25,31 @@ class SolicitudCursoTemplateTest extends TestCase
         self::assertStringContainsString('value="100" selected', $html);
         self::assertStringContainsString('08/01/27 - 12/01/27', $html);
         self::assertStringContainsString('data-curso-codnum-url=', $html);
+        self::assertStringContainsString('08/01/2027', $html);
+        self::assertStringContainsString('12/01/2027', $html);
+        self::assertStringContainsString('01/01/2027', $html);
+    }
+
+    public function testAssignedCourseDatesWithoutAlternativeDates(): void
+    {
+        $solicitud = $this->solicitud();
+        $solicitud['cursoCodnum'] = '100';
+        $solicitud['otraFechaInicio'] = null;
+        $html = $this->twig()->render('@backoffice/pages/solicitud/form/_curso.html.twig', ['solicitud' => $solicitud, 'availableCourses' => []]);
+        self::assertStringContainsString('08/01/2027', $html);
+        self::assertStringContainsString('12/01/2027', $html);
+    }
+
+    public function testMissingCourseDatesShowPlaceholder(): void
+    {
+        $solicitud = $this->solicitud();
+        $solicitud['cursoCodnum'] = '100';
+        $solicitud['cursoFechaInicio'] = null;
+        $solicitud['cursoFechaFin'] = null;
+        $html = $this->twig()->render('@backoffice/pages/solicitud/form/_curso.html.twig', ['solicitud' => $solicitud, 'availableCourses' => []]);
+        self::assertStringContainsString('app.solicitudes.form.readonly.curso.fecha_inicio', $html);
+        self::assertStringContainsString('app.solicitudes.form.readonly.curso.fecha_fin', $html);
+        self::assertGreaterThanOrEqual(2, substr_count($html, '>-</'));
     }
 
     public function testNoCoursesDisplaysMessageAndDisablesAssignment(): void
@@ -38,7 +63,8 @@ class SolicitudCursoTemplateTest extends TestCase
     private function solicitud(): array
     {
         return ['codnum' => '12', 'cursoCodnum' => null, 'cursoCodalf' => null,
-            'anyoAcademico' => '2026-27', 'tipoCursoNombre' => 'Tipo',
+            'anyoAcademico' => '2026-27', 'tipoCursoNombre' => 'Tipo', 'cursoNombreEs' => 'Curso',
+            'cursoFechaInicio' => new \DateTimeImmutable('2027-01-08'), 'cursoFechaFin' => new \DateTimeImmutable('2027-01-12'),
             'otraFechaInicio' => new \DateTimeImmutable('2027-01-01'), 'otraFechaFin' => new \DateTimeImmutable('2027-01-05')];
     }
 

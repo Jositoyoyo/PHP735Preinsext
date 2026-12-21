@@ -39,7 +39,7 @@ class SolicitudListItemMapper
             BaseMapper::nullableDate(BaseMapper::value($row, 'curso_fecha_inicio')),
             BaseMapper::nullableDate(BaseMapper::value($row, 'curso_fecha_fin')),
             BaseMapper::nullableInt(BaseMapper::value($row, 'numero_horas')),
-            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'numero_semanas')),
+            BaseMapper::nullableInt(BaseMapper::value($row, 'numero_semanas')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'mes')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'anio')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'tipo_curso_codnum')),

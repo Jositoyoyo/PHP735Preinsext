@@ -307,6 +307,8 @@ app:
           otra_fecha: "Requests alternative dates"
           otra_fini: "Alternative start date"
           otra_ffin: "Alternative end date"
+          fecha_inicio: "Course start date"
+          fecha_fin: "Course end date"
         alojamiento:
           title: "Accommodation"
           solicita: "Requests accommodation"

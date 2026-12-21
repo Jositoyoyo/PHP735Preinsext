@@ -186,16 +186,26 @@ class BackofficeMappersTest extends TestCase
     {
         $item = SolicitudListItemMapper::mapRowToEntity((object) [
             'SOLICITUD_CODNUM' => '30',
+            'SOLICITUD_FECHA_ALTA' => '01/07/2026',
+            'SOLICITUD_FECHA_MODIFICACION' => '02/07/2026',
             'SOLICITUD_REFERENCIA' => ' REF-30 ',
             'TIPO_DOCUMENTO_CODIGO' => 'PAS',
             'NUMERO_DOCUMENTO' => ' A123 ',
             'NOMBRE' => 'Ana',
             'APELLIDOS' => 'Perez',
+            'EMAIL' => 'ana@example.test',
             'ANYO_ACADEMICO' => '2026',
+            'PRE_TELEFONO' => '+34', 'TELEFONO' => '910', 'PRE_MOVIL' => '+33', 'MOVIL' => '600',
             'ESTADO_PREFERENCIA_ID' => 'PEN',
+            'PREFERENCIAS_OBSERVACIONES' => 'Observaciones', 'PREFERENCIAS_MOTIVOS_DENEGACION' => 'Motivos',
             'CURSO_CODNUM' => '20',
             'CURSO_CODALF' => 'CUR20',
             'CURSO_NOMBRE_ES' => 'Curso espanol',
+            'CURSO_NOMBRE_EN' => 'Course', 'CURSO_CENTRO' => '2',
+            'CURSO_FECHA_INICIO' => '03/07/2026', 'CURSO_FECHA_FIN' => '04/07/2026',
+            'TIPO_CURSO_CODNUM' => '51', 'TIPO_CURSO_NOMBRE_ES' => 'Tipo', 'TIPO_CURSO_NOMBRE_EN' => 'Type',
+            'ESTADO_NOMBRE_EN' => 'Pending', 'OTRA_FECHA_INICIO' => '05/07/2026', 'OTRA_FECHA_FIN' => '06/07/2026',
+            'NUMERO_HORAS' => '60', 'MES' => '7', 'ANIO' => '2026',
             'NUMERO_SEMANAS' => '2',
             'ESTADO_NOMBRE_ES' => 'Pendiente',
         ]);
@@ -208,6 +218,22 @@ class BackofficeMappersTest extends TestCase
         self::assertSame('CUR20', $item->getCursoCodalf());
         self::assertSame(2, $item->getNumeroSemanas());
         self::assertSame('Pendiente', $item->getEstadoPreferencia());
+        self::assertSame('2026-07-01', $item->getFechaAlta()->format('Y-m-d'));
+        self::assertSame('2026-07-02', $item->getFechaModificacion()->format('Y-m-d'));
+        self::assertSame('ana@example.test', $item->getEmail());
+        self::assertSame('2026', $item->getAnyoAcademico());
+        self::assertSame(['+34', '910', '+33', '600'], [$item->getPreTelefono(), $item->getTelefono(), $item->getPreMovil(), $item->getMovil()]);
+        self::assertSame(['PEN', 'Observaciones', 'Motivos'], [$item->getEstadoPreferenciaId(), $item->getPreferenciasObservaciones(), $item->getPreferenciasMotivosDenegacion()]);
+        self::assertSame(['20', 'Curso espanol', 'Course', '2'], [$item->getCursoCodnum(), $item->getCursoNombreEs(), $item->getCursoNombreEn(), $item->getCursoCentro()]);
+        self::assertSame('2026-07-03', $item->getFechaInicioCurso()->format('Y-m-d'));
+        self::assertSame('2026-07-04', $item->getFechaFinCurso()->format('Y-m-d'));
+        self::assertSame(['51', 'Tipo', 'Type', 'Pendiente', 'Pending'], [$item->getTipoCursoCodnum(), $item->getTipoCursoNombreEs(), $item->getTipoCursoNombreEn(), $item->getEstadoNombreEs(), $item->getEstadoNombreEn()]);
+        self::assertSame('2026-07-05', $item->getOtraFechaInicio()->format('Y-m-d'));
+        self::assertSame('2026-07-06', $item->getOtraFechaFin()->format('Y-m-d'));
+        self::assertSame([60, '7', '2026'], [$item->getNumeroHoras(), $item->getMes(), $item->getAnio()]);
+        $empty = SolicitudListItemMapper::mapRowToEntity((object) []);
+        self::assertNull($empty->getNumeroSemanas());
+        self::assertNull($empty->getOtraFechaInicio());
     }
 
     public function testSolicitudDetailMapperMapsCurrentAndLegacyAliases(): void

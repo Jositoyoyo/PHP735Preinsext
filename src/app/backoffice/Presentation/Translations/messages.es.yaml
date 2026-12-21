@@ -327,6 +327,8 @@ app:
           otra_fecha: "Solicita otras fechas"
           otra_fini: "Fecha inicio alternativa"
           otra_ffin: "Fecha fin alternativa"
+          fecha_inicio: "Fecha inicio del curso"
+          fecha_fin: "Fecha fin del curso"
 
         alojamiento:
           title: "Alojamiento"

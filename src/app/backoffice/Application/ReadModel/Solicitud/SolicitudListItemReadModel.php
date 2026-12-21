@@ -88,7 +88,7 @@ class SolicitudListItemReadModel
     /** @var int|null */
     private $numeroHoras;
 
-    /** @var string|null */
+    /** @var int|null */
     private $numeroSemanas;
 
     /** @var string|null */
@@ -118,10 +118,10 @@ class SolicitudListItemReadModel
     /** @var string|null */
     private $estadoPreferencia;
 
-    /** @var string|null */
+    /** @var \DateTimeInterface|null */
     private $otraFechaInicio;
 
-    /** @var string|null */
+    /** @var \DateTimeInterface|null */
     private $otraFechaFin;
 
     public function __construct(
@@ -150,7 +150,7 @@ class SolicitudListItemReadModel
         ?\DateTimeInterface $fechaInicioCurso,
         ?\DateTimeInterface $fechaFinCurso,
         ?int $numeroHoras,
-        ?string $numeroSemanas,
+        ?int $numeroSemanas,
         ?string $mes,
         ?string $anio,
         ?string $tipoCursoCodnum,

@@ -29,6 +29,11 @@
 
         {% endif %}
 
+        {% if hasCurso %}
+        {{ ficha.info('app.solicitudes.form.readonly.curso.fecha_inicio'|trans, solicitud.cursoFechaInicio ? solicitud.cursoFechaInicio|date('d/m/Y') : '-') }}
+        {{ ficha.info('app.solicitudes.form.readonly.curso.fecha_fin'|trans, solicitud.cursoFechaFin ? solicitud.cursoFechaFin|date('d/m/Y') : '-') }}
+        {% endif %}
+
     </div>
 
     {% if not hasCurso or (hasCurso and hasOtraFechaInicio) %}

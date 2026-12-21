@@ -4,3 +4,23 @@
     {% include '@backoffice/pages/tasa/form/_form.html.twig' with { errors: errors } %}
 </div>
 {% endblock %}
+
+{% block scripts %}
+    {{ parent() }}
+    <script>
+    (function () {
+        'use strict';
+        var amount = document.getElementById('{{ form.importe.vars.id|e('js') }}');
+        var warning = document.querySelector('[data-tasa-importe-warning]');
+        if (!amount || !warning) return;
+        amount.addEventListener('input', function () {
+            if (amount.value.indexOf('-') !== -1) {
+                warning.hidden = false;
+                amount.value = '';
+            } else if (amount.value !== '') {
+                warning.hidden = true;
+            }
+        });
+    }());
+    </script>
+{% endblock %}

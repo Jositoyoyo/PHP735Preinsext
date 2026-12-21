@@ -61,6 +61,11 @@ class CreateTasaCommandValidationTest extends TestCase
         $valid = $class::fromArray($data);
         $valid->normalize();
         self::assertSame([], $this->messagesFor($valid));
+        foreach (['0', '0,00', '0.00'] as $value) {
+            $zero = $class::fromArray(array_merge($data, ['importe' => $value]));
+            $zero->normalize();
+            self::assertSame([], $this->messagesFor($zero));
+        }
         foreach (['-1', 'abc', '1.234'] as $value) {
             $invalid = $class::fromArray(array_merge($data, ['importe' => $value]));
             $invalid->normalize();

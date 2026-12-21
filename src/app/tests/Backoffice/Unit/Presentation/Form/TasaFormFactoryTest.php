@@ -93,6 +93,38 @@ class TasaFormFactoryTest extends TestCase
         }
     }
 
+    /** @dataProvider amountValues */
+    public function testAmountAllowsZeroAndRejectsNegativeValues(string $class, string $amount, bool $valid): void
+    {
+        $command = $class === CreateTasaCommand::class
+            ? new CreateTasaCommand('MNA', '2026-27', 'Tasa', '0')
+            : new UpdateTasaCommand('A001', '2026-27', 'Tasa', '0');
+        $form = $this->formFactory()->create(TasaFormFactory::class, $command, [
+            'csrf_protection' => false,
+            'data_class' => $class,
+            'academic_years' => ['2026-27' => '2026-27'],
+            'course_codes' => ['A001' => 'A001'],
+        ]);
+        $data = ['descripcion' => 'Tasa', 'descripcionIngles' => 'Fee', 'importe' => $amount, 'conceptoPresupuesto' => 'OTRO'];
+        if ($class === UpdateTasaCommand::class) {
+            $data['cursoCodigo'] = 'A001';
+        }
+        $form->submit($data);
+        self::assertSame($valid, $form->isValid(), (string) $form->getErrors(true));
+        if (!$valid) {
+            self::assertGreaterThan(0, count($form->get('importe')->getErrors()));
+        }
+    }
+
+    public function amountValues(): array
+    {
+        return [
+            [CreateTasaCommand::class, '0', true], [CreateTasaCommand::class, '0,00', true],
+            [CreateTasaCommand::class, '-8', false], [UpdateTasaCommand::class, '0', true],
+            [UpdateTasaCommand::class, '0.00', true], [UpdateTasaCommand::class, '-0,01', false],
+        ];
+    }
+
     public function testRejectsUnsupportedDataClass(): void
     {
         $this->expectException(InvalidOptionsException::class);

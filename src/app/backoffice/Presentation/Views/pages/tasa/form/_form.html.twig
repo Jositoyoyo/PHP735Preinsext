@@ -34,6 +34,7 @@
                 {{ form_label(form.importe, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.importe) }}
                 {{ form_errors(form.importe) }}
+                <p class="text-danger small mt-1" data-tasa-importe-warning role="alert" hidden>{{ 'backoffice.tasas.messages.importe_invalid'|trans }}</p>
             </div>
         </div>
         <div class="row g-3 mb-4">

@@ -9,12 +9,6 @@
         </span>
     </td>
     <td class="text-nowrap">
-        <a
-            class="btn btn-sm btn-outline-secondary"
-            href="{{ path('backoffice/tasas/ver', {'id': tasa.id}) }}"
-        >
-            {{ 'backoffice.tasas.actions.view'|trans }}
-        </a>
         {% if isSuperUser() %}
             <a
                 class="btn btn-sm btn-outline-secondary"

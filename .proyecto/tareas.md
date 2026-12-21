@@ -3,7 +3,6 @@
 Urgentes
 -----------------------------------
 
-- limpiar entidades
 - dividir controladores como en SolicitudFormController
 
 - revision de codigo, procedmientos almacenados, sobre todo los controladores, separar
@@ -11,11 +10,13 @@ Urgentes
 
 - correr los test, unitarios, integracion, calidad etc
 - probar de nuevo en prod
+- mergear ramas y copiar a mi pc ambos proyectos claro
+
+-----------------------
 
 preparar proyecto para explotacion y copias
 - crear cursos
 - documentar pasos
-- mergear ramas y copiar a mi pc ambos proyectos claro
 
 
 ------------------------

@@ -7,8 +7,8 @@ use Backoffice\Presentation\Controller\Panel\PanelViewController;
 use Backoffice\Presentation\Controller\Panel\PanelPeriodoSelectController;
 
 use Backoffice\Presentation\Controller\Curso\CursoDeleteController;
-use Backoffice\Presentation\Controller\Curso\CursoFormController;
-use Backoffice\Presentation\Controller\Curso\CursoUpdateController;
+use Backoffice\Presentation\Controller\Curso\CursoCreateFormController;
+use Backoffice\Presentation\Controller\Curso\CursoEditFormController;
 use Backoffice\Presentation\Controller\Curso\CursoImportPlanesPreinsController;
 use Backoffice\Presentation\Controller\Curso\CursoListController;
 use Backoffice\Presentation\Controller\Curso\CursoToggleActiveController;
@@ -56,7 +56,8 @@ use Backoffice\Presentation\Controller\Security\AdministradorLogoutController;
 
 use Backoffice\Presentation\Controller\Administrador\AdministradorProfileFormController;
 use Backoffice\Presentation\Controller\Administrador\AdministradorDeleteController;
-use Backoffice\Presentation\Controller\Administrador\AdministradorFormController;
+use Backoffice\Presentation\Controller\Administrador\AdministradorCreateFormController;
+use Backoffice\Presentation\Controller\Administrador\AdministradorEditFormController;
 use Backoffice\Presentation\Controller\Administrador\AdministradorListController;
 use Backoffice\Presentation\Controller\Administrador\AdministradorSendCredentialsController;
 use Backoffice\Presentation\Controller\Tasa\TasaDeleteController;
@@ -205,11 +206,11 @@ $adminUserListRoute = new Route('/usuarios', ['_controller' => AdministradorList
 $adminUserListRoute->setMethods(['GET']);
 $routes->add('backoffice/usuarios', $adminUserListRoute);
 
-$adminUserCreateRoute = new Route('/usuarios/crear', ['_controller' => AdministradorFormController::class]);
+$adminUserCreateRoute = new Route('/usuarios/crear', ['_controller' => AdministradorCreateFormController::class]);
 $adminUserCreateRoute->setMethods(['GET', 'POST']);
 $routes->add('backoffice/usuarios/crear', $adminUserCreateRoute);
 
-$adminUserEditRoute = new Route('/usuarios/{id}/editar', ['_controller' => AdministradorFormController::class]);
+$adminUserEditRoute = new Route('/usuarios/{id}/editar', ['_controller' => AdministradorEditFormController::class]);
 $adminUserEditRoute->setMethods(['GET', 'POST']);
 $adminUserEditRoute->setRequirement('id', '\d+');
 $routes->add('backoffice/usuarios/editar', $adminUserEditRoute);
@@ -229,16 +230,16 @@ $cursoListRoute = new Route('/cursos', ['_controller' => CursoListController::cl
 $cursoListRoute->setMethods(['GET']);
 $routes->add('backoffice/cursos', $cursoListRoute);
 
-$cursoCreateRoute = new Route('/cursos/crear', ['_controller' => CursoFormController::class]);
+$cursoCreateRoute = new Route('/cursos/crear', ['_controller' => CursoCreateFormController::class]);
 $cursoCreateRoute->setMethods(['GET', 'POST']);
 $routes->add('backoffice/cursos/crear', $cursoCreateRoute);
 
-$cursoEditRoute = new Route('/cursos/{codnum}/editar', ['_controller' => CursoFormController::class]);
+$cursoEditRoute = new Route('/cursos/{codnum}/editar', ['_controller' => CursoEditFormController::class]);
 $cursoEditRoute->setMethods(['GET']);
 $cursoEditRoute->setRequirement('codnum', '\d+');
 $routes->add('backoffice/cursos/editar', $cursoEditRoute);
 
-$cursoUpdateRoute = new Route('/cursos/{codnum}/editar', ['_controller' => CursoUpdateController::class]);
+$cursoUpdateRoute = new Route('/cursos/{codnum}/editar', ['_controller' => CursoEditFormController::class]);
 $cursoUpdateRoute->setMethods(['POST']);
 $cursoUpdateRoute->setRequirement('codnum', '\d+');
 $routes->add('backoffice/cursos/actualizar', $cursoUpdateRoute);

@@ -13,8 +13,8 @@ use Backoffice\Presentation\Controller\Panel\PanelViewController;
 use Backoffice\Presentation\Controller\Panel\PanelPeriodoSelectController;
 
 use Backoffice\Presentation\Controller\Curso\CursoDeleteController;
-use Backoffice\Presentation\Controller\Curso\CursoFormController;
-use Backoffice\Presentation\Controller\Curso\CursoUpdateController;
+use Backoffice\Presentation\Controller\Curso\CursoCreateFormController;
+use Backoffice\Presentation\Controller\Curso\CursoEditFormController;
 use Backoffice\Presentation\Controller\Curso\CursoImportPlanesPreinsController;
 use Backoffice\Presentation\Controller\Curso\CursoListController;
 use Backoffice\Presentation\Controller\Curso\CursoToggleActiveController;
@@ -35,7 +35,8 @@ use Backoffice\Presentation\Controller\Security\AdministradorLogoutController;
 
 use Backoffice\Presentation\Controller\Administrador\AdministradorProfileFormController;
 use Backoffice\Presentation\Controller\Administrador\AdministradorDeleteController;
-use Backoffice\Presentation\Controller\Administrador\AdministradorFormController;
+use Backoffice\Presentation\Controller\Administrador\AdministradorCreateFormController;
+use Backoffice\Presentation\Controller\Administrador\AdministradorEditFormController;
 use Backoffice\Presentation\Controller\Administrador\AdministradorListController;
 use Backoffice\Presentation\Controller\Administrador\AdministradorSendCredentialsController;
 
@@ -263,12 +264,13 @@ return function (ContainerConfigurator $configurator) {
     $services->set(PeriodoListController::class);
     $services->set(PeriodoOpenController::class);
     $services->set(AdministradorDeleteController::class);
-    $services->set(AdministradorFormController::class);
+    $services->set(AdministradorCreateFormController::class);
+    $services->set(AdministradorEditFormController::class);
     $services->set(AdministradorListController::class);
     $services->set(AdministradorSendCredentialsController::class);
     $services->set(CursoDeleteController::class);
-    $services->set(CursoFormController::class);
-    $services->set(CursoUpdateController::class);
+    $services->set(CursoCreateFormController::class);
+    $services->set(CursoEditFormController::class);
     $services->set(CursoImportPlanesPreinsController::class);
     $services->set(CursoListController::class);
     $services->set(CursoToggleActiveController::class);

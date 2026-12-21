@@ -3,6 +3,7 @@
 namespace Backoffice\Presentation\Controller\Curso;
 
 use Backoffice\Application\UseCase\Curso\Get\GetCursoUseCase;
+use Backoffice\Application\ReadModel\Curso\CursoDetailReadModel;
 use Backoffice\Application\UseCase\Curso\Update\UpdateCursoCommand;
 use Backoffice\Application\UseCase\Curso\Update\UpdateCursoUseCase;
 use Backoffice\Presentation\Controller\BaseController;
@@ -13,7 +14,7 @@ use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-class CursoUpdateController extends BaseController
+class CursoEditFormController extends BaseController
 {
     /** @var GetCursoUseCase */
     private $getCursoUseCase;
@@ -45,6 +46,15 @@ class CursoUpdateController extends BaseController
 
         $curso = $result->getData();
         $this->cursoFormType->createForm(CursoFormData::fromCurso($curso));
+        if ($request->isMethod('POST')) {
+            return $this->handlePostRequest($request, $codnum, $curso);
+        }
+
+        return $this->handleGetRequest($curso);
+    }
+
+    private function handlePostRequest(Request $request, string $codnum, CursoDetailReadModel $curso): Response
+    {
         $form = $this->cursoFormType->getForm();
         $form->submit($request->request->all('curso_form'));
 
@@ -62,8 +72,13 @@ class CursoUpdateController extends BaseController
             }
         }
 
+        return $this->handleGetRequest($curso);
+    }
+
+    private function handleGetRequest(CursoDetailReadModel $curso): Response
+    {
         return $this->render('@backoffice/pages/curso/form/index.html.twig', [
-            'form' => $form->createView(),
+            'form' => $this->cursoFormType->getForm()->createView(),
             'isEdit' => true,
             'curso' => $curso,
         ]);

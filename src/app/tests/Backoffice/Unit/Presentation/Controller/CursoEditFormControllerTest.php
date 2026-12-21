@@ -6,7 +6,7 @@ use Backoffice\Application\ReadModel\Curso\CursoDetailReadModel;
 use Backoffice\Application\UseCase\Curso\Get\GetCursoUseCase;
 use Backoffice\Application\UseCase\Curso\Update\UpdateCursoCommand;
 use Backoffice\Application\UseCase\Curso\Update\UpdateCursoUseCase;
-use Backoffice\Presentation\Controller\Curso\CursoUpdateController;
+use Backoffice\Presentation\Controller\Curso\CursoEditFormController;
 use Backoffice\Presentation\Form\Curso\CursoFormFactory;
 use Backoffice\Presentation\Form\Curso\CursoFormType;
 use Backoffice\Presentation\Session\AdminSessionData;
@@ -28,8 +28,42 @@ use Symfony\Component\Security\Csrf\TokenStorage\SessionTokenStorage;
 use Symfony\Component\Validator\Validation;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-class CursoUpdateControllerTest extends TestCase
+class CursoEditFormControllerTest extends TestCase
 {
+    public function testEditLoadsSavedDescriptionsIntoFormFields(): void
+    {
+        $curso = $this->createMock(CursoDetailReadModel::class);
+        $curso->method('getDesces')->willReturn('Descripción guardada');
+        $curso->method('getDescen')->willReturn('Saved description');
+        $curso->method('getTipoCursoCodnum')->willReturn('42');
+        $get = $this->createMock(GetCursoUseCase::class);
+        $get->method('execute')->with('4')->willReturn(Result::ok($curso));
+        $form = $this->createMock(FormInterface::class);
+        $form->expects(self::never())->method('submit');
+        $form->method('createView')->willReturn(new FormView());
+        $type = $this->createMock(CursoFormType::class);
+        $type->expects(self::once())->method('createForm')->with(self::callback(static function (array $data): bool {
+            return $data['desces'] === 'Descripción guardada' && $data['descen'] === 'Saved description' && $data['tipo_codnum'] === '42';
+        }));
+        $type->method('getForm')->willReturn($form);
+        $controller = new class($get, $this->createMock(UpdateCursoUseCase::class), $type) extends CursoEditFormController {
+            public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
+            {
+                return new Response('', $status, $headers);
+            }
+        };
+        $session = new Session(new MockArraySessionStorage());
+        $admin = AdminSessionData::empty();
+        $admin->setSuperUser(true);
+        $admin->setSelectedPeriodoAnyoAcademico('2026-27');
+        $session->set('backoffice_session', $admin);
+        $controller->setSession($session);
+        $request = Request::create('/cursos/4/editar');
+        $request->attributes->set('codnum', '4');
+
+        self::assertSame(200, $controller($request)->getStatusCode());
+    }
+
     public function testValidSubmissionUpdatesSelectedCourse(): void
     {
         $get = $this->getCase();
@@ -173,9 +207,9 @@ class CursoUpdateControllerTest extends TestCase
         return $type;
     }
 
-    private function controller(GetCursoUseCase $get, UpdateCursoUseCase $update, CursoFormType $type, bool $superUser = true): CursoUpdateController
+    private function controller(GetCursoUseCase $get, UpdateCursoUseCase $update, CursoFormType $type, bool $superUser = true): CursoEditFormController
     {
-        $controller = new class($get, $update, $type) extends CursoUpdateController {
+        $controller = new class($get, $update, $type) extends CursoEditFormController {
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {

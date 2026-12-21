@@ -4,32 +4,25 @@ namespace Backoffice\Presentation\Controller\Curso;
 
 use Backoffice\Application\UseCase\Curso\Create\CreateCursoCommand;
 use Backoffice\Application\UseCase\Curso\Create\CreateCursoUseCase;
-use Backoffice\Application\UseCase\Curso\Get\GetCursoUseCase;
 use Backoffice\Presentation\Controller\BaseController;
-use Backoffice\Presentation\Form\Curso\CursoFormData;
 use Backoffice\Presentation\Form\Curso\CursoFormType;
-use Base\Shared\Application\Result\ResultCode;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Form\FormError;
 
-class CursoFormController extends BaseController
+class CursoCreateFormController extends BaseController
 {
 
     /** @var CreateCursoUseCase */
     private $createCursoUseCase;
-    /** @var GetCursoUseCase */
-    private $getCursoUseCase;
     /** @var CursoFormType */
     private $cursoFormType;
 
     public function __construct(
         CreateCursoUseCase $createCursoUseCase,
-        GetCursoUseCase $getCursoUseCase,
         CursoFormType $cursoFormType
     ) {
         $this->createCursoUseCase = $createCursoUseCase;
-        $this->getCursoUseCase = $getCursoUseCase;
         $this->cursoFormType = $cursoFormType;
     }
 
@@ -49,10 +42,7 @@ class CursoFormController extends BaseController
 
     private function handleGetRequest(Request $request): Response
     {
-        $context = $this->resolveContext($request);
-        if ($context['redirect'] instanceof Response) {
-            return $context['redirect'];
-        }
+        $context = $this->resolveContext();
 
         $this->cursoFormType->createForm($context['initialData']);
         $form = $this->cursoFormType->getForm();
@@ -66,10 +56,7 @@ class CursoFormController extends BaseController
 
     private function handlePostRequest(Request $request): Response
     {
-        $context = $this->resolveContext($request);
-        if ($context['redirect'] instanceof Response) {
-            return $context['redirect'];
-        }
+        $context = $this->resolveContext();
 
         $this->cursoFormType->createForm($context['initialData']);
         $form = $this->cursoFormType->getForm();
@@ -102,41 +89,16 @@ class CursoFormController extends BaseController
         ]);
     }
 
-    private function resolveContext(Request $request): array
+    private function resolveContext(): array
     {
-        $codnumParam = $request->attributes->get('codnum');
-        $codnum = $codnumParam !== null ? (string) $codnumParam : null;
-        $isEdit = $codnum !== null;
-        $curso = null;
-        $initialData = [
-            'centro' => '2',
-            'anio' => (int) date('Y'),
-            'any_anyaca' => $this->getSessionService()->getSelectedPeriodoAnyoAcademico(),
-        ];
-
-        if ($isEdit) {
-            $result = $this->getCursoUseCase->execute((string) $codnum);
-            if ($result->getStatusCode() !== ResultCode::OK) {
-                $this->flashBag('danger', $result->getMessage());
-                return [
-                    'redirect' => $this->redirect('backoffice/cursos'),
-                    'codnum' => $codnum,
-                    'isEdit' => $isEdit,
-                    'curso' => null,
-                    'initialData' => [],
-                ];
-            }
-
-            $curso = $result->getData();
-            $initialData = CursoFormData::fromCurso($curso);
-        }
-
         return [
-            'redirect' => null,
-            'codnum' => $codnum,
-            'isEdit' => $isEdit,
-            'curso' => $curso,
-            'initialData' => $initialData,
+            'isEdit' => false,
+            'curso' => null,
+            'initialData' => [
+                'centro' => '2',
+                'anio' => (int) date('Y'),
+                'any_anyaca' => $this->getSessionService()->getSelectedPeriodoAnyoAcademico(),
+            ],
         ];
     }
 }

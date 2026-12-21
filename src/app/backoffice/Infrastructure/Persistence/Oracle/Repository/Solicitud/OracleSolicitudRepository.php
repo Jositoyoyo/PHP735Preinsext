@@ -28,9 +28,9 @@ class OracleSolicitudRepository implements SolicitudRepositoryInterface
         return $this->solicitudes->existsByCursoCodnum($cursoCodnum);
     }
 
-    public function assignCurso(string $codnum, string $cursoCodalf): void
+    public function assignCurso(string $codnum, string $cursoCodnum): void
     {
-        $this->solicitudes->assignCurso($codnum, $cursoCodalf);
+        $this->solicitudes->assignCurso($codnum, $cursoCodnum);
     }
 
     public function delete(string $codnum): void

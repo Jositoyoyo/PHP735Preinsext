@@ -3,6 +3,8 @@
 Urgentes
 -----------------------------------
 
+
+- dividir controladores como en SolicitudFormController
 - añadir restricciones tablaq solicitudes
 - cuando haga deploy en prod actualiza tambien la version en desarrollo
 
@@ -18,7 +20,7 @@ preparar proyecto para explotacion y copias
 
 
 ------------------------>
-DB PRE ACTUALIZAR LAS TABLAS MESES Y SEMANAS CON COMPROBACION y solicitudes
+DB PRE ACTUALIZAR LAS TABLAS MESES Y SEMANAS CON COMPROBACION y solicitudes, curso y tipo curso
 
-cambiar solicitudes detalles VPREXT_SOLICITUDES_DETALLES y VPREXT_SOLICITUDES
+cambiar solicitudes detalles VPREXT_SOLICITUDES_DETALLES y VPREXT_SOLICITUDES, vprext_cursos
 actualizar tambien procedmiento solicitud, quitar curso_codald

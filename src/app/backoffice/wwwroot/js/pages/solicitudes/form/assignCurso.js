@@ -5,12 +5,12 @@
         root = root && typeof root.querySelector === 'function' ? root : document;
         fetchImpl = fetchImpl || window.fetch.bind(window);
         reload = reload || function () { window.location.reload(); };
-        var input = root.querySelector('[data-curso-codalf-input]');
-        var button = root.querySelector('[data-curso-codalf-submit]');
-        var error = root.querySelector('[data-curso-codalf-error]');
-        var toggle = root.querySelector('[data-curso-codalf-toggle]');
-        var group = root.querySelector('[data-curso-codalf-group]');
-        var close = root.querySelector('[data-curso-codalf-close]');
+        var input = root.querySelector('[data-curso-codnum-input]');
+        var button = root.querySelector('[data-curso-codnum-submit]');
+        var error = root.querySelector('[data-curso-codnum-error]');
+        var toggle = root.querySelector('[data-curso-codnum-toggle]');
+        var group = root.querySelector('[data-curso-codnum-group]');
+        var close = root.querySelector('[data-curso-codnum-close]');
         if (!input || !button || !error) { return; }
 
         function showAssignmentForm() {
@@ -58,10 +58,10 @@
             }
 
             button.disabled = true;
-            fetchImpl(button.dataset.cursoCodalfUrl, {
+            fetchImpl(button.dataset.cursoCodnumUrl, {
                 method: 'POST',
                 headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
-                body: JSON.stringify({cursoCodalf: code})
+                body: JSON.stringify({cursoCodnum: code})
             }).then(function (response) {
                 return response.json().then(function (payload) {
                     if (!response.ok || !payload.success) { throw new Error(payload.message || ''); }

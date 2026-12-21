@@ -31,6 +31,11 @@ class OracleCursoRepository implements CursoRepositoryInterface
         return CursoMapper::mapRowsToEntity($this->cursos->findByAnyoAcademico($anyAnyaca));
     }
 
+    public function findActiveByAnyoAndTipo(string $anyAnyaca, string $tipoCodnum): array
+    {
+        return CursoMapper::mapRowsToEntity($this->cursos->findActiveByAnyoAndTipo($anyAnyaca, $tipoCodnum));
+    }
+
     public function findOneByCodalfAndAnyoAcademico(string $codalf, string $anyAnyaca): ?Curso
     {
         return CursoMapper::mapRowToEntity($this->cursos->findOneByCodalfAndAnyoAcademico($codalf, $anyAnyaca));

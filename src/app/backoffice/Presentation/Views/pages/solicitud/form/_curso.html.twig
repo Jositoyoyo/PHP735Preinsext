@@ -9,7 +9,7 @@
         </div>
     </div>
 
-    {% set hasCurso = solicitud.cursoCodalf is not null %}
+    {% set hasCurso = solicitud.cursoCodnum is not null %}
     {% set hasOtraFechaInicio = solicitud.otraFechaInicio is not null %}
 
     <div class="gestion-grid">
@@ -35,47 +35,42 @@
 
     <div class="col-12 col-xl-12 mb-2 mt-2">
 
-        <label for="cursoCodalf">{{ 'app.solicitudes.form.readonly.curso.codigo'|trans }}</label>
-
-        {% if hasOtraFechaInicio %}
-
-            {% if hasCurso %}
-            <button class="btn btn-secondary btn-sm" type="button" data-curso-codalf-toggle
-                aria-controls="cursoCodalfGroup" aria-expanded="false">
-                <i class="bi bi-pencil-square me-1"></i>
-                    {{ solicitud.cursoCodalf }}
-            </button>
-            {% else %}
+        <label for="cursoCodnum">{{ 'app.solicitudes.form.readonly.curso.codigo'|trans }}</label>
+            {% if not hasCurso %}
             <span class="d-block text-muted small">
                 {{ 'app.solicitudes.form.readonly.curso.documento_info'|trans }}
             </span>
-            <button class="btn btn-secondary btn-sm" type="button" data-curso-codalf-toggle
-                aria-controls="cursoCodalfGroup" aria-expanded="false">
-                <i class="bi bi-plus-lg me-1"></i>
-                    {{ 'app.solicitudes.form.readonly.curso.asignar'|trans }}               
-            </button>
             {% endif %}
+        <button class="btn btn-secondary btn-sm" type="button" data-curso-codnum-toggle
+            aria-controls="cursoCodnumGroup" aria-expanded="false">
+            <i class="bi {{ hasCurso ? 'bi-pencil-square' : 'bi-plus-lg' }} me-1" aria-hidden="true"></i>
+            {{ hasCurso ? (solicitud.cursoCodalf ?: solicitud.cursoCodnum) : 'app.solicitudes.form.readonly.curso.asignar'|trans }}
+        </button>
 
-        {% endif %}
-
-        <div id="cursoCodalfGroup" style="width: 516px;" class="input-group mt-1"{% if hasOtraFechaInicio %} hidden{% endif %} data-curso-codalf-group>
-
-            <input id="cursoCodalf" class="form-control" type="text" required maxlength="4"
-                value="{{ hasCurso ? solicitud.cursoCodalf : '' }}" data-curso-codalf-input
-                aria-describedby="cursoCodalfError">
-            <button class="btn btn-outline-secondary btn-sm" type="button" data-curso-codalf-submit
-                data-curso-codalf-url="{{ path('backoffice/solicitudes/curso/asignar', {'codnum': solicitud.codnum}) }}"
+        <div id="cursoCodnumGroup" class="input-group mt-1" hidden data-curso-codnum-group>
+            <select id="cursoCodnum" class="form-select" required data-curso-codnum-input
+                aria-describedby="cursoCodnumError" {% if availableCourses is empty %}disabled{% endif %}>
+                <option value="">{{ 'app.solicitudes.form.messages.curso_select'|trans }}</option>
+                {% for curso in availableCourses %}
+                    <option value="{{ curso.codnum }}" {% if curso.codnum == solicitud.cursoCodnum %}selected{% endif %}>
+                        {{ curso.codalf }} - {{ curso.nomes }} ({{ curso.fechaInicio ?: '-' }} - {{ curso.fechaFin ?: '-' }}) #{{ curso.codnum }}
+                    </option>
+                {% endfor %}
+            </select>
+            <button class="btn btn-outline-secondary btn-sm" type="button" data-curso-codnum-submit
+                data-curso-codnum-url="{{ path('backoffice/solicitudes/curso/asignar', {'codnum': solicitud.codnum}) }}"
                 data-required-message="{{ 'app.solicitudes.form.messages.curso_code_required'|trans }}"
-                data-error-message="{{ 'app.solicitudes.form.messages.curso_assign_failed'|trans }}">
+                data-error-message="{{ 'app.solicitudes.form.messages.curso_assign_failed'|trans }}" {% if availableCourses is empty %}disabled{% endif %}>
                 {{ 'app.solicitudes.form.readonly.curso.asignar'|trans }}
             </button>
 
-            <button class="btn btn-outline-danger btn-sm" type="button" data-curso-codalf-close>
-                Cerrar
+            <button class="btn btn-outline-danger btn-sm" type="button" data-curso-codnum-close>
+                {{ 'app.solicitudes.form.messages.curso_close'|trans }}
             </button>
 
         </div>
-        <div id="cursoCodalfError" class="invalid-feedback d-block" data-curso-codalf-error hidden role="alert"></div>
+        {% if availableCourses is empty %}<p class="text-muted small mt-1">{{ 'app.solicitudes.form.messages.curso_no_options'|trans }}</p>{% endif %}
+        <div id="cursoCodnumError" class="text-danger small mt-1" data-curso-codnum-error hidden role="alert"></div>
 
     </div>
     

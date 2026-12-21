@@ -8,6 +8,6 @@ interface SolicitudRepositoryInterface
 {
     public function findByCodnum(string $codnum) : ?Solicitud;
     public function existsByCursoCodnum(string $cursoCodnum): bool;
-    public function assignCurso(string $codnum, string $cursoCodalf): void;
+    public function assignCurso(string $codnum, string $cursoCodnum): void;
     public function delete(string $codnum): void;
 }

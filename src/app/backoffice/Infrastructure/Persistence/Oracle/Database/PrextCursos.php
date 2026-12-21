@@ -54,6 +54,15 @@ class PrextCursos extends OracleDatabase
         return $this->query->execute()->fetchObjectAll();
     }
 
+    public function findActiveByAnyoAndTipo(string $anyAnyaca, string $tipoCodnum): array
+    {
+        $sql = "SELECT c.* FROM uimpadm.vprext_cursos c WHERE c.any_anyaca = :any_anyaca AND c.tipocurso_codnum = :tipo_codnum AND c.activo = 'S' ORDER BY c.codalf, c.fecha_inicio, c.codnum";
+        $this->query->prepare($sql);
+        $this->query->bindParam(':any_anyaca', $anyAnyaca);
+        $this->query->bindParam(':tipo_codnum', $tipoCodnum);
+        return $this->query->execute()->fetchObjectAll();
+    }
+
     public function findOneByCodalfAndAnyoAcademico(string $codalf, string $anyAnyaca): ?object
     {
         $sql = "SELECT * FROM (

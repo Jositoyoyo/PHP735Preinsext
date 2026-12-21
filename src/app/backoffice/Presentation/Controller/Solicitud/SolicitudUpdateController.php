@@ -25,6 +25,7 @@ class SolicitudUpdateController extends BaseController
 
         $codnum  = trim((string) $request->attributes->get('codnum', ''));
         $usuario = $this->getSessionService()->getSessionData()->getNombre();
+        
         $result  = $this->UpdateUseCase->execute(
             SolicitudUpdateUpdateCommand::fromArray(
                 $codnum, 

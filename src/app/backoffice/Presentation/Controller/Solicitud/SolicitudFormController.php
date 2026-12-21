@@ -6,6 +6,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Backoffice\Application\ReadModel\Solicitud\SolicitudDetailViewDataReadModel;
 use Backoffice\Application\UseCase\Solicitud\Get\GetSolicitudGetUseCase;
+use Backoffice\Application\UseCase\Solicitud\AssignCurso\AssignSolicitudCursoUseCase;
 use Backoffice\Presentation\Controller\BaseController;
 use Backoffice\Presentation\Form\Solicitud\SolicitudFormType;
 use Base\Shared\Application\Result\ResultCode;
@@ -17,11 +18,14 @@ class SolicitudFormController extends BaseController
     private $getSolicitudDetailUseCase;
     /** @var SolicitudFormType */
     private $gestionFormType;
+    /** @var AssignSolicitudCursoUseCase */
+    private $assignCurso;
 
-    public function __construct(GetSolicitudGetUseCase $getSolicitudDetailUseCase, SolicitudFormType $gestionFormType)
+    public function __construct(GetSolicitudGetUseCase $getSolicitudDetailUseCase, SolicitudFormType $gestionFormType, AssignSolicitudCursoUseCase $assignCurso)
     {
         $this->getSolicitudDetailUseCase = $getSolicitudDetailUseCase;
         $this->gestionFormType = $gestionFormType;
+        $this->assignCurso = $assignCurso;
     }
 
     public function __invoke(Request $request): Response
@@ -44,9 +48,15 @@ class SolicitudFormController extends BaseController
             $viewData->getGestionFormData()
         );
 
+        $solicitud = $viewData->getSolicitud();
+        $availableCourses = [];
+        if ($solicitud->getCursoCodnum() === null || $solicitud->getOtraFechaInicio() !== null) {
+            $availableCourses = $this->assignCurso->availableCourses($solicitud->getAnyoAcademico(), $solicitud->getTipoCursoCodnum());
+        }
         return $this->render('@backoffice/pages/solicitud/form/index.html.twig', [
             'documentos'  => $viewData->getDocumentos(),
-            'solicitud'   => $viewData->getSolicitud(),
+            'solicitud'   => $solicitud,
+            'availableCourses' => $availableCourses,
             'hasRecibos'  => $viewData->hasRecibos(),
             'gestionForm' => $this->gestionFormType->getForm()->createView(),
         ]);

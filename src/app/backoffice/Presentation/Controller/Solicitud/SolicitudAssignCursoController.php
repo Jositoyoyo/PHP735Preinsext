@@ -20,24 +20,24 @@ class SolicitudAssignCursoController extends BaseController
     public function __invoke(Request $request): Response
     {
         
-        $payload = $request->toArray();
+        $payload = json_decode($request->getContent(), true);
+        $cursoCodnum = is_array($payload) && isset($payload['cursoCodnum']) && is_string($payload['cursoCodnum'])
+            ? $payload['cursoCodnum'] : null;
 
         $result = $this->assignCurso->execute(
             $request->attributes->get('codnum', ''),
-            $payload['cursoCodalf'] ?? null
+            $cursoCodnum
         );
 
         if ($result->isSuccess()) {
             return $this->jsonResponse(['success' => true]);
         }
 
-        $status = $result->getMessage() === 'app.solicitudes.form.messages.curso_ambiguous'
-            ? Response::HTTP_CONFLICT
-            : $result->getStatusCode();
-
         return $this->jsonResponse([
-            'success' => false,
-            'message' => $this->translator($result->getMessage()),
-        ], $status);
+            'success' => false, 
+            'message' => $this->translator($result->getMessage())], 
+            $result->getStatusCode()
+        );
+
     }
 }

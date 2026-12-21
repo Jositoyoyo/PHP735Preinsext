@@ -9,6 +9,8 @@ interface CursoRepositoryInterface
     public function findAll(): array;
 
     public function findByAnyoAcademico(string $anyAnyaca): array;
+
+    public function findActiveByAnyoAndTipo(string $anyAnyaca, string $tipoCodnum): array;
     
     public function findOneByCodalfAndAnyoAcademico(string $codalf, string $anyAnyaca): ?Curso;
 

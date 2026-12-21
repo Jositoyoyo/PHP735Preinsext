@@ -12,19 +12,15 @@ class PrextSolicitudesTest extends TestCase
     public function testAssignCursoUpdatesOnlyCourseFields(): void
     {
         $query = $this->createMock(OracleQueryInterface::class);
-        $query->expects(self::once())->method('prepare')->with(self::callback(function (string $sql): bool {
-            self::assertStringNotContainsString('curso_codnum', $sql);
-            self::assertStringContainsString('curso_codalf = :curso_codalf', $sql);
-            self::assertStringNotContainsString('nombre =', $sql);
-            return true;
-        }))->willReturnSelf();
-        $query->expects(self::exactly(2))->method('bindParam')->willReturnSelf();
-        $query->expects(self::once())->method('execute')->willReturnSelf();
+        $query->expects(self::once())->method('callProcedure')->with(
+            'BEGIN uimpadm.pkg_preinsext.actualizarsol_curso_codnum(:p_codnum, :p_curso_codnum); END;',
+            [[':p_codnum', '12', 50], [':p_curso_codnum', '99', 50]]
+        )->willReturn([]);
         $connection = $this->createMock(OracleConnectionInterface::class);
         $connection->method('createQuery')->willReturn($query);
         $database = new PrextSolicitudes();
         $database->setConnection($connection);
 
-        $database->assignCurso('12', 'ABC');
+        $database->assignCurso('12', '99');
     }
 }

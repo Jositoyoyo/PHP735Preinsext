@@ -357,8 +357,12 @@ app:
           empty: "No hay documentación asociada a esta solicitud."
 
       messages:
-        curso_code_required: "El código del curso es obligatorio."
-        curso_not_found: "No se ha encontrado un curso con ese código para el año académico de la solicitud."
+        curso_code_required: "Selecciona un curso."
+        curso_not_found: "No se ha encontrado el curso seleccionado."
+        curso_not_eligible: "El curso debe estar activo y corresponder al año académico y tipo de la solicitud."
+        curso_select: "Selecciona un curso"
+        curso_no_options: "No hay cursos activos disponibles para el año y tipo de esta solicitud."
+        curso_close: "Cerrar"
         curso_ambiguous: "El código del curso identifica más de un curso en el año académico de la solicitud."
         curso_assign_failed: "No se pudo asignar el curso."
         invalid_request: "Solicitud no válida."

@@ -20,27 +20,42 @@ class AssignSolicitudCursoUseCase
         $this->cursos = $cursos;
     }
 
-    public function execute(string $solicitudCodnum, ?string $cursoCodalf): Result
+    public function execute(?string $solicitudCodnum, ?string $cursoCodnum): Result
     {
-
-        if ($solicitudCodnum === '' || $cursoCodalf === '') 
-        {
+        $solicitudCodnum = trim((string) $solicitudCodnum);
+        $cursoCodnum = trim((string) $cursoCodnum);
+        if ($cursoCodnum === '' || !preg_match('/^[0-9]+$/D', $cursoCodnum)) {
             return Result::badRequest('app.solicitudes.form.messages.curso_code_required');
         }
-
-        $solicitud = $this->solicitudes->findByCodnum($solicitudCodnum);
+        $solicitud = $solicitudCodnum === '' ? null : $this->solicitudes->findByCodnum($solicitudCodnum);
         if ($solicitud === null) {
             return Result::notFound('app.solicitudes.form.messages.not_found');
         }
-
-        $curso = $this->cursos->findOneByCodalfAndAnyoAcademico($cursoCodalf, $solicitud->getAnyoAcademico());
-        if ($curso === null) {
+        $curso = $this->cursos->findOneByCodnum($cursoCodnum);
+        if (!$curso) {
             return Result::notFound('app.solicitudes.form.messages.curso_not_found');
         }
-
-        $this->solicitudes->assignCurso($solicitudCodnum, $cursoCodalf);
+        $year = trim((string) $solicitud->getAnyoAcademico());
+        $type = trim((string) $solicitud->getTipoCodnum());
+        if ($year === '' || $type === '' || !$curso->isActivo()
+            || trim((string) $curso->getAnyAnyaca()) !== $year
+            || trim((string) $curso->getTipoCursoCodnum()) !== $type) {
+            return Result::invalid('app.solicitudes.form.messages.curso_not_eligible');
+        }
+        try {
+            $this->solicitudes->assignCurso($solicitudCodnum, $cursoCodnum);
+        } catch (\Throwable $exception) {
+            return Result::error('app.solicitudes.form.messages.curso_assign_failed');
+        }
 
         return Result::ok();
 
+    }
+
+    public function availableCourses(?string $year, ?string $type): array
+    {
+        $year = trim((string) $year);
+        $type = trim((string) $type);
+        return $year === '' || $type === '' ? [] : $this->cursos->findActiveByAnyoAndTipo($year, $type);
     }
 }

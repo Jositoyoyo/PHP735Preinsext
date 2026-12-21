@@ -563,7 +563,7 @@ class Solicitud
 
     public function resetOtraFecha(): void
     {
-        $this->otra_fecha = null;
+        $this->otra_fecha = 'N';
         $this->otra_fini = null;
         $this->otra_ffin = null;
     }

@@ -20,7 +20,7 @@ interface CursoRepositoryInterface
 
     public function existsAny(): bool;
 
-    public function existsByImportKey(string $codalf, string $numSemanas, string $mes, string $anio, string $anyAnyaca, string $tipoCodalf): bool;
+    public function existsByImportKey(string $codalf, string $numSemanas, string $mes, string $anio, string $anyAnyaca, string $tipoCodnum): bool;
 
     public function insert(Curso $curso): void;
 

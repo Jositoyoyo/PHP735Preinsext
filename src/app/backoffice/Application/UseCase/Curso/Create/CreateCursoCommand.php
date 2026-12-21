@@ -36,7 +36,7 @@ class CreateCursoCommand
     public $anyAnyaca;
 
     /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
-    public $tipoCodalf;
+    public $tipoCodnum;
 
     /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $fechaInicio;
@@ -64,7 +64,7 @@ class CreateCursoCommand
         ?string $descen,
         ?string $centro,
         ?string $anyAnyaca,
-        ?string $tipoCodalf,
+        ?string $tipoCodnum,
         ?string $fechaInicio,
         ?string $fechaFin,
         ?string $numhor,
@@ -79,7 +79,7 @@ class CreateCursoCommand
         $this->descen = $descen;
         $this->centro = $centro;
         $this->anyAnyaca = $anyAnyaca;
-        $this->tipoCodalf = $tipoCodalf;
+        $this->tipoCodnum = $tipoCodnum;
         $this->fechaInicio = $fechaInicio;
         $this->fechaFin = $fechaFin;
         $this->numhor = $numhor;
@@ -98,7 +98,7 @@ class CreateCursoCommand
             self::stringOrNull($data, 'descen'),
             self::stringOrNull($data, 'centro'),
             self::stringOrNull($data, 'any_anyaca'),
-            self::stringOrNull($data, 'tipo_codalf'),
+            self::stringOrNull($data, 'tipo_codnum'),
             self::stringOrNull($data, 'fecha_inicio'),
             self::stringOrNull($data, 'fecha_fin'),
             self::stringOrNull($data, 'numhor'),
@@ -117,7 +117,7 @@ class CreateCursoCommand
         $this->descen = self::trimOrNull($this->descen);
         $this->centro = self::trimOrNull($this->centro);
         $this->anyAnyaca = self::trimOrNull($this->anyAnyaca);
-        $this->tipoCodalf = self::trimOrNull($this->tipoCodalf);
+        $this->tipoCodnum = self::trimOrNull($this->tipoCodnum);
         $this->fechaInicio = self::trimOrNull($this->fechaInicio);
         $this->fechaFin = self::trimOrNull($this->fechaFin);
         $this->numhor = self::trimOrNull($this->numhor);

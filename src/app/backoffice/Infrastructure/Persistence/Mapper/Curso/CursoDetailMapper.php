@@ -29,7 +29,8 @@ class CursoDetailMapper
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'num_semanas')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'mes')),
             BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'anio')),
-            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'activo'))
+            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'activo')),
+            BaseMapper::nullableTrimmedString(BaseMapper::value($row, 'tipocurso_codnum'))
         );
     }
 }

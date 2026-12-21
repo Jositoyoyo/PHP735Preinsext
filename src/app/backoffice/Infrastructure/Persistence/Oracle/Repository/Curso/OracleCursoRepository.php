@@ -56,7 +56,7 @@ class OracleCursoRepository implements CursoRepositoryInterface
         return $this->cursos->existsAny();
     }
 
-    public function existsByImportKey(string $codalf, string $numSemanas, string $mes, string $anio, string $anyAnyaca, string $tipoCodalf): bool
+    public function existsByImportKey(string $codalf, string $numSemanas, string $mes, string $anio, string $anyAnyaca, string $tipoCodnum): bool
     {
         return $this->cursos->existsByImportKey(
             $codalf,
@@ -64,7 +64,7 @@ class OracleCursoRepository implements CursoRepositoryInterface
             $mes,
             $anio,
             $anyAnyaca,
-            $tipoCodalf
+            $tipoCodnum
         );
     }
 
@@ -79,7 +79,6 @@ class OracleCursoRepository implements CursoRepositoryInterface
             'desc3' => $curso->getDescen(),
             'centro' => $curso->getCentro(),
             'any_anyaca' => $curso->getAnyAnyaca(),
-            'tipo_codalf' => $curso->getTipoCodalf(),
             'fecha_inicio' => $curso->getFechaInicio(),
             'fecha_fin' => $curso->getFechaFin(),
             'numhor' => $curso->getNumhor(),
@@ -100,7 +99,6 @@ class OracleCursoRepository implements CursoRepositoryInterface
             'desc3' => $curso->getDescen(),
             'centro' => $curso->getCentro(),
             'any_anyaca' => $curso->getAnyAnyaca(),
-            'tipo_codalf' => $curso->getTipoCodalf(),
             'fecha_inicio' => $curso->getFechaInicio(),
             'fecha_fin' => $curso->getFechaFin(),
             'numhor' => $curso->getNumhor(),

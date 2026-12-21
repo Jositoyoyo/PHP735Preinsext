@@ -23,7 +23,7 @@ class CursoListCriteria
             }
             $this->filters[$field] = trim($value);
         }
-        foreach (['semanas', 'mes'] as $field) {
+        foreach (['tipo_curso', 'semanas', 'mes'] as $field) {
             if ($this->filters[$field] !== '' && !preg_match('/^[0-9]+$/D', $this->filters[$field])) {
                 $this->errors[$field] = 'backoffice.cursos.filters.invalid';
             }

@@ -25,7 +25,7 @@ class CreateCursoCommandValidationTest extends TestCase
         $valid = CreateCursoCommand::fromArray([
             'codalf' => ' ESP ', 'any_anyaca' => ' 2026 ', 'desces' => ' Descripcion ES ',
             'descen' => ' Description EN ', 'num_semanas' => ' 4 ',
-            'nomes' => 'Nombre', 'nomen' => 'Name', 'centro' => '2', 'tipo_codalf' => '48',
+            'nomes' => 'Nombre', 'nomen' => 'Name', 'centro' => '2', 'tipo_codnum' => '48',
             'fecha_inicio' => '15/06/26', 'fecha_fin' => '26/06/26', 'numhor' => '50',
             'mes' => '6', 'anio' => '2026',
         ]);
@@ -51,7 +51,7 @@ class CreateCursoCommandValidationTest extends TestCase
         $errors = CursoValidation::invalid($violations)->getMeta()['errors'];
         self::assertCount(12, $errors);
         self::assertArrayHasKey('any_anyaca', $errors);
-        self::assertArrayHasKey('tipo_codalf', $errors);
+        self::assertArrayHasKey('tipo_codnum', $errors);
         self::assertArrayHasKey('fecha_inicio', $errors);
         self::assertArrayHasKey('num_semanas', $errors);
     }
@@ -59,7 +59,7 @@ class CreateCursoCommandValidationTest extends TestCase
     public function testDescriptionsAreOptionalForCreateAndUpdate(): void
     {
         $data = ['codalf' => 'ESP', 'nomes' => 'Nombre', 'nomen' => 'Name', 'centro' => '2',
-            'any_anyaca' => '2026-27', 'tipo_codalf' => '48', 'fecha_inicio' => '15/06/26',
+            'any_anyaca' => '2026-27', 'tipo_codnum' => '48', 'fecha_inicio' => '15/06/26',
             'fecha_fin' => '26/06/26', 'numhor' => '50', 'num_semanas' => '4', 'mes' => '6', 'anio' => '2026'];
         foreach ([CreateCursoCommand::fromArray($data), UpdateCursoCommand::fromArray($data)] as $command) {
             self::assertSame([], $this->messagesFor($command));
@@ -72,7 +72,7 @@ class CreateCursoCommandValidationTest extends TestCase
     public function testHoursAndYearRulesApplyToBothCommands(string $field, string $value, bool $valid): void
     {
         $data = ['codalf' => 'ESP', 'nomes' => 'Nombre', 'nomen' => 'Name', 'centro' => '2',
-            'any_anyaca' => '2026-27', 'tipo_codalf' => '48', 'fecha_inicio' => '15/06/26',
+            'any_anyaca' => '2026-27', 'tipo_codnum' => '48', 'fecha_inicio' => '15/06/26',
             'fecha_fin' => '26/06/26', 'numhor' => '0', 'num_semanas' => '4', 'mes' => '6', 'anio' => '1'];
         $data[$field] = $value;
         foreach ([CreateCursoCommand::fromArray($data), UpdateCursoCommand::fromArray($data)] as $command) {

@@ -11,7 +11,7 @@ class CursoValidation
     public static function invalidType(): Result
     {
         $message = 'backoffice.cursos.messages.invalid_type_year';
-        return Result::badRequest($message, null, ['errors' => ['tipo_codalf' => $message]]);
+        return Result::badRequest($message, null, ['errors' => ['tipo_codnum' => $message]]);
     }
 
     public static function invalidWeeks(): Result
@@ -28,7 +28,7 @@ class CursoValidation
 
     public static function invalid(ConstraintViolationListInterface $violations): Result
     {
-        $aliases = ['anyAnyaca' => 'any_anyaca', 'tipoCodalf' => 'tipo_codalf', 'fechaInicio' => 'fecha_inicio', 'fechaFin' => 'fecha_fin', 'numSemanas' => 'num_semanas'];
+        $aliases = ['anyAnyaca' => 'any_anyaca', 'tipoCodnum' => 'tipo_codnum', 'fechaInicio' => 'fecha_inicio', 'fechaFin' => 'fecha_fin', 'numSemanas' => 'num_semanas'];
         $errors = [];
         foreach ($violations as $violation) {
             $path = $violation->getPropertyPath();

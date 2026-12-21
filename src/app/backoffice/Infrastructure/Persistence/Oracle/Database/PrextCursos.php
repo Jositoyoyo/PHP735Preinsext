@@ -17,7 +17,7 @@ class PrextCursos extends OracleDatabase
                 $params[':' . $key] = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $criteria->get($key)) . '%';
             }
         }
-        foreach (['tipo_curso' => 'tipo_codalf', 'semanas' => 'num_semanas', 'mes' => 'mes', 'estado' => 'activo'] as $key => $column) {
+        foreach (['tipo_curso' => 'tipocurso_codnum', 'semanas' => 'num_semanas', 'mes' => 'mes', 'estado' => 'activo'] as $key => $column) {
             if ($criteria->get($key) !== '') {
                 $conditions[] = "c.$column = :$key";
                 $params[':' . $key] = $criteria->get($key);
@@ -104,7 +104,7 @@ class PrextCursos extends OracleDatabase
     }
 
     //revisar si es necesario este metodo, ya que no se usa en ningun lado
-    public function existsByImportKey(string $codalf, string $numSemanas, string $mes, string $anio, string $anyAnyaca, string $tipoCodalf): bool
+    public function existsByImportKey(string $codalf, string $numSemanas, string $mes, string $anio, string $anyAnyaca, string $tipoCodnum): bool
     {
         $sql = "SELECT c.codnum FROM uimpadm.vprext_cursos c
                 WHERE c.codalf = :codalf
@@ -112,7 +112,7 @@ class PrextCursos extends OracleDatabase
                   AND c.mes = :mes
                   AND c.anio = :anio
                   AND c.any_anyaca = :any_anyaca
-                  AND c.tipo_codalf = :tipo_codalf";
+                  AND c.tipocurso_codnum = :tipo_codnum";
 
         $this->query->prepare($sql);
         $this->query->bindParam(':codalf', $codalf);
@@ -120,7 +120,7 @@ class PrextCursos extends OracleDatabase
         $this->query->bindParam(':mes', $mes);
         $this->query->bindParam(':anio', $anio);
         $this->query->bindParam(':any_anyaca', $anyAnyaca);
-        $this->query->bindParam(':tipo_codalf', $tipoCodalf);
+        $this->query->bindParam(':tipo_codnum', $tipoCodnum);
 
         return $this->query->execute()->fetchObject() !== null;
     }
@@ -129,13 +129,12 @@ class PrextCursos extends OracleDatabase
     {
         
         $sql = 'BEGIN uimpadm.pkg_preinsext.crear_curso(
-            :p_ticurso_cod,
+            :p_tipo_codnum,
             :p_codalf,
             :p_nomes,
             :p_nomen,
             :p_centro,
             :p_any_anyaca,
-            :p_tipo_codalf,
             :p_fecha_inicio,
             :p_fecha_fin,
             :p_numhor,
@@ -148,13 +147,12 @@ class PrextCursos extends OracleDatabase
         ); END;';
 
         $inputParams = [
-            [':p_ticurso_cod', $data['tipocurso_codnum'], 50],
+            [':p_tipo_codnum', $data['tipocurso_codnum'], 50],
             [':p_codalf', $data['codalf'], 50],
             [':p_nomes', $data['nomes'], 255],
             [':p_nomen', $data['nomen'], 255],
             [':p_centro', $data['centro'], 255],
             [':p_any_anyaca', $data['any_anyaca'], 10],
-            [':p_tipo_codalf', $data['tipo_codalf'], 50],
             [':p_fecha_inicio', $this->dateToIso($data['fecha_inicio']), 10],
             [':p_fecha_fin', $this->dateToIso($data['fecha_fin']), 10],
             [':p_numhor', $data['numhor'], 50],
@@ -172,13 +170,12 @@ class PrextCursos extends OracleDatabase
         
         $sql = 'BEGIN uimpadm.pkg_preinsext.actualizar_curso(
             :p_codnum,
-            :p_ticurso_cod,
+            :p_tipo_codnum,
             :p_codalf,
             :p_nomes,
             :p_nomen,
             :p_centro,
             :p_any_anyaca,
-            :p_tipo_codalf,
             :p_fecha_inicio,
             :p_fecha_fin,
             :p_numhor,
@@ -191,13 +188,12 @@ class PrextCursos extends OracleDatabase
 
         $inputParams = [
             [':p_codnum', $codnum, 50],
-            [':p_ticurso_cod', $data['tipocurso_codnum'], 50],
+            [':p_tipo_codnum', $data['tipocurso_codnum'], 50],
             [':p_codalf', $data['codalf'], 50],
             [':p_nomes', $data['nomes'], 255],
             [':p_nomen', $data['nomen'], 255],
             [':p_centro', $data['centro'], 255],
             [':p_any_anyaca', $data['any_anyaca'], 10],
-            [':p_tipo_codalf', $data['tipo_codalf'], 50],
             [':p_fecha_inicio', $this->dateToIso($data['fecha_inicio']), 10],
             [':p_fecha_fin', $this->dateToIso($data['fecha_fin']), 10],
             [':p_numhor', $data['numhor'], 50],

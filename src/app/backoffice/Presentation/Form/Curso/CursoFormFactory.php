@@ -34,9 +34,9 @@ class CursoFormFactory extends AbstractType
             ]);
         }
 
-        foreach (['any_anyaca' => 'anyos', 'tipo_codalf' => 'tipos', 'centro' => 'centros'] as $field => $choiceOption) {
+        foreach (['any_anyaca' => 'anyos', 'tipo_codnum' => 'tipos', 'centro' => 'centros'] as $field => $choiceOption) {
             $builder->add($field, ChoiceType::class, [
-                'label' => 'backoffice.cursos.form.' . $field,
+                'label' => $field === 'tipo_codnum' ? 'backoffice.cursos.form.tipo_codalf' : 'backoffice.cursos.form.' . $field,
                 'translation_domain' => 'messages',
                 'choice_translation_domain' => false,
                 'attr' => ['class' => 'form-select'],

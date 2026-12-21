@@ -40,7 +40,7 @@ class ListCursosUseCaseTest extends TestCase
         return [
             [['fecha_inicio' => '2026-02-30']],
             [['fecha_inicio' => '2026-05-01', 'fecha_fin' => '2026-04-30']],
-            [['semanas' => ['2']]], [['mes' => 'abc']], [['estado' => 'X']], [['tipo_curso' => ['48']]],
+            [['semanas' => ['2']]], [['mes' => 'abc']], [['estado' => 'X']], [['tipo_curso' => ['48']]], [['tipo_curso' => 'invalid']],
         ];
     }
 }

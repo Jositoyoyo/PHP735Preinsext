@@ -602,7 +602,7 @@ backoffice:
       invalid_anio: "The year must be an integer greater than zero."
       calculated_weeks_unavailable: "The calculated duration is not available in the weeks catalogue. Check the selection."
       empty_descriptions_confirm: "The Spanish and English descriptions are empty. Do you want to save the course?"
-      invalid_type_year: "The course type is missing or duplicated for this academic year."
+      invalid_type_year: "The course type does not exist or does not belong to this academic year."
       all_required: "All fields are required except the descriptions."
       required: "This field is required."
       active_configuration_error: "The course cannot be created because its active status is not configured in the database. Contact the administrator."

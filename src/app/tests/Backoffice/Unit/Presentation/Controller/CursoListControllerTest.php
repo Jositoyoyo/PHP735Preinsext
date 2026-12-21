@@ -44,11 +44,11 @@ class CursoListControllerTest extends TestCase
         $admin->setSelectedPeriodoAnyoAcademico('2026-27');
         $session->set('backoffice_session', $admin);
         $controller->setSession($session);
-        $request = Request::create('/cursos', 'GET', ['tipo_curso' => '48']);
+        $request = Request::create('/cursos', 'GET', ['tipo_curso' => '1']);
         $request->setLocale($locale);
         $controller($request);
-        self::assertSame([48 => $expected, 52 => '52'], $controller->renderData['courseTypes']);
-        self::assertSame('48', $controller->renderData['criteria']->get('tipo_curso'));
+        self::assertSame([1 => $expected, 3 => '3'], $controller->renderData['courseTypes']);
+        self::assertSame('1', $controller->renderData['criteria']->get('tipo_curso'));
     }
 
     public function locales(): array { return [['es', 'Español'], ['en', 'Spanish']]; }

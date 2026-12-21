@@ -38,7 +38,7 @@ class CursoListController extends BaseController
             if ($tipo->getAnyAnyaca() !== (string) $anyaca) {
                 continue;
             }
-            $code = trim((string) $tipo->getTipoCodalf());
+            $code = trim((string) $tipo->getCodnum());
             if ($code !== '') {
                 $name = $language === 'descen' ? $tipo->getNomen() : $tipo->getNomes();
                 $courseTypes[$code] = trim((string) $name) ?: $code;

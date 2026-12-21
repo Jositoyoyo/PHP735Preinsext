@@ -159,6 +159,13 @@ class BackofficeMappersTest extends TestCase
         }
     }
 
+    public function testCursoDetailMapperReadsInternalTypeIdentifier(): void
+    {
+        $item = CursoDetailMapper::mapRow((object) ['TIPO_CODALF' => '51', 'TIPOCURSO_CODNUM' => '42']);
+        self::assertSame('51', $item->getTipoCodalf());
+        self::assertSame('42', $item->getTipoCursoCodnum());
+    }
+
     public function testCursoListMapperReadsLabelsAndIsoDates(): void
     {
         $row = (object) [

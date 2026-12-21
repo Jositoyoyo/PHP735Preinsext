@@ -10,6 +10,25 @@ use PHPUnit\Framework\TestCase;
 
 class PrextCursosListTest extends TestCase
 {
+    public function testImportKeyUsesInternalTypeIdentifier(): void
+    {
+        $query = $this->createMock(OracleQueryInterface::class);
+        $query->expects(self::once())->method('prepare')->with(self::callback(static function (string $sql): bool {
+            return strpos($sql, 'c.tipocurso_codnum = :tipo_codnum') !== false
+                && strpos($sql, 'c.tipo_codalf =') === false;
+        }))->willReturnSelf();
+        $params = [];
+        $query->method('bindParam')->willReturnCallback(static function ($key, $value) use (&$params, $query) { $params[$key] = $value; return $query; });
+        $query->method('execute')->willReturnSelf();
+        $query->method('fetchObject')->willReturn((object) ['codnum' => '1']);
+        $connection = $this->createMock(OracleConnectionInterface::class);
+        $connection->method('createQuery')->willReturn($query);
+        $database = new PrextCursos();
+        $database->setConnection($connection);
+        self::assertTrue($database->existsByImportKey('6662', '2', '6', '2026', '2026-27', '42'));
+        self::assertSame('42', $params[':tipo_codnum']);
+    }
+
     public function testFiltersAreBoundAndDatesUseInclusiveLimits(): void
     {
         $sql = '';
@@ -30,7 +49,7 @@ class PrextCursosListTest extends TestCase
         self::assertSame("%X' OR 1=1%", $params[':nombre']);
         self::assertSame('0', $params[':semanas']);
         self::assertSame('48', $params[':tipo_curso']);
-        self::assertStringContainsString('c.tipo_codalf = :tipo_curso', $sql);
+        self::assertStringContainsString('c.tipocurso_codnum = :tipo_curso', $sql);
         self::assertSame('2026-06-30', $params[':fecha_fin']);
         self::assertStringContainsString("c.fecha_inicio >= TO_DATE(:fecha_inicio, 'YYYY-MM-DD')", $sql);
         self::assertStringContainsString("c.fecha_fin < TO_DATE(:fecha_fin, 'YYYY-MM-DD') + 1", $sql);
@@ -38,6 +57,6 @@ class PrextCursosListTest extends TestCase
         $params = [];
         $database->findByListCriteria(new CursoListCriteria('2026-27'));
         self::assertArrayNotHasKey(':tipo_curso', $params);
-        self::assertStringNotContainsString('c.tipo_codalf = :tipo_curso', $sql);
+        self::assertStringNotContainsString('c.tipocurso_codnum = :tipo_curso', $sql);
     }
 }

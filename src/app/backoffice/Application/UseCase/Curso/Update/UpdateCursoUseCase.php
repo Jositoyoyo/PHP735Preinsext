@@ -50,7 +50,9 @@ class UpdateCursoUseCase
             return CursoValidation::invalidWeeks();
         }
 
-        if (!$tipoCurso = $this->tipoCursos->findByTipoAndAnyo($command->tipoCodalf, $command->anyAnyaca)) {
+        $tipoCurso = preg_match('/^[0-9]+$/D', $command->tipoCodnum)
+            ? $this->tipoCursos->findOneByCodNum($command->tipoCodnum) : null;
+        if ($tipoCurso === null || $tipoCurso->getAnyAnyaca() !== $command->anyAnyaca) {
             return CursoValidation::invalidType();
         }
 
@@ -62,7 +64,7 @@ class UpdateCursoUseCase
             $command->descen,
             $command->centro,
             $command->anyAnyaca,
-            $command->tipoCodalf,
+            $tipoCurso->getTipoCodalf(),
             $command->fechaInicio,
             $command->fechaFin,
             $command->numhor,

@@ -28,16 +28,16 @@ class CursoFormTypeTest extends TestCase
     public function testLoadsChoicesAndPreservesHistoricalValues(): void
     {
         $type = $this->formType();
-        $type->createForm(['any_anyaca' => '2020-21', 'tipo_codalf' => '99', 'centro' => '7', 'fecha_inicio' => '15/06/26', 'numhor' => '50', 'num_semanas' => '2', 'mes' => '6']);
+        $type->createForm(['any_anyaca' => '2020-21', 'tipo_codnum' => '99', 'centro' => '7', 'fecha_inicio' => '15/06/26', 'numhor' => '50', 'num_semanas' => '2', 'mes' => '6']);
         $form = $type->getForm();
         $view = $form->createView();
         self::assertSame('2020-21', $view['any_anyaca']->vars['value']);
-        self::assertSame('99', $view['tipo_codalf']->vars['value']);
+        self::assertSame('99', $view['tipo_codnum']->vars['value']);
         self::assertSame('7', $view['centro']->vars['value']);
         self::assertSame('7', $view['centro']->vars['choices'][1]->label);
         self::assertSame('2026-06-15', $view['fecha_inicio']->vars['value']);
         self::assertCount(2, $form->get('any_anyaca')->getConfig()->getOption('choices'));
-        $choices = $view['tipo_codalf']->vars['choices'];
+        $choices = $view['tipo_codnum']->vars['choices'];
         self::assertCount(1, $choices);
         self::assertSame('99', $choices[0]->label);
         self::assertSame('99', $choices[0]->value);
@@ -52,6 +52,16 @@ class CursoFormTypeTest extends TestCase
         self::assertSame(['Sede', 'Sede', '4'], array_map(static function ($choice) { return $choice->label; }, $view['centro']->vars['choices']));
         self::assertSame(['2', '3', '4'], array_map(static function ($choice) { return $choice->value; }, $view['centro']->vars['choices']));
         self::assertSame('2026', $view['anio']->vars['value']);
+    }
+
+    public function testEditKeepsInactiveTypeByItsInternalIdentifier(): void
+    {
+        $historical = TipoCurso::create('42', 'Tipo histórico', null, null, null, 'N', '51', '2026-27');
+        $type = $this->formType([], null, 'es', [$historical]);
+        $type->createForm(['any_anyaca' => '2026-27', 'tipo_codnum' => '42']);
+        $view = $type->getForm()->createView()['tipo_codnum'];
+        self::assertSame('42', $view->vars['value']);
+        self::assertSame('Tipo histórico', $view->vars['choices'][0]->label);
     }
 
     public function testCalendarChoicesUseLocaleAndKeepHistoricalValues(): void
@@ -82,7 +92,7 @@ class CursoFormTypeTest extends TestCase
         $form = $type->getForm();
         $form->submit([
             '_token' => $form->createView()['_token']->vars['value'], 'codalf' => '1',
-            'nomes' => 'Nombre', 'nomen' => 'Name', 'tipo_codalf' => '51', 'centro' => '2',
+            'nomes' => 'Nombre', 'nomen' => 'Name', 'tipo_codnum' => '1', 'centro' => '2',
             'fecha_inicio' => '2026-06-15', 'fecha_fin' => '2026-06-30',
             'numhor' => '50', 'num_semanas' => '0', 'mes' => '6', 'anio' => '2026',
         ]);
@@ -98,7 +108,7 @@ class CursoFormTypeTest extends TestCase
         $form = $type->getForm();
         $data = [
             '_token' => $form->createView()['_token']->vars['value'], 'codalf' => '1',
-            'nomes' => 'Nombre', 'nomen' => 'Name', 'tipo_codalf' => '51', 'centro' => '2',
+            'nomes' => 'Nombre', 'nomen' => 'Name', 'tipo_codnum' => '1', 'centro' => '2',
             'fecha_inicio' => '2026-06-15', 'fecha_fin' => '2026-06-30',
             'numhor' => '0', 'num_semanas' => '0', 'mes' => '6', 'anio' => '1',
         ];
@@ -128,7 +138,7 @@ class CursoFormTypeTest extends TestCase
         $token = $form->createView()['_token']->vars['value'];
         $form->submit([
             '_token' => $token, 'codalf' => '6662', 'any_anyaca' => '2026-27',
-            'centro' => '7', 'anio' => '2024', 'tipo_codalf' => 'invalid',
+            'centro' => '7', 'anio' => '2024', 'tipo_codnum' => 'invalid',
         ]);
         self::assertFalse($form->isValid());
         $view = $form->createView();
@@ -141,11 +151,11 @@ class CursoFormTypeTest extends TestCase
         $type = $this->formType([
             TipoCurso::create('2', 'Español con fines específicos', null, null, null, 'S', '48'),
         ]);
-        $type->createForm(['tipo_codalf' => '48']);
-        $view = $type->getForm()->createView()['tipo_codalf'];
-        self::assertSame('48', $view->vars['value']);
+        $type->createForm(['tipo_codnum' => '2']);
+        $view = $type->getForm()->createView()['tipo_codnum'];
+        self::assertSame('2', $view->vars['value']);
         self::assertSame('Español con fines específicos', $view->vars['choices'][0]->label);
-        self::assertSame('48', $view->vars['choices'][0]->value);
+        self::assertSame('2', $view->vars['choices'][0]->value);
         self::assertCount(1, $view->vars['choices']);
     }
 
@@ -157,10 +167,10 @@ class CursoFormTypeTest extends TestCase
             TipoCurso::create('3', '', null, null, null, 'S', '52'),
         ]);
         $type->createForm();
-        $choices = $type->getForm()->createView()['tipo_codalf']->vars['choices'];
+        $choices = $type->getForm()->createView()['tipo_codnum']->vars['choices'];
         self::assertCount(3, $choices);
-        self::assertSame(['Español', 'Español', '52'], array_map(static function ($choice) { return $choice->label; }, $choices));
-        self::assertSame(['48', '51', '52'], array_map(static function ($choice) { return $choice->value; }, $choices));
+        self::assertSame(['Español', 'Español', '3'], array_map(static function ($choice) { return $choice->label; }, $choices));
+        self::assertSame(['1', '2', '3'], array_map(static function ($choice) { return $choice->value; }, $choices));
     }
 
     public function testValidSubmissionConvertsDatesAndNumbers(): void
@@ -168,7 +178,7 @@ class CursoFormTypeTest extends TestCase
         $type = $this->formType();
         $type->createForm(['centro' => '2', 'any_anyaca' => '2026-27']);
         $form = $type->getForm();
-        foreach (['codalf', 'nomes', 'nomen', 'tipo_codalf', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
+        foreach (['codalf', 'nomes', 'nomen', 'tipo_codnum', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
             self::assertTrue($form->get($field)->isRequired(), $field);
         }
         self::assertFalse($form->get('desces')->isRequired());
@@ -177,7 +187,7 @@ class CursoFormTypeTest extends TestCase
         $token = $form->createView()['_token']->vars['value'];
         $form->submit([
             '_token' => $token, 'codalf' => '6662', 'any_anyaca' => '1999-00',
-            'tipo_codalf' => '51', 'centro' => '2', 'fecha_inicio' => '2026-06-15',
+            'tipo_codnum' => '1', 'centro' => '2', 'fecha_inicio' => '2026-06-15',
             'fecha_fin' => '2026-06-26', 'numhor' => '50', 'num_semanas' => '2', 'mes' => '6',
             'anio' => '2026',
             'nomes' => 'Nombre', 'nomen' => 'Name', 'desces' => '', 'descen' => '',
@@ -188,7 +198,7 @@ class CursoFormTypeTest extends TestCase
         self::assertSame('15/06/26', $form->getData()['fecha_inicio']);
         self::assertSame('26/06/26', $form->getData()['fecha_fin']);
         self::assertSame(50, $form->getData()['numhor']);
-        self::assertSame('51', $form->getData()['tipo_codalf']);
+        self::assertSame('1', $form->getData()['tipo_codnum']);
         self::assertSame('2', $form->getData()['centro']);
         self::assertSame('2026-27', $form->getData()['any_anyaca']);
         self::assertSame(2026, $form->getData()['anio']);
@@ -211,14 +221,14 @@ class CursoFormTypeTest extends TestCase
         $form = $type->getForm();
         $form->submit([
             '_token' => $form->createView()['_token']->vars['value'],
-            'tipo_codalf' => 'invalid',
+            'tipo_codnum' => 'invalid',
         ]);
 
         self::assertFalse($form->isValid());
         foreach (['codalf', 'nomes', 'nomen', 'numhor', 'fecha_inicio', 'fecha_fin', 'num_semanas', 'mes', 'anio', 'centro'] as $field) {
             self::assertGreaterThan(0, count($form->get($field)->getErrors()), $field);
         }
-        self::assertGreaterThan(0, count($form->get('tipo_codalf')->getErrors()));
+        self::assertGreaterThan(0, count($form->get('tipo_codnum')->getErrors()));
     }
 
     /** @dataProvider invalidSubmissions */
@@ -235,7 +245,7 @@ class CursoFormTypeTest extends TestCase
     public function invalidSubmissions(): array
     {
         return [
-            'type' => [['tipo_codalf' => 'untrusted']],
+            'type' => [['tipo_codnum' => 'untrusted']],
             'number' => [['numhor' => 'abc']],
             'date' => [['fecha_inicio' => '2026-02-30']],
             'csrf' => [['_token' => 'invalid']],
@@ -244,7 +254,7 @@ class CursoFormTypeTest extends TestCase
         ];
     }
 
-    private function formType(?array $courseTypes = null, ?array $centerList = null, string $locale = 'es'): CursoFormType
+    private function formType(?array $courseTypes = null, ?array $centerList = null, string $locale = 'es', array $historicalTypes = []): CursoFormType
     {
         $request = new Request();
         $request->setLocale($locale);
@@ -262,6 +272,7 @@ class CursoFormTypeTest extends TestCase
         $periodos->method('findAll')->willReturn([$periodo, $periodo]);
         $tipos = $this->createMock(TipoCursoRepositoryInterface::class);
         $tipos->method('findActive')->willReturn($courseTypes ?? [TipoCurso::create('1', 'Tipo', null, null, null, 'S', '51', '2026-27')]);
+        $tipos->method('findAll')->willReturn($historicalTypes);
         $centros = $this->createMock(CentroRepositoryInterface::class);
         $centros->method('findAll')->willReturn($centerList ?? [new Centro('2', 'Sede')]);
         $uimp = $this->createMock(UimpRepositoryInterface::class);

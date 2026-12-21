@@ -27,7 +27,10 @@ class SearchImportPlanesTest extends TestCase
         $plans = $this->createMock(UxxiRepositoryInterface::class);
         $plans->method('findByYearAndCode')->willReturn([$first, $second]);
         $courses = $this->createMock(CursoRepositoryInterface::class);
-        $courses->method('existsByImportKey')->willReturn(false);
+        $courses->expects(self::exactly(2))->method('existsByImportKey')->withConsecutive(
+            ['6662', '2', '6', '2026', '2026-27', '1'],
+            ['6663', '2', '6', '2026', '2026-27', '1']
+        )->willReturn(false);
         $courses->expects(self::exactly(2))->method('insert')->withConsecutive(
             [self::callback(static function ($course): bool { return $course->getCodalf() === '6662' && $course->getTipoCursoCodnum() === '1' && $course->getNomes() === 'CURSO Nombre' && $course->getNomen() === 'COURSE Name' && $course->getDesces() === 'CURSO del 15 al 26 de junio de 2026' && $course->getDescen() === 'COURSE from June 15 to 26, 2026'; })],
             [self::callback(static function ($course): bool { return $course->getCodalf() === '6663' && $course->getTipoCursoCodnum() === '1' && $course->getNomes() === 'CURSO Segundo' && $course->getNomen() === 'COURSE Second'; })]

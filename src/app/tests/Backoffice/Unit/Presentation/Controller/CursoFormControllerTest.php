@@ -28,13 +28,14 @@ class CursoFormControllerTest extends TestCase
         $curso = $this->createMock(CursoDetailReadModel::class);
         $curso->method('getDesces')->willReturn('Descripción guardada');
         $curso->method('getDescen')->willReturn('Saved description');
+        $curso->method('getTipoCursoCodnum')->willReturn('42');
         $get = $this->createMock(GetCursoUseCase::class);
         $get->method('execute')->with('4')->willReturn(Result::ok($curso));
         $form = $this->createMock(FormInterface::class);
         $form->method('createView')->willReturn(new FormView());
         $type = $this->createMock(CursoFormType::class);
         $type->expects(self::once())->method('createForm')->with(self::callback(static function (array $data): bool {
-            return $data['desces'] === 'Descripción guardada' && $data['descen'] === 'Saved description';
+            return $data['desces'] === 'Descripción guardada' && $data['descen'] === 'Saved description' && $data['tipo_codnum'] === '42';
         }));
         $type->method('getForm')->willReturn($form);
         $controller = new class($this->createMock(CreateCursoUseCase::class), $get, $this->createMock(UpdateCursoUseCase::class), $type) extends CursoFormController {
@@ -65,7 +66,7 @@ class CursoFormControllerTest extends TestCase
         $form->method('isValid')->willReturn(false);
         $form->method('createView')->willReturn(new FormView());
         $controller = $this->controller($create, $form);
-        $request = Request::create('/cursos/nuevo', 'POST', ['curso_form' => ['tipo_codalf' => 'invalid']]);
+        $request = Request::create('/cursos/nuevo', 'POST', ['curso_form' => ['tipo_codnum' => 'invalid']]);
 
         self::assertSame(200, $controller($request)->getStatusCode());
         self::assertArrayHasKey('form', $controller->renderData);
@@ -76,7 +77,7 @@ class CursoFormControllerTest extends TestCase
         $create = $this->createMock(CreateCursoUseCase::class);
         $create->expects(self::once())->method('execute')->with(self::callback(
             static function (CreateCursoCommand $command): bool {
-                return $command->centro === '2' && $command->tipoCodalf === '51'
+                return $command->centro === '2' && $command->tipoCodnum === '51'
                     && $command->fechaInicio === '15/06/26' && $command->numhor === '50';
             }
         ))->willReturn(Result::ok());
@@ -85,7 +86,7 @@ class CursoFormControllerTest extends TestCase
         $form->method('isValid')->willReturn(true);
         $form->method('getData')->willReturn([
             'codalf' => '6662', 'any_anyaca' => '2026-27', 'centro' => '2',
-            'tipo_codalf' => '51', 'fecha_inicio' => '15/06/26', 'numhor' => 50,
+            'tipo_codnum' => '51', 'fecha_inicio' => '15/06/26', 'numhor' => 50,
         ]);
         $controller = $this->controller($create, $form);
         self::assertTrue($controller(Request::create('/cursos/nuevo', 'POST'))->isRedirect('/cursos'));

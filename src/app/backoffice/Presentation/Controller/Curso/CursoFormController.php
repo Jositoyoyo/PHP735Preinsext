@@ -143,7 +143,7 @@ class CursoFormController extends BaseController
                 'descen' => $curso->getDescen(),
                 'centro' => $curso->getCentro(),
                 'any_anyaca' => $curso->getAnyAnyaca(),
-                'tipo_codalf' => $curso->getTipoCodalf(),
+                'tipo_codnum' => $curso->getTipoCursoCodnum(),
                 'fecha_inicio' => $curso->getFechaInicio(),
                 'fecha_fin' => $curso->getFechaFin(),
                 'numhor' => $curso->getNumhor(),

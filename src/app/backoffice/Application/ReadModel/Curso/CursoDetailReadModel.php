@@ -36,6 +36,8 @@ class CursoDetailReadModel
     private $anio;
     /** @var string|null */
     private $activo;
+    /** @var string|null */
+    private $tipoCursoCodnum;
 
     public function __construct(
         ?string $codnum,
@@ -53,7 +55,8 @@ class CursoDetailReadModel
         ?string $numSemanas,
         ?string $mes,
         ?string $anio,
-        ?string $activo
+        ?string $activo,
+        ?string $tipoCursoCodnum = null
     ) {
         $this->codnum = $codnum;
         $this->codalf = $codalf;
@@ -71,6 +74,7 @@ class CursoDetailReadModel
         $this->mes = $mes;
         $this->anio = $anio;
         $this->activo = $activo;
+        $this->tipoCursoCodnum = $tipoCursoCodnum;
     }
 
     public function getCodnum(): ?string { return $this->codnum; }
@@ -82,6 +86,7 @@ class CursoDetailReadModel
     public function getCentro(): ?string { return $this->centro; }
     public function getAnyAnyaca(): ?string { return $this->anyAnyaca; }
     public function getTipoCodalf(): ?string { return $this->tipoCodalf; }
+    public function getTipoCursoCodnum(): ?string { return $this->tipoCursoCodnum; }
     public function getFechaInicio(): ?string { return $this->fechaInicio; }
     public function getFechaFin(): ?string { return $this->fechaFin; }
     public function getNumhor(): ?string { return $this->numhor; }

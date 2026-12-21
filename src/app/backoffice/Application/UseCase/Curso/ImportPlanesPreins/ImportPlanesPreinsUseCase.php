@@ -159,7 +159,7 @@ class ImportPlanesPreinsUseCase
                         $mes,
                         $anio,
                         $plan->getAnyAnyaca(),
-                        $tipoCodalf
+                        $item['tipo_codnum']
                     )) {
                         $skipped++;
                         continue;

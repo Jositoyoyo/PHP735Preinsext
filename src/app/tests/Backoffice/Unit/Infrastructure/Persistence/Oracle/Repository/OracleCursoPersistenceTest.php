@@ -15,7 +15,7 @@ class OracleCursoPersistenceTest extends TestCase
     public function testRepositoryForwardsTypeIdentifier(string $method): void
     {
         $database = $this->createMock(PrextCursos::class);
-        $check = self::callback(static function (array $data): bool { return $data['tipocurso_codnum'] === '42' && $data['tipo_codalf'] === '51' && $data['desc1'] === 'Descripcion' && $data['desc3'] === 'Description'; });
+        $check = self::callback(static function (array $data): bool { return $data['tipocurso_codnum'] === '42' && !array_key_exists('tipo_codalf', $data) && $data['desc1'] === 'Descripcion' && $data['desc3'] === 'Description'; });
         if ($method === 'insert') {
             $database->expects(self::once())->method('insert')->with($check);
         } else {
@@ -38,12 +38,13 @@ class OracleCursoPersistenceTest extends TestCase
                 self::assertSame('Descripcion', $values[':p_desc1']);
                 self::assertSame('Description', $values[':p_desc3']);
                 if (strpos($sql, 'crear_curso') !== false) {
-                    self::assertSame('42', $values[':p_ticurso_cod']);
-                    self::assertSame('48', $values[':p_tipo_codalf']);
-                    self::assertSame(1, preg_match('/:p_ticurso_cod,\s*:p_codalf,\s*:p_nomes/', $sql));
+                    self::assertSame('42', $values[':p_tipo_codnum']);
+                    self::assertArrayNotHasKey(':p_tipo_codalf', $values);
+                    self::assertSame(1, preg_match('/:p_tipo_codnum,\s*:p_codalf,\s*:p_nomes/', $sql));
                 } else {
-                    self::assertSame('42', $values[':p_ticurso_cod']);
-                    self::assertSame(1, preg_match('/:p_codnum,\s*:p_ticurso_cod,\s*:p_codalf/', $sql));
+                    self::assertSame('42', $values[':p_tipo_codnum']);
+                    self::assertArrayNotHasKey(':p_tipo_codalf', $values);
+                    self::assertSame(1, preg_match('/:p_codnum,\s*:p_tipo_codnum,\s*:p_codalf/', $sql));
                 }
                 return [];
             }

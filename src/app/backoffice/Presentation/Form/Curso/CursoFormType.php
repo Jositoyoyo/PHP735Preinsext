@@ -56,7 +56,7 @@ class CursoFormType extends MyFormType
             if ($anyoActual !== '' && $tipo->getAnyAnyaca() !== $anyoActual) {
                 continue;
             }
-            $codigo = trim((string) $tipo->getTipoCodalf());
+            $codigo = trim((string) $tipo->getCodnum());
             if ($codigo !== '') {
                 $nombre = trim((string) $tipo->getNomes());
                 $tipos[$codigo] = $nombre !== '' ? $nombre : $codigo;
@@ -74,9 +74,16 @@ class CursoFormType extends MyFormType
         if ($anyoActual !== '') {
             $anyos[$anyoActual] = $anyoActual;
         }
-        $tipoActual = trim((string) ($data['tipo_codalf'] ?? ''));
+        $tipoActual = trim((string) ($data['tipo_codnum'] ?? ''));
         if ($tipoActual !== '' && !array_key_exists($tipoActual, $tipos)) {
             $tipos[$tipoActual] = $tipoActual;
+            foreach ($this->tiposCurso->findAll() as $tipo) {
+                if ((string) $tipo->getCodnum() === $tipoActual && $tipo->getAnyAnyaca() === $anyoActual) {
+                    $nombre = trim((string) $tipo->getNomes());
+                    $tipos[$tipoActual] = $nombre !== '' ? $nombre : $tipoActual;
+                    break;
+                }
+            }
         }
         $centroActual = trim((string) ($data['centro'] ?? ''));
         if ($centroActual !== '' && !array_key_exists($centroActual, $centros)) {

@@ -15,3 +15,8 @@
     </div>
 </div>
 {% endblock %}
+
+{% block scripts %}
+    {{ parent() }}
+    {% include '@backoffice/pages/curso/form/_form_script.html.twig' %}
+{% endblock %}

@@ -1,0 +1,64 @@
+<script>
+(function () {
+    'use strict';
+
+    var form = document.querySelector('[data-curso-form]');
+    if (!form) return;
+
+    var start = form.querySelector('#curso_form_fecha_inicio');
+    var end = form.querySelector('#curso_form_fecha_fin');
+    var month = form.querySelector('#curso_form_mes');
+    var year = form.querySelector('#curso_form_anio');
+    var weeks = form.querySelector('#curso_form_num_semanas');
+    var warning = form.querySelector('[data-weeks-warning]');
+    var spanish = form.querySelector('#curso_form_desces');
+    var english = form.querySelector('#curso_form_descen');
+
+    function parseDate(value) {
+        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        if (!match) return null;
+        var date = new Date(0);
+        date.setUTCHours(0, 0, 0, 0);
+        date.setUTCFullYear(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+        return date.getUTCFullYear() === Number(match[1]) && date.getUTCMonth() === Number(match[2]) - 1 && date.getUTCDate() === Number(match[3]) ? date : null;
+    }
+
+    function activeOption(value) {
+        return Array.prototype.find.call(weeks.options, function (option) {
+            return option.value === value && !option.hasAttribute('data-historical');
+        });
+    }
+
+    function calculateWeeks() {
+        var first = parseDate(start.value);
+        var last = parseDate(end.value);
+        warning.hidden = true;
+        if (!first || !last || last < first) return;
+        var count = Math.ceil(((last.getTime() - first.getTime()) / 86400000 + 1) / 7);
+        var choice = activeOption(String(count));
+        if (choice) {
+            weeks.value = choice.value;
+        } else {
+            var undefinedOption = activeOption('0');
+            weeks.value = undefinedOption ? undefinedOption.value : '';
+            warning.hidden = false;
+        }
+    }
+
+    start.addEventListener('change', function () {
+        var date = parseDate(start.value);
+        if (date) {
+            month.value = String(date.getUTCMonth() + 1);
+            year.value = String(date.getUTCFullYear());
+        }
+        calculateWeeks();
+    });
+    end.addEventListener('change', calculateWeeks);
+    weeks.addEventListener('change', function () { warning.hidden = true; });
+    form.addEventListener('submit', function (event) {
+        if (!spanish.value.trim() && !english.value.trim() && !window.confirm(form.dataset.emptyDescriptionsConfirm)) {
+            event.preventDefault();
+        }
+    });
+}());
+</script>

@@ -8,6 +8,7 @@ use Backoffice\Domain\Repository\Centro\CentroRepositoryInterface;
 use Backoffice\Domain\Entity\TipoCurso\TipoCurso;
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
 use Backoffice\Presentation\Form\Curso\CursoFormFactory;
 use Backoffice\Presentation\Form\Curso\CursoFormType;
 use PHPUnit\Framework\TestCase;
@@ -51,6 +52,42 @@ class CursoFormTypeTest extends TestCase
         self::assertSame(['Sede', 'Sede', '4'], array_map(static function ($choice) { return $choice->label; }, $view['centro']->vars['choices']));
         self::assertSame(['2', '3', '4'], array_map(static function ($choice) { return $choice->value; }, $view['centro']->vars['choices']));
         self::assertSame('2026', $view['anio']->vars['value']);
+    }
+
+    public function testCalendarChoicesUseLocaleAndKeepHistoricalValues(): void
+    {
+        $type = $this->formType(null, null, 'en');
+        $type->createForm(['mes' => '6', 'num_semanas' => '9']);
+        $view = $type->getForm()->createView();
+        self::assertSame('June', $view['mes']->vars['choices'][0]->label);
+        self::assertSame('Two weeks', $view['num_semanas']->vars['choices'][1]->label);
+        self::assertSame('9', $view['num_semanas']->vars['value']);
+        self::assertSame('true', $view['num_semanas']->vars['choices'][2]->attr['data-historical']);
+    }
+
+    public function testRejectsUnknownCalendarChoices(): void
+    {
+        $type = $this->formType();
+        $type->createForm();
+        $form = $type->getForm();
+        $form->submit(['_token' => $form->createView()['_token']->vars['value'], 'mes' => '99', 'num_semanas' => '99']);
+        self::assertFalse($form->get('mes')->isSynchronized());
+        self::assertFalse($form->get('num_semanas')->isSynchronized());
+    }
+
+    public function testUndefinedWeekZeroIsAValidChoice(): void
+    {
+        $type = $this->formType();
+        $type->createForm(['centro' => '2', 'any_anyaca' => '2026-27']);
+        $form = $type->getForm();
+        $form->submit([
+            '_token' => $form->createView()['_token']->vars['value'], 'codalf' => '1',
+            'nomes' => 'Nombre', 'nomen' => 'Name', 'tipo_codalf' => '51', 'centro' => '2',
+            'fecha_inicio' => '2026-06-15', 'fecha_fin' => '2026-06-30',
+            'numhor' => '50', 'num_semanas' => '0', 'mes' => '6', 'anio' => '2026',
+        ]);
+        self::assertTrue($form->isValid(), (string) $form->getErrors(true));
+        self::assertSame('0', $form->getData()['num_semanas']);
     }
 
     public function testEditKeepsExistingYearAndInvalidSubmissionKeepsNewValues(): void
@@ -178,9 +215,10 @@ class CursoFormTypeTest extends TestCase
         ];
     }
 
-    private function formType(?array $courseTypes = null, ?array $centerList = null): CursoFormType
+    private function formType(?array $courseTypes = null, ?array $centerList = null, string $locale = 'es'): CursoFormType
     {
         $request = new Request();
+        $request->setLocale($locale);
         $request->setSession(new Session(new MockArraySessionStorage()));
         $stack = new RequestStack();
         $stack->push($request);
@@ -197,6 +235,12 @@ class CursoFormTypeTest extends TestCase
         $tipos->method('findActive')->willReturn($courseTypes ?? [TipoCurso::create('1', 'Tipo', null, null, null, 'S', '51', '2026-27')]);
         $centros = $this->createMock(CentroRepositoryInterface::class);
         $centros->method('findAll')->willReturn($centerList ?? [new Centro('2', 'Sede')]);
-        return new CursoFormType($factory, $periodos, $tipos, $centros);
+        $uimp = $this->createMock(UimpRepositoryInterface::class);
+        $uimp->method('findAllMeses')->willReturn([(object) ['mes' => 6, 'desces' => 'Junio', 'descen' => 'June']]);
+        $uimp->method('findAllSemanas')->willReturn([
+            (object) ['numero' => 0, 'desces' => 'Sin definir', 'descen' => 'Not defined'],
+            (object) ['numero' => 2, 'desces' => 'Dos semanas', 'descen' => 'Two weeks'],
+        ]);
+        return new CursoFormType($factory, $periodos, $tipos, $centros, $uimp, $stack);
     }
 }

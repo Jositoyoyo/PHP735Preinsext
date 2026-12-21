@@ -5,8 +5,10 @@ namespace Backoffice\Presentation\Form\Curso;
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
 use Backoffice\Domain\Repository\Centro\CentroRepositoryInterface;
 use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
+use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
 use Base\Shared\Presentation\Form\MyFormType;
 use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
 
 class CursoFormType extends MyFormType
 {
@@ -18,17 +20,25 @@ class CursoFormType extends MyFormType
     private $tiposCurso;
     /** @var CentroRepositoryInterface */
     private $centros;
+    /** @var UimpRepositoryInterface */
+    private $uimp;
+    /** @var RequestStack */
+    private $requestStack;
 
     public function __construct(
         FormFactoryInterface $formFactory,
         PeriodoRepositoryInterface $periodos,
         TipoCursoRepositoryInterface $tiposCurso,
-        CentroRepositoryInterface $centros
+        CentroRepositoryInterface $centros,
+        UimpRepositoryInterface $uimp,
+        RequestStack $requestStack
     ) {
         $this->formFactory = $formFactory;
         $this->periodos = $periodos;
         $this->tiposCurso = $tiposCurso;
         $this->centros = $centros;
+        $this->uimp = $uimp;
+        $this->requestStack = $requestStack;
     }
 
     public function createForm($data = null): void
@@ -73,10 +83,33 @@ class CursoFormType extends MyFormType
             $centros[$centroActual] = $centroActual;
         }
 
+        $request = $this->requestStack->getCurrentRequest();
+        $language = $request && strpos($request->getLocale(), 'en') === 0 ? 'descen' : 'desces';
+        $meses = [];
+        foreach ($this->uimp->findAllMeses() as $mes) {
+            $meses[(string) $mes->mes] = trim((string) $mes->$language) ?: (string) $mes->mes;
+        }
+        $semanas = [];
+        foreach ($this->uimp->findAllSemanas() as $semana) {
+            $semanas[(string) $semana->numero] = trim((string) $semana->$language) ?: (string) $semana->numero;
+        }
+        $semanasActivas = array_map('strval', array_keys($semanas));
+        $mesActual = trim((string) ($data['mes'] ?? ''));
+        if ($mesActual !== '' && !array_key_exists($mesActual, $meses)) {
+            $meses[$mesActual] = $mesActual;
+        }
+        $semanaActual = trim((string) ($data['num_semanas'] ?? ''));
+        if ($semanaActual !== '' && !array_key_exists($semanaActual, $semanas)) {
+            $semanas[$semanaActual] = $semanaActual;
+        }
+
         $this->form = $this->formFactory->create(CursoFormFactory::class, $data, [
             'anyos' => $anyos,
             'tipos' => $tipos,
             'centros' => $centros,
+            'meses' => $meses,
+            'semanas' => $semanas,
+            'semanas_activas' => $semanasActivas,
         ]);
     }
 }

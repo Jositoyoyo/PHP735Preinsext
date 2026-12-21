@@ -588,6 +588,8 @@ backoffice:
     messages:
       codalf_required: "Course code is required."
       invalid_weeks: "The number of weeks does not exist in the catalogue."
+      calculated_weeks_unavailable: "The calculated duration is not available in the weeks catalogue. Check the selection."
+      empty_descriptions_confirm: "The Spanish and English descriptions are empty. Do you want to save the course?"
       invalid_type_year: "The course type is missing or duplicated for this academic year."
       all_required: "All fields are required except the descriptions."
       required: "This field is required."

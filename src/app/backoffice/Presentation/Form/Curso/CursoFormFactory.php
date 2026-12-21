@@ -50,7 +50,25 @@ class CursoFormFactory extends AbstractType
             ]);
         }
 
-        foreach (['numhor', 'num_semanas', 'mes', 'anio'] as $field) {
+        foreach (['num_semanas' => 'semanas', 'mes' => 'meses'] as $field => $choiceOption) {
+            $builder->add($field, ChoiceType::class, [
+                'label' => 'backoffice.cursos.form.' . $field,
+                'translation_domain' => 'messages',
+                'choice_translation_domain' => false,
+                'attr' => ['class' => 'form-select'],
+                'required' => true,
+                'constraints' => [new NotBlank(['message' => 'backoffice.cursos.messages.required'])],
+                'placeholder' => '',
+                'choices' => array_values(array_map('strval', array_keys($options[$choiceOption]))),
+                'choice_label' => static function ($value) use ($options, $choiceOption) { return $options[$choiceOption][$value]; },
+                'choice_attr' => static function ($value) use ($field, $options) {
+                    return $field === 'num_semanas' && !in_array($value, $options['semanas_activas'], true)
+                        ? ['data-historical' => 'true'] : [];
+                },
+            ]);
+        }
+
+        foreach (['numhor', 'anio'] as $field) {
             $builder->add($field, IntegerType::class, [
                 'label' => 'backoffice.cursos.form.' . $field,
                 'translation_domain' => 'messages',
@@ -87,7 +105,7 @@ class CursoFormFactory extends AbstractType
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['csrf_protection' => true, 'anyos' => [], 'tipos' => [], 'centros' => []]);
+        $resolver->setDefaults(['csrf_protection' => true, 'anyos' => [], 'tipos' => [], 'centros' => [], 'meses' => [], 'semanas' => [], 'semanas_activas' => []]);
     }
 
     public function getBlockPrefix(): string

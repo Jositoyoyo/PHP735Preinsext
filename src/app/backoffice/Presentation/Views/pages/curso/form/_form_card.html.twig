@@ -13,7 +13,7 @@
         </a>
     </div>
 
-    {{ form_start(form, {'method': 'POST'}) }}
+    {{ form_start(form, {'method': 'POST', 'attr': {'data-curso-form': '', 'data-empty-descriptions-confirm': 'backoffice.cursos.messages.empty_descriptions_confirm'|trans}}) }}
         {{ form_errors(form) }}
         <p class="text-muted small">{{ 'backoffice.cursos.messages.all_required'|trans }}</p>
         <h3 class="h6 text-muted mb-3">{{ 'backoffice.cursos.sections.main'|trans }}</h3>
@@ -89,6 +89,7 @@
                 {{ form_label(form.num_semanas, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.num_semanas) }}
                 {{ form_errors(form.num_semanas) }}
+                <p class="text-warning small mt-1" data-weeks-warning role="status" hidden>{{ 'backoffice.cursos.messages.calculated_weeks_unavailable'|trans }}</p>
             </div>
             <div class="col-12 col-md-2">
                 {{ form_label(form.mes, null, {'label_attr': {'class': 'form-label'}}) }}

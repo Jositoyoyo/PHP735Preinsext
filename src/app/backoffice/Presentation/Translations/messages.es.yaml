@@ -626,6 +626,8 @@ backoffice:
     messages:
       codalf_required: "El codigo del curso es obligatorio."
       invalid_weeks: "El número de semanas no existe en el catálogo."
+      calculated_weeks_unavailable: "La duración calculada no está disponible en el catálogo de semanas. Revisa la selección."
+      empty_descriptions_confirm: "Las descripciones en español e inglés están vacías. ¿Quieres guardar el curso?"
       invalid_type_year: "El tipo de curso no existe o está duplicado para este año académico."
       all_required: "Todos los campos son obligatorios, excepto las descripciones."
       required: "Este campo es obligatorio."

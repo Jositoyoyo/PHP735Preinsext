@@ -626,6 +626,8 @@ backoffice:
     messages:
       codalf_required: "El codigo del curso es obligatorio."
       invalid_weeks: "El número de semanas no existe en el catálogo."
+      invalid_numhor: "El número de horas debe ser un entero mayor o igual que cero."
+      invalid_anio: "El año debe ser un entero mayor que cero."
       calculated_weeks_unavailable: "La duración calculada no está disponible en el catálogo de semanas. Revisa la selección."
       empty_descriptions_confirm: "Las descripciones en español e inglés están vacías. ¿Quieres guardar el curso?"
       invalid_type_year: "El tipo de curso no existe o está duplicado para este año académico."

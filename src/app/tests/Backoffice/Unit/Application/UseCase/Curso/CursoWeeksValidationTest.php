@@ -42,6 +42,37 @@ class CursoWeeksValidationTest extends TestCase
 
     public function operations(): array { return [['create'], ['update']]; }
 
+    /** @dataProvider invalidNumericValues */
+    public function testInvalidHoursAndYearDoNotSave(string $operation, string $field, string $value): void
+    {
+        $repository = $this->repository($operation);
+        $repository->expects(self::never())->method($operation === 'create' ? 'insert' : 'update');
+        $uimp = $this->createMock(UimpRepositoryInterface::class);
+        $uimp->expects(self::never())->method('findSemanaByNumeroIncludingInactive');
+        $result = $this->execute($operation, $repository, $uimp, '1', [$field => $value]);
+        self::assertTrue($result->isFailure());
+        self::assertSame('backoffice.cursos.messages.invalid_' . $field, $result->getMeta()['errors'][$field]);
+    }
+
+    public function invalidNumericValues(): array
+    {
+        return [
+            ['create', 'numhor', '-1'], ['update', 'numhor', '-1'],
+            ['create', 'anio', '0'], ['update', 'anio', '0'],
+            ['create', 'anio', '-2022'], ['update', 'anio', '-2022'],
+        ];
+    }
+
+    /** @dataProvider operations */
+    public function testZeroHoursCanBeSaved(string $operation): void
+    {
+        $repository = $this->repository($operation);
+        $repository->expects(self::once())->method($operation === 'create' ? 'insert' : 'update');
+        $uimp = $this->createMock(UimpRepositoryInterface::class);
+        $uimp->method('findSemanaByNumeroIncludingInactive')->willReturn((object) ['numero' => 1]);
+        self::assertTrue($this->execute($operation, $repository, $uimp, '1', ['numhor' => '0'])->isSuccess());
+    }
+
     public function testMissingTypeDoesNotSave(): void
     {
         $repository = $this->createMock(CursoRepositoryInterface::class);
@@ -97,9 +128,10 @@ class CursoWeeksValidationTest extends TestCase
         return $repository;
     }
 
-    private function execute(string $operation, CursoRepositoryInterface $repository, UimpRepositoryInterface $uimp, string $weeks)
+    private function execute(string $operation, CursoRepositoryInterface $repository, UimpRepositoryInterface $uimp, string $weeks, array $overrides = [])
     {
         $data = ['codalf' => '1', 'nomes' => 'Nombre', 'nomen' => 'Name', 'desces' => 'Descripción', 'descen' => 'Description', 'centro' => '2', 'any_anyaca' => '2026-27', 'tipo_codalf' => '48', 'fecha_inicio' => '15/06/26', 'fecha_fin' => '26/06/26', 'numhor' => '50', 'num_semanas' => $weeks, 'mes' => '6', 'anio' => '2026'];
+        $data = array_merge($data, $overrides);
         $validator = ValidatorFactory::create();
         $tipos = $this->createMock(TipoCursoRepositoryInterface::class);
         $tipos->method('findByTipoAndAnyo')->with('48', '2026-27')->willReturn(TipoCurso::create('42', 'Tipo', null, null, null, 'S', '48', '2026-27'));

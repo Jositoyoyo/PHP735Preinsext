@@ -90,6 +90,35 @@ class CursoFormTypeTest extends TestCase
         self::assertSame('0', $form->getData()['num_semanas']);
     }
 
+    /** @dataProvider numericFields */
+    public function testNumericFieldBoundaries(string $field, string $value, bool $valid): void
+    {
+        $type = $this->formType();
+        $type->createForm(['centro' => '2', 'any_anyaca' => '2026-27']);
+        $form = $type->getForm();
+        $data = [
+            '_token' => $form->createView()['_token']->vars['value'], 'codalf' => '1',
+            'nomes' => 'Nombre', 'nomen' => 'Name', 'tipo_codalf' => '51', 'centro' => '2',
+            'fecha_inicio' => '2026-06-15', 'fecha_fin' => '2026-06-30',
+            'numhor' => '0', 'num_semanas' => '0', 'mes' => '6', 'anio' => '1',
+        ];
+        $data[$field] = $value;
+        $form->submit($data);
+        self::assertSame($valid, $form->isValid(), (string) $form->getErrors(true));
+        if (!$valid) {
+            self::assertGreaterThan(0, count($form->get($field)->getErrors()));
+        }
+    }
+
+    public function numericFields(): array
+    {
+        return [
+            ['numhor', '0', true], ['numhor', '25', true], ['numhor', '-25', false],
+            ['numhor', '1.5', false], ['anio', '1', true], ['anio', '2026', true],
+            ['anio', '0', false], ['anio', '-2022', false], ['anio', '1.5', false],
+        ];
+    }
+
     public function testEditKeepsExistingYearAndInvalidSubmissionKeepsNewValues(): void
     {
         $type = $this->formType();

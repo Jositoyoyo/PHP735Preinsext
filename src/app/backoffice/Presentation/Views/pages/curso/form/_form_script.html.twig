@@ -9,10 +9,26 @@
     var end = form.querySelector('#curso_form_fecha_fin');
     var month = form.querySelector('#curso_form_mes');
     var year = form.querySelector('#curso_form_anio');
+    var hours = form.querySelector('#curso_form_numhor');
     var weeks = form.querySelector('#curso_form_num_semanas');
     var warning = form.querySelector('[data-weeks-warning]');
     var spanish = form.querySelector('#curso_form_desces');
     var english = form.querySelector('#curso_form_descen');
+
+    function validateNumber(field, warningName, positive) {
+        var message = form.querySelector('[data-number-warning="' + warningName + '"]');
+        var value = field.value;
+        if (value === '' && !(field.validity && field.validity.badInput)) return;
+        if (!/^[0-9]+$/.test(value) || (positive && !/[1-9]/.test(value))) {
+            message.hidden = false;
+            field.value = '';
+            return;
+        }
+        message.hidden = true;
+    }
+
+    hours.addEventListener('input', function () { validateNumber(hours, 'numhor', false); });
+    year.addEventListener('input', function () { validateNumber(year, 'anio', true); });
 
     function parseDate(value) {
         var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -50,6 +66,7 @@
         if (date) {
             month.value = String(date.getUTCMonth() + 1);
             year.value = String(date.getUTCFullYear());
+            validateNumber(year, 'anio', true);
         }
         calculateWeeks();
     });

@@ -70,6 +70,7 @@
                 {{ form_label(form.numhor, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.numhor) }}
                 {{ form_errors(form.numhor) }}
+                <p class="text-danger small mt-1" data-number-warning="numhor" role="alert" hidden>{{ 'backoffice.cursos.messages.invalid_numhor'|trans }}</p>
             </div>
         </div>
 
@@ -100,6 +101,7 @@
                 {{ form_label(form.anio, null, {'label_attr': {'class': 'form-label'}}) }}
                 {{ form_widget(form.anio) }}
                 {{ form_errors(form.anio) }}
+                <p class="text-danger small mt-1" data-number-warning="anio" role="alert" hidden>{{ 'backoffice.cursos.messages.invalid_anio'|trans }}</p>
             </div>
         </div>
 

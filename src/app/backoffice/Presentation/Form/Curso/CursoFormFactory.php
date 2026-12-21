@@ -13,6 +13,7 @@ use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
 
 class CursoFormFactory extends AbstractType
 {
@@ -72,10 +73,20 @@ class CursoFormFactory extends AbstractType
             $builder->add($field, IntegerType::class, [
                 'label' => 'backoffice.cursos.form.' . $field,
                 'translation_domain' => 'messages',
-                'attr' => ['class' => 'form-control'],
+                'attr' => ['class' => 'form-control', 'min' => $field === 'numhor' ? 0 : 1, 'step' => 1],
                 'required' => true,
-                'constraints' => [new NotBlank(['message' => 'backoffice.cursos.messages.required'])],
+                'invalid_message' => 'backoffice.cursos.messages.invalid_' . $field,
+                'constraints' => [
+                    new NotBlank(['message' => 'backoffice.cursos.messages.required']),
+                    new GreaterThanOrEqual(['value' => $field === 'numhor' ? 0 : 1, 'message' => 'backoffice.cursos.messages.invalid_' . $field]),
+                ],
             ]);
+            $builder->get($field)->addEventListener(FormEvents::PRE_SUBMIT, static function (FormEvent $event): void {
+                $value = $event->getData();
+                if ($value !== null && $value !== '' && (!is_string($value) || !preg_match('/^[0-9]+$/D', $value))) {
+                    $event->setData('invalid');
+                }
+            });
         }
 
         foreach (['fecha_inicio', 'fecha_fin'] as $field) {

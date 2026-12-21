@@ -44,7 +44,7 @@ class UpdateCursoCommand
     /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $fechaFin;
 
-    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") @Assert\Regex(pattern="/^[0-9]+$/D", message="backoffice.cursos.messages.invalid_numhor") */
     public $numhor;
 
     /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
@@ -53,7 +53,7 @@ class UpdateCursoCommand
     /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
     public $mes;
 
-    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") */
+    /** @var string|null @Assert\NotBlank(message="backoffice.cursos.messages.required") @Assert\Regex(pattern="/^[0-9]*[1-9][0-9]*$/D", message="backoffice.cursos.messages.invalid_anio") */
     public $anio;
 
     public function __construct(

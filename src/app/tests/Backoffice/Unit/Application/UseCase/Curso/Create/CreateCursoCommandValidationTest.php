@@ -68,6 +68,29 @@ class CreateCursoCommandValidationTest extends TestCase
         }
     }
 
+    /** @dataProvider numericValues */
+    public function testHoursAndYearRulesApplyToBothCommands(string $field, string $value, bool $valid): void
+    {
+        $data = ['codalf' => 'ESP', 'nomes' => 'Nombre', 'nomen' => 'Name', 'centro' => '2',
+            'any_anyaca' => '2026-27', 'tipo_codalf' => '48', 'fecha_inicio' => '15/06/26',
+            'fecha_fin' => '26/06/26', 'numhor' => '0', 'num_semanas' => '4', 'mes' => '6', 'anio' => '1'];
+        $data[$field] = $value;
+        foreach ([CreateCursoCommand::fromArray($data), UpdateCursoCommand::fromArray($data)] as $command) {
+            $errors = CursoValidation::invalid($this->validator->validate($command))->getMeta()['errors'];
+            self::assertSame($valid, !isset($errors[$field]), $field . ': ' . $value);
+        }
+    }
+
+    public function numericValues(): array
+    {
+        return [
+            ['numhor', '0', true], ['numhor', '25', true], ['numhor', '-1', false],
+            ['numhor', '1.5', false], ['numhor', 'abc', false],
+            ['anio', '1', true], ['anio', '2026', true], ['anio', '0', false],
+            ['anio', '-2026', false], ['anio', '1.5', false], ['anio', 'abc', false],
+        ];
+    }
+
     private function messagesFor($request): array
     {
         $messages = [];

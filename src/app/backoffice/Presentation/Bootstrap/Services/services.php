@@ -24,7 +24,8 @@ use Backoffice\Presentation\Controller\TipoCurso\TipoEditFormController;
 use Backoffice\Presentation\Controller\TipoCurso\TipoCursoListController;
 use Backoffice\Presentation\Controller\TipoCurso\TipoCursoToggleActiveController;
 use Backoffice\Presentation\Controller\Periodo\PeriodoCloseController;
-use Backoffice\Presentation\Controller\Periodo\PeriodoFormController;
+use Backoffice\Presentation\Controller\Periodo\PeriodoCreateFormController;
+use Backoffice\Presentation\Controller\Periodo\PeriodoEditFormController;
 use Backoffice\Presentation\Controller\Periodo\PeriodoListController;
 use Backoffice\Presentation\Controller\Periodo\PeriodoOpenController;
 
@@ -260,7 +261,8 @@ return function (ContainerConfigurator $configurator) {
 
     // Controllers
     $services->set(PeriodoCloseController::class);
-    $services->set(PeriodoFormController::class);
+    $services->set(PeriodoCreateFormController::class);
+    $services->set(PeriodoEditFormController::class);
     $services->set(PeriodoListController::class);
     $services->set(PeriodoOpenController::class);
     $services->set(AdministradorDeleteController::class);

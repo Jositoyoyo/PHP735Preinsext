@@ -2,8 +2,6 @@
 
 namespace Backoffice\Presentation\Controller\Periodo;
 
-use Backoffice\Application\UseCase\Periodo\Create\CreatePeriodoCommand;
-use Backoffice\Application\UseCase\Periodo\Create\CreatePeriodoUseCase;
 use Backoffice\Application\UseCase\Periodo\Get\GetPeriodoUseCase;
 use Backoffice\Application\UseCase\Periodo\Update\UpdatePeriodoCommand;
 use Backoffice\Application\UseCase\Periodo\Update\UpdatePeriodoUseCase;
@@ -14,11 +12,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Form\FormError;
 
-class PeriodoFormController extends BaseController
+class PeriodoEditFormController extends BaseController
 {
-    /** @var CreatePeriodoUseCase */
-    private $createPeriodoUseCase;
-
     /** @var GetPeriodoUseCase */
     private $getPeriodoUseCase;
 
@@ -29,12 +24,10 @@ class PeriodoFormController extends BaseController
     private $periodoFormType;
 
     public function __construct(
-        CreatePeriodoUseCase $createPeriodoUseCase,
         GetPeriodoUseCase $getPeriodoUseCase,
         UpdatePeriodoUseCase $updatePeriodoUseCase,
         PeriodoFormType $periodoFormType
     ) {
-        $this->createPeriodoUseCase = $createPeriodoUseCase;
         $this->getPeriodoUseCase = $getPeriodoUseCase;
         $this->updatePeriodoUseCase = $updatePeriodoUseCase;
         $this->periodoFormType = $periodoFormType;
@@ -80,9 +73,7 @@ class PeriodoFormController extends BaseController
         $data = $request->request->all('periodo_form');
         $form->submit($data);
 
-        $result = $context['isEdit']
-            ? $this->updatePeriodoUseCase->execute((string) $context['codnum'], UpdatePeriodoCommand::fromArray($data))
-            : $this->createPeriodoUseCase->execute(CreatePeriodoCommand::fromArray($data));
+        $result = $this->updatePeriodoUseCase->execute((string) $context['codnum'], UpdatePeriodoCommand::fromArray($data));
 
         if ($result->getStatusCode() === ResultCode::BAD_REQUEST) 
         {
@@ -96,14 +87,12 @@ class PeriodoFormController extends BaseController
                 $this->periodoFormType->setErrorsList($errors);
             }
         } else {
-            $this->flashBag('success', $context['isEdit'] ? 'backoffice.periodos.messages.saved' : 'backoffice.periodos.messages.created');
+            $this->flashBag('success', 'backoffice.periodos.messages.saved');
             $session = $this->getSessionService();
-            if ($context['isEdit'] && (string) $session->getSelectedPeriodoCodnum() === (string) $context['codnum'] && $result->getData() !== null) {
+            if ((string) $session->getSelectedPeriodoCodnum() === (string) $context['codnum'] && $result->getData() !== null) {
                 $session->setSelectedPeriodoAnyoAcademico($result->getData()->getAnyoAcademico());
             }
-            $noSelection = trim((string) $session->getSelectedPeriodoCodnum()) === ''
-                || trim((string) $session->getSelectedPeriodoAnyoAcademico()) === '';
-            return $this->redirect(!$context['isEdit'] && $noSelection ? 'backoffice/panel' : 'backoffice/periodos');
+            return $this->redirect('backoffice/periodos');
         }
 
         return $this->render('@backoffice/pages/periodo/form/index.html.twig', [
@@ -116,41 +105,33 @@ class PeriodoFormController extends BaseController
 
     private function resolveContext(Request $request): array
     {
-        $codnumParam = $request->attributes->get('codnum');
-        $codnum = $codnumParam !== null ? trim((string) $codnumParam) : null;
-        $isEdit = $codnum !== null;
-        $periodo = null;
-        $initialData = [];
-
-        if ($isEdit) {
-            $result = $this->getPeriodoUseCase->execute($codnum);
-            if ($result->getStatusCode() !== ResultCode::OK) {
-                $this->flashBag('danger', $result->getMessage());
-                return [
-                    'redirect' => $this->redirect('backoffice/periodos'),
-                    'codnum' => $codnum,
-                    'isEdit' => $isEdit,
-                    'periodo' => null,
-                    'initialData' => [],
-                ];
-            }
-
-            $periodo = $result->getData();
-            $initialData = [
-                'descripcion' => $periodo->getDescripcion(),
-                'anyo_academico' => $periodo->getAnyoAcademico(),
-                'fecha_desde' => $periodo->getFechaDesde(),
-                'fecha_hasta' => $periodo->getFechaHasta(),
+        $codnum = trim((string) $request->attributes->get('codnum'));
+        $result = $this->getPeriodoUseCase->execute($codnum);
+        if ($result->getStatusCode() !== ResultCode::OK) {
+            $this->flashBag('danger', $result->getMessage());
+            return [
+                'redirect' => $this->redirect('backoffice/periodos'),
+                'codnum' => $codnum,
+                'isEdit' => true,
+                'periodo' => null,
+                'initialData' => [],
             ];
         }
 
+        $periodo = $result->getData();
+        $initialData = [
+            'descripcion' => $periodo->getDescripcion(),
+            'anyo_academico' => $periodo->getAnyoAcademico(),
+            'fecha_desde' => $periodo->getFechaDesde(),
+            'fecha_hasta' => $periodo->getFechaHasta(),
+        ];
         return [
             'redirect' => null,
             'codnum' => $codnum,
-            'isEdit' => $isEdit,
+            'isEdit' => true,
             'periodo' => $periodo,
             'initialData' => $initialData,
-            'canChangeYear' => !$isEdit || $this->updatePeriodoUseCase->canChangeYear($periodo->getAnyoAcademico()),
+            'canChangeYear' => $this->updatePeriodoUseCase->canChangeYear($periodo->getAnyoAcademico()),
         ];
     }
 }

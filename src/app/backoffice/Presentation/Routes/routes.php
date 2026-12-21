@@ -20,7 +20,8 @@ use Backoffice\Presentation\Controller\TipoCurso\TipoCursoListController;
 use Backoffice\Presentation\Controller\TipoCurso\TipoCursoToggleActiveController;
 
 use Backoffice\Presentation\Controller\Periodo\PeriodoCloseController;
-use Backoffice\Presentation\Controller\Periodo\PeriodoFormController;
+use Backoffice\Presentation\Controller\Periodo\PeriodoCreateFormController;
+use Backoffice\Presentation\Controller\Periodo\PeriodoEditFormController;
 use Backoffice\Presentation\Controller\Periodo\PeriodoListController;
 use Backoffice\Presentation\Controller\Periodo\PeriodoOpenController;
 
@@ -330,11 +331,11 @@ $periodoListRoute = new Route('/periodos', ['_controller' => PeriodoListControll
 $periodoListRoute->setMethods(['GET']);
 $routes->add('backoffice/periodos', $periodoListRoute);
 
-$periodoCreateRoute = new Route('/periodos/crear', ['_controller' => PeriodoFormController::class]);
+$periodoCreateRoute = new Route('/periodos/crear', ['_controller' => PeriodoCreateFormController::class]);
 $periodoCreateRoute->setMethods(['GET', 'POST']);
 $routes->add('backoffice/periodos/crear', $periodoCreateRoute);
 
-$periodoEditRoute = new Route('/periodos/{codnum}/editar', ['_controller' => PeriodoFormController::class]);
+$periodoEditRoute = new Route('/periodos/{codnum}/editar', ['_controller' => PeriodoEditFormController::class]);
 $periodoEditRoute->setMethods(['GET', 'POST']);
 $periodoEditRoute->setRequirement('codnum', '\d+');
 $routes->add('backoffice/periodos/editar', $periodoEditRoute);

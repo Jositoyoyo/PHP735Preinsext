@@ -6,7 +6,8 @@ use Backoffice\Application\UseCase\Periodo\Create\CreatePeriodoUseCase;
 use Backoffice\Application\UseCase\Periodo\Get\GetPeriodoUseCase;
 use Backoffice\Application\UseCase\Periodo\Update\UpdatePeriodoUseCase;
 use Backoffice\Domain\Repository\Periodo\PeriodoRepositoryInterface;
-use Backoffice\Presentation\Controller\Periodo\PeriodoFormController;
+use Backoffice\Presentation\Controller\Periodo\PeriodoCreateFormController;
+use Backoffice\Presentation\Controller\Periodo\PeriodoEditFormController;
 use Backoffice\Presentation\Form\Periodo\PeriodoFormFactory;
 use Backoffice\Presentation\Form\Periodo\PeriodoFormType;
 use Base\Shared\Application\Result\Result;
@@ -40,7 +41,7 @@ class PeriodoFormControllerTest extends TestCase
         $form = $this->createMock(FormInterface::class);
         $type = $this->createMock(PeriodoFormType::class);
         $type->method('getForm')->willReturn($form);
-        $controller = new PeriodoFormController($this->createMock(CreatePeriodoUseCase::class), $get, $update, $type);
+        $controller = new PeriodoEditFormController($get, $update, $type);
         $session = new Session(new MockArraySessionStorage());
         $admin = AdminSessionData::empty();
         $admin->setSelectedPeriodoCodnum('1');
@@ -75,7 +76,7 @@ class PeriodoFormControllerTest extends TestCase
         $form->method('createView')->willReturn(new FormView());
         $type = $this->createMock(PeriodoFormType::class);
         $type->method('getForm')->willReturn($form);
-        $controller = new class($this->createMock(CreatePeriodoUseCase::class), $get, $update, $type) extends PeriodoFormController {
+        $controller = new class($get, $update, $type) extends PeriodoEditFormController {
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
             {
                 return new Response();
@@ -97,7 +98,7 @@ class PeriodoFormControllerTest extends TestCase
         $form = $this->createMock(FormInterface::class);
         $type = $this->createMock(PeriodoFormType::class);
         $type->method('getForm')->willReturn($form);
-        $controller = new PeriodoFormController($create, $this->createMock(GetPeriodoUseCase::class), $this->createMock(UpdatePeriodoUseCase::class), $type);
+        $controller = new PeriodoCreateFormController($create, $type);
         $session = new Session(new MockArraySessionStorage());
         $admin = AdminSessionData::empty();
         $admin->setSelectedPeriodoCodnum($id);
@@ -130,7 +131,7 @@ class PeriodoFormControllerTest extends TestCase
         $translator->method('trans')->willReturnArgument(0);
         $type = new PeriodoFormType($factory);
         $type->setTranslator($translator);
-        $controller = new class($create, $this->createMock(GetPeriodoUseCase::class), $this->createMock(UpdatePeriodoUseCase::class), $type) extends PeriodoFormController {
+        $controller = new class($create, $type) extends PeriodoCreateFormController {
             /** @var array */
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response
@@ -166,7 +167,7 @@ class PeriodoFormControllerTest extends TestCase
         $translator->method('trans')->willReturnArgument(0);
         $type = new PeriodoFormType($factory);
         $type->setTranslator($translator);
-        $controller = new class($create, $this->createMock(GetPeriodoUseCase::class), $this->createMock(UpdatePeriodoUseCase::class), $type) extends PeriodoFormController {
+        $controller = new class($create, $type) extends PeriodoCreateFormController {
             /** @var array */
             public $renderData = [];
             public function render(string $template, array $data = [], int $status = Response::HTTP_OK, array $headers = []): Response

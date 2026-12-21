@@ -6,5 +6,5 @@ use Preinsext\Application\ReadModel\PeriodoReadModel;
 
 interface PeriodoAcademicoRepositoryInterface
 {
-    public function findLatest(): ?PeriodoReadModel;
+    public function findOpen(): ?PeriodoReadModel;
 }

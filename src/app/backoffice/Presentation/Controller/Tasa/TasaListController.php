@@ -24,13 +24,13 @@ class TasaListController extends BaseController
         $defaultYear = $this->getSessionService()->getSelectedPeriodoAnyoAcademico();
 
         $query = $request->query->all();
-        unset($query['curso_codigo']);
+        unset($query['curso_codigo'], $query['anyo_academico']);
         $criteria = TasaListCriteria::fromArray(
             $query,
             $defaultYear
         );
 
-        $data = $this->useCase->execute($criteria)->getData();
+        $data = $this->useCase->executeAll($criteria)->getData();
 
         return $this->render('@backoffice/pages/tasa/list/index.html.twig',
         [

@@ -3,7 +3,6 @@
         <table id="cursos-table" class="table table-hover align-middle mb-0" data-search-label="{{ 'app.solicitudes.table.search'|trans }}">
             <thead>
                 <tr>
-                    <th>{{ 'backoffice.cursos.table.codnum'|trans }}</th>
                     <th>{{ 'backoffice.cursos.table.codalf'|trans }}</th>
                     <th>{{ 'backoffice.cursos.table.resumen'|trans }}</th>
                     <th>{{ 'backoffice.cursos.table.num_semanas'|trans }}</th>
@@ -19,7 +18,6 @@
             <tbody>
                 {% for curso in cursos %}
                     <tr>
-                        <td>#{{ curso.codnum }}</td>
                         <td><strong>{{ curso.codalf }}</strong></td>
                         <td>{{ curso.nomes }}</td>
                         {% set english = app.request.locale|slice(0, 2) == 'en' %}

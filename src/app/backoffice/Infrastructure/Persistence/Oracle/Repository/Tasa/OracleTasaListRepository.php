@@ -27,5 +27,10 @@ class OracleTasaListRepository implements TasaListRepositoryInterface
     {
         return $this->database->countByCriteria($criteria);
     }
+
+    public function findAllByCriteria(TasaListCriteria $criteria): array
+    {
+        return TasaListItemMapper::mapRows($this->database->findAllByCriteria($criteria));
+    }
     
 }

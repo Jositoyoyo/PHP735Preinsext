@@ -1,8 +1,7 @@
 <tr>
-    <td>{{ tasa.anyoAcademico }}</td>
     <td>{{ tasa.descripcion }}</td>
     <td>{{ tasa.descripcionIngles|default('-') }}</td>
-    <td class="text-end">{{ tasa.importe }} €</td>
+    <td class="text-end" data-order="{{ tasa.importe }}">{{ tasa.importe }} €</td>
     <td>
         <span class="badge {% if tasa.origen == 'UXXI' %}bg-info text-dark{% else %}bg-secondary{% endif %}">
             {{ tasa.origen }}

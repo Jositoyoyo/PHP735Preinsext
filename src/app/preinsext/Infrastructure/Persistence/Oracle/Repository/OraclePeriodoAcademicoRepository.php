@@ -16,8 +16,8 @@ class OraclePeriodoAcademicoRepository implements PeriodoAcademicoRepositoryInte
     {
         $this->periodos = $periodos;
     }
-    public function findLatest(): ?PeriodoReadModel
+    public function findOpen(): ?PeriodoReadModel
     {
-        return PeriodoReadModelMapper::mapRowToEntity($this->periodos->findLatest());
+        return PeriodoReadModelMapper::mapRowToEntity($this->periodos->findOpen());
     }
 }

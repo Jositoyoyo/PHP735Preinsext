@@ -724,6 +724,9 @@ backoffice:
     pagination: "Página %page% de %pages% · %total% tasas"
     filters:
       all: "Todos"
+      importe_min: "Importe mínimo"
+      importe_max: "Importe máximo"
+      invalid_range: "El importe máximo debe ser igual o superior al mínimo."
     import:
       title: "Importar tasas desde UXXI"
       subtitle: "Busca tasas por año académico y, opcionalmente, por código de curso."

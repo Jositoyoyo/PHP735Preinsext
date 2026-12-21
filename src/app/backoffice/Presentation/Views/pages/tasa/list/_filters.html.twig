@@ -1,21 +1,25 @@
 <form method="get" class="card card-body mb-3">
     <div class="row g-2 align-items-end">
         <div class="col-md-2">
-            <label class="form-label">{{ 'backoffice.tasas.form.anyo_academico'|trans }}</label>
-            <input class="form-control" name="anyo_academico" maxlength="7" value="{{ criteria.anyoAcademico }}">
-        </div>
-        <div class="col-md-2">
-            <label class="form-label">{{ 'backoffice.tasas.form.origen'|trans }}</label>
-            <select class="form-select" name="origen">
+            <label class="form-label" for="tasa-origen">{{ 'backoffice.tasas.form.origen'|trans }}</label>
+            <select id="tasa-origen" class="form-select" name="origen">
                 <option value="">{{ 'backoffice.tasas.filters.all'|trans }}</option>
                 <option value="MANUAL"{% if criteria.origen == 'MANUAL' %} selected{% endif %}>MANUAL</option>
                 <option value="UXXI"{% if criteria.origen == 'UXXI' %} selected{% endif %}>UXXI</option>
             </select>
         </div>
+        {% for field, value in {'importe_min': criteria.importeMin, 'importe_max': criteria.importeMax} %}
+            <div class="col-12 col-md-2">
+                <label class="form-label" for="tasa-{{ field }}">{{ ('backoffice.tasas.filters.' ~ field)|trans }}</label>
+                <input id="tasa-{{ field }}" class="form-control" name="{{ field }}" value="{{ value }}" inputmode="decimal" maxlength="13">
+                {% if criteria.errors[field] is defined %}<div class="text-danger" role="alert">{{ criteria.errors[field]|trans }}</div>{% endif %}
+            </div>
+        {% endfor %}
         <div class="col-md-1">
             <button class="btn btn-outline-primary w-100" type="submit">
                 {{ 'backoffice.tasas.actions.filter'|trans }}
             </button>
         </div>
+        <div class="col-md-auto"><a href="{{ path('backoffice/tasas') }}" class="btn btn-outline-secondary">{{ 'app.solicitudes.filters.clear'|trans }}</a></div>
     </div>
 </form>

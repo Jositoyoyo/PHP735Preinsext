@@ -8,4 +8,5 @@ interface TasaListRepositoryInterface
 {
     public function findByCriteria(TasaListCriteria $criteria): array;
     public function countByCriteria(TasaListCriteria $criteria): int;
+    public function findAllByCriteria(TasaListCriteria $criteria): array;
 }

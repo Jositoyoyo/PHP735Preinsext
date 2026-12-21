@@ -6,6 +6,7 @@ use Backoffice\Application\UseCase\Curso\Listing\CursoListCriteria;
 use Backoffice\Application\UseCase\Curso\Listing\ListCursosUseCase;
 use Backoffice\Presentation\Controller\BaseController;
 use Backoffice\Domain\Repository\Uimp\UimpRepositoryInterface;
+use Backoffice\Domain\Repository\TipoCurso\TipoCursoRepositoryInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -16,11 +17,14 @@ class CursoListController extends BaseController
     private $listCursosUseCase;
     /** @var UimpRepositoryInterface */
     private $uimp;
+    /** @var TipoCursoRepositoryInterface */
+    private $tiposCurso;
 
-    public function __construct(ListCursosUseCase $listCursosUseCase, UimpRepositoryInterface $uimp)
+    public function __construct(ListCursosUseCase $listCursosUseCase, UimpRepositoryInterface $uimp, TipoCursoRepositoryInterface $tiposCurso)
     {
         $this->listCursosUseCase = $listCursosUseCase;
         $this->uimp = $uimp;
+        $this->tiposCurso = $tiposCurso;
     }
 
     public function __invoke(Request $request): Response
@@ -29,6 +33,21 @@ class CursoListController extends BaseController
         $criteria = new CursoListCriteria((string) $anyaca, $request->query->all());
         $result = $this->listCursosUseCase->execute($criteria);
         $language = strpos($request->getLocale(), 'en') === 0 ? 'descen' : 'desces';
+        $courseTypes = [];
+        foreach ($this->tiposCurso->findAll() as $tipo) {
+            if ($tipo->getAnyAnyaca() !== (string) $anyaca) {
+                continue;
+            }
+            $code = trim((string) $tipo->getTipoCodalf());
+            if ($code !== '') {
+                $name = $language === 'descen' ? $tipo->getNomen() : $tipo->getNomes();
+                $courseTypes[$code] = trim((string) $name) ?: $code;
+            }
+        }
+        $selectedType = $criteria->get('tipo_curso');
+        if ($selectedType !== '' && !isset($courseTypes[$selectedType]) && !isset($criteria->getErrors()['tipo_curso'])) {
+            $courseTypes[$selectedType] = $selectedType;
+        }
         $weeks = [];
         foreach ($this->uimp->findAllSemanasIncludingInactive() as $item) {
             $weeks[(string) $item->numero] = trim((string) $item->$language) ?: (string) $item->numero;
@@ -51,6 +70,7 @@ class CursoListController extends BaseController
             'criteria' => $criteria,
             'weeks' => $weeks,
             'months' => $months,
+            'courseTypes' => $courseTypes,
         ]);
 
     }

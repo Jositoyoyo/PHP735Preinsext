@@ -1,12 +1,21 @@
 <section class="backoffice-card mb-4 p-4">
-    <form method="get" action="{{ path('backoffice/cursos') }}" class="row g-3 align-items-end">
+    <form method="get" action="{{ path('backoffice/cursos') }}">
+        <div class="row g-3 align-items-end">
         {% for field, label in {'codigo': 'codalf', 'nombre': 'resumen'} %}
-            <div class="col-12 col-md-3">
+            <div class="col-12 {{ field == 'codigo' ? 'col-md-2' : 'col-md-3' }}">
                 <label for="filter-{{ field }}" class="form-label">{{ ('backoffice.cursos.table.' ~ label)|trans }}</label>
                 <input id="filter-{{ field }}" class="form-control" name="{{ field }}" value="{{ criteria.filters[field] }}">
                 {% if criteria.errors[field] is defined %}<div class="text-danger" role="alert">{{ criteria.errors[field]|trans }}</div>{% endif %}
             </div>
         {% endfor %}
+        <div class="col-12 col-md-3">
+            <label for="filter-tipo-curso" class="form-label">{{ 'backoffice.cursos.form.tipo_codalf'|trans }}</label>
+            <select id="filter-tipo-curso" name="tipo_curso" class="form-select">
+                <option value="">{{ 'backoffice.cursos.filters.all'|trans }}</option>
+                {% for value, label in courseTypes %}<option value="{{ value }}" {{ criteria.filters.tipo_curso is same as(value ~ '') ? 'selected' : '' }}>{{ label }}</option>{% endfor %}
+            </select>
+            {% if criteria.errors.tipo_curso is defined %}<div class="text-danger" role="alert">{{ criteria.errors.tipo_curso|trans }}</div>{% endif %}
+        </div>
         <div class="col-12 col-md-2">
             <label for="filter-semanas" class="form-label">{{ 'backoffice.cursos.table.num_semanas'|trans }}</label>
             <select id="filter-semanas" name="semanas" class="form-select">
@@ -23,6 +32,15 @@
             </select>
             {% if criteria.errors.mes is defined %}<div class="text-danger" role="alert">{{ criteria.errors.mes|trans }}</div>{% endif %}
         </div>
+        </div>
+        <div class="row g-3 align-items-end mt-1">
+        {% for field in ['fecha_inicio', 'fecha_fin'] %}
+            <div class="col-12 col-md-3">
+                <label for="filter-{{ field }}" class="form-label">{{ ('backoffice.cursos.form.' ~ field)|trans }}</label>
+                <input type="date" id="filter-{{ field }}" name="{{ field }}" class="form-control" value="{{ criteria.filters[field] }}">
+                {% if criteria.errors[field] is defined %}<div class="text-danger" role="alert">{{ criteria.errors[field]|trans }}</div>{% endif %}
+            </div>
+        {% endfor %}
         <div class="col-12 col-md-2">
             <label for="filter-estado" class="form-label">{{ 'backoffice.cursos.table.activo'|trans }}</label>
             <select id="filter-estado" name="estado" class="form-select">
@@ -32,16 +50,10 @@
             </select>
             {% if criteria.errors.estado is defined %}<div class="text-danger" role="alert">{{ criteria.errors.estado|trans }}</div>{% endif %}
         </div>
-        {% for field in ['fecha_inicio', 'fecha_fin'] %}
-            <div class="col-12 col-md-2">
-                <label for="filter-{{ field }}" class="form-label">{{ ('backoffice.cursos.form.' ~ field)|trans }}</label>
-                <input type="date" id="filter-{{ field }}" name="{{ field }}" class="form-control" value="{{ criteria.filters[field] }}">
-                {% if criteria.errors[field] is defined %}<div class="text-danger" role="alert">{{ criteria.errors[field]|trans }}</div>{% endif %}
-            </div>
-        {% endfor %}
-        <div class="col-12 col-md-auto d-flex gap-2">
+        <div class="col-12 col-md-4 d-flex gap-2">
             <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1" aria-hidden="true"></i>{{ 'app.solicitudes.filters.submit'|trans }}</button>
             <a href="{{ path('backoffice/cursos') }}" class="btn btn-outline-secondary">{{ 'app.solicitudes.filters.clear'|trans }}</a>
+        </div>
         </div>
     </form>
 </section>

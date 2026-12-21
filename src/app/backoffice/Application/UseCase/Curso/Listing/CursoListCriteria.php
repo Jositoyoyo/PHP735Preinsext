@@ -15,7 +15,7 @@ class CursoListCriteria
     {
         $this->anyoAcademico = $anyoAcademico;
         $this->filters = [];
-        foreach (['codigo', 'nombre', 'semanas', 'mes', 'fecha_inicio', 'fecha_fin', 'estado'] as $field) {
+        foreach (['codigo', 'nombre', 'tipo_curso', 'semanas', 'mes', 'fecha_inicio', 'fecha_fin', 'estado'] as $field) {
             $value = $filters[$field] ?? '';
             if (!is_string($value)) {
                 $this->errors[$field] = 'backoffice.cursos.filters.invalid';

@@ -17,15 +17,10 @@ class PeriodoAcademicoAvailabilityService implements IPeriodoAcademicoAvailabili
 
     public function canCreateNewSolicitudes(): bool
     {
-        $periodo = $this->periodos->findLatest();
+        $periodo = $this->periodos->findOpen();
         if ($periodo === null) {
             return false;
         }
-
-        if (strtoupper(trim($periodo->isAbierto())) !== 'S') {
-            return false;
-        }
-
         return !$this->isExpired($periodo->getFechaHasta());
     }
 

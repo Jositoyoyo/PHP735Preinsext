@@ -7,9 +7,9 @@ use Base\Shared\Infrastructure\Persistence\Oracle\OracleDatabase;
 class PrextPeriodos extends OracleDatabase
 {
 
-    public function findLatest(): ?object
+    public function findOpen(): ?object
     {
-        $sql = "SELECT * FROM (SELECT * FROM uimpadm.vprext_periodos ORDER BY codnum DESC ) WHERE ROWNUM = 1";
+        $sql = "SELECT per.* FROM uimpadm.vprext_periodos per where per.flgabierto = 'S' order by codnum desc";
         $this->query->prepare($sql);
         return $this->query->execute()->fetchObject();
     }

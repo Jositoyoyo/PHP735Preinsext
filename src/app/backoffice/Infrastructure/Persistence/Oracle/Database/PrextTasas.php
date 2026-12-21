@@ -202,6 +202,14 @@ class PrextTasas extends OracleDatabase
         return $row ? (int) $row->total : 0;
     }
 
+    public function findAllByCriteria(TasaListCriteria $criteria): array
+    {
+        list($where, $params) = $this->buildWhere($criteria);
+        $this->query->prepare('SELECT ' . self::SELECT_COLUMNS . ' FROM uimpadm.vprext_tasas t' . $where . ' ORDER BY t.codnum DESC');
+        $this->query->bindParams($params);
+        return $this->query->execute(true)->fetchObjectAll();
+    }
+
     private function formatDate(?\DateTimeInterface $date): ?string
     {
         return $date === null ? null : $date->format('Y-m-d');
@@ -227,6 +235,14 @@ class PrextTasas extends OracleDatabase
         if ($criteria->getOrigen() !== null) {
             $conditions[] = 't.origen = :origen';
             $params[':origen'] = $criteria->getOrigen();
+        }
+        if ($criteria->getImporteMin() !== null) {
+            $conditions[] = 't.importe >= TO_NUMBER(:importe_min) / 100';
+            $params[':importe_min'] = $criteria->getImporteMinCents();
+        }
+        if ($criteria->getImporteMax() !== null) {
+            $conditions[] = 't.importe <= TO_NUMBER(:importe_max) / 100';
+            $params[':importe_max'] = $criteria->getImporteMaxCents();
         }
 
         return [

@@ -5,6 +5,13 @@
     {% include '@backoffice/pages/tasa/list/_header.html.twig' %}
     {% include '@backoffice/pages/tasa/list/_filters.html.twig' %}
     {% include '@backoffice/pages/tasa/list/_table.html.twig' %}
-    {% include '@backoffice/pages/tasa/list/_pagination.html.twig' %}
 </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ parent() }}
+    {% if tasas|length > 0 %}
+        <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+        <script src="{{ asset('js/pages/tasas/list/table.js') }}"></script>
+    {% endif %}
 {% endblock %}

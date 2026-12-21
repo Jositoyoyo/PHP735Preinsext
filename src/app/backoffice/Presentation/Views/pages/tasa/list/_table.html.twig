@@ -1,13 +1,12 @@
 <div class="table-responsive">
-    <table class="table table-striped align-middle">
+    <table id="tasas-table" class="table table-striped align-middle" data-search-label="{{ 'app.solicitudes.table.search'|trans }}">
         <thead>
             <tr>
-                <th>{{ 'backoffice.tasas.table.year'|trans }}</th>
                 <th>{{ 'backoffice.tasas.table.description'|trans }}</th>
                 <th>{{ 'backoffice.tasas.table.description_english'|trans }}</th>
                 <th class="text-end">{{ 'backoffice.tasas.table.amount'|trans }}</th>
                 <th>{{ 'backoffice.tasas.table.origin'|trans }}</th>
-                <th>{{ 'backoffice.tasas.table.actions'|trans }}</th>
+                <th class="actions-column">{{ 'backoffice.tasas.table.actions'|trans }}</th>
             </tr>
         </thead>
         <tbody>
@@ -15,7 +14,7 @@
                 {% include '@backoffice/pages/tasa/list/_row.html.twig' with {'tasa': tasa} %}
             {% else %}
                 <tr>
-                    <td colspan="6" class="text-center text-muted py-4">
+                    <td colspan="5" class="text-center text-muted py-4">
                         {{ 'backoffice.tasas.empty'|trans }}
                     </td>
                 </tr>

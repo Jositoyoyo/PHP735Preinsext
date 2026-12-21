@@ -17,7 +17,7 @@ class PrextCursos extends OracleDatabase
                 $params[':' . $key] = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $criteria->get($key)) . '%';
             }
         }
-        foreach (['semanas' => 'num_semanas', 'mes' => 'mes', 'estado' => 'activo'] as $key => $column) {
+        foreach (['tipo_curso' => 'tipo_codalf', 'semanas' => 'num_semanas', 'mes' => 'mes', 'estado' => 'activo'] as $key => $column) {
             if ($criteria->get($key) !== '') {
                 $conditions[] = "c.$column = :$key";
                 $params[':' . $key] = $criteria->get($key);

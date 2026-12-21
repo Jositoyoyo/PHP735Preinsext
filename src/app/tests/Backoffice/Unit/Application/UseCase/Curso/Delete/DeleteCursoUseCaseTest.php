@@ -10,6 +10,10 @@ use Backoffice\Domain\Repository\Solicitud\SolicitudRepositoryInterface;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
+/**
+ * cd src
+ * ./vendor/bin/phpunit app/tests/Backoffice/Unit/Application/UseCase/Curso/Delete/DeleteCursoUseCaseTest.php
+ */
 class DeleteCursoUseCaseTest extends TestCase
 {
     public function testDeletionIsConfirmed(): void

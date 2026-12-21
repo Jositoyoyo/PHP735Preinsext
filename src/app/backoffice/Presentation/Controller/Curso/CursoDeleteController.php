@@ -21,6 +21,7 @@ class CursoDeleteController extends BaseController
 
     public function __invoke(Request $request): Response
     {
+
         if (!$this->getSessionService()->getSessionData()->isSuperUser()) {
             $this->flashBag('danger', 'backoffice.cursos.messages.forbidden');
             return $this->redirect('backoffice/cursos');
@@ -36,10 +37,11 @@ class CursoDeleteController extends BaseController
 
         if ($result->getStatusCode() === ResultCode::OK) {
             $this->flashBag('success', 'backoffice.cursos.messages.deleted');
-        } else {
-            $this->flashBag('danger', $result->getMessage());
+            return $this->redirect('backoffice/cursos');
         }
-
+        
+        $this->flashBag('danger', $result->getMessage());
         return $this->redirect('backoffice/cursos');
+
     }
 }

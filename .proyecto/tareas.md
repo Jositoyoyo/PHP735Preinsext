@@ -3,7 +3,6 @@
 Urgentes
 -----------------------------------
 
-- revisar las base de datos y comparar
 - correr los test, unitarios, integracion, calidad etc
 - probar de nuevo en prod
 

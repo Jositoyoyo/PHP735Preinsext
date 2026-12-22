@@ -31,11 +31,11 @@
         </div>
         <div class="gestion-field mb-2">
             <span>{{ 'app.solicitudes.form.readonly.curso.fecha_inicio'|trans }}</span>
-            <strong>{{ solicitud.otraFechaInicio ? solicitud.cursoFechaInicio|date('d/m/Y') : '-' }}</strong>
+            <strong>{{ solicitud.cursoFechaInicio ? solicitud.cursoFechaInicio|date('d/m/Y') : '-' }}</strong>
         </div>
         <div class="gestion-field mb-2">
             <span>{{ 'app.solicitudes.form.readonly.curso.fecha_fin'|trans }}</span>
-            <strong>{{ solicitud.otraFechaFin ? solicitud.cursoFechaFin|date('d/m/Y') : '-' }}</strong>
+            <strong>{{ solicitud.cursoFechaFin ? solicitud.cursoFechaFin|date('d/m/Y') : '-' }}</strong>
         </div>
         {% endif %}
     </div>

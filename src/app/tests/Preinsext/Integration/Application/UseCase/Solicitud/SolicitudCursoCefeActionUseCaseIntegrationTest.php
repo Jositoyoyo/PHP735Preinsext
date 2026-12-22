@@ -19,21 +19,22 @@ class SolicitudCursoCefeActionUseCaseIntegrationTest extends OracleSolicitudInte
         $draft->setTipoCodnum($tipoCodnum);
         $this->solicitudes->actualizarSolicitud($draft);
 
-        $result = (new SolicitudCursoCefeActionUseCase($this->solicitudes, $this->cursos, $this->tiposCurso))->handle(
+        $result = (new SolicitudCursoCefeActionUseCase($this->solicitudes, $this->cursos))->handle(
             new SolicitudCursoCefeCommand($draft->getCodnum(), $course->getCodnum())
         );
         self::assertTrue($result->isSuccess());
         self::assertSame($course->getCodnum(), $this->solicitudes->findOneByCodnum($draft->getCodnum())->getCursoCodnum());
     }
 
-    public function testRejectsCourseWhenNoTypeHasBeenSelected(): void
+    public function testRejectsUnknownCourseWithoutChangingSolicitud(): void
     {
         $draft = $this->createDraft();
-        $result = (new SolicitudCursoCefeActionUseCase($this->solicitudes, $this->cursos, $this->tiposCurso))->handle(
+        $result = (new SolicitudCursoCefeActionUseCase($this->solicitudes, $this->cursos))->handle(
             new SolicitudCursoCefeCommand($draft->getCodnum(), '999999999999')
         );
 
         self::assertFalse($result->isSuccess());
-        self::assertSame('common.tipo_curso_no_seleccionado', $result->getMessage());
+        self::assertSame('common.curso_not_found', $result->getMessage());
+        self::assertSame($draft->getCursoCodnum(), $this->solicitudes->findOneByCodnum($draft->getCodnum())->getCursoCodnum());
     }
 }

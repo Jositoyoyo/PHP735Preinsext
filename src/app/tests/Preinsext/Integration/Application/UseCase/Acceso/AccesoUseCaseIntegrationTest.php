@@ -19,7 +19,7 @@ class AccesoUseCaseIntegrationTest extends OracleSolicitudIntegrationTestCase
         $periodosDb = new PrextPeriodos();
         $periodosDb->setConnection($this->connection);
         $periodos = new OraclePeriodoAcademicoRepository($periodosDb);
-        $periodoEsperado = $periodos->findLatest();
+        $periodoEsperado = $periodos->findOpen();
 
         if ($periodoEsperado === null) {
             self::markTestSkipped('No academic period is available in Oracle.');

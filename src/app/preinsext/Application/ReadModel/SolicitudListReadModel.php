@@ -101,6 +101,9 @@ class SolicitudListReadModel
     private $tipoCursoCodnum;
 
     /** @var string|null */
+    private $tipoCursoCodalf;
+
+    /** @var string|null */
     private $tipoCursoNombreEs;
 
     /** @var string|null */
@@ -159,7 +162,8 @@ class SolicitudListReadModel
         ?string $estadoNombreEs,
         ?string $estadoNombreEn, 
         ?\DateTimeInterface $otraFechaInicio,
-        ?\DateTimeInterface $otraFechaFin
+        ?\DateTimeInterface $otraFechaFin,
+        ?string $tipoCursoCodalf = null
     ) {
         $this->codnum = $codnum;
         $this->fechaAlta = $fechaAlta;
@@ -190,6 +194,7 @@ class SolicitudListReadModel
         $this->mes = $mes;
         $this->anio = $anio;
         $this->tipoCursoCodnum = $tipoCursoCodnum;
+        $this->tipoCursoCodalf = $tipoCursoCodalf;
         $this->tipoCursoNombreEs = $tipoCursoNombreEs;
         $this->tipoCursoNombreEn = $tipoCursoNombreEn;
         $this->estadoNombreEs = $estadoNombreEs;
@@ -376,6 +381,11 @@ class SolicitudListReadModel
     public function getTipoCursoCodnum(): ?string
     {
         return $this->tipoCursoCodnum;
+    }
+
+    public function getTipoCursoCodalf(): ?string
+    {
+        return $this->tipoCursoCodalf;
     }
 
     public function getTipoCursoNombreEs(): ?string

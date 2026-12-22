@@ -56,16 +56,18 @@ class SolicitudResguardoController extends \Preinsext\Presentation\Controller\Ba
             return $this->redirect('preinsext.home');
         }
 
+        $viewData = [
+            'SolicitudReadModel' => $solicitudReadModel,
+            'tipoDocDNI' => $this->view->getTipoDoc($codnum, 'doc_dni'),
+            'tipoDocAut' => $this->view->getTipoDoc($codnum, 'doc_autorizacion'),
+        ];
+
         if ($request->query->get('html') === 'S') 
         {
-            return $this->render('@preinsext/pages/solicitud/resguardo/pdf/index.html.twig', [
-                'SolicitudReadModel' => $solicitudReadModel,
-            ]);
+            return $this->render('@preinsext/pages/solicitud/resguardo/pdf/index.html.twig', $viewData);
         }
 
-        $html = $this->renderHtml('@preinsext/pages/solicitud/resguardo/pdf/index.html.twig', [
-            'SolicitudReadModel' => $solicitudReadModel,
-        ]);
+        $html = $this->renderHtml('@preinsext/pages/solicitud/resguardo/pdf/index.html.twig', $viewData);
 
         return $this->pdf->createDownloadResponse(
             $html, 

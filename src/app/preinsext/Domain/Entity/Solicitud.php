@@ -585,7 +585,8 @@ class Solicitud
 
     public function cursoCompletado(): bool
     {
-        return (($this->tipo_codnum && $this->curso_codnum) || $this->otra_fecha);
+        $cursoCompletado = (($this->tipo_codnum && $this->curso_codnum) || ($this->otra_fini && $this->otra_ffin));
+        return $cursoCompletado;
     }
 
     public function datosPersonalesCompletado(): bool

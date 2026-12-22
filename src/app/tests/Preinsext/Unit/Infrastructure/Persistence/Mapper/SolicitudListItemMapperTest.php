@@ -29,6 +29,7 @@ class SolicitudListItemMapperTest extends TestCase
             'fecha_fin' => '2026-07-15',
             'numhor' => '100',
             'num_semanas' => '2',
+            'tipo_curso_codalf' => ' 52 ',
         ]);
 
         self::assertInstanceOf(SolicitudListReadModel::class, $item);
@@ -41,10 +42,17 @@ class SolicitudListItemMapperTest extends TestCase
         self::assertSame(100, $item->getNumeroHoras());
         self::assertSame(2, $item->getNumeroSemanas());
         self::assertSame('2026-07-04', $item->getFechaInicioCurso()->format('Y-m-d'));
+        self::assertSame('52', $item->getTipoCursoCodalf());
     }
 
     public function testReturnsNullWhenRowIsNull(): void
     {
         self::assertNull(SolicitudListReadModelMapper::mapRowToEntity(null));
+    }
+
+    public function testMapsMissingCourseTypeAsNull(): void
+    {
+        $item = SolicitudListReadModelMapper::mapRowToEntity((object) ['codnum' => '1']);
+        self::assertNull($item->getTipoCursoCodalf());
     }
 }

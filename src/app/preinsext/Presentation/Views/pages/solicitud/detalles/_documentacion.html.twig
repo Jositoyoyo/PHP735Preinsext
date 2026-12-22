@@ -17,9 +17,8 @@
             </div>
 
             {% if editRoute is defined and editRoute %}
-                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}">
-                    <i class="bi bi-pencil me-1"></i>
-                    {{ 'app.action.cambiar'|trans }}
+                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}" title="{{ 'app.action.cambiar'|trans }}">
+                    <i class="bi bi-pencil"></i>
                 </a>
             {% endif %}
 
@@ -101,9 +100,8 @@
                 </h2>
             </div>
              {% if editRoute is defined and editRoute %}
-                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}">
-                    <i class="bi bi-pencil me-1"></i>
-                    {{ 'app.action.cambiar'|trans }}
+                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}" title="{{ 'app.action.cambiar'|trans }}">
+                    <i class="bi bi-pencil"></i>
                 </a>
             {% endif %}
         </div>

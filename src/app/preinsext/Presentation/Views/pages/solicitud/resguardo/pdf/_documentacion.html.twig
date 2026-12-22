@@ -3,17 +3,12 @@
 
 <div class="box">
     <div class="row-item">
-        <span class="label">{{ 'app.resguardo.pdf.metodo_pago'|trans }}</span>
-        <span>{{ SolicitudReadModel.metodoPago|default('-') }}</span>
+        <span class="label">{{ 'app.resguardo.pdf.documento_identidad'|trans }}</span>
+        <span>{{ tipoDocDNI is not null ? 'app.resguardo.pdf.si'|trans : 'app.resguardo.pdf.no'|trans }}</span>
     </div>
 
     <div class="row-item">
-        <span class="label">{{ 'app.resguardo.pdf.acepto_condiciones'|trans }}</span>
-        <span>{{ SolicitudReadModel.aceptoCondiciones == 'S' ? 'app.resguardo.pdf.si'|trans : 'app.resguardo.pdf.no'|trans }}</span>
-    </div>
-
-    <div class="row-item">
-        <span class="label">{{ 'app.resguardo.pdf.consiento_imagen'|trans }}</span>
-        <span>{{ SolicitudReadModel.consientoImagen == 'S' ? 'app.resguardo.pdf.si'|trans : 'app.resguardo.pdf.no'|trans }}</span>
+        <span class="label">{{ 'app.resguardo.pdf.documento_autorizacion'|trans }}</span>
+        <span>{{ tipoDocAut is not null ? 'app.resguardo.pdf.si'|trans : 'app.resguardo.pdf.no'|trans }}</span>
     </div>
 </div>

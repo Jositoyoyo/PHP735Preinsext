@@ -48,7 +48,8 @@ class SolicitudListReadModelMapper
             self::string($row, 'estado_nombre_es', ['desc1']),
             self::string($row, 'estado_nombre_en', ['desc3']),
             BaseMapper::nullableDate(self::value($row, 'otra_fecha_inicio', ['otra_fini'])),
-            BaseMapper::nullableDate(self::value($row, 'otra_fecha_fin', ['otra_ffin']))
+            BaseMapper::nullableDate(self::value($row, 'otra_fecha_fin', ['otra_ffin'])),
+            self::string($row, 'tipo_curso_codalf')
         );
     }
 

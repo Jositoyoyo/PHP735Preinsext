@@ -1,0 +1,12 @@
+<div class="section-title">{{ 'app.solicitud.secciones.detalles_pago'|trans }}</div>
+
+<div class="box">
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.metodo_pago'|trans }}</span>
+        <span>{{ SolicitudReadModel.metodoPago|default('-') }}</span>
+    </div>
+    <div class="row-item">
+        <span class="label">{{ 'app.resguardo.pdf.acepto_condiciones'|trans }}</span>
+        <span>{{ SolicitudReadModel.aceptoCondiciones == 'S' ? 'app.resguardo.pdf.si'|trans : 'app.resguardo.pdf.no'|trans }}</span>
+    </div>
+</div>

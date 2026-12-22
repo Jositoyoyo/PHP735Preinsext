@@ -45,6 +45,12 @@
                             {% endif %}
                         </div>
 
+                        {% if solicitud.tipoCursoCodalf and solicitud.tipoCursoCodalf != '51' %}
+                            <div class="text-muted small mb-1">
+                                {{ 'app.solicitud.curso.fecha_inicio'|trans }} {{ solicitud.fechaInicioCurso ? solicitud.fechaInicioCurso|date('d/m/Y') : '-' }} - {{ 'app.solicitud.curso.fecha_fin'|trans }} {{ solicitud.fechaFinCurso ? solicitud.fechaFinCurso|date('d/m/Y') : '-' }}
+                            </div>
+                        {% endif %}
+
                         <div class="small text-muted">
                             <i class="bi bi-calendar3 me-1"></i>
                             {{ 'app.home.registrado_el'|trans }}

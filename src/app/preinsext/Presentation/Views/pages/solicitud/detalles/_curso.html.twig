@@ -18,9 +18,8 @@
 
             {% if editRoute is defined and editRoute %}
 
-                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}">
-                    <i class="bi bi-pencil me-1"></i>
-                    {{ 'app.action.cambiar_curso'|trans }}
+                <a class="btn btn-sm btn-outline-secondary" href="{{ path(editRoute) }}" title="{{ 'app.action.cambiar_curso'|trans }}">
+                    <i class="bi bi-pencil"></i>
                 </a>
 
             {% endif %}
@@ -29,7 +28,7 @@
 
         {% if solicitud.otraFecha == 'S' %}
 
-            <div class="mb-3">
+            <div class=" row g-3">
                 <h6 class="fw-semibold mb-3 d-flex align-items-center gap-2">
                     <i class="bi bi-calendar-event"></i>
                     {{ 'app.solicitud.curso.otras_fechas_seleccionadas'|trans }}
@@ -49,17 +48,22 @@
         {% else %}
 
             <div class="row g-3">
-                <div class="col-md-3">
+
+                <div class="col-md-1">
                     {{ detalle.readonly_field('app.resguardo.pdf.codigo'|trans, solicitud.cursoCodalf) }}
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-8">
                     {{ detalle.readonly_field('app.resguardo.pdf.descripcion'|trans, solicitud.cursoNombre) }}
                 </div>
 
                 <div class="col-md-3">
                     {{ detalle.readonly_field('app.resguardo.pdf.anyo_academico'|trans, solicitud.anyoAcademico) }}
                 </div>
+
+            </div>
+
+            <div class="row g-3 mt-1">
 
                 <div class="col-md-3">
                     {{ detalle.readonly_field('app.solicitud.curso.fecha_inicio'|trans, solicitud.cursoFechaInicio ? solicitud.cursoFechaInicio|date('Y-m-d') : null) }}

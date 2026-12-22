@@ -59,7 +59,9 @@
 
     {% include '@preinsext/pages/solicitud/resguardo/pdf/_datos_personales.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
     {% include '@preinsext/pages/solicitud/resguardo/pdf/_curso.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
-    {% include '@preinsext/pages/solicitud/resguardo/pdf/_documentacion.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
+    {% include '@preinsext/pages/solicitud/resguardo/pdf/_documentacion.html.twig' with {tipoDocDNI: tipoDocDNI, tipoDocAut: tipoDocAut} only %}
+    {% include '@preinsext/pages/solicitud/resguardo/pdf/_detalles_pago.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
+    {% include '@preinsext/pages/solicitud/resguardo/pdf/_cesion_imagen.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
     {% include '@preinsext/pages/solicitud/resguardo/pdf/_alojamiento.html.twig' with {SolicitudReadModel: SolicitudReadModel} only %}
 
 </div>

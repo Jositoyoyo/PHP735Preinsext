@@ -112,12 +112,14 @@
         <table>
             <tr><th>{{ 'app.solicitudes.form.readonly.curso.anyo'|trans }}</th><td>{{ solicitud.anyoAcademico|default('-') }}</td></tr>
             <tr><th>{{ 'app.solicitudes.form.readonly.curso.tipo'|trans }}</th><td>{{ solicitud.tipoCursoNombre|default('-') }}</td></tr>
-            {% if solicitud.cursoCodnum %}
-                <tr><th>{{ 'app.solicitudes.form.readonly.curso.mes'|trans }}</th><td>{{ solicitud.cursoMes|default('-') }}</td></tr>
-                <tr><th>{{ 'app.solicitudes.form.readonly.curso.curso'|trans }}</th><td>{{ solicitud.cursoDescripcion|default('-') }}</td></tr>
-            {% else %}
+            {% if solicitud.otraFechaInicio and solicitud.otraFechaFin %}
                 <tr><th>{{ 'app.solicitudes.form.readonly.curso.otra_fini'|trans }}</th><td>{{ solicitud.otraFechaInicio ? solicitud.otraFechaInicio|date('d/m/Y') : '-' }}</td></tr>
                 <tr><th>{{ 'app.solicitudes.form.readonly.curso.otra_ffin'|trans }}</th><td>{{ solicitud.otraFechaFin ? solicitud.otraFechaFin|date('d/m/Y') : '-' }}</td></tr>
+            {% else %}
+                <tr><th>{{ 'app.solicitudes.form.readonly.curso.mes'|trans }}</th><td>{{ solicitud.cursoMes|default('-') }}</td></tr>
+                <tr><th>{{ 'app.solicitudes.form.readonly.curso.curso'|trans }}</th><td>{{ solicitud.cursoDescripcion|default('-') }}</td></tr>
+                <tr><th>{{ 'app.solicitudes.form.readonly.curso.fecha_inicio'|trans }}</th><td>{{ solicitud.otraFechaInicio ? solicitud.cursoFechaInicio|date('d/m/Y') : '-' }}</td></tr>
+                <tr><th>{{ 'app.solicitudes.form.readonly.curso.fecha_fin'|trans }}</th><td>{{ solicitud.otraFechaInicio ? solicitud.cursoFechaFin|date('d/m/Y') : '-' }}</td></tr>
             {% endif %}
         </table>
     </div>

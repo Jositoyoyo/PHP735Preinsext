@@ -88,14 +88,14 @@ class SolicitudCursoCefeTemplateTest extends TestCase
         ];
     }
 
-    public function testWeeksOnlyAppearForCuceCourses(): void
+    public function testWeeksAppearForBothCourseTypes(): void
     {
         $loader = new FilesystemLoader(dirname(__DIR__, 5) . '/preinsext/Presentation/Views/pages/solicitud/detalles');
         $twig = new Environment($loader, ['strict_variables' => true]);
         $twig->addFilter(new TwigFilter('trans', static function ($value) { return $value; }));
         $twig->addFunction(new TwigFunction('path', static function ($route) { return '/' . $route; }));
         $solicitud = ['tipoCursoNombre' => 'Curso', 'otraFecha' => 'N', 'cursoCodalf' => 'A', 'cursoNombre' => 'Nombre', 'anyoAcademico' => '2026-27', 'cursoFechaInicio' => null, 'cursoFechaFin' => null, 'cursoNumHoras' => '20', 'cursoNumSemanas' => '2', 'cursoTipoCodalf' => '48'];
-        self::assertStringNotContainsString('app.resguardo.pdf.semana', $twig->render('_curso.html.twig', ['solicitud' => $solicitud]));
+        self::assertStringContainsString('app.resguardo.pdf.semana', $twig->render('_curso.html.twig', ['solicitud' => $solicitud]));
         $solicitud['cursoTipoCodalf'] = '51';
         self::assertStringContainsString('app.resguardo.pdf.semana', $twig->render('_curso.html.twig', ['solicitud' => $solicitud]));
     }

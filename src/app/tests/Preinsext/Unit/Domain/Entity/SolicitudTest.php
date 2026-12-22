@@ -75,7 +75,7 @@ class SolicitudTest extends TestCase
         $solicitud->resetOtraFecha();
         $solicitud->resetDatosAlojamiento();
 
-        self::assertNull($solicitud->getOtraFecha());
+        self::assertSame('N', $solicitud->getOtraFecha());
         self::assertNull($solicitud->getOtraFini());
         self::assertNull($solicitud->getOtraFfin());
         self::assertNull($solicitud->getAlojCheck());
@@ -120,7 +120,7 @@ class SolicitudTest extends TestCase
             '01/01/00', 'ES', 'Estudiante', 'ES', 'Calle Mayor', '28', '28001', '34',
             '910000000', '34', '600000000', 'ana@example.test', 'B2', 'S', '2', 'web',
             'S', 'FAMILIA', '01/07/30', '15/07/30', 'N', 'N', 'TARJETA', 'S', 'S',
-            'TC1', 'C1', 'ALF1', '2026', 'S', '01/08/30', '15/08/30', 'P', 'Obs', 'Motivo'
+            'TC1', 'C1', '2026', 'S', '01/08/30', '15/08/30', 'P', 'Obs', 'Motivo'
         );
         $dni = \Preinsext\Domain\Entity\Documentacion::nuevo('S1', 'D1', 'dni.pdf', 'pdf', 'dni.pdf', '/files', '/files/dni.pdf');
         $autorizacion = \Preinsext\Domain\Entity\Documentacion::nuevo('S1', 'D2', 'aut.pdf', 'pdf', 'aut.pdf', '/files', '/files/aut.pdf');
@@ -170,7 +170,6 @@ class SolicitudTest extends TestCase
         self::assertSame('02/07/2026', $solicitud->getFmodifFormatted());
         self::assertSame('TC2', $solicitud->getTipoCodnum());
         self::assertSame('C2', $solicitud->getCursoCodnum());
-        self::assertSame('ALF1', $solicitud->getCursoCodalf());
         self::assertSame('Curso CEFE', $solicitud->getTipoCurso());
         self::assertSame($curso, $solicitud->getCurso());
         self::assertSame($dni, $solicitud->getDocDni());

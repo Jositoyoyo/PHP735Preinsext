@@ -12,7 +12,7 @@ class SolicitudListCriteriaTest extends TestCase
         $filter = SolicitudListCriteria::fromArray([
             'any_anyaca' => '2026',
             'curso_codnum' => '123',
-        ]);
+        ], '2026');
 
         self::assertSame('123', $filter->getCursoCodnum());
         self::assertTrue($filter->hasActiveFilters());
@@ -22,7 +22,7 @@ class SolicitudListCriteriaTest extends TestCase
     {
         $filter = SolicitudListCriteria::fromArray([
             'curso_codnum' => ' ',
-        ]);
+        ], '2026');
 
         self::assertNull($filter->getCursoCodnum());
     }

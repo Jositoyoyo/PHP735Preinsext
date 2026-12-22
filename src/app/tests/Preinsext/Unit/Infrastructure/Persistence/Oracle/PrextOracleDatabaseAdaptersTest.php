@@ -89,19 +89,19 @@ class PrextOracleDatabaseAdaptersTest extends TestCase
         self::assertSame($rows, $adapter->findByCodalf('PAI'));
     }
 
-    public function testPeriodAdapterSelectsLatestRecordWithoutRequiringOracle(): void
+    public function testPeriodAdapterSelectsOpenPeriodWithoutRequiringOracle(): void
     {
         $row = (object) ['codnum' => '42'];
         $query = $this->query([], $row);
         $query->expects(self::once())->method('prepare')->with(self::callback(static function (string $sql): bool {
-            return strpos($sql, 'vprext_periodos') !== false && strpos($sql, 'ROWNUM = 1') !== false;
+            return strpos($sql, 'vprext_periodos') !== false && strpos($sql, "flgabierto = 'S'") !== false && strpos($sql, 'order by codnum desc') !== false;
         }))->willReturnSelf();
         $query->expects(self::once())->method('execute')->willReturnSelf();
         $query->expects(self::once())->method('fetchObject')->willReturn($row);
         $adapter = new PrextPeriodos();
         $this->attach($adapter, $query);
 
-        self::assertSame($row, $adapter->findLatest());
+        self::assertSame($row, $adapter->findOpen());
     }
 
     private function query(array $rows = [], ?object $single = null): OracleQueryInterface

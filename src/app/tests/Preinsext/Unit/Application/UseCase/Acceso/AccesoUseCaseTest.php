@@ -24,7 +24,7 @@ class AccesoUseCaseTest extends TestCase
 
         /** @var object $periodos */
         $periodos = $this->createMock(PeriodoAcademicoRepositoryInterface::class);
-        $periodos->expects(self::never())->method('findLatest');
+        $periodos->expects(self::never())->method('findOpen');
         $result = (new AccesoUseCase($this->validator(), $repository, $periodos))->handle($request);
 
         self::assertFalse($result->isSuccess());
@@ -83,7 +83,7 @@ class AccesoUseCaseTest extends TestCase
 
         /** @var object $periodos */
         $periodos = $this->createMock(PeriodoAcademicoRepositoryInterface::class);
-        $periodos->expects(self::once())->method('findLatest')->willReturn(null);
+        $periodos->expects(self::once())->method('findOpen')->willReturn(null);
         $result = (new AccesoUseCase($this->validator(), $repository, $periodos))
             ->handle($this->request('NIF', '1234-5678 z'));
 

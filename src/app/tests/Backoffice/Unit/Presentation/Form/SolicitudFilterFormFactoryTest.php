@@ -15,7 +15,7 @@ class SolicitudFilterFormFactoryTest extends TestCase
     {
         $form = $this->formFactory()->create(
             SolicitudListFormFactory::class,
-            new SolicitudListCriteria('2026', null, null, null, null, null, null, 1, 50, '123'),
+            SolicitudListCriteria::fromArray(['curso_codnum' => '123'], '2026'),
             [
                 'cursos' => ['Curso intensivo' => '123'],
                 'estados_pref' => ['Alta' => 'A'],

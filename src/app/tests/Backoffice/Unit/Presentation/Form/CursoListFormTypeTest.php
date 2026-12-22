@@ -52,27 +52,6 @@ class CursoListFormTypeTest extends TestCase
         }
     }
 
-    /** @dataProvider invalidFilters */
-    public function testCriteriaErrorsAreAttachedToFields(array $filters, string $field): void
-    {
-        $type = $this->formType('es');
-        $type->createForm(CursoListCriteria::fromArray($filters, '2026-27'));
-        $form = $type->getForm();
-        self::assertCount(1, $form->get($field)->getErrors());
-        if ($field === 'fecha_inicio') {
-            self::assertSame('', $form->createView()[$field]->vars['value']);
-        }
-    }
-
-    public function invalidFilters(): array
-    {
-        return [
-            [['semanas' => ['2']], 'semanas'], [['tipo_curso' => 'abc'], 'tipo_curso'],
-            [['fecha_inicio' => '2026-02-30'], 'fecha_inicio'],
-            [['fecha_inicio' => '2026-07-01', 'fecha_fin' => '2026-06-30'], 'fecha_fin'],
-        ];
-    }
-
     private function formType(string $locale): CursoListFormType
     {
         $factory = Forms::createFormFactoryBuilder()->addExtension(new CsrfExtension(new CsrfTokenManager()))

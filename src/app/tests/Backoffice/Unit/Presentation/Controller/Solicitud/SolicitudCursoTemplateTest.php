@@ -25,31 +25,29 @@ class SolicitudCursoTemplateTest extends TestCase
         self::assertStringContainsString('value="100" selected', $html);
         self::assertStringContainsString('08/01/27 - 12/01/27', $html);
         self::assertStringContainsString('data-curso-codnum-url=', $html);
-        self::assertStringContainsString('08/01/2027', $html);
-        self::assertStringContainsString('12/01/2027', $html);
         self::assertStringContainsString('01/01/2027', $html);
+        self::assertStringContainsString('05/01/2027', $html);
     }
 
-    public function testAssignedCourseDatesWithoutAlternativeDates(): void
+    public function testAssignedCourseDetailsWithoutAlternativeDates(): void
     {
         $solicitud = $this->solicitud();
         $solicitud['cursoCodnum'] = '100';
         $solicitud['otraFechaInicio'] = null;
         $html = $this->twig()->render('@backoffice/pages/solicitud/form/_curso.html.twig', ['solicitud' => $solicitud, 'availableCourses' => []]);
-        self::assertStringContainsString('08/01/2027', $html);
-        self::assertStringContainsString('12/01/2027', $html);
+        self::assertStringContainsString('app.solicitudes.form.readonly.curso.curso', $html);
+        self::assertStringContainsString('Curso', $html);
+        self::assertStringNotContainsString('data-curso-codnum-submit', $html);
     }
 
-    public function testMissingCourseDatesShowPlaceholder(): void
+    public function testMissingAlternativeEndDateShowsPlaceholder(): void
     {
         $solicitud = $this->solicitud();
         $solicitud['cursoCodnum'] = '100';
-        $solicitud['cursoFechaInicio'] = null;
-        $solicitud['cursoFechaFin'] = null;
+        $solicitud['otraFechaFin'] = null;
         $html = $this->twig()->render('@backoffice/pages/solicitud/form/_curso.html.twig', ['solicitud' => $solicitud, 'availableCourses' => []]);
-        self::assertStringContainsString('app.solicitudes.form.readonly.curso.fecha_inicio', $html);
-        self::assertStringContainsString('app.solicitudes.form.readonly.curso.fecha_fin', $html);
-        self::assertGreaterThanOrEqual(2, substr_count($html, '>-</'));
+        self::assertStringContainsString('app.solicitudes.form.readonly.curso.otra_ffin', $html);
+        self::assertStringContainsString('>-</strong>', $html);
     }
 
     public function testNoCoursesDisplaysMessageAndDisablesAssignment(): void

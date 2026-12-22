@@ -19,15 +19,6 @@ class PeriodoAcademicoAvailabilityServiceTest extends TestCase
         self::assertFalse((new PeriodoAcademicoAvailabilityService($periodos))->canCreateNewSolicitudes());
     }
 
-    public function testCannotCreateWhenPeriodIsClosed(): void
-    {
-        $periodos = $this->repositoryReturning(
-            $this->periodo('N', new \DateTimeImmutable('+1 year'))
-        );
-
-        self::assertFalse((new PeriodoAcademicoAvailabilityService($periodos))->canCreateNewSolicitudes());
-    }
-
     public function testCannotCreateWhenOpenPeriodIsExpired(): void
     {
         $periodos = $this->repositoryReturning(
@@ -58,7 +49,7 @@ class PeriodoAcademicoAvailabilityServiceTest extends TestCase
     private function repositoryReturning(?PeriodoReadModel $periodo): PeriodoAcademicoRepositoryInterface
     {
         $periodos = $this->createMock(PeriodoAcademicoRepositoryInterface::class);
-        $periodos->expects(self::once())->method('findLatest')->willReturn($periodo);
+        $periodos->expects(self::once())->method('findOpen')->willReturn($periodo);
 
         return $periodos;
     }

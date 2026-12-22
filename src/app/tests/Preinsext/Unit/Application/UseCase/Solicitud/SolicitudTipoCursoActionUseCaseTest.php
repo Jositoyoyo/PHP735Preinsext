@@ -12,20 +12,21 @@ use Preinsext\Domain\Repository\SolicitudRepositoryInterface;
 
 class SolicitudTipoCursoActionUseCaseTest extends TestCase
 {
-    /** @dataProvider invalidTypes */
-    public function testRejectsInactiveAndOtherYearType(string $active, string $year): void
+    /** @dataProvider existingTypes */
+    public function testSelectsExistingTypeRegardlessOfStatusOrYear(string $active, string $year): void
     {
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026', 'es');
         $repository = $this->createMock(SolicitudRepositoryInterface::class);
         $repository->method('findOneByCodnum')->willReturn($solicitud);
-        $repository->expects(self::never())->method('actualizarSolicitud');
+        $repository->expects(self::once())->method('actualizarSolicitud')->with($solicitud);
         $types = $this->createMock(TipoCursoRepositoryInterface::class);
         $types->method('findOneByCodNum')->willReturn(TipoCursoReadModel::create('T1', 'Tipo', null, $active, '51', $year));
         $result = (new SolicitudTipoCursoActionUseCase($repository, $types))->handle(new SolicitudTipoCursoCommand('S1', 'T1'));
-        self::assertSame('common.tipo_curso_no_encontrado', $result->getMessage());
+        self::assertTrue($result->isSuccess());
+        self::assertSame('T1', $solicitud->getTipoCodnum());
     }
 
-    public function invalidTypes(): array { return [['N', '2026'], ['S', '2025']]; }
+    public function existingTypes(): array { return [['N', '2026'], ['S', '2025']]; }
 
     public function testRejectsUnknownSolicitudAndTipoCurso(): void
     {
@@ -66,8 +67,7 @@ class SolicitudTipoCursoActionUseCaseTest extends TestCase
         self::assertSame($solicitud, $result->getData());
         self::assertSame('T1', $solicitud->getTipoCodnum());
         self::assertNull($solicitud->getCursoCodnum());
-        self::assertNull($solicitud->getCursoCodalf());
-        self::assertNull($solicitud->getOtraFecha());
+        self::assertSame('N', $solicitud->getOtraFecha());
         self::assertNull($solicitud->getOtraFini());
         self::assertNull($solicitud->getAlojCheck());
         self::assertNull($solicitud->getAlojTipo());
@@ -77,7 +77,6 @@ class SolicitudTipoCursoActionUseCaseTest extends TestCase
     {
         $solicitud = Solicitud::nuevaSolicitud('NIF', '12345678Z', '2026', 'es', 'REF-OLD');
         $solicitud->setCursoCodnum('C-OLD');
-        $solicitud->setCursoCodalf('OLD');
         $solicitud->setOtraFechaCurso('2030-07-01', '2030-07-15');
         $solicitud->setAlojamiento('S', 'FAMILIA', '2030-07-01', '2030-07-15', 'S', null);
 

@@ -34,12 +34,10 @@
                     <tr>
                         <td>{{ solicitud.codnum }}</td>
                         <td>
-                            {% if solicitud.cursoCodalf %}
-                                {{ solicitud.cursoCodalf }} - {{ solicitud.mes }}
-                            {% elseif solicitud.otraFechaInicio and solicitud.otraFechaFin %}
+                            {% if solicitud.otraFechaInicio and solicitud.otraFechaFin %}
                                <span title=" {{ solicitud.otraFechaInicio|date('d/m/Y') }} - {{ solicitud.otraFechaFin|date('d/m/Y') }}">Otras fechas</span>
                             {% else %}
-                                --
+                                {{ solicitud.cursoCodalf }} - {{ solicitud.mes }}
                             {% endif %}
                         </td>
                         <td>{{ solicitud.fechaModificacion ? solicitud.fechaModificacion|date('d/m/Y') : '-' }}</td>

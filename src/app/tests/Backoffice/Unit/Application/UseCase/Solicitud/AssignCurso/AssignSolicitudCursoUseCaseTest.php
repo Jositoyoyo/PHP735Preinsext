@@ -11,12 +11,36 @@ use PHPUnit\Framework\TestCase;
 
 class AssignSolicitudCursoUseCaseTest extends TestCase
 {
-    public function testRejectsEmptyIdentifierWithoutLookup(): void
+    public function testRejectsMissingOrInvalidIdentifierWithoutLookup(): void
     {
         $solicitudes = $this->createMock(SolicitudRepositoryInterface::class);
         $solicitudes->expects(self::never())->method('findByCodnum');
-        $result = (new AssignSolicitudCursoUseCase($solicitudes, $this->createMock(CursoRepositoryInterface::class)))->execute('12', '');
-        self::assertSame(400, $result->getStatusCode());
+        $case = new AssignSolicitudCursoUseCase($solicitudes, $this->createMock(CursoRepositoryInterface::class));
+        self::assertSame(400, $case->execute('12', null)->getStatusCode());
+        self::assertSame(400, $case->execute('12', 'abc')->getStatusCode());
+    }
+
+    public function testEmptyIdentifierClearsCourseWithoutCourseLookup(): void
+    {
+        $solicitudes = $this->solicitudes();
+        $solicitudes->expects(self::once())->method('assignCurso')->with('12', null);
+        $cursos = $this->createMock(CursoRepositoryInterface::class);
+        $cursos->expects(self::never())->method('findOneByCodnum');
+        self::assertTrue((new AssignSolicitudCursoUseCase($solicitudes, $cursos))->execute('12', '')->isSuccess());
+    }
+
+    public function testCannotClearCourseForMissingSolicitud(): void
+    {
+        $solicitudes = $this->createMock(SolicitudRepositoryInterface::class);
+        $solicitudes->expects(self::never())->method('assignCurso');
+        self::assertSame(404, (new AssignSolicitudCursoUseCase($solicitudes, $this->createMock(CursoRepositoryInterface::class)))->execute('12', '')->getStatusCode());
+    }
+
+    public function testReportsFailureWhenClearingCourseFails(): void
+    {
+        $solicitudes = $this->solicitudes();
+        $solicitudes->expects(self::once())->method('assignCurso')->with('12', null)->willThrowException(new \RuntimeException());
+        self::assertSame(500, (new AssignSolicitudCursoUseCase($solicitudes, $this->createMock(CursoRepositoryInterface::class)))->execute('12', '')->getStatusCode());
     }
 
     public function testRejectsMissingSolicitudAndCourse(): void

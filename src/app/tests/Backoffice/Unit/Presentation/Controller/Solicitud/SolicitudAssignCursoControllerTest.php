@@ -36,7 +36,16 @@ class SolicitudAssignCursoControllerTest extends TestCase
         self::assertTrue(json_decode($response->getContent(), true)['success']);
     }
 
-    public function testInvalidJsonDoesNotCauseServerError(): void
+    public function testPassesEmptyCodnumToUseCase(): void
+    {
+        $useCase = $this->createMock(AssignSolicitudCursoUseCase::class);
+        $useCase->expects(self::once())->method('execute')->with('12', '')->willReturn(Result::ok());
+        $response = (new SolicitudAssignCursoController($useCase))(new Request([], [], ['codnum' => '12'], [], [], [], '{"cursoCodnum":""}'));
+        self::assertTrue(json_decode($response->getContent(), true)['success']);
+    }
+
+    /** @dataProvider invalidPayloads */
+    public function testInvalidJsonDoesNotCauseServerError(string $payload): void
     {
         $useCase = $this->createMock(AssignSolicitudCursoUseCase::class);
         $useCase->expects(self::once())->method('execute')->with('12', null)->willReturn(Result::badRequest('app.solicitudes.form.messages.curso_code_required'));
@@ -44,8 +53,10 @@ class SolicitudAssignCursoControllerTest extends TestCase
         $translator = $this->createMock(TranslatorInterface::class);
         $translator->method('trans')->willReturnArgument(0);
         $controller->setTranslator($translator);
-        self::assertSame(400, $controller(new Request([], [], ['codnum' => '12'], [], [], [], '{'))->getStatusCode());
+        self::assertSame(400, $controller(new Request([], [], ['codnum' => '12'], [], [], [], $payload))->getStatusCode());
     }
+
+    public function invalidPayloads(): array { return [['{'], ['{}'], ['{"cursoCodnum":null}'], ['{"cursoCodnum":123}']]; }
 
     public function failures(): array
     {

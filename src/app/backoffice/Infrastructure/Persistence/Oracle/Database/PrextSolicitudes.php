@@ -23,7 +23,7 @@ class PrextSolicitudes extends OracleDatabase
         return $this->query->execute()->fetchObject();
     }
 
-    public function assignCurso(string $solicitudCodnum, string $cursoCodnum): void
+    public function assignCurso(string $solicitudCodnum, ?string $cursoCodnum): void
     {
         $sql = 'BEGIN uimpadm.pkg_preinsext.actualizarsol_curso_codnum(:p_codnum, :p_curso_codnum); END;';
         $inputParams = [

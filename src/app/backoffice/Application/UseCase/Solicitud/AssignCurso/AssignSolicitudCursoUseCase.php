@@ -22,28 +22,34 @@ class AssignSolicitudCursoUseCase
 
     public function execute(?string $solicitudCodnum, ?string $cursoCodnum): Result
     {
+        
         $solicitudCodnum = trim((string) $solicitudCodnum);
-        $cursoCodnum = trim((string) $cursoCodnum);
-        if ($cursoCodnum === '' || !preg_match('/^[0-9]+$/D', $cursoCodnum)) {
+        if ($cursoCodnum === null) {
+            return Result::badRequest('app.solicitudes.form.messages.curso_code_required');
+        }
+        $cursoCodnum = trim($cursoCodnum);
+        if ($cursoCodnum !== '' && !preg_match('/^[0-9]+$/D', $cursoCodnum)) {
             return Result::badRequest('app.solicitudes.form.messages.curso_code_required');
         }
         $solicitud = $solicitudCodnum === '' ? null : $this->solicitudes->findByCodnum($solicitudCodnum);
         if ($solicitud === null) {
             return Result::notFound('app.solicitudes.form.messages.not_found');
         }
-        $curso = $this->cursos->findOneByCodnum($cursoCodnum);
-        if (!$curso) {
-            return Result::notFound('app.solicitudes.form.messages.curso_not_found');
-        }
-        $year = trim((string) $solicitud->getAnyoAcademico());
-        $type = trim((string) $solicitud->getTipoCodnum());
-        if ($year === '' || $type === '' || !$curso->isActivo()
-            || trim((string) $curso->getAnyAnyaca()) !== $year
-            || trim((string) $curso->getTipoCursoCodnum()) !== $type) {
-            return Result::invalid('app.solicitudes.form.messages.curso_not_eligible');
+        if ($cursoCodnum !== '') {
+            $curso = $this->cursos->findOneByCodnum($cursoCodnum);
+            if (!$curso) {
+                return Result::notFound('app.solicitudes.form.messages.curso_not_found');
+            }
+            $year = trim((string) $solicitud->getAnyoAcademico());
+            $type = trim((string) $solicitud->getTipoCodnum());
+            if ($year === '' || $type === '' || !$curso->isActivo()
+                || trim((string) $curso->getAnyAnyaca()) !== $year
+                || trim((string) $curso->getTipoCursoCodnum()) !== $type) {
+                return Result::invalid('app.solicitudes.form.messages.curso_not_eligible');
+            }
         }
         try {
-            $this->solicitudes->assignCurso($solicitudCodnum, $cursoCodnum);
+            $this->solicitudes->assignCurso($solicitudCodnum, $cursoCodnum === '' ? null : $cursoCodnum);
         } catch (\Throwable $exception) {
             return Result::error('app.solicitudes.form.messages.curso_assign_failed');
         }

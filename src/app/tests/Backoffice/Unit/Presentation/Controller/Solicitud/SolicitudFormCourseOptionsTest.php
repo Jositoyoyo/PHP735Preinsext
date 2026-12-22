@@ -22,7 +22,11 @@ class SolicitudFormCourseOptionsTest extends TestCase
 {
     public function testLoadsCourseOptionsFromApplicationYearAndType(): void
     {
-        $solicitud = SolicitudDetailMapper::mapRowToEntity((object) ['codnum' => '12', 'any_anyaca' => '2026-27', 'tipo_codnum' => '7']);
+        $solicitud = SolicitudDetailMapper::mapRowToEntity((object) [
+            'codnum' => '12', 'any_anyaca' => '2026-27', 'tipo_codnum' => '7',
+            'otra_fecha_inicio' => new \DateTimeImmutable('2026-07-13'),
+            'otra_fecha_fin' => new \DateTimeImmutable('2026-08-07'),
+        ]);
         $get = $this->createMock(GetSolicitudGetUseCase::class);
         $get->method('execute')->with('12')->willReturn(Result::ok(new SolicitudDetailViewDataReadModel($solicitud)));
         $form = $this->createMock(FormInterface::class);

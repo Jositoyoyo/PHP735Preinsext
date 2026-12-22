@@ -27,6 +27,9 @@ class SolicitudCursoTemplateTest extends TestCase
         self::assertStringContainsString('data-curso-codnum-url=', $html);
         self::assertStringContainsString('01/01/2027', $html);
         self::assertStringContainsString('05/01/2027', $html);
+        self::assertStringNotContainsString('data-curso-codnum-toggle', $html);
+        self::assertStringNotContainsString('data-curso-codnum-close', $html);
+        self::assertStringNotContainsString('hidden data-curso-codnum-group', $html);
     }
 
     public function testAssignedCourseDetailsWithoutAlternativeDates(): void
@@ -50,12 +53,23 @@ class SolicitudCursoTemplateTest extends TestCase
         self::assertStringContainsString('>-</strong>', $html);
     }
 
-    public function testNoCoursesDisplaysMessageAndDisablesAssignment(): void
+    public function testNoCoursesStillAllowsClearingAssignment(): void
     {
         $html = $this->twig()->render('@backoffice/pages/solicitud/form/_curso.html.twig', ['solicitud' => $this->solicitud(), 'availableCourses' => []]);
         self::assertStringContainsString('app.solicitudes.form.messages.curso_no_options', $html);
         self::assertStringContainsString('data-curso-codnum-submit', $html);
-        self::assertGreaterThanOrEqual(2, substr_count($html, 'disabled'));
+        self::assertStringNotContainsString('disabled', $html);
+        self::assertStringContainsString('value="" selected', $html);
+    }
+
+    public function testUnavailableAssignedCourseRemainsSelected(): void
+    {
+        $solicitud = $this->solicitud();
+        $solicitud['cursoCodnum'] = '100';
+        $solicitud['cursoCodalf'] = 'ABC';
+        $html = $this->twig()->render('@backoffice/pages/solicitud/form/_curso.html.twig', ['solicitud' => $solicitud, 'availableCourses' => []]);
+        self::assertStringContainsString('value="100" selected>ABC</option>', $html);
+        self::assertStringNotContainsString('disabled', $html);
     }
 
     private function solicitud(): array

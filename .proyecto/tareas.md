@@ -3,8 +3,8 @@
 Urgentes
 -----------------------------------
 
+- cambiar detalles lista de cursos y tambien cambiar fechas distintas el boton.
 - revisar las base de datos y comparar
--revisar los pdf y pantalla de detalles
 
 - correr los test, unitarios, integracion, calidad etc
 - probar de nuevo en prod

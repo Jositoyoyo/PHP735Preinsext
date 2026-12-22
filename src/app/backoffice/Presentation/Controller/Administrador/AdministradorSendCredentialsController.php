@@ -28,6 +28,11 @@ class AdministradorSendCredentialsController extends BaseController
             return $this->redirect('backoffice/usuarios');
         }
 
+        if ($this->isCurrentAdministratorId(trim((string) $codnum))) {
+            $this->flashBag('danger', 'backoffice.users.messages.self_action_forbidden');
+            return $this->redirect('backoffice/usuarios');
+        }
+
         $this->commandRunner->runAsync(
             CommandRequest::fromParts([
                 'php',

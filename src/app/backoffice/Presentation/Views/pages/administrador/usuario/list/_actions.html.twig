@@ -1,4 +1,18 @@
 <div class="d-inline-flex gap-2 flex-wrap justify-content-end">
+    {% if sessionData().adminId is not null and user.id == sessionData().adminId %}
+    <button type="button" class="btn btn-outline-secondary btn-sm" disabled>
+        <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
+        {{ 'backoffice.users.actions.edit'|trans }}
+    </button>
+    <button type="button" class="btn btn-outline-primary btn-sm" disabled>
+        <i class="bi bi-envelope me-1" aria-hidden="true"></i>
+        {{ 'backoffice.users.actions.send_credentials'|trans }}
+    </button>
+    <button type="button" class="btn btn-outline-danger btn-sm" disabled>
+        <i class="bi bi-trash me-1" aria-hidden="true"></i>
+        {{ 'backoffice.users.actions.delete'|trans }}
+    </button>
+    {% else %}
     <a href="{{ path('backoffice/usuarios/editar', {'id': user.id}) }}" class="btn btn-outline-secondary btn-sm">
         <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>
         {{ 'backoffice.users.actions.edit'|trans }}
@@ -21,4 +35,5 @@
             {{ 'backoffice.users.actions.delete'|trans }}
         </button>
     </form>
+    {% endif %}
 </div>

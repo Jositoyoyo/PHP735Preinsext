@@ -484,6 +484,7 @@ backoffice:
       saved: "Usuario actualizado correctamente."
       deleted: "Usuario eliminado correctamente."
       delete_failed: "No se pudo eliminar el usuario."
+      self_action_forbidden: "No puedes realizar esta acción sobre tu propio usuario."
       credentials_sent: "Credenciales enviadas por correo electrónico."
       email_send_failed: "No se pudieron enviar las credenciales por correo."
       send_credentials_confirm: "¿Enviar credenciales de acceso a este usuario por correo electrónico?"

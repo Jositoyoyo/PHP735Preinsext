@@ -452,6 +452,7 @@ backoffice:
       saved: "User updated successfully."
       deleted: "User deleted successfully."
       delete_failed: "The user could not be deleted."
+      self_action_forbidden: "You cannot perform this action on your own user account."
       credentials_sent: "Credentials sent via email."
       email_send_failed: "Failed to send credentials by email."
       send_credentials_confirm: "Send access credentials to this user via email?"

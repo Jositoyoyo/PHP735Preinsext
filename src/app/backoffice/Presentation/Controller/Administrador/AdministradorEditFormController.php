@@ -30,6 +30,10 @@ class AdministradorEditFormController extends BaseController
     public function __invoke(Request $request): Response
     {
         $id = trim((string) $request->attributes->get('id'));
+        if ($this->isCurrentAdministratorId($id)) {
+            $this->flashBag('danger', 'backoffice.users.messages.self_action_forbidden');
+            return $this->redirect('backoffice/usuarios');
+        }
         $result = $this->getAdministradorUseCase->execute($id);
         if ($result->getStatusCode() !== ResultCode::OK) {
             $this->flashBag('danger', $result->getMessage());

@@ -24,4 +24,14 @@ abstract class BaseController extends \Base\Shared\Presentation\Controller\WebCo
     {
         return $this->getSessionService()->getSessionData()->isSuperUser();
     }
+
+    protected function isCurrentAdministratorId(string $id): bool
+    {
+        $currentId = $this->getSessionService()->getSessionData()->getAdminId();
+        if ($currentId === null || $id === '' || !ctype_digit($id) || !ctype_digit($currentId)) {
+            return false;
+        }
+
+        return ltrim($id, '0') === ltrim($currentId, '0');
+    }
 }

@@ -27,6 +27,11 @@ class AdministradorDeleteController extends BaseController
             return $this->redirect('backoffice/usuarios');
         }
 
+        if ($this->isCurrentAdministratorId($id)) {
+            $this->flashBag('danger', 'backoffice.users.messages.self_action_forbidden');
+            return $this->redirect('backoffice/usuarios');
+        }
+
         $result = $this->deleteAdministradorUseCase->execute(new DeleteAdministradorCommand($id));
 
         if ($result->getStatusCode() === ResultCode::OK) {

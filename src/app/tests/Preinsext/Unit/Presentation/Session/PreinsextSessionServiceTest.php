@@ -81,6 +81,16 @@ class PreinsextSessionServiceTest extends TestCase
         self::assertSame('REF1', $service->getReferencia());
     }
 
+    public function testLoginWithoutAcademicYear(): void
+    {
+        $service = $this->service();
+        $service->iniciarSesion(Persona::nueva('NIF', '12345678Z'), null);
+
+        self::assertTrue($service->isAcceso());
+        self::assertTrue($service->isIndentificacion());
+        self::assertNull($service->getAnyanyaca());
+    }
+
     public function testSettersRefreshAndLocaleUpdateStoredSessionData(): void
     {
         $service = $this->service();

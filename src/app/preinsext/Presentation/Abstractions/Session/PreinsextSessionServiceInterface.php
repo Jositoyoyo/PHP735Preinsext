@@ -9,7 +9,7 @@ interface PreinsextSessionServiceInterface
 {
     public function getSessionData();
 
-    public function iniciarSesion(Persona $persona, string $anyAnyaca): void;
+    public function iniciarSesion(Persona $persona, ?string $anyAnyaca): void;
 
     public function cerrarSesion(): void;
 

@@ -22,7 +22,7 @@ class SessionData
     private $movil;
     /** @var string */
     private $referencia;
-    /** @var string */
+    /** @var string|null */
     private $any_anyaca;
     /** @var string */
     private $sol_codnum;
@@ -61,7 +61,7 @@ class SessionData
         return new self(null, null, null, null, null, null, null, null, null);
     }
 
-    public static function fromPersonaAndAnyaca(Persona $persona, string $any_anyaca): self
+    public static function fromPersonaAndAnyaca(Persona $persona, ?string $any_anyaca): self
     {
         return new self(
             $persona->getTipodoc(),

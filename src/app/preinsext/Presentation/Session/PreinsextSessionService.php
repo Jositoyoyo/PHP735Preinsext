@@ -34,7 +34,7 @@ class PreinsextSessionService implements PreinsextSessionServiceInterface
         return $data;
     }
 
-    public function iniciarSesion(Persona $persona, string $any_anyaca): void
+    public function iniciarSesion(Persona $persona, ?string $any_anyaca): void
     {
         $sessionData = SessionData::fromPersonaAndAnyaca($persona, $any_anyaca);
         $sessionData->setAcceso(true);

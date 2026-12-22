@@ -55,7 +55,7 @@ class AccesoController extends \Preinsext\Presentation\Controller\BaseController
         
         $this->getSessionService()->iniciarSesion(
             $persona, 
-            $periodo->getAnyoAcademico()
+            $periodo !== null ? $periodo->getAnyoAcademico() : null
         );
 
         return !$persona->getReferencia() 

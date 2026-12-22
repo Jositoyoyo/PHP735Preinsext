@@ -91,6 +91,19 @@ class AccesoUseCaseTest extends TestCase
         self::assertSame('12345678Z', $repository->lastNumdoc);
         self::assertSame('Ana', $result->getData()['persona']->getNombre());
         self::assertSame('REF001', $result->getData()['persona']->getReferencia());
+        self::assertNull($result->getData()['periodo']);
+    }
+
+    public function testNewPersonCanAccessWithoutAnOpenPeriod(): void
+    {
+        $periodos = $this->createMock(PeriodoAcademicoRepositoryInterface::class);
+        $periodos->method('findOpen')->willReturn(null);
+        $result = (new AccesoUseCase($this->validator(), new AccesoSolicitudRepositoryFake(), $periodos))
+            ->handle($this->request('NIF', '12345678Z'));
+
+        self::assertTrue($result->isSuccess());
+        self::assertNull($result->getData()['periodo']);
+        self::assertSame('12345678Z', $result->getData()['persona']->getNumdoc());
     }
 
     private function request(string $tipoDocumento, string $numDocumento): AccesoCommand

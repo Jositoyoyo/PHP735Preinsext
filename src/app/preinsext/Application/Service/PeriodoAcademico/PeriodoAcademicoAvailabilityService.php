@@ -4,6 +4,7 @@ namespace Preinsext\Application\Service\PeriodoAcademico;
 
 use Preinsext\Application\Abstractions\PeriodoAcademico\IPeriodoAcademicoAvailabilityService;
 use Preinsext\Application\Abstractions\Repository\PeriodoAcademicoRepositoryInterface;
+use Preinsext\Application\ReadModel\PeriodoReadModel;
 
 class PeriodoAcademicoAvailabilityService implements IPeriodoAcademicoAvailabilityService
 {
@@ -17,11 +18,16 @@ class PeriodoAcademicoAvailabilityService implements IPeriodoAcademicoAvailabili
 
     public function canCreateNewSolicitudes(): bool
     {
+        return $this->findAvailablePeriod() !== null;
+    }
+
+    public function findAvailablePeriod(): ?PeriodoReadModel
+    {
         $periodo = $this->periodos->findOpen();
-        if ($periodo === null) {
-            return false;
+        if ($periodo === null || $this->isExpired($periodo->getFechaHasta())) {
+            return null;
         }
-        return !$this->isExpired($periodo->getFechaHasta());
+        return $periodo;
     }
 
     private function isExpired(\DateTimeInterface $date): bool

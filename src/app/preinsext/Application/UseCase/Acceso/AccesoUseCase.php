@@ -37,7 +37,7 @@ class AccesoUseCase
             return Result::badRequest(ValidationErrorFormatter::toString($violations));
         }
 
-        $periodoAcademico = $this->periodoAcademicoRepository->findOpen();
+        $periodo = $this->periodoAcademicoRepository->findOpen();
         
         if ($solicitud = $this->solicitudRepository->findOneUltimaNoBorradorByTipoDocNumDoc($command->getTipoDocumento(), $command->getNumDocumento()))
         {
@@ -58,7 +58,7 @@ class AccesoUseCase
 
             return Result::ok([
                 'persona' => $persona, 
-                'periodo' => $periodoAcademico
+                'periodo' => $periodo
             ]);
         }
 
@@ -69,7 +69,7 @@ class AccesoUseCase
     
         return Result::ok([
             'persona' => $persona, 
-            'periodo' => $periodoAcademico
+            'periodo' => $periodo
         ]);
 
 

@@ -3,7 +3,6 @@
 Urgentes
 -----------------------------------
 
-- correr los test, unitarios, integracion, calidad etc
 - probar de nuevo en prod
 
 -----------------------

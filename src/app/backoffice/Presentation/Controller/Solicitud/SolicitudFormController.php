@@ -7,6 +7,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Backoffice\Application\ReadModel\Solicitud\SolicitudDetailViewDataReadModel;
 use Backoffice\Application\UseCase\Solicitud\Get\GetSolicitudGetUseCase;
 use Backoffice\Application\UseCase\Solicitud\AssignCurso\AssignSolicitudCursoUseCase;
+use Backoffice\Application\ReadModel\Solicitud\SolicitudDetailReadModel;
 use Backoffice\Presentation\Controller\BaseController;
 use Backoffice\Presentation\Form\Solicitud\SolicitudFormType;
 use Base\Shared\Application\Result\ResultCode;
@@ -49,18 +50,24 @@ class SolicitudFormController extends BaseController
         );
 
         $solicitud = $viewData->getSolicitud();
-        $availableCourses = [];
-        if ($solicitud->getCursoCodnum() === null || $solicitud->getOtraFechaInicio() !== null) {
-            $availableCourses = $this->assignCurso->availableCourses($solicitud->getAnyoAcademico(), $solicitud->getTipoCursoCodnum());
-        }
+
         return $this->render('@backoffice/pages/solicitud/form/index.html.twig', [
-            'documentos'  => $viewData->getDocumentos(),
-            'solicitud'   => $solicitud,
-            'availableCourses' => $availableCourses,
-            'hasRecibos'  => $viewData->hasRecibos(),
-            'gestionForm' => $this->gestionFormType->getForm()->createView(),
+            'documentos'       => $viewData->getDocumentos(),
+            'solicitud'        => $solicitud,
+            'availableCourses' => $this->availableCourses($solicitud),
+            'hasRecibos'       => $viewData->hasRecibos(),
+            'gestionForm'      => $this->gestionFormType->getForm()->createView(),
         ]);
         
+    }
+
+    private function availableCourses(SolicitudDetailReadModel $solicitud) : array
+    {
+        $availableCourses = [];
+        if ($solicitud->getOtraFechaInicio() !== null && $solicitud->getOtraFechaFin()) {
+            $availableCourses = $this->assignCurso->availableCourses($solicitud->getAnyoAcademico(), $solicitud->getTipoCursoCodnum());
+        }
+        return $availableCourses;
     }
 
 }
